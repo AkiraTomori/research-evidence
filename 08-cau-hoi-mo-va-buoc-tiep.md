@@ -18,7 +18,7 @@ Thông tin dự án còn thiếu được liệt kê tại [01-boi-canh-va-uu-ti
 *Do agent đề xuất, người dùng chưa phê duyệt.*
 
 1. **Điền các ràng buộc dự án** còn thiếu. Chưa có chúng thì chưa đánh giá được tính khả thi.
-2. **Xác minh ba benchmark đã nêu** (AsynCodeBench, CooperBench, OSWorld): paper gốc, source code, license, yêu cầu chạy, chi phí, metrics.
+2. **Lập bản đồ hướng nghiên cứu** (bước MAP ở [03](03-quy-trinh-chon-de-tai.md)) và ghi vào [06](06-huong-nghien-cuu.md).
 3. **Khảo sát nhẹ từng hướng:** vài paper ứng viên (từ 2025 trở đi khi phù hợp) có code công khai, ghi kèm nguồn.
 4. **Điền một [thẻ ý tưởng](mau/the-y-tuong.md) cho mỗi ý tưởng còn lại**, viết Kill Criterion *trước* khi thử nghiệm.
 5. **Thu hẹp còn 3–5 hướng**, người dùng quyết định.
