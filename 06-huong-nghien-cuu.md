@@ -10,6 +10,8 @@
 
 ### A. Repository Understanding
 
+Khảo sát sâu hơn: [10-repository-understanding.md](10-repository-understanding.md).
+
 | Mục | Nội dung |
 |---|---|
 | Vấn đề nghiên cứu | Hiểu source code và quan hệ giữa các file |

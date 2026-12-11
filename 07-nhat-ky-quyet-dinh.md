@@ -31,5 +31,7 @@ Chỉ thêm dòng mới ở cuối, không sửa dòng cũ. Cột **Bước ti�
 | 2026-12-11 | Multi-Agent trong Machine Learning | Được nêu là một lĩnh vực | Chỉ có bản mô tả nhiệm vụ | `Exploring` | Xác định một vấn đề cụ thể |
 | 2026-12-11 | Multi-Agent trong lĩnh vực khác | Được nhắc đến, chưa nêu lĩnh vực cụ thể | Chỉ có bản mô tả nhiệm vụ | `Exploring` | Quyết định nêu tên lĩnh vực hoặc bỏ |
 | 2026-12-11 | Tất cả | Khảo sát web lần đầu, thêm các hướng mới; chưa chạy code, người dùng chưa quyết định gì | [Khảo sát 2026-12-11](09-khao-sat-2026-12-11.md) | `Exploring` | Người dùng xem và chọn hướng để cheap experiment |
+| 2026-12-11 | Repository Understanding | Người dùng nêu muốn tìm hiểu domain này; chưa phải lựa chọn đề tài | [Khảo sát domain](10-repository-understanding.md) | `Exploring` | Người dùng chọn nhánh để cheap experiment |
+| 2026-12-11 | Repository Understanding | Mở rộng bản đồ thành 6 nhóm, 18 nhánh (cách chia của agent); agent đề xuất shortlist 4 nhánh, người dùng chưa duyệt | [Bản đồ các nhánh](10-repository-understanding.md) | `Exploring` | Người dùng chọn 1–2 nhánh để cheap experiment |
 
 "Multi-Agent trong Software Engineering" đã được bao gồm trong hai dòng Multi-Agent Code Generation và Agent Coordination.
