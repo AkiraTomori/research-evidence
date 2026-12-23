@@ -21,7 +21,7 @@ Thông tin dự án còn thiếu được liệt kê tại [01-boi-canh-va-uu-ti
 > 1. Người dùng chốt quy ước chiều mũi tên (ai gọi ai, hay dòng dữ liệu như microSecEnD).
 > 2. Chạy B1/B2 trên 2 dự án ArDoCo (code + SAD) để kiểm tra phần "đặc tả NL" của đề tài.
 > 3. Thêm 1 app lớn hơn context window (piggymetrics, 83k token) và chạy lặp ×3 ở chỗ có điểm gãy.
-> 4. Viết bộ kiểm chứng *nội dung* evidence (dòng trích có thật sự chứng minh mũi tên không).
+> 4. Viết bộ kiểm chứng *nội dung* evidence (dòng trích có thật sự chứng minh mũi tên không). *Đã làm thử cho 3 dự án Java, kèm GT mũi tên: [04-gt-kiem-chung](kham-pha/architecture-recovery/pilot/04-gt-kiem-chung.md). Còn lại: tự suy marker kênh, thử trên dự án chưa nhìn dữ liệu, cho người duyệt GT.*
 >
 > Tiến độ: [tóm tắt domain](kham-pha/architecture-recovery/00-tom-tat.md).
 

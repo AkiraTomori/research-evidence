@@ -1,0 +1,31 @@
+== teammates: 605 file java, 23 ứng viên | {'verified': 20, 'weak_exception_only': 2, 'no_evidence': 1} | hit trong file không thuộc component nào: {'Common': 10, 'UI': 2}
+  verified           Client->Common                               {'import': 63, 'use': 107, 'var_use': 32}key_cu
+  verified           Client->GAE Datastore                        {'lib_import': 36}                    PCM,drift:B2-r1,drift:B2-r2,key_cu
+  verified           Client->Logic                                {'import': 7, 'use': 7, 'var_use': 11}drift:B2-r1,drift:B2-r2,key_cu
+  verified           Client->Storage                              {'import': 30, 'use': 129, 'var_use': 76}drift:B2-r1,drift:B2-r2,key_cu
+  verified           Client->Test Driver                          {'import': 4, 'use': 10}              drift:B2-r1,drift:B2-r2,key_cu
+  verified           Common->Storage                              {'import': 13, 'use': 50, 'var_use': 67}PCM,drift:B2-r1,drift:B2-r2,key_cu
+  verified           E2E->Common                                  {'import': 426, 'use': 1489, 'var_use': 1412}drift:B2-r2,key_cu
+  weak_exception_onlyE2E->GAE Datastore                           {'lib_import': 1}                     key_cu
+  verified           E2E->Test Driver                             {'import': 24, 'use': 42}             drift:B2-r1,drift:B2-r2,key_cu
+  no_evidence        E2E->UI                                      {}                                    PCM,key_cu
+  verified           Logic->Common                                {'import': 259, 'use': 1429, 'var_use': 785}PCM,drift:B2-r1,drift:B2-r2,key_cu
+  verified           Logic->Storage                               {'import': 23, 'use': 23, 'var_use': 217}PCM,drift:B2-r1,drift:B2-r2,key_cu
+  verified           Logic->UI                                    {'import': 2, 'use': 5}               drift:B2-r1,drift:B2-r2,key_cu
+  verified           Storage->Common                              {'import': 100, 'use': 376, 'var_use': 291}PCM,drift:B2-r1,drift:B2-r2,key_cu
+  verified           Storage->GAE Datastore                       {'lib_import': 123}                   PCM,drift:B2-r1,drift:B2-r2,key_cu
+  verified           Test Driver->Common                          {'import': 51, 'use': 250, 'var_use': 53}drift:B2-r2,key_cu
+  verified           Test Driver->GAE Datastore                   {'lib_import': 5}                     key_cu
+  verified           Test Driver->Logic                           {'import': 1, 'use': 1}               drift:B2-r2,key_cu
+  verified           Test Driver->Storage                         {'import': 5, 'use': 10}              drift:B2-r2,key_cu
+  verified           Test Driver->UI                              {'import': 22, 'use': 44, 'var_use': 91}PCM,drift:B2-r1,drift:B2-r2,key_cu
+  verified           UI->Common                                   {'import': 708, 'use': 1538, 'var_use': 684}PCM,drift:B2-r1,drift:B2-r2,key_cu
+  weak_exception_onlyUI->GAE Datastore                            {'lib_import': 2}                     key_cu
+  verified           UI->Logic                                    {'import': 8, 'use': 14, 'var_use': 9}PCM,drift:B2-r1,drift:B2-r2,key_cu
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  drift:B2-r1      n=27  đúng_nội_dung=26  đúng_chủ_thể_không_marker=1   sai_chủ_thể=0   sai_vị_trí=0  vd: ['Client->GAE Datastore @ DatastoreClient.java:12']
+  drift:B2-r2      n=35  đúng_nội_dung=35  đúng_chủ_thể_không_marker=0   sai_chủ_thể=0   sai_vị_trí=0  vd: []
+  -- P/R so với GT verified (20 mũi tên):
+  PCM              P=0.90 R=0.45 (TP 9, FP 1, FN 11)  FP: ['E2E->UI']
+  drift:B2-r1      P=1.00 R=0.70 (TP 14, FP 0, FN 6)  FP: []
+  drift:B2-r2      P=1.00 R=0.90 (TP 18, FP 0, FN 2)  FP: []

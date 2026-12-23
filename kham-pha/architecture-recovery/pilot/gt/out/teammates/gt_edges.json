@@ -1,0 +1,435 @@
+{
+ "project": "teammates",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "Client->Common",
+   "status": "verified",
+   "kinds": {
+    "import": 63,
+    "use": 107,
+    "var_use": 32
+   },
+   "n_hits": 202,
+   "examples": [
+    "src/client/java/teammates/client/scripts/DataMigrationForStudentsAndTeamsRecipientType.java:5 (import)",
+    "src/client/java/teammates/client/scripts/DataMigrationForStudentsAndTeamsRecipientType.java:33 (use)",
+    "src/client/java/teammates/client/scripts/DataMigrationForStudentsAndTeamsRecipientType.java:34 (use)"
+   ],
+   "sources": [
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Client->GAE Datastore",
+   "status": "verified",
+   "kinds": {
+    "lib_import": 36
+   },
+   "n_hits": 36,
+   "examples": [
+    "src/client/java/teammates/client/scripts/DataMigrationForSanitizedDataInStudentAttributes.java:3 (lib_import)",
+    "src/client/java/teammates/client/scripts/DataMigrationForStudentsAndTeamsRecipientType.java:3 (lib_import)",
+    "src/client/java/teammates/client/scripts/DataMigrationForSampleGoogleIdInStudentAttributes.java:3 (lib_import)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Client->Logic",
+   "status": "verified",
+   "kinds": {
+    "import": 7,
+    "use": 7,
+    "var_use": 11
+   },
+   "n_hits": 25,
+   "examples": [
+    "src/client/java/teammates/client/scripts/DataMigrationForTeamNameInResponseGiver.java:18 (import)",
+    "src/client/java/teammates/client/scripts/DataMigrationForTeamNameInResponseGiver.java:19 (import)",
+    "src/client/java/teammates/client/scripts/DataMigrationForTeamNameInResponseGiver.java:32 (use)"
+   ],
+   "sources": [
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Client->Storage",
+   "status": "verified",
+   "kinds": {
+    "import": 30,
+    "use": 129,
+    "var_use": 76
+   },
+   "n_hits": 235,
+   "examples": [
+    "src/client/java/teammates/client/scripts/DataMigrationForSanitizedDataInStudentAttributes.java:5 (import)",
+    "src/client/java/teammates/client/scripts/DataMigrationForSanitizedDataInStudentAttributes.java:11 (use)",
+    "src/client/java/teammates/client/scripts/DataMigrationForSanitizedDataInStudentAttributes.java:26 (use)"
+   ],
+   "sources": [
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Client->Test Driver",
+   "status": "verified",
+   "kinds": {
+    "import": 4,
+    "use": 10
+   },
+   "n_hits": 14,
+   "examples": [
+    "src/client/java/teammates/client/util/BackDoor.java:3 (import)",
+    "src/client/java/teammates/client/util/BackDoor.java:8 (use)",
+    "src/client/java/teammates/client/scripts/DataMigrationEntitiesBaseScript.java:24 (import)"
+   ],
+   "sources": [
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Common->Storage",
+   "status": "verified",
+   "kinds": {
+    "import": 13,
+    "use": 50,
+    "var_use": 67
+   },
+   "n_hits": 130,
+   "examples": [
+    "src/main/java/teammates/common/datatransfer/attributes/FeedbackResponseCommentAttributes.java:12 (import)",
+    "src/main/java/teammates/common/datatransfer/attributes/FeedbackResponseCommentAttributes.java:17 (use)",
+    "src/main/java/teammates/common/datatransfer/attributes/FeedbackResponseCommentAttributes.java:57 (use)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "E2E->Common",
+   "status": "verified",
+   "kinds": {
+    "import": 426,
+    "use": 1489,
+    "var_use": 1412
+   },
+   "n_hits": 3327,
+   "examples": [
+    "src/e2e/java/teammates/e2e/util/TestDataValidityTest.java:17 (import)",
+    "src/e2e/java/teammates/e2e/util/TestDataValidityTest.java:18 (import)",
+    "src/e2e/java/teammates/e2e/util/TestDataValidityTest.java:19 (import)"
+   ],
+   "sources": [
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "E2E->GAE Datastore",
+   "status": "weak_exception_only",
+   "kinds": {
+    "lib_import": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/e2e/java/teammates/e2e/cases/SystemErrorEmailReportE2ETest.java:5 (lib_import)"
+   ],
+   "sources": [
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "E2E->Test Driver",
+   "status": "verified",
+   "kinds": {
+    "import": 24,
+    "use": 42
+   },
+   "n_hits": 66,
+   "examples": [
+    "src/e2e/java/teammates/e2e/util/TestNgXmlTest.java:11 (import)",
+    "src/e2e/java/teammates/e2e/util/TestNgXmlTest.java:12 (import)",
+    "src/e2e/java/teammates/e2e/util/TestNgXmlTest.java:17 (use)"
+   ],
+   "sources": [
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "E2E->UI",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Logic->Common",
+   "status": "verified",
+   "kinds": {
+    "import": 259,
+    "use": 1429,
+    "var_use": 785
+   },
+   "n_hits": 2473,
+   "examples": [
+    "src/main/java/teammates/logic/core/FeedbackSessionsLogic.java:10 (import)",
+    "src/main/java/teammates/logic/core/FeedbackSessionsLogic.java:11 (import)",
+    "src/main/java/teammates/logic/core/FeedbackSessionsLogic.java:12 (import)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Logic->Storage",
+   "status": "verified",
+   "kinds": {
+    "import": 23,
+    "use": 23,
+    "var_use": 217
+   },
+   "n_hits": 263,
+   "examples": [
+    "src/main/java/teammates/logic/core/FeedbackSessionsLogic.java:21 (import)",
+    "src/main/java/teammates/logic/core/FeedbackSessionsLogic.java:45 (use)",
+    "src/main/java/teammates/logic/core/FeedbackSessionsLogic.java:82 (var_use)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Logic->UI",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "src/main/java/teammates/logic/api/TaskQueuer.java:16 (import)",
+    "src/main/java/teammates/logic/api/TaskQueuer.java:17 (import)",
+    "src/main/java/teammates/logic/api/TaskQueuer.java:89 (use)"
+   ],
+   "sources": [
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Storage->Common",
+   "status": "verified",
+   "kinds": {
+    "import": 100,
+    "use": 376,
+    "var_use": 291
+   },
+   "n_hits": 767,
+   "examples": [
+    "src/main/java/teammates/storage/entity/Notification.java:12 (import)",
+    "src/main/java/teammates/storage/entity/Notification.java:13 (import)",
+    "src/main/java/teammates/storage/entity/Notification.java:31 (use)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Storage->GAE Datastore",
+   "status": "verified",
+   "kinds": {
+    "lib_import": 123
+   },
+   "n_hits": 123,
+   "examples": [
+    "src/main/java/teammates/storage/entity/UsageStatistics.java:5 (lib_import)",
+    "src/main/java/teammates/storage/entity/UsageStatistics.java:6 (lib_import)",
+    "src/main/java/teammates/storage/entity/UsageStatistics.java:7 (lib_import)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Test Driver->Common",
+   "status": "verified",
+   "kinds": {
+    "import": 51,
+    "use": 250,
+    "var_use": 53
+   },
+   "n_hits": 354,
+   "examples": [
+    "src/test/java/teammates/test/BaseTestCase.java:12 (import)",
+    "src/test/java/teammates/test/BaseTestCase.java:13 (import)",
+    "src/test/java/teammates/test/BaseTestCase.java:14 (import)"
+   ],
+   "sources": [
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Test Driver->GAE Datastore",
+   "status": "verified",
+   "kinds": {
+    "lib_import": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "src/test/java/teammates/test/BaseTestCaseWithLocalDatabaseAccess.java:9 (lib_import)",
+    "src/test/java/teammates/test/BaseTestCaseWithLocalDatabaseAccess.java:10 (lib_import)",
+    "src/test/java/teammates/test/BaseTestCaseWithLocalDatabaseAccess.java:11 (lib_import)"
+   ],
+   "sources": [
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Test Driver->Logic",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/test/java/teammates/test/BaseTestCaseWithLocalDatabaseAccess.java:28 (import)",
+    "src/test/java/teammates/test/BaseTestCaseWithLocalDatabaseAccess.java:67 (use)"
+   ],
+   "sources": [
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Test Driver->Storage",
+   "status": "verified",
+   "kinds": {
+    "import": 5,
+    "use": 10
+   },
+   "n_hits": 15,
+   "examples": [
+    "src/test/java/teammates/test/BaseTestCaseWithLocalDatabaseAccess.java:29 (import)",
+    "src/test/java/teammates/test/BaseTestCaseWithLocalDatabaseAccess.java:30 (import)",
+    "src/test/java/teammates/test/BaseTestCaseWithLocalDatabaseAccess.java:31 (import)"
+   ],
+   "sources": [
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Test Driver->UI",
+   "status": "verified",
+   "kinds": {
+    "import": 22,
+    "use": 44,
+    "var_use": 91
+   },
+   "n_hits": 157,
+   "examples": [
+    "src/test/java/teammates/test/AbstractBackDoor.java:49 (import)",
+    "src/test/java/teammates/test/AbstractBackDoor.java:50 (import)",
+    "src/test/java/teammates/test/AbstractBackDoor.java:51 (import)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "UI->Common",
+   "status": "verified",
+   "kinds": {
+    "import": 708,
+    "use": 1538,
+    "var_use": 684
+   },
+   "n_hits": 2930,
+   "examples": [
+    "src/main/java/teammates/ui/constants/QuestionTypeStructures.java:7 (import)",
+    "src/main/java/teammates/ui/constants/QuestionTypeStructures.java:8 (import)",
+    "src/main/java/teammates/ui/constants/QuestionTypeStructures.java:9 (import)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "UI->GAE Datastore",
+   "status": "weak_exception_only",
+   "kinds": {
+    "lib_import": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/teammates/ui/servlets/WebApiServlet.java:11 (lib_import)",
+    "src/main/java/teammates/ui/webapi/AdminExceptionTestAction.java:3 (lib_import)"
+   ],
+   "sources": [
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "UI->Logic",
+   "status": "verified",
+   "kinds": {
+    "import": 8,
+    "use": 14,
+    "var_use": 9
+   },
+   "n_hits": 31,
+   "examples": [
+    "src/main/java/teammates/ui/webapi/Action.java:20 (import)",
+    "src/main/java/teammates/ui/webapi/Action.java:21 (import)",
+    "src/main/java/teammates/ui/webapi/Action.java:22 (import)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  }
+ ]
+}

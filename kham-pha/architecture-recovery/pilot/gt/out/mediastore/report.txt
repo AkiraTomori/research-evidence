@@ -1,0 +1,36 @@
+== mediastore: 97 file java, 18 ứng viên | {'verified': 13, 'weak_exception_only': 2, 'no_code_owner': 1, 'no_evidence': 2} | hit trong file không thuộc component nào: {'DB': 8}
+  verified           AudioWatermarking->MediaAccess               {'ejb_required_iface': 3, 'var_use': 1, 'config': 1}drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  verified           Cache->MediaAccess                           {'ejb_required_iface': 3, 'var_use': 1, 'config': 1}drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  verified           DB->MediaAccess                              {'use': 7, 'var_use': 12}             chi_code_scan
+  verified           DB->UserDBAdapter                            {'use': 4, 'var_use': 1}              chi_code_scan
+  weak_exception_onlyFacade->DB                                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           Facade->MediaManagement                      {'ejb_required_iface': 5, 'var_use': 4, 'config': 1}PCM,drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  verified           Facade->UserManagement                       {'ejb_required_iface': 2, 'var_use': 2, 'config': 1}PCM,drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  verified           MediaAccess->DB                              {'use': 1, 'var_use': 6}              PCM,drift:B1,drift:B2-r1,drift:B2-r2,key_cu
+  no_code_owner      MediaAccess->FileStorage                     {}                                    PCM,drift:B1,drift:B2-r1,drift:B2-r2,key_cu
+  verified           MediaManagement->MediaAccess                 {'ejb_required_iface': 6, 'var_use': 3, 'config': 2}PCM,drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  verified           MediaManagement->Packaging                   {'ejb_required_iface': 3, 'var_use': 1, 'config': 1}PCM,drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  no_evidence        MediaManagement->TagWatermarking             {}                                    PCM,key_cu
+  verified           Reencoding->MediaAccess                      {'ejb_required_iface': 3, 'var_use': 1, 'config': 1}PCM,drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  verified           TagWatermarking->MediaAccess                 {'ejb_required_iface': 3, 'var_use': 1, 'config': 1}drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  no_evidence        TagWatermarking->Reencoding                  {}                                    PCM,key_cu
+  verified           UserDBAdapter->DB                            {'import': 1, 'use': 2, 'var_use': 3} PCM,drift:B1,drift:B2-r1,drift:B2-r2,key_cu
+  weak_exception_onlyUserManagement->DB                           {'import': 1, 'use': 1}               chi_code_scan
+  verified           UserManagement->UserDBAdapter                {'ejb_required_iface': 2, 'var_use': 2, 'config': 1}PCM,drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  drift:B1         n=33  đúng_nội_dung=28  đúng_chủ_thể_không_marker=3   sai_chủ_thể=2   sai_vị_trí=0  vd: ['MediaAccess->DB @ DbManager.java:52 (thuộc DB)', 'MediaAccess->FileStorage @ MediaAccessImpl.java:78']
+  drift:B2-r1      n=19  đúng_nội_dung=17  đúng_chủ_thể_không_marker=2   sai_chủ_thể=0   sai_vị_trí=0  vd: ['MediaAccess->FileStorage @ MediaAccessImpl.java:90', 'MediaAccess->FileStorage @ MediaAccessImpl.java:147']
+  drift:B2-r2      n=22  đúng_nội_dung=20  đúng_chủ_thể_không_marker=2   sai_chủ_thể=0   sai_vị_trí=0  vd: ['MediaAccess->FileStorage @ MediaAccessImpl.java:90', 'MediaAccess->FileStorage @ MediaAccessImpl.java:147']
+  recov:B1-code    n=20  đúng_nội_dung=20  đúng_chủ_thể_không_marker=0   sai_chủ_thể=0   sai_vị_trí=0  vd: []
+  recov:B1-sad     n=16  đúng_nội_dung=16  đúng_chủ_thể_không_marker=0   sai_chủ_thể=0   sai_vị_trí=0  vd: []
+  recov:B2-code    n=19  đúng_nội_dung=10  đúng_chủ_thể_không_marker=0   sai_chủ_thể=9   sai_vị_trí=0  vd: ['Facade->UserManagement @ Main.java:99 (thuộc None)', 'Facade->MediaManagement @ Main.java:100 (thuộc None)']
+  recov:B2-sad     n=14  đúng_nội_dung=14  đúng_chủ_thể_không_marker=0   sai_chủ_thể=0   sai_vị_trí=0  vd: []
+  -- P/R so với GT verified (13 mũi tên):
+  PCM              P=0.73 R=0.62 (TP 8, FP 3, FN 5)  FP: ['MediaAccess->FileStorage', 'MediaManagement->TagWatermarking', 'TagWatermarking->Reencoding']
+  drift:B1         P=0.92 R=0.85 (TP 11, FP 1, FN 2)  FP: ['MediaAccess->FileStorage']
+  drift:B2-r1      P=0.92 R=0.85 (TP 11, FP 1, FN 2)  FP: ['MediaAccess->FileStorage']
+  drift:B2-r2      P=0.92 R=0.85 (TP 11, FP 1, FN 2)  FP: ['MediaAccess->FileStorage']
+  recov:B1-code    P=1.00 R=0.69 (TP 9, FP 0, FN 4)  FP: []
+  recov:B1-sad     P=1.00 R=0.69 (TP 9, FP 0, FN 4)  FP: []
+  recov:B2-code    P=1.00 R=0.69 (TP 9, FP 0, FN 4)  FP: []
+  recov:B2-sad     P=1.00 R=0.69 (TP 9, FP 0, FN 4)  FP: []

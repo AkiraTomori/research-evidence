@@ -1,0 +1,116 @@
+{
+ "_note": "Đường dẫn tương đối so với thư mục gt/. Marker kênh viết tay, mỗi marker có lý do.",
+ "teastore": {
+  "repo": "../../../../artifacts/ardoco_code/TeaStore",
+  "goldstandard": "../../../../artifacts/ardoco_benchmark/teastore/goldstandards/goldstandard_sam_2020-code_2022.csv",
+  "pcm": "../runs-ardoco/teastore/gt_pcm.json",
+  "answer_key": "../drift/answer_key.json",
+  "channels": [
+   {
+    "regex": "Service\\.PERSISTENCE\\b",
+    "target": "Persistence",
+    "kind": "rest_enum",
+    "why": "enum Service trong registryclient dùng để gọi REST qua ServiceLoadBalancer"
+   },
+   {
+    "regex": "Service\\.AUTH\\b",
+    "target": "Auth",
+    "kind": "rest_enum"
+   },
+   {
+    "regex": "Service\\.IMAGE\\b",
+    "target": "ImageProvider",
+    "kind": "rest_enum"
+   },
+   {
+    "regex": "Service\\.RECOMMENDER\\b",
+    "target": "Recommender",
+    "kind": "rest_enum"
+   },
+   {
+    "regex": "Service\\.WEBUI\\b",
+    "target": "WebUI",
+    "kind": "rest_enum"
+   },
+   {
+    "regex": "\\bRegistryClient\\b",
+    "target": "Registry",
+    "kind": "registry_client",
+    "why": "RegistryClient gọi REST /tools.descartes.teastore.registry/rest/services/"
+   },
+   {
+    "regex": "\\bServiceLoadBalancer\\b",
+    "target": "Registry",
+    "kind": "registry_lb_indirect",
+    "why": "load balancer tra danh sách instance qua RegistryClient"
+   },
+   {
+    "regex": "\\bLoadBalancedStoreOperations\\b",
+    "target": "Auth",
+    "kind": "rest_wrapper",
+    "why": "lớp bọc trong registryclient, chỉ dùng Service.AUTH (kiểm bằng grep 2026-12-23)"
+   },
+   {
+    "regex": "\\bLoadBalancedImageOperations\\b",
+    "target": "ImageProvider",
+    "kind": "rest_wrapper",
+    "why": "lớp bọc chỉ dùng Service.IMAGE"
+   },
+   {
+    "regex": "\\bLoadBalancedRecommenderOperations\\b",
+    "target": "Recommender",
+    "kind": "rest_wrapper",
+    "why": "lớp bọc chỉ dùng Service.RECOMMENDER"
+   }
+  ],
+  "drift_runs": [
+   "../drift/runs/teastore/B1/raw.json",
+   "../drift/runs/teastore/B2-r1/raw.json",
+   "../drift/runs/teastore/B2-r2/raw.json"
+  ],
+  "recovery_runs": [
+   "../runs-ardoco/teastore/B1-code/raw.json",
+   "../runs-ardoco/teastore/B1-sad/raw.json",
+   "../runs-ardoco/teastore/B2-code/raw.json",
+   "../runs-ardoco/teastore/B2-sad/raw.json"
+  ]
+ },
+ "mediastore": {
+  "repo": "../../../../artifacts/ardoco_code/MediaStore3",
+  "goldstandard": "../../../../artifacts/ardoco_benchmark/mediastore/goldstandards/goldstandard_sam_2016-code_2016.csv",
+  "pcm": "../runs-ardoco/mediastore/gt_pcm.json",
+  "answer_key": "../drift/answer_key.json",
+  "ejbconfig": "../../../../artifacts/ardoco_code/MediaStore3/Implementation/mediastore.basic/ejbconfig.xml",
+  "channels": [],
+  "drift_runs": [
+   "../drift/runs/mediastore/B1/raw.json",
+   "../drift/runs/mediastore/B2-r1/raw.json",
+   "../drift/runs/mediastore/B2-r2/raw.json"
+  ],
+  "recovery_runs": [
+   "../runs-ardoco/mediastore/B1-code/raw.json",
+   "../runs-ardoco/mediastore/B1-sad/raw.json",
+   "../runs-ardoco/mediastore/B2-code/raw.json",
+   "../runs-ardoco/mediastore/B2-sad/raw.json"
+  ]
+ },
+ "teammates": {
+  "repo": "../../../../artifacts/ardoco_code/teammates",
+  "goldstandard": "../../../../artifacts/ardoco_benchmark/teammates/goldstandards/goldstandard_sam_2021-code_2023.csv",
+  "pcm": "../runs-ardoco/teammates/gt_pcm.json",
+  "answer_key": "../drift/answer_key.json",
+  "channels": [
+   {
+    "regex": "^(com\\.google\\.cloud\\.datastore|com\\.googlecode\\.objectify)",
+    "target": "GAE Datastore",
+    "kind": "lib_import",
+    "on_import": true,
+    "why": "GAE Datastore không có code trong repo; nhận qua import thư viện"
+   }
+  ],
+  "drift_runs": [
+   "../drift/runs/teammates/B2-r1/raw.json",
+   "../drift/runs/teammates/B2-r2/raw.json"
+  ]
+ }
+}

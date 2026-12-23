@@ -1,0 +1,456 @@
+{
+ "project": "teastore",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "Auth->Persistence",
+   "status": "verified",
+   "kinds": {
+    "rest_enum": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:67 (rest_enum)",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/rest/AuthCartRest.java:60 (rest_enum)",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/rest/AuthUserActionsRest.java:96 (rest_enum)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "Auth->Registry",
+   "status": "verified",
+   "kinds": {
+    "registry_client": 2,
+    "registry_lb_indirect": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:56 (registry_client)",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:67 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:68 (registry_client)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "DummyRecommender->Recommender",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/DummyRecommender.java:19 (import)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/DummyRecommender.java:27 (use)"
+   ],
+   "sources": [
+    "drift:B1"
+   ]
+  },
+  {
+   "edge": "ImageProvider->Persistence",
+   "status": "verified",
+   "kinds": {
+    "rest_enum": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:158 (rest_enum)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:194 (rest_enum)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:227 (rest_enum)"
+   ],
+   "sources": [
+    "drift:B1",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "ImageProvider->Registry",
+   "status": "verified",
+   "kinds": {
+    "registry_lb_indirect": 4,
+    "registry_client": 4
+   },
+   "n_hits": 8,
+   "examples": [
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:158 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:194 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:227 (registry_lb_indirect)"
+   ],
+   "sources": [
+    "drift:B1"
+   ]
+  },
+  {
+   "edge": "OrderBasedRecommender->Recommender",
+   "status": "verified",
+   "kinds": {
+    "import": 3,
+    "use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/orderbased/OrderBasedRecommender.java:20 (import)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/orderbased/OrderBasedRecommender.java:21 (import)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/orderbased/OrderBasedRecommender.java:22 (import)"
+   ],
+   "sources": [
+    "drift:B1"
+   ]
+  },
+  {
+   "edge": "Persistence->Registry",
+   "status": "verified",
+   "kinds": {
+    "registry_lb_indirect": 4,
+    "registry_client": 3
+   },
+   "n_hits": 7,
+   "examples": [
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/repository/CacheManager.java:52 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/repository/CacheManager.java:81 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/repository/CacheManager.java:137 (registry_lb_indirect)"
+   ],
+   "sources": [
+    "drift:B1"
+   ]
+  },
+  {
+   "edge": "PopularityBasedRecommender->Recommender",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/pop/PopularityBasedRecommender.java:21 (import)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/pop/PopularityBasedRecommender.java:29 (use)"
+   ],
+   "sources": [
+    "drift:B1"
+   ]
+  },
+  {
+   "edge": "PreprocessedSlopeOneRecommender->SlopeOneRecommender",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/cf/PreprocessedSlopeOneRecommender.java:26 (use)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "Recommender->OrderBasedRecommender",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:30 (import)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:54 (use)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Recommender->Persistence",
+   "status": "verified",
+   "kinds": {
+    "rest_enum": 6
+   },
+   "n_hits": 6,
+   "examples": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java:138 (rest_enum)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java:184 (rest_enum)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java:194 (rest_enum)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "Recommender->PopularityBasedRecommender",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:31 (import)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:51 (use)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:74 (use)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Recommender->PreprocessedSlopeOneRecommender",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:28 (import)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:53 (use)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Recommender->Registry",
+   "status": "verified",
+   "kinds": {
+    "registry_lb_indirect": 3,
+    "registry_client": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java:138 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java:214 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:61 (registry_client)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "Recommender->SlopeOneRecommender",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:29 (import)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:52 (use)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:60 (use)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Registry->Auth",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Registry->Persistence",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Registry->Recommender",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "SlopeOneRecommender->Recommender",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 3
+   },
+   "n_hits": 5,
+   "examples": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/cf/SlopeOneRecommender.java:21 (import)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/cf/SlopeOneRecommender.java:22 (import)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/cf/SlopeOneRecommender.java:31 (use)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "WebUI->Auth",
+   "status": "verified",
+   "kinds": {
+    "rest_wrapper": 17,
+    "rest_enum": 2
+   },
+   "n_hits": 19,
+   "examples": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/IndexServlet.java:58 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java:86 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java:68 (rest_wrapper)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "WebUI->ImageProvider",
+   "status": "verified",
+   "kinds": {
+    "rest_wrapper": 19,
+    "rest_enum": 3
+   },
+   "n_hits": 22,
+   "examples": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseActionServlet.java:80 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/IndexServlet.java:60 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java:80 (rest_wrapper)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "WebUI->Persistence",
+   "status": "verified",
+   "kinds": {
+    "rest_enum": 21
+   },
+   "n_hits": 21,
+   "examples": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseActionServlet.java:67 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/IndexServlet.java:56 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java:74 (rest_enum)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "WebUI->Recommender",
+   "status": "verified",
+   "kinds": {
+    "rest_enum": 4,
+    "rest_wrapper": 2
+   },
+   "n_hits": 6,
+   "examples": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseActionServlet.java:84 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java:88 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java:79 (rest_wrapper)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "WebUI->Registry",
+   "status": "verified",
+   "kinds": {
+    "registry_lb_indirect": 7,
+    "registry_client": 7
+   },
+   "n_hits": 14,
+   "examples": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseActionServlet.java:67 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseActionServlet.java:84 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CategoryServlet.java:71 (registry_lb_indirect)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  }
+ ]
+}

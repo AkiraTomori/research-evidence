@@ -1,0 +1,42 @@
+== teastore: 200 file java, 24 ứng viên | {'verified': 21, 'no_evidence': 3} | hit trong file không thuộc component nào: {'Registry': 48, 'Recommender': 3, 'ImageProvider': 5, 'Auth': 10}
+  verified           Auth->Persistence                            {'rest_enum': 5}                      drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  verified           Auth->Registry                               {'registry_client': 2, 'registry_lb_indirect': 1}PCM,drift:B1,drift:B2-r1,drift:B2-r2,key_cu
+  verified           DummyRecommender->Recommender                {'import': 1, 'use': 1}               drift:B1
+  verified           ImageProvider->Persistence                   {'rest_enum': 5}                      drift:B1,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  verified           ImageProvider->Registry                      {'registry_lb_indirect': 4, 'registry_client': 4}drift:B1
+  verified           OrderBasedRecommender->Recommender           {'import': 3, 'use': 4}               drift:B1
+  verified           Persistence->Registry                        {'registry_lb_indirect': 4, 'registry_client': 3}drift:B1
+  verified           PopularityBasedRecommender->Recommender      {'import': 1, 'use': 1}               drift:B1
+  verified           PreprocessedSlopeOneRecommender->SlopeOneRecommender{'use': 1}                            drift:B1,drift:B2-r2
+  verified           Recommender->OrderBasedRecommender           {'import': 1, 'use': 1}               drift:B1,drift:B2-r2,key_cu
+  verified           Recommender->Persistence                     {'rest_enum': 6}                      drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  verified           Recommender->PopularityBasedRecommender      {'import': 1, 'use': 2}               drift:B1,drift:B2-r1,drift:B2-r2,key_cu
+  verified           Recommender->PreprocessedSlopeOneRecommender {'import': 1, 'use': 1}               drift:B1,drift:B2-r1,drift:B2-r2,key_cu
+  verified           Recommender->Registry                        {'registry_lb_indirect': 3, 'registry_client': 4}drift:B1,drift:B2-r1,drift:B2-r2
+  verified           Recommender->SlopeOneRecommender             {'import': 1, 'use': 2}               PCM,drift:B1,drift:B2-r1,drift:B2-r2,key_cu
+  no_evidence        Registry->Auth                               {}                                    PCM,key_cu
+  no_evidence        Registry->Persistence                        {}                                    PCM,key_cu
+  no_evidence        Registry->Recommender                        {}                                    PCM,key_cu
+  verified           SlopeOneRecommender->Recommender             {'import': 2, 'use': 3}               drift:B1,drift:B2-r2
+  verified           WebUI->Auth                                  {'rest_wrapper': 17, 'rest_enum': 2}  drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  verified           WebUI->ImageProvider                         {'rest_wrapper': 19, 'rest_enum': 3}  drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  verified           WebUI->Persistence                           {'rest_enum': 21}                     drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  verified           WebUI->Recommender                           {'rest_enum': 4, 'rest_wrapper': 2}   drift:B1,drift:B2-r1,drift:B2-r2,key_cu,recov:B1-code,recov:B1-sad,recov:B2-code,recov:B2-sad
+  verified           WebUI->Registry                              {'registry_lb_indirect': 7, 'registry_client': 7}PCM,drift:B1,drift:B2-r1,drift:B2-r2,key_cu
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  drift:B1         n=34  đúng_nội_dung=30  đúng_chủ_thể_không_marker=0   sai_chủ_thể=4   sai_vị_trí=0  vd: ['Auth->Registry @ web.xml:31 (thuộc None)', 'WebUI->Auth @ LoadBalancedStoreOperations.java:56 (thuộc None)']
+  drift:B2-r1      n=16  đúng_nội_dung=15  đúng_chủ_thể_không_marker=1   sai_chủ_thể=0   sai_vị_trí=0  vd: ['Recommender->Registry @ RecommenderStartup.java:1']
+  drift:B2-r2      n=24  đúng_nội_dung=24  đúng_chủ_thể_không_marker=0   sai_chủ_thể=0   sai_vị_trí=0  vd: []
+  recov:B1-code    n=14  đúng_nội_dung=12  đúng_chủ_thể_không_marker=0   sai_chủ_thể=2   sai_vị_trí=0  vd: ['WebUI->Auth @ LoadBalancedStoreOperations.java:56 (thuộc None)', 'WebUI->ImageProvider @ LoadBalancedImageOperations.java:108 (thuộc None)']
+  recov:B1-sad     n=14  đúng_nội_dung=11  đúng_chủ_thể_không_marker=0   sai_chủ_thể=3   sai_vị_trí=0  vd: ['WebUI->ImageProvider @ LoadBalancedImageOperations.java:108 (thuộc None)', 'WebUI->Auth @ LoadBalancedStoreOperations.java:56 (thuộc None)']
+  recov:B2-code    n=8   đúng_nội_dung=8   đúng_chủ_thể_không_marker=0   sai_chủ_thể=0   sai_vị_trí=0  vd: []
+  recov:B2-sad     n=13  đúng_nội_dung=11  đúng_chủ_thể_không_marker=0   sai_chủ_thể=2   sai_vị_trí=0  vd: ['WebUI->Auth @ LoadBalancedStoreOperations.java:56 (thuộc None)', 'WebUI->Recommender @ LoadBalancedRecommenderOperations.java:45 (thuộc None)']
+  -- P/R so với GT verified (21 mũi tên):
+  PCM              P=0.50 R=0.14 (TP 3, FP 3, FN 18)  FP: ['Registry->Auth', 'Registry->Persistence', 'Registry->Recommender']
+  drift:B1         P=1.00 R=1.00 (TP 21, FP 0, FN 0)  FP: []
+  drift:B2-r1      P=1.00 R=0.57 (TP 12, FP 0, FN 9)  FP: []
+  drift:B2-r2      P=1.00 R=0.71 (TP 15, FP 0, FN 6)  FP: []
+  recov:B1-code    P=1.00 R=0.33 (TP 7, FP 0, FN 14)  FP: []
+  recov:B1-sad     P=1.00 R=0.33 (TP 7, FP 0, FN 14)  FP: []
+  recov:B2-code    P=1.00 R=0.33 (TP 7, FP 0, FN 14)  FP: []
+  recov:B2-sad     P=1.00 R=0.33 (TP 7, FP 0, FN 14)  FP: []

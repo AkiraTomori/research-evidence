@@ -1,0 +1,382 @@
+{
+ "project": "mediastore",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "AudioWatermarking->MediaAccess",
+   "status": "verified",
+   "kinds": {
+    "ejb_required_iface": 3,
+    "var_use": 1,
+    "config": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "Implementation/mediastore.ejb.audiowatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/audiowatermarking/AudioWatermarkingImpl.java:68 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.audiowatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/audiowatermarking/AudioWatermarkingImpl.java:85 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.audiowatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/audiowatermarking/AudioWatermarkingImpl.java:106 (var_use)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "Cache->MediaAccess",
+   "status": "verified",
+   "kinds": {
+    "ejb_required_iface": 3,
+    "var_use": 1,
+    "config": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "Implementation/mediastore.ejb.cache/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/cache/CacheImpl.java:49 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.cache/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/cache/CacheImpl.java:61 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.cache/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/cache/CacheImpl.java:94 (ejb_required_iface)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "DB->MediaAccess",
+   "status": "verified",
+   "kinds": {
+    "use": 7,
+    "var_use": 12
+   },
+   "n_hits": 19,
+   "examples": [
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/DbManager.java:43 (use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/DbManager.java:44 (var_use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/DbManager.java:45 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DB->UserDBAdapter",
+   "status": "verified",
+   "kinds": {
+    "use": 4,
+    "var_use": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/DbManager.java:44 (use)",
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/DbManager.java:49 (use)",
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/DbManager.java:53 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Facade->DB",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:36 (import)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:86 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Facade->MediaManagement",
+   "status": "verified",
+   "kinds": {
+    "ejb_required_iface": 5,
+    "var_use": 4,
+    "config": 1
+   },
+   "n_hits": 10,
+   "examples": [
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:54 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:78 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:103 (ejb_required_iface)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "Facade->UserManagement",
+   "status": "verified",
+   "kinds": {
+    "ejb_required_iface": 2,
+    "var_use": 2,
+    "config": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:52 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:82 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:88 (var_use)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "MediaAccess->DB",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:66 (use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:94 (var_use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:103 (var_use)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "MediaAccess->FileStorage",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "MediaManagement->MediaAccess",
+   "status": "verified",
+   "kinds": {
+    "ejb_required_iface": 6,
+    "var_use": 3,
+    "config": 2
+   },
+   "n_hits": 11,
+   "examples": [
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:47 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:48 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:57 (ejb_required_iface)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "MediaManagement->Packaging",
+   "status": "verified",
+   "kinds": {
+    "ejb_required_iface": 3,
+    "var_use": 1,
+    "config": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:49 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:66 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:106 (ejb_required_iface)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "MediaManagement->TagWatermarking",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "Reencoding->MediaAccess",
+   "status": "verified",
+   "kinds": {
+    "ejb_required_iface": 3,
+    "var_use": 1,
+    "config": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "Implementation/mediastore.ejb.reencoder/src/edu/kit/ipd/sdq/mediastore/ejb/reencoder/ReEncoderImpl.java:55 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.reencoder/src/edu/kit/ipd/sdq/mediastore/ejb/reencoder/ReEncoderImpl.java:67 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.reencoder/src/edu/kit/ipd/sdq/mediastore/ejb/reencoder/ReEncoderImpl.java:88 (ejb_required_iface)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "TagWatermarking->MediaAccess",
+   "status": "verified",
+   "kinds": {
+    "ejb_required_iface": 3,
+    "var_use": 1,
+    "config": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "Implementation/mediastore.ejb.tagwatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/tagwatermarking/TagWatermarkingImpl.java:60 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.tagwatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/tagwatermarking/TagWatermarkingImpl.java:72 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.tagwatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/tagwatermarking/TagWatermarkingImpl.java:79 (ejb_required_iface)"
+   ],
+   "sources": [
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  },
+  {
+   "edge": "TagWatermarking->Reencoding",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "UserDBAdapter->DB",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:27 (import)",
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:43 (use)",
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:51 (use)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu"
+   ]
+  },
+  {
+   "edge": "UserManagement->DB",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "Implementation/mediastore.ejb.usermanagement/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/usermanagement/UserManagementImpl.java:27 (import)",
+    "Implementation/mediastore.ejb.usermanagement/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/usermanagement/UserManagementImpl.java:50 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserManagement->UserDBAdapter",
+   "status": "verified",
+   "kinds": {
+    "ejb_required_iface": 2,
+    "var_use": 2,
+    "config": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "Implementation/mediastore.ejb.usermanagement/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/usermanagement/UserManagementImpl.java:39 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.usermanagement/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/usermanagement/UserManagementImpl.java:46 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.usermanagement/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/usermanagement/UserManagementImpl.java:54 (var_use)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad"
+   ]
+  }
+ ]
+}
