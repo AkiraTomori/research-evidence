@@ -1,0 +1,20 @@
+ARCHITECTURE MODEL (components and their code locations):
+- Auth: services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/, services/tools.descartes.teastore.auth/src/test/java/tools/descartes/teastore/auth/
+- DummyRecommender: services/tools.descartes.teastore.recommender/src/test/java/tools/descartes/teastore/recommender/algorithm/DummyRecommenderTest.java, services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/DummyRecommender.java
+- ImageProvider: services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/, services/tools.descartes.teastore.image/src/test/java/tools/descartes/teastore/image/
+- OrderBasedRecommender: services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/orderbased/OrderBasedRecommender.java, services/tools.descartes.teastore.recommender/src/test/java/tools/descartes/teastore/recommender/algorithm/OrderBasedRecommenderTest.java
+- Persistence: services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/, services/tools.descartes.teastore.persistence/src/test/java/tools/descartes/teastore/persistence/
+- PopularityBasedRecommender: services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/pop/PopularityBasedRecommender.java, services/tools.descartes.teastore.recommender/src/test/java/tools/descartes/teastore/recommender/algorithm/PopularityBasedRecommenderTest.java
+- PreprocessedSlopeOneRecommender: services/tools.descartes.teastore.recommender/src/test/java/tools/descartes/teastore/recommender/algorithm/PreprocessedSlopeOneRecommenderTest.java, services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/cf/PreprocessedSlopeOneRecommender.java
+- Recommender: services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/rest/, services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/, services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/OrderItemSet.java, services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java, services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/IRecommender.java, services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/AbstractRecommender.java, services/tools.descartes.teastore.recommender/src/test/java/tools/descartes/teastore/recommender/algorithm/AbstractRecommenderTest.java, services/tools.descartes.teastore.recommender/src/test/java/tools/descartes/teastore/recommender/algorithm/AbstractRecommenderFunctionalityTest.java, services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/UseFallBackException.java
+- Registry: services/tools.descartes.teastore.registry/src/main/java/tools/descartes/teastore/registry/
+- SlopeOneRecommender: services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/cf/SlopeOneRecommender.java, services/tools.descartes.teastore.recommender/src/test/java/tools/descartes/teastore/recommender/algorithm/SlopeOneRecommenderTest.java
+- WebUI: services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/, tools/test_webui.sh
+
+MODEL EDGES (A -> B means A requires an interface provided by B):
+- Auth -> Registry
+- Recommender -> SlopeOneRecommender
+- Registry -> Auth
+- Registry -> Persistence
+- Registry -> Recommender
+- WebUI -> Registry

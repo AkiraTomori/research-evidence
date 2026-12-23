@@ -24,7 +24,8 @@
 | [05-pham-vi-baseline-theo-de-tai.md](05-pham-vi-baseline-theo-de-tai.md) | Đề tài đã đăng ký, chọn dataset/baseline thu hẹp, các loại điểm gãy BP1–BP7 | Trước khi chạy baseline |
 | [pilot/00-ket-qua-pilot.md](pilot/00-ket-qua-pilot.md) | Chạy thử B1 (LLM trực tiếp) và B2 (tác tử đơn) trên 3 app microSecEnD | Xem điểm gãy đầu tiên |
 | [pilot/01-archview.md](pilot/01-archview.md) | Tải ArchView, chạy lại thống kê RQ1 | Khi cân nhắc dùng ArchView |
-| [pilot/02-ardoco.md](pilot/02-ardoco.md) | B1/B2 trên MediaStore, TeaStore (code ± SAD): **PCM lệch code ở mức mũi tên** | Đọc trước khi bàn gap G3 |
+| [pilot/02-ardoco.md](pilot/02-ardoco.md) | B1/B2 trên MediaStore, TeaStore (code ± SAD): **PCM lệch code ở mức mũi tên** (cả 4 dự án ArDoCo) | Đọc trước khi bàn gap G3 |
+| [pilot/03-phat-hien-lech.md](pilot/03-phat-hien-lech.md) | Cho LLM phát hiện lệch PCM↔code: **làm tốt**; điểm yếu nằm ở đáp án và kiểm chứng evidence | Đọc trước khi chốt gap |
 
 ## Tiến độ theo research brief (Master Prompt), cập nhật 2026-12-23
 

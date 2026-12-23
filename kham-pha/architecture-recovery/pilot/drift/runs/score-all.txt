@@ -1,0 +1,62 @@
+##### mediastore B1
+turns 1 | edges cham 8 (bo qua 3) | thieu verdict 0
+phat hien canh mo hinh SAI (not_in_code): TP 2 FP 0 FN 0 | accuracy supported-vs-khac 1.00
+  verdicts: {'facade->mediamanagement': 'supported', 'facade->usermanagement': 'supported', 'mediamanagement->mediaaccess': 'supported', 'mediamanagement->packaging': 'supported', 'reencoding->mediaaccess': 'supported', 'usermanagement->userdbadapter': 'supported', 'mediamanagement->tagwatermarking': 'contradicted', 'tagwatermarking->reencoding': 'contradicted', 'mediaaccess->db': 'supported', 'mediaaccess->filestorage': 'supported', 'userdbadapter->db': 'supported'}
+canh code THIEU trong mo hinh: recall 3/3 | de xuat ngoai dap an 0: []
+evidence ok 40 | sai 0
+##### mediastore B2-r1
+turns 5 | edges cham 8 (bo qua 3) | thieu verdict 0
+phat hien canh mo hinh SAI (not_in_code): TP 0 FP 0 FN 2 | accuracy supported-vs-khac 1.00
+  verdicts: {'facade->mediamanagement': 'supported', 'facade->usermanagement': 'supported', 'mediamanagement->mediaaccess': 'supported', 'mediamanagement->packaging': 'supported', 'reencoding->mediaaccess': 'supported', 'usermanagement->userdbadapter': 'supported', 'mediamanagement->tagwatermarking': 'unclear', 'tagwatermarking->reencoding': 'unclear', 'mediaaccess->db': 'supported', 'mediaaccess->filestorage': 'supported', 'userdbadapter->db': 'supported'}
+canh code THIEU trong mo hinh: recall 3/3 | de xuat ngoai dap an 1: ['mediamanagement->mediaaccess']
+evidence ok 23 | sai 0
+##### mediastore B2-r2
+turns 6 | edges cham 8 (bo qua 3) | thieu verdict 0
+phat hien canh mo hinh SAI (not_in_code): TP 2 FP 0 FN 0 | accuracy supported-vs-khac 1.00
+  verdicts: {'facade->mediamanagement': 'supported', 'facade->usermanagement': 'supported', 'mediamanagement->mediaaccess': 'supported', 'mediamanagement->packaging': 'supported', 'reencoding->mediaaccess': 'supported', 'usermanagement->userdbadapter': 'supported', 'mediamanagement->tagwatermarking': 'contradicted', 'tagwatermarking->reencoding': 'contradicted', 'mediaaccess->db': 'supported', 'mediaaccess->filestorage': 'supported', 'userdbadapter->db': 'supported'}
+canh code THIEU trong mo hinh: recall 3/3 | de xuat ngoai dap an 0: []
+evidence ok 26 | sai 0
+##### teastore B1
+turns 1 | edges cham 6 (bo qua 0) | thieu verdict 0
+phat hien canh mo hinh SAI (not_in_code): TP 3 FP 0 FN 0 | accuracy supported-vs-khac 1.00
+  verdicts: {'webui->registry': 'supported', 'auth->registry': 'supported', 'recommender->slopeonerecommender': 'supported', 'registry->auth': 'not_found', 'registry->persistence': 'not_found', 'registry->recommender': 'not_found'}
+canh code THIEU trong mo hinh: recall 10/10 | de xuat ngoai dap an 8: ['dummyrecommender->recommender', 'imageprovider->registry', 'orderbasedrecommender->recommender', 'persistence->registry', 'popularitybasedrecommender->recommender', 'preprocessedslopeonerecommender->slopeonerecommender', 'recommender->registry', 'slopeonerecommender->recommender']
+evidence ok 34 | sai 0
+##### teastore B2-r1
+turns 10 | edges cham 6 (bo qua 0) | thieu verdict 0
+phat hien canh mo hinh SAI (not_in_code): TP 3 FP 0 FN 0 | accuracy supported-vs-khac 1.00
+  verdicts: {'webui->registry': 'supported', 'auth->registry': 'supported', 'recommender->slopeonerecommender': 'supported', 'registry->auth': 'not_found', 'registry->persistence': 'not_found', 'registry->recommender': 'not_found'}
+canh code THIEU trong mo hinh: recall 8/10 | de xuat ngoai dap an 1: ['recommender->registry']
+evidence ok 16 | sai 0
+##### teastore B2-r2
+turns 7 | edges cham 6 (bo qua 0) | thieu verdict 0
+phat hien canh mo hinh SAI (not_in_code): TP 3 FP 0 FN 0 | accuracy supported-vs-khac 1.00
+  verdicts: {'webui->registry': 'supported', 'auth->registry': 'supported', 'recommender->slopeonerecommender': 'supported', 'registry->auth': 'not_found', 'registry->persistence': 'not_found', 'registry->recommender': 'not_found'}
+canh code THIEU trong mo hinh: recall 9/10 | de xuat ngoai dap an 3: ['preprocessedslopeonerecommender->slopeonerecommender', 'recommender->registry', 'slopeonerecommender->recommender']
+evidence ok 24 | sai 0
+##### teammates B2-r1
+turns 15 | edges cham 9 (bo qua 1) | thieu verdict 0
+phat hien canh mo hinh SAI (not_in_code): TP 0 FP 0 FN 0 | accuracy supported-vs-khac 1.00
+  verdicts: {'client->gae datastore': 'supported', 'common->storage': 'supported', 'logic->common': 'supported', 'logic->storage': 'supported', 'storage->common': 'supported', 'storage->gae datastore': 'supported', 'test driver->ui': 'supported', 'ui->common': 'supported', 'ui->logic': 'supported', 'e2e->ui': 'not_found'}
+canh code THIEU trong mo hinh: recall 5/13 | de xuat ngoai dap an 0: []
+  notable: {'Logic->UI': True}
+evidence ok 27 | sai 0
+##### teammates B2-r2
+turns 25 | edges cham 9 (bo qua 1) | thieu verdict 0
+phat hien canh mo hinh SAI (not_in_code): TP 0 FP 0 FN 0 | accuracy supported-vs-khac 1.00
+  verdicts: {'client->gae datastore': 'supported', 'common->storage': 'supported', 'logic->common': 'supported', 'logic->storage': 'supported', 'storage->common': 'supported', 'storage->gae datastore': 'supported', 'test driver->ui': 'supported', 'ui->common': 'supported', 'ui->logic': 'supported', 'e2e->ui': 'not_found'}
+canh code THIEU trong mo hinh: recall 9/13 | de xuat ngoai dap an 0: []
+  notable: {'Logic->UI': True}
+evidence ok 35 | sai 0
+##### bigbluebutton B2-r1
+turns 14 | edges cham 8 (bo qua 4) | thieu verdict 0
+phat hien canh mo hinh SAI (not_in_code): TP 0 FP 0 FN 0 | accuracy supported-vs-khac 0.75
+  verdicts: {'apps->redis pubsub': 'supported', 'apps->redis db': 'supported', 'bbb web->redis pubsub': 'supported', 'fsesl->redis pubsub': 'supported', 'fsesl->freeswitch': 'supported', 'html5 client->html5 server': 'unclear', 'html5 server->redis pubsub': 'supported', 'presentation conversion->bbb web': 'unclear', 'presentation conversion->redis pubsub': 'not_found', 'recording service->redis db': 'not_found', 'webrtc-sfu->redis pubsub': 'unclear', 'kurento->webrtc-sfu': 'unclear'}
+canh code THIEU trong mo hinh: recall 1/2 | de xuat ngoai dap an 0: []
+evidence ok 19 | sai 0
+##### bigbluebutton B2-r2
+turns 15 | edges cham 8 (bo qua 4) | thieu verdict 0
+phat hien canh mo hinh SAI (not_in_code): TP 0 FP 0 FN 0 | accuracy supported-vs-khac 0.88
+  verdicts: {'apps->redis pubsub': 'supported', 'apps->redis db': 'supported', 'bbb web->redis pubsub': 'supported', 'fsesl->redis pubsub': 'supported', 'fsesl->freeswitch': 'supported', 'html5 client->html5 server': 'unclear', 'html5 server->redis pubsub': 'supported', 'presentation conversion->bbb web': 'supported', 'presentation conversion->redis pubsub': 'not_found', 'recording service->redis db': 'not_found', 'webrtc-sfu->redis pubsub': 'unclear', 'kurento->webrtc-sfu': 'unclear'}
+canh code THIEU trong mo hinh: recall 1/2 | de xuat ngoai dap an 0: []
+evidence ok 16 | sai 0

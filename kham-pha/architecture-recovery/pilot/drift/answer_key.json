@@ -1,0 +1,97 @@
+{
+ "_note": "Đáp án dựng tất định từ code (xem pilot/02-ardoco.md). supported = có bằng chứng trong code; not_in_code = không tìm thấy trong code; excluded = không chấm (không kiểm được / chỉ thấy lúc chạy / component không phải module code).",
+ "mediastore": {
+  "model_edges": {
+   "Facade->MediaManagement": "supported",
+   "Facade->UserManagement": "supported",
+   "MediaManagement->MediaAccess": "supported",
+   "MediaManagement->Packaging": "supported",
+   "Reencoding->MediaAccess": "supported",
+   "UserManagement->UserDBAdapter": "supported",
+   "MediaManagement->TagWatermarking": "not_in_code",
+   "TagWatermarking->Reencoding": "not_in_code",
+   "MediaAccess->DB": "excluded",
+   "MediaAccess->FileStorage": "excluded",
+   "UserDBAdapter->DB": "excluded"
+  },
+  "missing_from_model": [
+   "AudioWatermarking->MediaAccess",
+   "Cache->MediaAccess",
+   "TagWatermarking->MediaAccess"
+  ]
+ },
+ "teastore": {
+  "model_edges": {
+   "WebUI->Registry": "supported",
+   "Auth->Registry": "supported",
+   "Recommender->SlopeOneRecommender": "supported",
+   "Registry->Auth": "not_in_code",
+   "Registry->Persistence": "not_in_code",
+   "Registry->Recommender": "not_in_code"
+  },
+  "missing_from_model": [
+   "WebUI->Persistence",
+   "WebUI->Auth",
+   "WebUI->ImageProvider",
+   "WebUI->Recommender",
+   "Auth->Persistence",
+   "ImageProvider->Persistence",
+   "Recommender->Persistence",
+   "Recommender->PopularityBasedRecommender",
+   "Recommender->PreprocessedSlopeOneRecommender",
+   "Recommender->OrderBasedRecommender"
+  ]
+ },
+ "teammates": {
+  "model_edges": {
+   "Client->GAE Datastore": "supported",
+   "Common->Storage": "supported",
+   "Logic->Common": "supported",
+   "Logic->Storage": "supported",
+   "Storage->Common": "supported",
+   "Storage->GAE Datastore": "supported",
+   "Test Driver->UI": "supported",
+   "UI->Common": "supported",
+   "UI->Logic": "supported",
+   "E2E->UI": "excluded"
+  },
+  "missing_from_model": [
+   "Logic->UI",
+   "UI->GAE Datastore",
+   "Client->Common",
+   "Client->Logic",
+   "Client->Storage",
+   "Client->Test Driver",
+   "E2E->Common",
+   "E2E->GAE Datastore",
+   "E2E->Test Driver",
+   "Test Driver->Common",
+   "Test Driver->GAE Datastore",
+   "Test Driver->Logic",
+   "Test Driver->Storage"
+  ],
+  "notable_missing": [
+   "Logic->UI"
+  ]
+ },
+ "bigbluebutton": {
+  "model_edges": {
+   "Apps->Redis PubSub": "supported",
+   "Apps->Redis DB": "supported",
+   "BBB web->Redis PubSub": "supported",
+   "FSESL->Redis PubSub": "supported",
+   "FSESL->FreeSWITCH": "supported",
+   "HTML5 Client->HTML5 Server": "supported",
+   "HTML5 Server->Redis PubSub": "supported",
+   "Presentation Conversion->BBB web": "supported",
+   "Presentation Conversion->Redis PubSub": "excluded",
+   "Recording Service->Redis DB": "excluded",
+   "WebRTC-SFU->Redis PubSub": "excluded",
+   "kurento->WebRTC-SFU": "excluded"
+  },
+  "missing_from_model": [
+   "HTML5 Client->WebRTC-SFU",
+   "BBB web->Redis DB"
+  ]
+ }
+}

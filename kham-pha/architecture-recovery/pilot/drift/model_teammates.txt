@@ -1,0 +1,21 @@
+ARCHITECTURE MODEL (components and their code locations):
+- Client: src/client/java/teammates/client/
+- Common: src/main/java/teammates/common/, src/test/java/teammates/common/
+- E2E: src/e2e/java/teammates/e2e/
+- GAE Datastore: (no code location given)
+- Logic: src/main/java/teammates/logic/, src/test/java/teammates/logic/
+- Storage: src/main/java/teammates/storage/, src/test/java/teammates/storage/
+- Test Driver: src/test/java/teammates/test/
+- UI: src/main/java/teammates/ui/, src/test/java/teammates/ui/
+
+MODEL EDGES (A -> B means A requires an interface provided by B):
+- Client -> GAE Datastore
+- Common -> Storage
+- E2E -> UI
+- Logic -> Common
+- Logic -> Storage
+- Storage -> Common
+- Storage -> GAE Datastore
+- Test Driver -> UI
+- UI -> Common
+- UI -> Logic

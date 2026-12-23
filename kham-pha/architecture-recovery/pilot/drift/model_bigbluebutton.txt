@@ -1,0 +1,27 @@
+ARCHITECTURE MODEL (components and their code locations):
+- Apps: akka-bbb-apps/, build/packages-template/bbb-apps-akka/
+- BBB web: bigbluebutton-web/, bbb-common-web/src/main/java/org/bigbluebutton/web/, build/packages-template/bbb-web/
+- FSESL: bbb-fsesl-client/, akka-bbb-fsesl/, build/packages-template/bbb-fsesl-akka/
+- FreeSWITCH: akka-bbb-fsesl/src/main/java/org/bigbluebutton/freeswitch/, bbb-fsesl-client/src/main/java/org/freeswitch/, bbb-fsesl-client/src/test/java/org/freeswitch/, build/packages-template/bbb-freeswitch-core/, build/packages-template/bbb-freeswitch-sounds/, freeswitch.placeholder.sh
+- HTML5 Client: build/packages-template/bbb-html5/, bigbluebutton-html5/
+- HTML5 Server: build/packages-template/bbb-html5/, bigbluebutton-html5/
+- Presentation Conversion: bbb-common-web/src/main/java/org/bigbluebutton/presentation/
+- Recording Service: bbb-recording-imex/, bbb-common-web/src/main/java/org/bigbluebutton/api2/IRecordingService.java, bbb-common-web/src/main/java/org/bigbluebutton/api/service/impl/RecordingServiceDbImpl.java, bbb-common-web/src/main/java/org/bigbluebutton/api/RecordingServiceHelper.java, bbb-common-web/src/main/java/org/bigbluebutton/api/service/impl/RecordingServiceFileImpl.java, bbb-common-web/src/main/java/org/bigbluebutton/api2/RecordingServiceGW.java, bbb-common-web/src/main/java/org/bigbluebutton/api/RecordingService.java
+- Redis DB: bbb-common-message/src/main/java/org/bigbluebutton/common2/redis/RedisStorageService.java, bbb-common-message/src/main/java/org/bigbluebutton/common2/redis/Keys.java, bbb-common-message/src/main/java/org/bigbluebutton/common2/redis/RedisAwareCommunicator.java
+- Redis PubSub: bbb-common-message/src/main/java/org/bigbluebutton/common2/redis/pubsub/
+- WebRTC-SFU: build/packages-template/bbb-webrtc-sfu/, bbb-webrtc-sfu.placeholder.sh
+- kurento: (no code location given)
+
+MODEL EDGES (A -> B means A requires an interface provided by B):
+- Apps -> Redis DB
+- Apps -> Redis PubSub
+- BBB web -> Redis PubSub
+- FSESL -> FreeSWITCH
+- FSESL -> Redis PubSub
+- HTML5 Client -> HTML5 Server
+- HTML5 Server -> Redis PubSub
+- Presentation Conversion -> BBB web
+- Presentation Conversion -> Redis PubSub
+- Recording Service -> Redis DB
+- WebRTC-SFU -> Redis PubSub
+- kurento -> WebRTC-SFU

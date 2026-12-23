@@ -65,7 +65,7 @@ Hai dự án này không có file `.system`, nên mũi tên PCM được suy t�
 | Dự án | Mũi tên PCM có bằng chứng trong code | Mũi tên trong code mà PCM thiếu | Kiểu lệch |
 |---|---|---|---|
 | MediaStore | 6/11 | 3 | PCM mô tả một cấu hình triển khai khác code |
-| TeaStore | 0/6 (theo lời gọi `Service.X`) | 7 | PCM vẽ Registry làm trung tâm, code gọi thẳng |
+| TeaStore | **3/6** (*sửa 2026-12-23: trước ghi 0/6, sai*: `WebUI/Auth → Registry` có qua registryclient, `Recommender → SlopeOneRecommender` có trong `RecommenderSelector`; chỉ 3 mũi tên `Registry → X` không có) | 10+ (gọi thẳng `Service.X`, đăng ký Registry, kế thừa) | PCM vẽ Registry làm trung tâm, code gọi thẳng |
 | TEAMMATES | 9/10 | 13 (1 vi phạm phân tầng, 1 yếu) | PCM là kiến trúc dự định; code có lối tắt |
 | BigBlueButton | 8/12 (4 không kiểm được) | 2 | Thiếu kênh client↔SFU; một phần code nằm ngoài repo |
 
