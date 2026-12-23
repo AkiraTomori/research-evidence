@@ -26,17 +26,17 @@ Chỉ dùng bối cảnh này để đánh giá tính khả thi khi cần. Đây
 | D8 | Không nhầm lẫn giữa xây dựng sản phẩm và nghiên cứu khoa học. |
 | D9 | **Không có chuyên gia đánh giá** (2026-12-23): research claim chỉ giới hạn ở thuộc tính kiểm chứng được độc lập (khớp với evidence trong code, khớp với ground truth có sẵn). Không claim về "chất lượng kiến trúc" hay "mức trừu tượng đúng". Đánh giá bằng sinh viên/người dùng thường chỉ là exploratory, không dùng làm bằng chứng chính. |
 
-**Đề tài đã đăng ký (người dùng cung cấp, 2026-12-23):** "Hệ thống đa tác tử có kiểm chứng bằng bằng chứng để sinh và đánh giá sơ đồ kiến trúc phần mềm từ mã nguồn và đặc tả ngôn ngữ tự nhiên" (CLC, Kỹ thuật phần mềm, 6 tháng, 6 sinh viên). Đề tài yêu cầu so sánh với sinh trực tiếp bằng LLM và tác tử đơn, kèm ablation cơ chế đa tác tử và kiểm chứng. Hệ quả cho baseline và dataset: [05-pham-vi-baseline-theo-de-tai](kham-pha/architecture-recovery/wp01/05-pham-vi-baseline-theo-de-tai.md). Đóng góp của multi-agent vẫn phải được chứng minh bằng ablation (Rule C).
+**Đề tài đã đăng ký** (giảng viên đăng ký ngày 2026-11-05 theo đề xuất của nhóm): "Hệ thống đa tác tử có kiểm chứng bằng bằng chứng để sinh và đánh giá sơ đồ kiến trúc phần mềm từ mã nguồn và đặc tả ngôn ngữ tự nhiên" (CLC, Kỹ thuật phần mềm, 6 sinh viên). Abstract đăng ký yêu cầu so sánh với sinh trực tiếp bằng LLM và tác tử đơn, kèm ablation cơ chế đa tác tử và kiểm chứng. Hệ quả cho baseline và dataset: [05-pham-vi-baseline-theo-de-tai](kham-pha/architecture-recovery/wp01/05-pham-vi-baseline-theo-de-tai.md). Người dùng làm phần **Thực tập dự án tốt nghiệp** (6 tín chỉ, hướng sản phẩm). Tên đề tài có thể được điều chỉnh sau (người dùng, 2026-12-23).
 
-## Thông tin còn thiếu
+## Thông tin dự án
 
 | Thông tin | Giá trị |
 |---|---|
-| Quy mô nhóm và phân vai | **6 sinh viên** (research brief 2026-12-23). Phân vai: `TBD` |
-| Deadline của Internship và Thesis | Khoảng **6 tháng** cho toàn bộ (research brief 2026-12-23). Mốc cụ thể: `TBD` |
-| Phần cứng hiện có (CPU/RAM/GPU, hệ điều hành) | `TBD` |
-| Ngân sách cho model API trả phí hoặc cloud | `TBD` |
-| Giảng viên hướng dẫn, yêu cầu của khoa, tiêu chí chấm điểm | `TBD` |
-| Chuyên gia kiến trúc phần mềm để đánh giá | **Khó có** (người dùng, 2026-12-23). Hệ quả: chỉ claim các thuộc tính kiểm chứng được độc lập; xem [D9](#quy-tắc-đã-quyết-định). |
-| Internship và Thesis có dùng chung một đề tài không | `TBD` |
-| Hướng nghiên cứu nhóm quan tâm nhất | Domain ưu tiên khảo sát: **Repository Understanding** (research brief 2026-12-11). Thu hẹp thành **Software Architecture Recovery & sinh sơ đồ kiến trúc từ source code và đặc tả NL** (research brief 2026-12-23). Multi-agent chỉ là giả thuyết triển khai, chưa phải đóng góp. Chưa chọn đề tài cụ thể. |
+| Quy mô nhóm | 6 sinh viên. Phân vai: `TBD` |
+| Mốc thời gian | Khoảng 6 tháng cho toàn bộ. Bảo vệ dự kiến tháng 7–8/2027 (theo thông báo giáo vụ trong chat nhóm). Mốc trung gian: `TBD` |
+| Phần cứng | `TBD`. Giảng viên dặn không mua GPU; dùng Colab, Kaggle, ckey.vn khi cần |
+| Chạy LLM | Subscription Claude (`claude -p`, Sonnet). Nguồn miễn phí giảng viên gợi ý: freellmapi, ckey.vn (NVIDIA), NVIDIA NIM, OpenRouter, Colab |
+| Giảng viên hướng dẫn | Thầy Trần Duy Quang. Các lời dặn của thầy và mức nhóm đã đáp ứng: [TOM-TAT-NHANH, mục 2](TOM-TAT-NHANH.md) |
+| Chuyên gia đánh giá | Nhóm **không có** (D9). Giảng viên lưu ý ngày 2026-10-30 rằng đánh giá phải dùng chuyên gia, không nhờ người thường. Mâu thuẫn này chưa giải quyết |
+| Internship và Thesis có dùng chung đề tài không | `TBD`, cần hỏi giảng viên hoặc giáo vụ |
+| Domain | Software Architecture Recovery & sinh sơ đồ kiến trúc từ source code và đặc tả NL. Khảo sát Repository Understanding trước đó (2026-12-11) đã khép lại, nằm ở `luu-tru/` |

@@ -4,19 +4,19 @@
 
 Các việc WP02 trước đây ghi là "bị chặn vì cần API" hoặc "chưa làm". Các bước gọi LLM đều chạy bằng subscription (`claude -p`, Claude Agent SDK đăng nhập CLI, hoặc proxy cục bộ chuyển request OpenAI sang `claude -p`), không dùng API trả phí. Chi phí ghi bên dưới là "USD quy đổi" do CLI báo, không phải tiền đã trả. Code do LLM sinh (ArchView) và binary tải về (SARIF) đều chạy trong Docker, `--network none`.
 
-> **Cập nhật 2026-12-23 (quy ước chiều mũi tên):** sau khi người dùng chốt "DB chỉ tính X → DB", GT MediaStore còn 11 mũi tên verified. Chấm lại MediaStore: CIAO P 1.00 / **R 1.00**, ArchView P 0.67 / **R 0.73**, Code of Theseus P 0.50 / **R 0.55** (file `score*.txt` đã cập nhật). Các số MediaStore bên dưới là trước khi chốt quy ước; TeaStore không đổi.
+> Số MediaStore dưới đây chấm theo quy ước đã chốt (A → B = A gọi hoặc phụ thuộc B; DB chỉ nhận X → DB), với GT 11 quan hệ verified. File `score*.txt` trong từng lượt đã cập nhật theo quy ước này.
 
 ## Tóm tắt
 
 | Việc | Kết quả | Ý nghĩa cho đề tài |
 |---|---|---|
-| CIAO (2 section × 2 dự án) | MediaStore P 1.00 / R 0.85, TeaStore P 1.00 / R 1.00 so với GT verified | Gọi LLM trực tiếp trên repo nhỏ là gần trần, giống B1 |
-| ArchView (pipeline đầy đủ: tóm tắt → sinh code → render, sửa ≤ 3 lần) | MediaStore P 0.67 / R 0.62, TeaStore P 1.00 / R 0.58 | **Case fail mới:** bước tóm tắt trung gian làm mất cấu hình thật, bước sinh tự "điền" một cấu hình hợp lý nhưng sai |
+| CIAO (2 section × 2 dự án) | MediaStore P 1.00 / R 1.00, TeaStore P 1.00 / R 1.00 so với GT verified | Gọi LLM trực tiếp trên repo nhỏ là gần trần, giống B1 |
+| ArchView (pipeline đầy đủ: tóm tắt → sinh code → render, sửa ≤ 3 lần) | MediaStore P 0.67 / R 0.73, TeaStore P 1.00 / R 0.58 | **Case fail mới:** bước tóm tắt trung gian làm mất cấu hình thật, bước sinh tự "điền" một cấu hình hợp lý nhưng sai |
 | Code2UML generation (multi-agent "full") | Chạy được; gần trùng lượt của tác giả; 5/5 sơ đồ compile | Tái lập được hệ multi-agent của người khác |
-| Kiểm lại "not_found" của audit Code2UML (4 corpus, 697 cạnh) | **438 cạnh (63%; 78% trong số kiểm được) có dùng trong code** | Bộ kiểm tất định của họ âm tính giả nhiều; "21.5% xác nhận" đánh giá thấp LLM |
-| R2ABench | Thống kê tái lập được; sinh view chạy được qua proxy; **đổi judge ghép node làm Edge F1 đổi tới 3 lần** trên cùng sơ đồ | Điểm mũi tên của benchmark phụ thuộc judge LLM: lý lẽ cho GT tất định (G-c) |
-| SARIF (binary Linux) | Chạy được, tất định giữa 2 lượt, nhưng **không trùng kết quả công bố** (17 vs 15 cụm) | Output là cụm file, không có mũi tên: không dùng làm baseline cho đề tài |
-| Code of Theseus (Arcan → đồ thị package → LLM sinh C4) | TeaStore P 1.00 / R 1.00; MediaStore P 0.50 / R 0.46 | **Cùng loại case fail với ArchView:** đầu vào nén (đồ thị phụ thuộc tĩnh) không có wiring qua `ejbconfig`, LLM đoán Facade gọi thẳng 6 EJB |
+| Kiểm lại "not_found" của audit Code2UML (4 corpus, 697 cạnh) | **438 cạnh (63%; 78% trong số kiểm được) có dùng trong code** | Bộ kiểm deterministic của họ âm tính giả nhiều; "21.5% xác nhận" đánh giá thấp LLM |
+| R2ABench | Thống kê tái lập được; sinh view chạy được qua proxy; **đổi judge ghép node làm Edge F1 đổi tới 3 lần** trên cùng sơ đồ | Điểm quan hệ của benchmark phụ thuộc judge LLM: lý lẽ cho GT deterministic (G-c) |
+| SARIF (binary Linux) | Chạy được, deterministic giữa 2 lượt, nhưng **không trùng kết quả công bố** (17 vs 15 cụm) | Output là cụm file, không có quan hệ: không dùng làm baseline cho đề tài |
+| Code of Theseus (Arcan → đồ thị package → LLM sinh C4) | TeaStore P 1.00 / R 1.00; MediaStore P 0.50 / R 0.55 | **Cùng loại case fail với ArchView:** đầu vào nén (đồ thị phụ thuộc tĩnh) không có wiring qua `ejbconfig`, LLM đoán Facade gọi thẳng 6 EJB |
 
 ## 1. CIAO bằng subscription
 
@@ -32,12 +32,12 @@ Các việc WP02 trước đây ghi là "bị chặn vì cần API" hoặc "chư
 
 | Dự án | Token repo | Thời gian (cộng 2 lượt), chi phí quy đổi | Pred | P | R | Ghi chú |
 |---|---|---|---|---|---|---|
-| MediaStore | 38K | 160 s, $0.29 | 11 | 1.00 | 0.85 | 2 FN là `DB->MediaAccess`, `DB->UserDBAdapter`: chiều ngược do cách ánh xạ DB (artifact đã ghi ở [04](04-gt-kiem-chung.md)) |
+| MediaStore | 38K | 160 s, $0.29 | 11 | 1.00 | 1.00 | Hai quan hệ chiều DB → X trước đây bị tính FN, nay loại theo quy ước DB ([04](04-gt-kiem-chung.md)) |
 | TeaStore | 270K | 225 s, $4.09 | 12 | 1.00 | 1.00 | CIAO chỉ vẽ 6 service; 9 cạnh GT giữa các thuật toán recommender nằm ngoài mức chi tiết này (không tính) |
 
 Sơ đồ PlantUML của CIAO đều compile (MediaStore 4/4, TeaStore 9/9; [kết quả](code2uml/plantuml_syntax_check.txt)). Bằng chứng: `runs-ardoco/{mediastore,teastore}/CIAO-r1/`.
 
-**Đọc kết quả:** CIAO về bản chất là "gọi LLM trực tiếp trên repo đã làm phẳng" với prompt arc42, cùng loại với B1. Trên dự án nhỏ, cả hai đều gần trần. CIAO không gắn evidence file/dòng cho mũi tên.
+**Đọc kết quả:** CIAO về bản chất là "gọi LLM trực tiếp trên repo đã làm phẳng" với prompt arc42, cùng loại với B1. Trên dự án nhỏ, cả hai đều gần trần. CIAO không gắn evidence file/dòng cho quan hệ.
 
 ## 2. ArchView bằng subscription
 
@@ -52,7 +52,7 @@ Sơ đồ PlantUML của CIAO đều compile (MediaStore 4/4, TeaStore 9/9; [k�
 
 | Dự án | Lượt gọi, thời gian, chi phí quy đổi | Render | Pred | P | R | FP / FN chính |
 |---|---|---|---|---|---|---|
-| MediaStore | 4, 77 s, $2.31 | Lần 1 thành công | 12 | 0.67 | 0.62 | FP: chuỗi `MediaManagement→Cache→Reencoding→TagWatermarking→AudioWatermarking`. FN: `Cache/Reencoding/TagWatermarking→MediaAccess` (+ 2 FN chiều DB như CIAO) |
+| MediaStore | 4, 77 s, $2.31 | Lần 1 thành công | 12 | 0.67 | 0.73 | FP: chuỗi `MediaManagement→Cache→Reencoding→TagWatermarking→AudioWatermarking`. FN: `Cache/Reencoding/TagWatermarking→MediaAccess` |
 | TeaStore | 8, 192 s, $6.16 | Lần 1 lỗi, lần 2 thành công | 7 | 1.00 | 0.58 | FN: 5 cạnh `X→Registry`; ArchView vẽ các service đi qua node thư viện `registryclient` rồi mới tới Registry |
 
 **Case fail ở MediaStore:** bản tóm tắt viết đúng rằng "Cache, Reencoder, TagWatermarking, AudioWatermarking đều implement `IDownload`… thứ tự đặt hoàn toàn trong `ejbconfig.xml`". Bước sinh view (chỉ thấy bản tóm tắt, không thấy code) đã **tự chọn một thứ tự nối chuỗi**. Còn `ejbconfig.xml` thật (file duy nhất trong repo) nối từng bean thẳng vào MediaAccess. CIAO đọc code trực tiếp nên vẽ đúng và còn ghi chú điều này. Đây là lỗi do thông tin bị mất khi qua bản tóm tắt trung gian, không phải do LLM "bịa" tên component.
@@ -77,7 +77,7 @@ Bằng chứng: `runs-ardoco/{mediastore,teastore}/ArchView-r1/` (summary.md, vi
 
 **Phát hiện phụ khi đọc gói replication (commit `fac9fa8`, 2026-10-30), chưa có trong arXiv v1:**
 - Có so sánh multi-agent ("full", 8 case) với single-agent ("single_view"): entity recall 0.571 vs 0.365, relationship precision (IR) **0.35 vs 0.671**, chi phí **$2.70 vs $0.15 mỗi case** (khoảng 18 lần), 16.5 vs 1 phiên agent (`experiments/results/tables/revised_full.csv`).
-- Có thêm baseline plain LLM (cả IR, 1M context) và reverse engineering tất định.
+- Có thêm baseline plain LLM (cả IR, 1M context) và reverse engineering deterministic.
 
 ## 4. Kiểm lại cạnh "not_found" trong audit của Code2UML
 
@@ -104,8 +104,8 @@ Nhóm "không dùng" vẫn còn phụ thuộc thật mà kiểm theo tên kiểu
 Vậy 63% là **cận dưới**. Bằng chứng: [code2uml/recheck_notfound_*.txt](code2uml/).
 
 **Ý nghĩa:**
-- Code2UML **có** một bộ kiểm quan hệ tất định trên code, nhưng chạy sau (audit), không nằm trong vòng sinh, chỉ xét field, và parse nhầm nhãn bội số thành tên lớp. Adjudication của họ chỉ xử lý inheritance (97.7% xác nhận).
-- "not_found" chủ yếu là âm tính giả của bộ kiểm. Điều này **thu hẹp** gap G-b: không thể nói "không ai kiểm tất định quan hệ trên code". Phần còn trống là kiểm *nội dung evidence* từng mũi tên và đưa kết quả kiểm vào vòng sinh.
+- Code2UML **có** một bộ kiểm quan hệ deterministic trên code, nhưng chạy sau (audit), không nằm trong vòng sinh, chỉ xét field, và parse nhầm nhãn bội số thành tên lớp. Adjudication của họ chỉ xử lý inheritance (97.7% xác nhận).
+- "not_found" chủ yếu là âm tính giả của bộ kiểm. Điều này **thu hẹp** gap G-b: không thể nói "không ai kiểm deterministic quan hệ trên code". Phần còn trống là kiểm *nội dung evidence* từng quan hệ và đưa kết quả kiểm vào vòng sinh.
 
 ## 5. R2ABench
 
@@ -134,7 +134,7 @@ Code của họ gọi endpoint OpenAI-compatible qua HTTP. Mình dựng một [p
 
 Bằng chứng: [r2abench/judge_sensitivity/](r2abench/judge_sensitivity/) (summary.json, cache alignment mới, output từng lượt).
 
-**Đọc kết quả:** cùng một sơ đồ, chỉ đổi judge ghép node, Edge F1 có case tăng hơn 3 lần (0.12 → 0.38) và node coverage có case giảm gần một nửa. n = 6 nên không đủ để kết luận chiều lệch, nhưng đủ cho thấy điểm mũi tên của R2ABench **không tách được khỏi judge LLM**. Đây là bằng chứng cụ thể cho G-c (cần GT mũi tên tất định). Lưu ý: so sánh dùng protocol v2, không phải metric hierarchy-aware trong bảng phát hành.
+**Đọc kết quả:** cùng một sơ đồ, chỉ đổi judge ghép node, Edge F1 có case tăng hơn 3 lần (0.12 → 0.38) và node coverage có case giảm gần một nửa. n = 6 nên không đủ để kết luận chiều lệch, nhưng đủ cho thấy điểm quan hệ của R2ABench **không tách được khỏi judge LLM**. Đây là bằng chứng cụ thể cho G-c (cần GT quan hệ deterministic). Lưu ý: so sánh dùng protocol v2, không phải metric hierarchy-aware trong bảng phát hành.
 
 ### 5c. Những điểm đọc được từ dữ liệu
 
@@ -161,8 +161,8 @@ Bằng chứng: [r2abench/judge_sensitivity/](r2abench/judge_sensitivity/) (summ
 | a2a | 0.907 | 0.907 | 0.902 |
 | c2c_cvg | 0.00 | 0.00 | 0.33 |
 
-- Tất định giữa các lượt của mình nhưng **không trùng kết quả công bố**, trái với README ("should be identical"). Chưa rõ nguyên nhân: môi trường khác, hoặc binary khác bản dùng cho paper.
-- SARIF cho ra **cụm file** (module view), không có mũi tên giữa thành phần, nên không chấm được bằng GT mũi tên của nhóm. Bằng chứng: [sarif/](sarif/).
+- Deterministic giữa các lượt của mình nhưng **không trùng kết quả công bố**, trái với README ("should be identical"). Chưa rõ nguyên nhân: môi trường khác, hoặc binary khác bản dùng cho paper.
+- SARIF cho ra **cụm file** (module view), không có quan hệ giữa thành phần, nên không chấm được bằng GT quan hệ của nhóm. Bằng chứng: [sarif/](sarif/).
 
 ## 7. Code of Theseus
 
@@ -175,7 +175,7 @@ Người dùng duyệt tải image Arcan (2026-12-23).
 
 | Dự án | Đồ thị package (Arcan) | Pred | P | R | FP / FN |
 |---|---|---|---|---|---|
-| MediaStore | 26 node, 68 cạnh | 12 | 0.50 | 0.46 | FP: `Facade→{Cache, MediaAccess, Reencoding, AudioWatermarking, TagWatermarking, Packaging}`. FN: các `X→MediaAccess` của chuỗi download, `MediaManagement→Packaging` (+ 2 FN chiều DB) |
+| MediaStore | 26 node, 68 cạnh | 12 | 0.50 | 0.55 | FP: `Facade→{Cache, MediaAccess, Reencoding, AudioWatermarking, TagWatermarking, Packaging}`. FN: các `X→MediaAccess` của chuỗi download, `MediaManagement→Packaging` (+ 2 FN chiều DB) |
 | TeaStore | 50 node, 114 cạnh | 12 | 1.00 | 1.00 | — |
 
 **Vì sao MediaStore sai:** trong đồ thị package của Arcan **không có cạnh EJB→EJB nào**; mọi EJB chỉ phụ thuộc vào `basic.*` (interface, DTO, exception dùng chung). Wiring thật nằm trong `ejbconfig.xml`, mà phân tích tĩnh mức import không thấy. LLM chỉ còn mô tả chữ, nên đoán "Facade điều phối mọi EJB". Bộ kiểm của nhóm có đọc `ejbconfig` ([04](04-gt-kiem-chung.md)) nên lấy lại được các cạnh này. TeaStore thì quan hệ REST hiện ra trong code nên đồ thị đủ thông tin.

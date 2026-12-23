@@ -6,18 +6,18 @@
 |---|---|
 | Ngày thực hiện | 2026-12-23 |
 | Người thực hiện | Agent (Claude) |
-| Ràng buộc | Người dùng **chưa duyệt ngân sách API** và việc tải TransArC (~50 GB) → chỉ chạy những gì không tốn API, chỉ tải gói nhỏ |
+| Ràng buộc lúc làm | Chưa có cách chạy LLM và chưa duyệt tải TransArC (~50 GB), nên WP02 chỉ chạy phần không gọi LLM. Ngay sau WP02, các baseline LLM được chạy bằng subscription (xem kết luận 4) |
 | Chi phí API đã dùng | **$0** |
 | Bằng chứng thô | [bang-chung/](bang-chung/) (log, output, bảng kiểm tra) · Script: [scripts/](scripts/) · Artifact tải về: `artifacts/` (không commit, có trong `.gitignore`) |
 
 ## Kết luận nhanh
 
-1. **Code2DFD chạy lại được trên cả 17 app** (CPU, mỗi app 1–10 giây). Đây là baseline static đầu tiên nhóm tái lập được, mức **một phần**: precision cạnh khớp với paper, nhưng recall cạnh (0.75) thấp hơn số paper báo cáo (0.84, đã đối chiếu PDF Table 5). *Cập nhật 2026-12-23: đã giải thích được, tái lập 314/27/61 so với paper 314/27/62 (repo config ngoài đổi, paper dùng bản clone piomin, GT callista thêm 10 cạnh logstash), xem [wp03/03](../wp03/03-code2dfd-fn-va-tai-lap.md).*
+1. **Code2DFD chạy lại được trên cả 17 app** (CPU, mỗi app 1–10 giây). Đây là baseline static đầu tiên nhóm tái lập được, mức **một phần**: precision cạnh khớp với paper, nhưng recall cạnh (0.75) thấp hơn số paper báo cáo (0.84, đã đối chiếu PDF Table 5). Chênh lệch đã giải thích được ở WP03: tái lập 314/27/61 so với paper 314/27/62 (repo config ngoài đổi, paper dùng bản clone piomin, GT callista thêm 10 cạnh logstash), xem [wp03/03](../wp03/03-code2dfd-fn-va-tai-lap.md).
 2. **microSecEnD dùng được làm ground truth, nhưng phải làm sạch trước.** Tên node không nhất quán giữa các file, có cạnh thiếu, có trace trỏ sai file, và không ghi commit SHA.
-3. **Phát hiện ảnh hưởng tới novelty của G1:** replication package của Code2UML (cập nhật 2026-10-30) đã có **kiểm chứng tất định từng quan hệ trong class diagram** kèm evidence file:dòng. Vì vậy G1 phải thu hẹp lại (xem mục 6).
-4. Chưa chạy được baseline LLM nào (CIAO, ArchView, Code2UML generation) vì chưa có ngân sách API. *Cập nhật sau WP02: đã chạy baseline LLM thăm dò bằng subscription, xem [pilot](../pilot/00-ket-qua-pilot.md). Ngày 2026-12-23 chạy được cả CIAO và Code2UML generation bằng subscription ([pilot/06](../pilot/06-artifact-subscription.md)).*
+3. **Phát hiện ảnh hưởng tới novelty của G1:** replication package của Code2UML (cập nhật 2026-10-30) đã có **kiểm chứng deterministic từng quan hệ trong class diagram** kèm evidence file:dòng. Vì vậy G1 phải thu hẹp lại (xem mục 6).
+4. Trong WP02 chưa chạy baseline LLM nào. Ngay sau đó, B1, B2, CIAO, ArchView, Code2UML generation đều chạy được bằng subscription `claude -p` ([pilot](../pilot/00-ket-qua-pilot.md), [pilot/06](../pilot/06-artifact-subscription.md)).
 
-**Gate 2 (dataset và baseline tái lập được): GO** (người dùng xác nhận 2026-12-23; trước đó CONDITIONAL GO). Xem mục 7.
+**Gate 2 (dataset và baseline tái lập được): GO** (người dùng xác nhận 2026-12-23). Xem mục 7.
 
 ---
 
@@ -30,7 +30,7 @@
 | RQ2.3 | Có ground truth nào ở mức kiến trúc, chấm tự động được, có evidence trong code không? Chất lượng ra sao? |
 | RQ2.4 | Có điều gì trong artifact làm thay đổi đánh giá novelty ở WP01 không? |
 
-## 2. Việc đã làm, chưa làm, bị chặn
+## 2. Việc đã làm
 
 | Việc | Trạng thái | Ghi chú |
 |---|---|---|
@@ -55,14 +55,14 @@
 | **microSecEnD** (dataset) | ✅ commit `63653e0` | Apache-2.0 | — | ✅ Có, sau khi làm sạch | 17 app, 182 node, 374 cạnh; xem mục 4 |
 | **Code2UML** (replication) | ✅ commit `fac9fa8` | **Không có license** | Phần đánh giá lại: có thể (không gọi model). Phần sinh sơ đồ: cần Claude qua AWS Bedrock (tốn tiền) | ⚠️ Có "deterministic reference diagrams" cho class diagram | 917 file PlantUML sinh sẵn, **commit được ghim** cho 12 repo; có audit quan hệ (mục 6) |
 | **CIAO** | ✅ Zenodo, sha256 `3d3d99c6…` | CC-BY-4.0 | Cần OpenAI API + Repomix | ❌ Không | 22 tài liệu sinh sẵn **chỉ có ảnh sơ đồ, không có mã PlantUML** → muốn trích cạnh phải chạy lại |
-| **ArchView** | ✅ Zenodo 18772573 | CC-BY-4.0 | Chưa thử | ? | File zip 820 MB. *Đã tải 2026-12-23, xem [pilot/01-archview](../pilot/01-archview.md)* |
+| **ArchView** | ✅ Zenodo 18772573 | CC-BY-4.0 | ✅ Thống kê RQ1 tái hiện được; pipeline sinh chạy bằng subscription | ❌ GT chỉ là ảnh | File zip 820 MB ([pilot/01](../pilot/01-archview.md), [pilot/06](../pilot/06-artifact-subscription.md)) |
 | **ArchAgent** benchmark | ✅ commit `288ed94` | CC0-1.0 | — | ❌ Không | Ground truth chỉ là **ảnh và PDF**, không ghi commit → không chấm tự động được. Supplement chỉ có 4 prompt, không có code |
 | **ToCS** | ✅ commit `e617928` | MIT | ✅ Có, nhưng `pip install -e .` **bị lỗi**; phải cài thủ công | ✅ Có (theo cấu trúc generator) | Config-Aware F1 trung bình 0.615 so với 0.577 trong paper → tái lập **gần đúng** |
 | **ArDoCo benchmark** | ✅ commit `e60ddb2` | MIT | — | ✅ Có (SAD↔SAM↔code) | Có gold standard **UME** (thành phần có trong model nhưng không có trong tài liệu): đúng loại mâu thuẫn mà G3 nhắm tới |
-| **SARIF** | ✅ repo ẩn danh vẫn còn, commit `4d28be2` | **Không có license** | Chưa thử | ✅ Có (9 hệ thống) | Thực tế nặng 1.5 GB (GitHub báo 286 MB) *2026-12-23: binary demo (LFS) chạy được trong Docker Ubuntu 22.04, tất định nhưng không trùng kết quả công bố (17 vs 15 cụm); output không có mũi tên ([pilot/06 §6](../pilot/06-artifact-subscription.md#6-sarif))* |
+| **SARIF** | ✅ repo ẩn danh vẫn còn, commit `4d28be2` | **Không có license** | ✅ Binary demo chạy trong Docker Ubuntu 22.04, deterministic, nhưng ra 17 cụm so với 15 trong paper | ✅ Có (9 hệ thống) | Nặng 1.5 GB (GitHub báo 286 MB). Output là cụm file, không có quan hệ, nên không dùng làm baseline ([pilot/06 §6](../pilot/06-artifact-subscription.md#6-sarif)) |
 | **SemRef** | ⚠️ | CC-BY-4.0 | ❌ | ❌ | **Bản ghi Zenodo 16150876 chỉ có một file placeholder 0 MB** → artifact chưa thực sự công bố |
-| **Code of Theseus** | ✅ commit `d6ed1be` | MIT | Chưa thử (cần LLM) | ❌ (dùng LLM judge) | Dùng static analysis (Arcan) để dựng dependency graph *2026-12-23: chạy được (Arcan trong Docker + sinh C4 qua proxy). MediaStore P 0.50 / R 0.46 vì đồ thị tĩnh không có wiring `ejbconfig`; TeaStore P/R 1.00 ([pilot/06 §7](../pilot/06-artifact-subscription.md#7-code-of-theseus))* |
-| **TransArC** | ✅ (đã kiểm tra trong WP01) | MIT | Chưa thử | ✅ | ~50 GB, chờ duyệt |
+| **Code of Theseus** | ✅ commit `d6ed1be` | MIT | ✅ Arcan trong Docker + sinh C4 qua proxy subscription | ❌ (dùng LLM judge) | MediaStore P 0.50 / R 0.55 (đồ thị tĩnh không có wiring `ejbconfig`); TeaStore P/R 1.00 ([pilot/06 §7](../pilot/06-artifact-subscription.md#7-code-of-theseus)) |
+| **TransArC** | ✅ (đã kiểm tra trong WP01) | MIT | Hoãn (người dùng) | ✅ | ~50 GB |
 
 ## 4. Audit chất lượng ground truth microSecEnD
 
@@ -130,11 +130,10 @@ Thời gian chạy: 1.1–10.3 giây mỗi app, tổng khoảng 1 phút, chỉ d
 
 **Đọc kết quả:**
 - Phần lớn "false positive" khi dùng GT = DFD JSON thật ra là các cạnh `X -> user`, vốn **thiếu trong DFD JSON** nhưng có trong trace và trong file .txt. Đây là lỗi của ground truth, không phải của tool.
-- **Điểm yếu thật của tool static là recall:** bỏ sót khoảng 25% cạnh. FN tập trung ở vài app: callistaenterprise (24), anilallewar (12), apssouza22 (12), rohitghatol (10). Nguyên nhân sẽ phân tích ở WP05–WP06.
-- **Đã loại trừ nguyên nhân môi trường (kiểm tra bổ sung bằng Docker, 2026-12-23):** chạy lại trong container `python:3.10-slim` (Python 3.10.22) với đúng các phiên bản ghim trong `requirements.txt` (Flask 2.1.2, PyYAML 6.0, lxml 5.3.0, PyDriller 2.6), cộng 3 gói còn thiếu. Kết quả **giống hệt từng cạnh trên cả 17/17 app** ([diff](bang-chung/code2dfd-venv-vs-docker-diff.txt), [điểm](bang-chung/code2dfd-docker-vs-gt.txt), [môi trường](bang-chung/moi-truong-docker-pip-freeze.txt), [script](scripts/run_code2dfd_docker.sh)). Code2DFD là công cụ tất định, không phụ thuộc môi trường.
-- Recall thấp hơn paper còn có thể do: (a) khác commit của app, (b) ground truth được sửa sau paper, (c) **phiên bản tool**: repo được cập nhật tới 2024-10, sau khi paper đăng (2023), (d) khác cách tính (paper tính trên tập validation 10 app). **Chưa xác định được.** *Cập nhật 2026-12-23: không phải (b) chính hay (d); nguyên nhân là môi trường trôi: repo config ngoài ở HEAD, bản clone piomin, cạnh logstash của callista ([wp03/03](../wp03/03-code2dfd-fn-va-tai-lap.md)).* 
-- **Đã kiểm tra (c), phiên bản tool:** chạy bản `fdd526b` (2023-06-07, commit có trích dẫn paper) trong Docker, trên cùng mã nguồn ở commit snapshot. Recall cạnh **cao hơn 2–3 điểm** (0.778 so với 0.757), recall node 0.973 so với 0.951. Nghĩa là các bản sửa sau này của tool **làm giảm nhẹ** kết quả, ví dụ fernandoabcampos 20→17 TP, mdeket 16→14. Nhưng vẫn thấp hơn ~0.84 của paper → phiên bản tool chỉ giải thích **một phần nhỏ**. Bản 2023 cần tự tạo thư mục `output/*` thì mới chạy được (git không lưu thư mục rỗng). Bằng chứng: [điểm](bang-chung/code2dfd-v2023-vs-gt.txt), [output](bang-chung/code2dfd-v2023-output/), [môi trường](bang-chung/moi-truong-v2023-pip-freeze.txt), [script](scripts/run_code2dfd_v2023_docker.sh), [so sánh](scripts/compare_code2dfd_v2023_gt.py).
-- Nguyên nhân còn lại có thể: (a) commit app khác với commit dựng GT, (b) GT được sửa sau paper, (d) paper chỉ tính trên 10 app validation. **Khuyến nghị dùng bản 2023 làm baseline chính** vì đó là phiên bản được đánh giá trong paper.
+- **Điểm yếu thật của tool static là recall:** bỏ sót khoảng 25% cạnh. FN tập trung ở vài app: callistaenterprise (24), anilallewar (12), apssouza22 (12), rohitghatol (10). Nguyên nhân đã phân tích ở [wp03/03](../wp03/03-code2dfd-fn-va-tai-lap.md).
+- **Đã loại trừ nguyên nhân môi trường (kiểm tra bổ sung bằng Docker, 2026-12-23):** chạy lại trong container `python:3.10-slim` (Python 3.10.22) với đúng các phiên bản ghim trong `requirements.txt` (Flask 2.1.2, PyYAML 6.0, lxml 5.3.0, PyDriller 2.6), cộng 3 gói còn thiếu. Kết quả **giống hệt từng cạnh trên cả 17/17 app** ([diff](bang-chung/code2dfd-venv-vs-docker-diff.txt), [điểm](bang-chung/code2dfd-docker-vs-gt.txt), [môi trường](bang-chung/moi-truong-docker-pip-freeze.txt), [script](scripts/run_code2dfd_docker.sh)). Code2DFD là công cụ deterministic, không phụ thuộc môi trường.
+- **Đã kiểm tra phiên bản tool:** chạy bản `fdd526b` (2023-06-07, commit có trích dẫn paper) trong Docker, trên cùng mã nguồn ở commit snapshot. Recall cạnh cao hơn 2–3 điểm (0.778 so với 0.757), recall node 0.973 so với 0.951; các bản sửa sau này của tool làm giảm nhẹ kết quả, ví dụ fernandoabcampos 20→17 TP, mdeket 16→14. Bản 2023 cần tự tạo thư mục `output/*` thì mới chạy được. Bằng chứng: [điểm](bang-chung/code2dfd-v2023-vs-gt.txt), [output](bang-chung/code2dfd-v2023-output/), [môi trường](bang-chung/moi-truong-v2023-pip-freeze.txt), [script](scripts/run_code2dfd_v2023_docker.sh), [so sánh](scripts/compare_code2dfd_v2023_gt.py). Bản 2023 được dùng làm baseline chính.
+- **Phần chênh còn lại đã giải thích ở WP03:** không phải do GT bị sửa hay cách tính trung bình, mà do môi trường trôi: repo config ngoài ở HEAD đã đổi, paper dùng bản clone piomin khác, GT callista có thêm 10 cạnh logstash. Sau khi xử lý, số đếm khớp Table 4 của paper: 314/27/61 so với 314/27/62 ([wp03/03](../wp03/03-code2dfd-fn-va-tai-lap.md)).
 
 ## 6. Phát hiện về novelty: Code2UML đã kiểm chứng quan hệ trong class diagram
 
@@ -154,43 +153,35 @@ Nguồn: `release/audits/` trong [uml-study-data](https://github.com/alingabriel
   - **G1a: quan hệ mức kiến trúc giữa các service** (REST, message broker, service discovery, config). Code2UML loại khỏi phạm vi; microSecEnD có ground truth.
   - **G1b: quan hệ association/dependency.** 78.5% cạnh không xác nhận được và chưa ai biết là do LLM bịa hay do bộ kiểm tra yếu. Kiểm tra được mà **không tốn API**, vì sơ đồ sinh sẵn và commit đã được ghim. Rủi ro: rất gần với việc nhóm Code2UML đang sửa bài.
 
-## 7. Gate 2: CONDITIONAL GO
+## 7. Gate 2: GO
 
 > Gate 2: *Relevant datasets and baselines are reproducible.*
 
 | Tiêu chí | Kết quả |
 |---|---|
-| Có ít nhất một dataset dùng được | ✅ microSecEnD (cần làm sạch); ArDoCo benchmark (*cập nhật: đã dùng, có GT mũi tên kiểm chứng cho 3 dự án, [pilot/04](../pilot/04-gt-kiem-chung.md)*) |
-| Có ít nhất một baseline static tái lập được | ✅ Code2DFD (một phần) |
-| Có ít nhất một baseline LLM tái lập được | ❌ **Chưa**: cần ngân sách API. *Cập nhật 2026-12-23: ✅ B1/B2 ([pilot](../pilot/00-ket-qua-pilot.md)), CIAO và Code2UML generation chạy bằng subscription ([pilot/06](../pilot/06-artifact-subscription.md))* |
-| Tiêu chí hoàn thành của WP02: ≥ 5 artifact có kết luận | ✅ 12 artifact |
-| Tiêu chí hoàn thành: ≥ 1 cặp (hệ thống LLM, ground truth có truy vết) chạy từ đầu đến cuối | ❌ **Chưa đạt**. *Cập nhật 2026-12-23: ✅ B1/B2/CIAO trên GT verified MediaStore, TeaStore ([pilot/04](../pilot/04-gt-kiem-chung.md), [pilot/06](../pilot/06-artifact-subscription.md)); B2 trên JabRef ([pilot/05](../pilot/05-jabref-kiem-mu.md))* |
+| Có ít nhất một dataset dùng được | ✅ microSecEnD (sau khi làm sạch); ArDoCo benchmark (có GT quan hệ kiểm chứng, [pilot/04](../pilot/04-gt-kiem-chung.md)) |
+| Có ít nhất một baseline static tái lập được | ✅ Code2DFD (một phần, Table 4 khớp) |
+| Có ít nhất một baseline LLM chạy được | ✅ B1/B2 ([pilot](../pilot/00-ket-qua-pilot.md)); CIAO và Code2UML generation bằng subscription ([pilot/06](../pilot/06-artifact-subscription.md)) |
+| ≥ 5 artifact có kết luận | ✅ 12 artifact |
+| ≥ 1 cặp (hệ thống LLM, ground truth có truy vết) chạy từ đầu đến cuối | ✅ B1/B2/CIAO trên GT verified MediaStore, TeaStore; B2 trên JabRef ([pilot/05](../pilot/05-jabref-kiem-mu.md)) |
 
-**Lý do không phải GO:** chưa chạy được hệ thống LLM nào, nên chưa thấy được failure mà G1 giả định. **Lý do không phải NO-GO:** dataset và baseline static dùng được, chi phí để chạy một baseline LLM là nhỏ.
-
-**Cập nhật 2026-12-23:** theo bằng chứng mới, cả hai tiêu chí còn thiếu đã đạt. **Người dùng xác nhận Gate 2 GO (2026-12-23).** Các việc chưa làm được ghi thành giới hạn: chưa có người thứ hai kiểm các mẫu agent tự đọc; CIAO/ArchView chạy bằng Sonnet thay model của paper; SARIF lệch kết quả công bố; TransArC hoãn.
+Lúc kết thúc WP02, hai tiêu chí về baseline LLM chưa đạt nên Gate 2 là Conditional; sau khi chạy bằng subscription, cả hai đạt và **người dùng xác nhận Gate 2 GO (2026-12-23)**. Giới hạn còn lại: chưa có người thứ hai kiểm các mẫu agent tự đọc; CIAO/ArchView chạy bằng Sonnet thay model của paper; SARIF lệch kết quả công bố; TransArC hoãn.
 
 ## 8. Giới hạn
 
 - Commit gốc của ground truth microSecEnD chưa biết chắc; dùng commit snapshot theo `pushed_at`.
-- ~~Code2DFD chạy với thư viện mới hơn bản ghim~~ → đã kiểm tra lại bằng môi trường ghim trong Docker, kết quả giống hệt.
+- Code2DFD: đã chạy lại bằng môi trường ghim trong Docker, kết quả giống hệt bản chạy với thư viện mới hơn.
 - Heuristic "dòng có nhắc tên service" chỉ là sàng lọc thô; mẫu 12 dòng do mình đọc, **chưa có người thứ hai kiểm tra**.
-- Số liệu audit của Code2UML lấy từ file JSON của họ; mình **chưa chạy lại** script của họ. *Cập nhật 2026-12-23: script gốc không chạy được (thiếu module `independent_verification`); đã kiểm lại trực tiếp trên mã nguồn, xem [pilot/06](../pilot/06-artifact-subscription.md).*
+- Số liệu audit của Code2UML lấy từ file JSON của họ. Script gốc không chạy được (thiếu module `independent_verification`); nhóm đã kiểm lại trực tiếp trên mã nguồn ([pilot/06](../pilot/06-artifact-subscription.md)).
 
-## 9. Đề xuất cho bước tiếp theo
+## 9. Các đề xuất sau WP02 và kết quả
 
-*Agent đề xuất, người dùng chưa phê duyệt.*
+| # | Việc | Kết quả |
+|---|---|---|
+| 1 | Làm sạch microSecEnD | Xong: 385 cặp, 42% đảo chiều theo quy ước ([wp03/02](../wp03/02-js-bbb-va-lam-sach-microsecend.md)) |
+| 2 | Chạy baseline LLM trên microSecEnD | Xong bằng subscription: B1/B2 trên 3 app ([pilot](../pilot/00-ket-qua-pilot.md)); CIAO chạy trên MediaStore, TeaStore, apollo, mall thay cho microSecEnD |
+| 3 | Kiểm mẫu quan hệ "not_found" của Code2UML | Xong: 438/697 (63%, cận dưới) có dùng trong code; chưa có người thứ hai ([pilot/06 §3](../pilot/06-artifact-subscription.md#4-kiểm-lại-cạnh-not_found-trong-audit-của-code2uml)) |
+| 4 | Phân loại 102 cạnh Code2DFD bỏ sót | Xong: 33 ở repo config riêng, 24 là giới hạn GT, 35 là điểm gãy thật của static analysis ([wp03/03](../wp03/03-code2dfd-fn-va-tai-lap.md)) |
+| 5 | Code2UML có bản v2 chưa | arXiv vẫn chỉ có v1 (23/05/2026); nội dung sửa chỉ có trong gói replication |
 
-| # | Việc | WP | Chi phí |
-|---|---|---|---|
-| 1 | Làm sạch microSecEnD: chuẩn hóa tên, gộp cạnh DFD ∪ trace, ghi danh sách sửa đổi; chọn tập con app có commit rõ ràng | WP03 | CPU, khoảng 1 ngày người |
-| 2 | **Chạy CIAO trên 3–5 app microSecEnD**, trích cạnh, so với GT đã làm sạch và với Code2DFD. Đây là cheap experiment quyết định của G1a | WP04 | **Khoảng $5–15 API** (CIAO trung bình $1.19/repo cho repo lớn hơn) |
-| 3 | Chạy lại script audit của Code2UML; lấy một mẫu cạnh association "not_found" và kiểm tra bằng cách đọc code (2 người độc lập) để biết tỉ lệ thật | WP05 (G1b) | Không tốn API. *2026-12-23: script gốc không chạy được (thiếu module); kiểm lại cả 4 corpus (697 cạnh): 438 (63%, cận dưới) có dùng trong code; chưa có người thứ hai ([pilot/06 §3](../pilot/06-artifact-subscription.md#4-kiểm-lại-cạnh-not_found-trong-audit-của-code2uml))* |
-| 4 | Phân loại nguyên nhân 91–102 cạnh Code2DFD bỏ sót | WP05–WP06 | CPU. *2026-12-23: xong; 33/102 có bằng chứng ở repo config riêng, 24 là giới hạn GT, 35 là điểm gãy thật của static analysis ([wp03/03](../wp03/03-code2dfd-fn-va-tai-lap.md))* |
-| 5 | Tìm xem nhóm Code2UML đã đăng bản sửa (v2) chưa | WP01 bổ sung | Nhỏ. *2026-12-23: arXiv vẫn chỉ có v1 (23/05/2026); nội dung sửa chỉ có trong gói replication* |
-
-### Cần người dùng quyết định
-
-1. **Ngân sách API cho WP04.** Đề xuất: tối đa $20 để chạy CIAO trên 3–5 app. Không có khoản này thì G1a không kiểm chứng được.
-2. Ưu tiên **G1a** (kiến trúc giữa các service; rủi ro trùng lặp thấp hơn, cần API) hay **G1b** (association trong class diagram; không tốn API, nhưng rất gần Code2UML)? Có thể làm song song.
-3. Có cho tải ArchView (820 MB) không?
+Các câu hỏi cho người dùng lúc đó đã được trả lời: chạy LLM bằng subscription thay cho API; cho tải ArchView; G1a và G1b đều đã thử (G1b qua mục 3; G1a qua microSecEnD, ArDoCo, apollo, mall).

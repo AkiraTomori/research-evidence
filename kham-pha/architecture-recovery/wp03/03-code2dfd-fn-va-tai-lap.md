@@ -13,7 +13,7 @@
 
 ## 1. Phân loại 102 cạnh bỏ sót (bản tool hiện tại, GT = DFD ∪ trace)
 
-Script: [classify_code2dfd_fn.py](scripts/classify_code2dfd_fn.py). Output: [code2dfd_fn.json](code2dfd_fn/code2dfd_fn.json), [summary](code2dfd_fn/code2dfd_fn_summary.txt). Nhãn được gán theo luật tất định, dựa trên dòng trace của GT ở commit snapshot. Tầng "nguyên nhân" được thêm sau khi xem hai tầng đầu.
+Script: [classify_code2dfd_fn.py](scripts/classify_code2dfd_fn.py). Output: [code2dfd_fn.json](code2dfd_fn/code2dfd_fn.json), [summary](code2dfd_fn/code2dfd_fn_summary.txt). Nhãn được gán theo luật deterministic, dựa trên dòng trace của GT ở commit snapshot. Tầng "nguyên nhân" được thêm sau khi xem hai tầng đầu.
 
 | Nguyên nhân | Bản hiện tại (102) | Bản 2023 (90) | Ví dụ |
 |---|---|---|---|

@@ -3,18 +3,18 @@
 [← Tóm tắt domain](../00-tom-tat.md) · Trạng thái: `Exploring` · Người làm: agent (Claude), theo yêu cầu người dùng (WP03 việc #2 và #3)
 
 **Hai câu hỏi:**
-1. (#2) Bộ kiểm tất định đã được chỉnh khi nhìn dữ liệu MediaStore/TeaStore/TEAMMATES. Chạy nguyên trạng trên repo chưa từng nhìn thì có cần chỉnh không, và hỏng ở đâu?
+1. (#2) Bộ kiểm deterministic đã được chỉnh khi nhìn dữ liệu MediaStore/TeaStore/TEAMMATES. Chạy nguyên trạng trên repo chưa từng nhìn thì có cần chỉnh không, và hỏng ở đâu?
 2. (#3) Sơ đồ kiến trúc do tác giả repo tự vẽ (sơ đồ tham chiếu của R2ABench G-R2A) có khớp code không? Hiện tượng "mô hình tham chiếu lệch code" đã thấy ở ArDoCo có lặp lại không?
 
-**Quy ước chiều mũi tên** (người dùng chốt 2026-12-23): A → B nghĩa là A phụ thuộc hoặc gọi B, mũi tên đi từ bên gọi sang bên bị gọi; với DB chỉ tính X → DB.
+**Quy ước chiều quan hệ** (người dùng chốt 2026-12-23): A → B nghĩa là A phụ thuộc hoặc gọi B, quan hệ đi từ bên gọi sang bên bị gọi; với DB chỉ tính X → DB.
 
-> **Cập nhật 2026-12-23 (sau khi sửa lỗi, không còn là kiểm mù):** lỗi default package gây **2 cạnh sai**, không phải 1. Cạnh thứ hai là `SecureApi → Lwm2mServer` (lwm2m), nằm trong nhóm "khớp chiều" và bị bỏ sót vì lúc kiểm tay chỉ kiểm 4 mẫu. Sau khi sửa: 13 khớp chiều (không phải 14), 10 không bằng chứng (không phải 9), 22 cạnh code-only (không phải 23). Bảng dưới giữ nguyên số của lượt kiểm mù đã chốt trước. Chi tiết: [wp03/01](../wp03/01-sua-bo-kiem-va-bbb.md).
+> **Hai bộ số:** lượt kiểm mù (cấu hình đóng băng) cho 14 khớp chiều, 9 không bằng chứng, 23 cạnh chỉ có trong code. Lượt này lộ lỗi default package của bộ kiểm; sau khi sửa (không còn là kiểm mù), lỗi gây **2 cạnh sai**, không phải 1 (cạnh thứ hai `SecureApi → Lwm2mServer` của lwm2m bị bỏ sót vì lúc kiểm tay chỉ xem 4 mẫu). Số sau khi sửa: 13 khớp chiều, 10 không bằng chứng, 22 cạnh chỉ có trong code. Phần kết luận dùng số sau khi sửa; các bảng chi tiết bên dưới giữ số của lượt kiểm mù, số sau khi sửa ở `gt_r2a/analysis_after_fix.txt`.
 
 ## Kết luận nhanh
 
-- **Sơ đồ tham chiếu khớp code kém.** Trong 65 mũi tên tham chiếu của 6 repo, chỉ 33 (51%) nối hai thành phần có code Java. Trong 33 cạnh đó, **14 khớp chiều**, 10 chỉ có trong code **theo chiều ngược** (sơ đồ vẽ luồng dữ liệu, không vẽ phụ thuộc), và 9 không có bằng chứng tĩnh. Code có thêm 23 phụ thuộc mà sơ đồ không vẽ.
-- **Bộ kiểm chạy nguyên trạng được** (không thêm marker, không chỉnh sau khi chạy). Lộ ra **1 lỗi thật**: trùng tên kiểu ở default package giữa hai module (file Maven wrapper) gây 1 cạnh sai. Ngoài ra lộ ra 3 giới hạn đã biết: không thấy giao tiếp giữa tiến trình, không thấy phụ thuộc khai báo trong file build, không thấy phụ thuộc gián tiếp qua thành phần không được ánh xạ.
-- **Hệ quả cho dataset:** sơ đồ tham chiếu của G-R2A **không dùng trực tiếp làm GT mũi tên** được. Nó dùng được làm *đặc tả có lỗi* để nghiên cứu lệch tài liệu↔code. Chỉ khoảng 3/8 repo Java (jseats, QAPM, gpslogger) có sơ đồ ở mức thành phần bên trong code.
+- **Sơ đồ tham chiếu khớp code kém.** Trong 65 quan hệ tham chiếu của 6 repo, chỉ 33 (51%) nối hai thành phần có code Java. Trong 33 cạnh đó, **13 khớp chiều**, 10 chỉ có trong code **theo chiều ngược** (sơ đồ vẽ luồng dữ liệu, không vẽ phụ thuộc), và 10 không có bằng chứng tĩnh. Code có thêm 22 phụ thuộc mà sơ đồ không vẽ.
+- **Bộ kiểm chạy nguyên trạng được** (không thêm marker, không chỉnh sau khi chạy). Lộ ra **1 lỗi thật**: trùng tên kiểu ở default package giữa hai module (file Maven wrapper) gây 2 cạnh sai; đã sửa. Ngoài ra lộ ra 3 giới hạn đã biết: không thấy giao tiếp giữa tiến trình, không thấy phụ thuộc khai báo trong file build, không thấy phụ thuộc gián tiếp qua thành phần không được ánh xạ.
+- **Hệ quả cho dataset:** sơ đồ tham chiếu của G-R2A **không dùng trực tiếp làm GT quan hệ** được. Nó dùng được làm *đặc tả có lỗi* để nghiên cứu lệch tài liệu↔code. Chỉ khoảng 3/8 repo Java (jseats, QAPM, gpslogger) có sơ đồ ở mức thành phần bên trong code.
 
 ## Cách làm
 

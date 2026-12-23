@@ -92,7 +92,7 @@ Truy cập tất cả nguồn ngày **2026-12-23**, trừ khi ghi khác.
 | Nguồn | Văduva, Andreescu, Oprea, Bâra (Bucharest Univ. of Economic Studies). arXiv [2605.24453](https://arxiv.org/abs/2605.24453), 2026-05-23. Không nêu venue. |
 | Bài toán | IR của repository vượt context window của LLM |
 | Input → Output | Repo → 7 loại sơ đồ UML (class, component, deployment, sequence, activity, use case, system context) dạng PlantUML |
-| Phương pháp | **5 agent** (Planner, Analyzer, Diagram, Corrector, DependencyAnalyzer) trên Claude Agent SDK. Lớp nén IR **tất định, không dùng LLM**, có trọng số theo độ quan trọng. |
+| Phương pháp | **5 agent** (Planner, Analyzer, Diagram, Corrector, DependencyAnalyzer) trên Claude Agent SDK. Lớp nén IR **deterministic, không dùng LLM**, có trọng số theo độ quan trọng. |
 | Dataset | 12 repo mã nguồn mở, 4 ngôn ngữ (Java, JS, PHP, Python), 84 quan sát |
 | Đánh giá | 5 metric tự động, **không có ground truth do người làm, không có baseline**. |
 | Kết quả | Syntactic validity 91.5%; Relationship Precision 0.858; Entity Recall 0.313; Quality 81.7/100. Repo nhỏ (<100 entity) recall 0.578, repo lớn (>500 entity) 0.217 (§4.6). |
@@ -133,7 +133,7 @@ Truy cập tất cả nguồn ngày **2026-12-23**, trừ khi ghi khác.
 | Mục | Nội dung |
 |---|---|
 | Nguồn | TU Clausthal. arXiv [2511.05165](https://arxiv.org/abs/2511.05165), 2025-11-07. Không nêu venue. |
-| Phương pháp | Enterprise Architect reverse-engineer C++ → class diagram → script chuyển sang PlantUML (tất định) → GPT-4o chọn core component → GPT-4o sinh state machine (few-shot) |
+| Phương pháp | Enterprise Architect reverse-engineer C++ → class diagram → script chuyển sang PlantUML (deterministic) → GPT-4o chọn core component → GPT-4o sinh state machine (few-shot) |
 | Dataset | 2 ví dụ Rhapsody (CoffeeMachine, Dishwasher); ground truth là sơ đồ Rhapsody |
 | Đánh giá | Chấm thủ công 9 tiêu chí, ghi số phần tử hallucinated (Table I, II) |
 | Failure | GPT-4o chọn thành phần không có trong ground truth (MachineTester, Controller); có transition bịa ở Tank |
@@ -163,7 +163,7 @@ arXiv [2510.24428](https://arxiv.org/abs/2510.24428) (v1 tháng 10/2025, hiện 
 
 ### A09. LLM-Assisted Architecture Recovery for ROS 2
 
-Briechle et al. (TU Clausthal). arXiv [2605.20055](https://arxiv.org/abs/2605.20055). **Static extraction tất định** xác định node ROS 2, sau đó các "agent" LLM dựng sơ đồ component và system (PlantUML). Một case study (BrickByBrick, khoảng 1,500 dòng Python). F1 1.0 mức component, 0.98 mức system (Table 4); cạnh bị thiếu đến từ quan hệ do launch file tạo ra. Mẫu quá nhỏ.
+Briechle et al. (TU Clausthal). arXiv [2605.20055](https://arxiv.org/abs/2605.20055). **Static extraction deterministic** xác định node ROS 2, sau đó các "agent" LLM dựng sơ đồ component và system (PlantUML). Một case study (BrickByBrick, khoảng 1,500 dòng Python). F1 1.0 mức component, 0.98 mức system (Table 4); cạnh bị thiếu đến từ quan hệ do launch file tạo ra. Mẫu quá nhỏ.
 
 ---
 
@@ -188,7 +188,7 @@ Briechle et al. (TU Clausthal). arXiv [2605.20055](https://arxiv.org/abs/2605.20
 | Ý tưởng | ExArch: LLM trích **tên component** từ SAD và/hoặc tên package trong code để **thay SAM viết tay** cho TransArC. ArTEMiS: LLM nhận diện thực thể kiến trúc trong SAD rồi ghép với SAM. |
 | Kết quả (Table 2, văn bản gốc) | TransArC (SAM viết tay) F1 weighted 0.87; **ExArch GPT-4o 0.86**, khác biệt không có ý nghĩa thống kê (p = 0.97 và 0.09) |
 | Kết quả khác `[đối chiếu PDF 2026-12-23]` | ArTEMiS GPT-5 average F1 0.81 so với SWATTR 0.80 (SAD↔SAM). Tích hợp vào TransArC: average F1 0.80 → 0.85, average recall 0.77 → 0.87, nhưng weighted recall giảm 0.93 → 0.83. TransArC + ExArch + ArTEMiS: weighted F1 **0.87** (ArDoCode 0.62). *Sửa: bản trước ghi "TransArC + ArTEMiS weighted F1 0.88", sai.* |
-| Mâu thuẫn trong paper | ~~SWATTR F1: abstract ghi 0.81, Table 8 ghi 0.80/0.77~~ (đã rõ: 0.81 trong abstract là của ArTEMiS, SWATTR là 0.80, §6); TransArC macro F1: 0.82 (Table 2) và 0.80 (Table 9). **Cần đối chiếu trước khi trích dẫn.** |
+| Mâu thuẫn trong paper | SWATTR F1 là 0.80 (§6); con số 0.81 trong abstract là của ArTEMiS. TransArC macro F1: 0.82 (Table 2) và 0.80 (Table 9). **Cần đối chiếu trước khi trích dẫn.** |
 | Ý nghĩa | LLM trích xuất **phần tử** kiến trúc đã đạt mức ngang heuristic có model viết tay. Không phát hiện mâu thuẫn. |
 
 ### A13. Detecting Inconsistencies in Software Architecture Documentation Using Traceability Link Recovery
@@ -259,7 +259,7 @@ Schneider, Bakhtin, Li, Soldani, Brogi, Cerny, Scandariato, Taibi. arXiv [2403.0
 | Dataset | 68 dự án (17 giáo dục, 51 GitHub), mỗi dự án có sơ đồ tham chiếu được người kiểm tra |
 | Đánh giá | Ba tầng: L0 render được; L1 so với tham chiếu (NodeCov, Edge F1, GED...), ghép tên node bằng GPT-5.4-mini; L2 LLM judge, hiệu chỉnh với 3 người trên 272 view (72.77% điểm lệch ≤ 1, MAE 0.53) |
 | Kết quả | Abstract: nhận diện component tốt hơn hẳn khôi phục cạnh; **edge hallucination là lỗi cấu trúc chính**. `[đối chiếu PDF 2026-12-23]`: Edge F1 không quá 0.1758 (OpenHands), NodeCov 0.6694–0.8490; edge hallucination 39.1% lỗi (23,820), node hallucination 30.2%; trong 233 cạnh thiếu được gán nhãn, 27.9% không suy ra được từ SRS. |
-| Artifact | [figshare](https://figshare.com/s/01f0a5fb6243a6a60f23). *2026-12-23: bị chặn (403/chống bot), cả link v1; không thấy URL repo script. Xem [06 §3](06-khao-sat-multi-agent-diagram.md#3-audit-artifact-r2abench-và-archview-2026-12-23)* |
+| Artifact | [figshare](https://figshare.com/s/01f0a5fb6243a6a60f23). Công cụ tải tự động bị chặn (403/chống bot); người dùng tải tay ngày 2026-12-23, phần thống kê tái lập được ([pilot/06](../pilot/06-artifact-subscription.md)). Xem [06 §3](06-khao-sat-multi-agent-diagram.md#3-audit-artifact-r2abench-và-archview-2026-12-23) |
 | Ý nghĩa | Khung đánh giá nhiều tầng có thể tham khảo; nhưng input là yêu cầu, không phải code |
 
 ### A21. text2uml
@@ -285,7 +285,7 @@ Chỉ đọc abstract: NOMAD (multi-agent sinh class diagram từ yêu cầu, ar
 | Nguồn | Sapunov (Intento). arXiv [2603.00601](https://arxiv.org/abs/2603.00601), 2026-02-28. Tự ghi "work in progress", mỗi cặp model–codebase chạy một lần. |
 | Ý tưởng | Sinh codebase Python **có ground truth theo cấu trúc** (generator biết mọi cạnh); agent khám phá với ngân sách hành động rồi khai báo "bản đồ" component và cạnh có kiểu |
 | Kết quả (Table 2) | Dependency F1: Claude Sonnet 4.6 0.646; baseline rule-based Config-Aware 0.577; GPT-5.3-Codex 0.564; Gemini 3 Flash 0.129. Recall `calls_api` tối đa 0.15 (Table 3). |
-| Ý nghĩa | Chấm **tất định**, có baseline đơn giản. Baseline rule-based gần bằng LLM tốt nhất. Giới hạn: codebase tổng hợp, một template, tên file trung tính. |
+| Ý nghĩa | Chấm **deterministic**, có baseline đơn giản. Baseline rule-based gần bằng LLM tốt nhất. Giới hạn: codebase tổng hợp, một template, tên file trung tính. |
 | Artifact | [che-shr-cat/tocs](https://github.com/che-shr-cat/tocs) |
 
 ### A25. Does the Agent's Map Match the Territory?
@@ -304,13 +304,13 @@ Nguồn: Semantic Scholar API (bài trích dẫn TransArC: 24; ArchView: 4; CIAO
 |---|---|---|
 | **Wirtén & Dahl, "Generating High Quality Visualization of Software Architecture using Multi-Agent AI"**, luận văn thạc sĩ Lund, LU-CS-EX 2026-42 ([record](https://lup.lub.lu.se/student-papers/search/publication/9244734)). Đã đọc abstract + tìm từ khóa trong full text | **Gần nhất về hình thức:** multi-agent sinh và *review* sơ đồ kiến trúc từ code, output draw.io | Chỉ input code; đánh giá **chất lượng bố cục** bằng thang điểm phạt do chính tác giả chấm, trên chương trình có kích thước thay đổi (cấu hình persona). Không gắn evidence, không kiểm chứng cạnh, không baseline single-agent. Kết luận của tác giả: chưa đủ tin cậy để thay thế cách làm thủ công |
 | AgenticAKM (arXiv [2602.04445](https://arxiv.org/abs/2602.04445)) | Agent Extraction/Retrieval/Generation/**Validation** cho architecture recovery | Output là ADR, đánh giá bằng user study 29 repo |
-| Collaborative LLM Agents for C4 (arXiv [2510.22787](https://arxiv.org/abs/2510.22787)) | Multi-agent sinh C4; kiểm tra tất định cú pháp và luật C4 | Input là yêu cầu, không phải code; 5 bài |
+| Collaborative LLM Agents for C4 (arXiv [2510.22787](https://arxiv.org/abs/2510.22787)) | Multi-agent sinh C4; kiểm tra deterministic cú pháp và luật C4 | Input là yêu cầu, không phải code; 5 bài |
 | RADIANT (arXiv [2607.16708](https://arxiv.org/abs/2607.16708)) | Multi-agent sinh model có trace link mức phần tử và kiểm chứng hình thức | Từ yêu cầu, hệ thống safety-critical |
 | AEGIS (arXiv [2611.30093](https://arxiv.org/abs/2611.30093)), BTAE (arXiv [2611.40640](https://arxiv.org/abs/2611.40640)), ARDoCo Tool Landscape (arXiv 2606.28064) | Trích TransArC; traceability requirement→code, governance cho coding agent, công cụ ArDoCo | Không sinh sơ đồ kiến trúc |
 
 *Nguồn bổ sung về multi-agent × sơ đồ (luận văn BTH, MAAD, Grabowski, NOMAD, Capability Equalizer, ArchBench, MAS-ProVe) được ghi tại [06-khao-sat-multi-agent-diagram](06-khao-sat-multi-agent-diagram.md), không lặp lại ở đây.*
 
-**Kết luận C2:** chưa thấy công trình nào làm đủ bộ "sinh sơ đồ kiến trúc từ code + đặc tả NL, gắn evidence từng cạnh, kiểm chứng tất định, so với single-agent". Phát hiện 1 trong [00](../00-tom-tat.md) được giữ nguyên, độ tin cậy tăng nhẹ. Giới hạn: Semantic Scholar chưa index đủ bài tháng 11–12/2026, và luận văn hoặc tool trong ngành có thể chưa lên arXiv.
+**Kết luận C2:** chưa thấy công trình nào làm đủ bộ "sinh sơ đồ kiến trúc từ code + đặc tả NL, gắn evidence từng cạnh, kiểm chứng deterministic, so với single-agent". Phát hiện 1 trong [00](../00-tom-tat.md) được giữ nguyên, độ tin cậy tăng nhẹ. Giới hạn: Semantic Scholar chưa index đủ bài tháng 11–12/2026, và luận văn hoặc tool trong ngành có thể chưa lên arXiv.
 
 ### Bổ sung đợt 2 từ citation graph (C2b, 2026-12-23)
 
@@ -320,7 +320,7 @@ Nguồn: Semantic Scholar API. Hạt giống là 35 mã arXiv trong file này v�
 |---|---|---|---|
 | A27 | El Outmani, Hatahet, Osterholz, Rausch, Shenoy (TU Clausthal), ICSA-C 2026 (22–26/6/2026), tr. 534–541, DOI 10.1109/ICSA-C68850.2026.00097 | **Gần nhất về mục tiêu:** sinh gói tài liệu kiểu C4/arc42 từ repo, component và quan hệ có trace link về bằng chứng trong repo. So 4 mức đưa kiến thức vào: T0 chỉ artifact, T1 thư viện kiến thức chung, T2 dữ kiện riêng của dự án, T3 tương tác có giới hạn với chuyên gia. Baseline đăng ký trước: SARIF (A15), SemArc (A29); có nghiên cứu với chuyên gia công nghiệp | Stage 1, **chưa có kết quả**. **Closed access**: Unpaywall, OpenAlex, Semantic Scholar đều ghi closed (kiểm 2026-12-23); IEEE và ResearchGate chặn công cụ (403). Chưa biết bước kiểm evidence là deterministic hay do LLM, có multi-agent không: đây là hai điểm quyết định khác biệt với đề tài. Cùng nhóm với A05 (Hatahet) và A09/A32 (Briechle). Cách lấy: thư viện trường qua IEEE Xplore, nhờ GVHD, hoặc email tác giả |
 | A28 | Dokovic, Rakocevic (Mälardalen University), luận văn thạc sĩ 15 tín chỉ, 2026-10-11; Cicchetti là examiner, không phải đồng tác giả. [Full text DiVA](https://mdu.diva-portal.org/smash/get/diva2:2115043/FULLTEXT01.pdf), dữ liệu Zenodo 10.5281/zenodo.23298354 | Sinh sơ đồ C4 mức C2, C3 bằng PlantUML từ 3 dự án Java (jhipster 4.5K LOC, spring-boot-admin 15K, maven 84K), 3 model (GPT-4.1 mini, nano, Gemini 2.5 Flash), 3 input (chỉ code, chỉ Spoon, cả hai), mỗi điều kiện 10 lần: 810 sơ đồ. Đo **độ ổn định** giữa các lần chạy (Jaccard node/cạnh). Kết quả: chỉ 4/27 điều kiện C2 cho cùng sơ đồ cả 10 lần dù temperature 0; thêm Spoon không làm ổn định hơn có ý nghĩa thống kê (C2 edge 0.60 → 0.71, p Holm 0.99), hướng tác động khác nhau theo model; C3 bị trần ở 2 dự án nhỏ; khác biệt giữa các lần là cấu trúc, không phải tên (chuẩn hoá tên đổi ≤ 0.032); 3.7% sơ đồ lặp phần tử hàng chục lần mà vẫn đúng cú pháp | **Không đo độ đúng**; tự ghi cần reference architecture (mục 8.6–8.7, future work). Grounding chỉ là nhét Spoon vào prompt, không kiểm lại output. Container = nhóm package, không phải đơn vị deploy. Nhóm đã chạy bộ kiểm trên 540 sơ đồ C3 của họ: xem [ngoai-dokovic-c3](../pilot/ngoai-dokovic-c3/README.md) |
-| A29 | SemArc: Zhao, Jin, Zhang et al., TSE 2026, DOI 10.1109/TSE.2025.3620670 | LLM hiểu ngữ nghĩa code và kiến trúc, dùng pattern kiến trúc làm kho tri thức, thêm dependency ngầm, clustering lấy component làm neo. 15 hệ thống C/C++, Java, Python; hơn 7 baseline trung bình 32 điểm phần trăm | Recovery dạng clustering (module), không sinh mũi tên có evidence. Ứng viên baseline mới cho phần module |
+| A29 | SemArc: Zhao, Jin, Zhang et al., TSE 2026, DOI 10.1109/TSE.2025.3620670 | LLM hiểu ngữ nghĩa code và kiến trúc, dùng pattern kiến trúc làm kho tri thức, thêm dependency ngầm, clustering lấy component làm neo. 15 hệ thống C/C++, Java, Python; hơn 7 baseline trung bình 32 điểm phần trăm | Recovery dạng clustering (module), không sinh quan hệ có evidence. Ứng viên baseline mới cho phần module |
 | A30 | Rukmono, Ochoa, Chaudron, ICSE-NIER 2024, DOI 10.1145/3639476.3639776 | Recovery từ trên xuống: định nghĩa reference architecture rồi phân loại đơn vị code bằng chain-of-thought | Proof of concept với GPT-4, không có GT lớn |
 | A31 | Jabeen, Ericsson, Nordqvist, arXiv 2610.19769 | Ánh xạ file → module là node classification bán giám sát trên đồ thị dependency đa quan hệ (GCN, GAT), tự huấn luyện từ ít nhãn | Cần nhãn ban đầu; không sinh quan hệ giữa component |
 | A32 | Benchat, Briechle, Chanchad et al., ICSA-C 2026, arXiv 2602.18644 | Pipeline recovery theo blueprint, dùng LLM agents, dựng kiến trúc phân cấp của ROS 2 từ code và launch file | Cùng nhóm với A09. Chỉ ROS 2 |
@@ -329,7 +329,7 @@ Nguồn: Semantic Scholar API. Hạt giống là 35 mã arXiv trong file này v�
 
 **Tổng quan nên trích ở related work:** Esposito et al., "Generative AI for Software Architecture" (JSS, arXiv [2503.13310](https://arxiv.org/abs/2503.13310)); Schmid, Hey et al., "Software Architecture Meets LLMs: A Systematic Literature Review" (arXiv [2505.16697](https://arxiv.org/abs/2505.16697), 18 bài). Bổ sung cho A17: Lutellier et al. có bản hội nghị ICSE 2015 (DOI 10.1109/ICSE.2015.136), dùng dependency chính xác để so kỹ thuật recovery.
 
-**Cập nhật kết luận C2:** A27 thu hẹp khoảng trống. Đã có người đăng ký nghiên cứu sinh tài liệu kiến trúc từ repo có evidence grounding và traceability. Theo abstract, A27 chưa có kiểm chứng tất định từng cạnh trong vòng sinh và chưa so multi-agent với single-agent, nên phần đó vẫn chưa thấy ai làm. Khi viết đóng góp phải trích A27 và nêu khác biệt. A28 là bằng chứng ngược chiều cần đọc trước khi khẳng định grounding giúp ích.
+**Kết luận sau C2b:** A27 thu hẹp khoảng trống. Đã có người đăng ký nghiên cứu sinh tài liệu kiến trúc từ repo có evidence grounding và traceability. Theo abstract, A27 chưa có kiểm chứng deterministic từng cạnh trong vòng sinh và chưa so multi-agent với single-agent, nên phần đó vẫn chưa thấy ai làm. Khi viết đóng góp phải trích A27 và nêu khác biệt. A28 đã đọc toàn văn: kết luận "grounding không giúp" của nó chỉ nói về độ ổn định; khi đo độ đúng trên chính dữ liệu của nó, đưa kết quả phân tích code vào làm recall tăng từ 0.205 lên 0.703 ([ngoai-dokovic-c3](../pilot/ngoai-dokovic-c3/README.md)).
 
 ### Ngoài phạm vi nhưng có liên quan
 

@@ -2,7 +2,7 @@
 
 [← Tóm tắt WP01](../00-tom-tat.md)
 
-> **Đọc kỹ trước khi dùng.** Đây là các gap **ứng viên**, chưa phải research gap đã xác lập. "Chưa tìm thấy paper nào làm X" **không** có nghĩa là X là gap. Mỗi ứng viên chỉ được giữ lại khi WP04–WP05 **tái hiện được failure** tương ứng trên baseline thật.
+> Viết ở WP01; trạng thái từng gap cập nhật theo kết quả WP02–WP05 (2026-12-23). Tóm tắt ngắn ở [06](../../../06-huong-nghien-cuu.md). Đây vẫn là gap **ứng viên**: "chưa tìm thấy paper nào làm X" không có nghĩa là X là gap.
 
 ## Phần 1. Quan sát có bằng chứng
 
@@ -10,26 +10,26 @@ Quan sát là điều tài liệu cho thấy; chưa suy ra điều cần làm.
 
 | ID | Quan sát | Bằng chứng | Độ tin cậy | Còn chưa chắc |
 |---|---|---|---|---|
-| O1 | Các hệ thống LLM sinh sơ đồ từ code không gắn node/edge với file/dòng và không kiểm chứng quan hệ một cách tất định | A01, A02, A03, A04, A05, A06 (xem cột K4, K5 ở [02](02-so-sanh-phuong-phap.md)) | **Trung bình** | Mới qua một vòng tìm kiếm; chưa chạy citation graph; công cụ thương mại (DeepWiki...) chưa xét |
-| O2 | Metric "relationship precision" hiện có có thể đánh giá quá cao độ đúng của cạnh | Code2UML §3.7: cạnh được tính là đúng khi hai đầu mút tồn tại, kể cả khi không có phụ thuộc | **Cao** (đọc trực tiếp định nghĩa) | Chưa đo mức chênh thực tế: cần thí nghiệm (xem G1) |
+| O1 | Các hệ thống LLM sinh sơ đồ từ code không gắn node/edge với file/dòng và không kiểm chứng quan hệ một cách deterministic trong vòng sinh | A01–A06 (cột K4, K5 ở [02](02-so-sanh-phuong-phap.md)). Ngoại lệ một phần: gói replication Code2UML kiểm sau khi sinh, mức class; A27 (ICSA-C 2026) mới là kế hoạch | **Trung bình** | Đã chạy citation graph hai đợt (C2, C2b); công cụ thương mại (DeepWiki...) chưa xét |
+| O2 | Metric "relationship precision" hiện có có thể đánh giá quá cao độ đúng của cạnh | Code2UML §3.7: cạnh được tính là đúng khi hai đầu mút tồn tại, kể cả khi không có phụ thuộc | **Cao** (đọc trực tiếp định nghĩa) | Đã đo một phần: 60/69 quan hệ Code2UML có căn cứ; ngược lại audit của họ gắn sai "not_found" ít nhất 63% ([pilot/06](../pilot/06-artifact-subscription.md)) |
 | O3 | Khôi phục cạnh khó hơn khôi phục node | R2ABench: Edge F1 ≤ 0.1758 so với NodeCov 0.67–0.85; ToCS: recall `calls_api` ≤ 0.15; Code2DFD: recall flow 0.84 so với service 1.00 (đã đối chiếu PDF); ECSA 2025: LLM yếu ở quan hệ giữa class | **Cao**: 4 nguồn độc lập, bối cảnh khác nhau | Mức độ khi input là code thật, cỡ vừa, chưa rõ |
 | O4 | Output thường sai mức trừu tượng (quá chi tiết, ở mức code) | ArchView (phát hiện trung tâm); Code of Theseus: correctness, abstraction, usefulness điểm thấp nhất (đã đối chiếu PDF); CIAO: sơ đồ yếu nhất | **Cao** về hiện tượng | Đo "mức trừu tượng đúng" cần chuyên gia: khó kiểm chứng (Rule E) |
 | O5 | Đánh giá trong dòng G chủ yếu dùng LLM judge hoặc cảm nhận người dùng; ít dùng ground truth kiểm chứng được | A01, A03, A06, A07; A04 dùng người chấm | **Cao** | — |
 | O6 | Đối chiếu tài liệu↔code để tìm thành phần bị thiếu đã có dòng nghiên cứu trưởng thành với benchmark công khai | A10–A14 | **Cao** | Chưa rõ dòng này xử lý **quan hệ** (không chỉ thành phần) tới đâu: cần đọc A13 |
-| O7 | Ground truth có truy vết file/dòng ở mức kiến trúc tồn tại nhưng hẹp | Code2DFD/microSecEnD: 17 app Java/Spring | **Cao** | Chưa kiểm tra dataset còn tải được và đúng định dạng |
-| O8 | Không có bằng chứng multi-agent tốt hơn single-agent hoặc pipeline trong domain này | Mục 3.3 ở [02](02-so-sanh-phuong-phap.md) | **Trung bình** | Có thể có paper chưa tìm thấy |
+| O7 | Ground truth có truy vết file/dòng ở mức kiến trúc tồn tại nhưng hẹp | Code2DFD/microSecEnD: 17 app Java/Spring | **Cao** | Đã kiểm (WP02): tải được nhưng phải làm sạch; 42% cặp phải đảo chiều theo quy ước |
+| O8 | Không có bằng chứng multi-agent tốt hơn single-agent hoặc pipeline trong domain này | Mục 3.3 ở [02](02-so-sanh-phuong-phap.md); Code2UML replication: multi 0.35 so với single 0.671, đắt hơn 18 lần; bài C4 agents: single tốt hơn | **Cao** | — |
 
 ## Phần 2. Gap ứng viên
 
 Mỗi ứng viên theo [mẫu thẻ ý tưởng](../../../tham-khao/mau/the-y-tuong.md), bổ sung rủi ro trùng lặp.
 
-### G1. Kiểm chứng quan hệ trong sơ đồ kiến trúc do LLM sinh bằng bằng chứng tất định
+### G1. Kiểm chứng quan hệ trong sơ đồ kiến trúc do LLM sinh bằng bằng chứng deterministic
 
 | Mục | Nội dung |
 |---|---|
-| Trạng thái | `Exploring` |
+| Trạng thái | `Exploring`. **Kill criterion không bị kích hoạt:** ở mức class, khoảng 30% quan hệ LLM sinh từ code không có căn cứ (540 sơ đồ Dokovic, ngưỡng loại là < 5%); static analysis thuần (Code2DFD) đạt P 0.97 nhưng R 0.78 trên microSecEnD, chưa thay được. Ở mức service, baseline gần đúng hết (apollo, mall). Nền của hướng B và C ở [06](../../../06-huong-nghien-cuu.md) |
 | Problem | Sơ đồ kiến trúc do LLM sinh có thể chứa quan hệ không có căn cứ trong code. Metric hiện có không phát hiện được loại lỗi này (O1, O2, O3). |
-| Câu hỏi nghiên cứu (nháp) | (1) Trong sơ đồ do các hệ thống hiện có sinh ra, bao nhiêu % cạnh **không có** bằng chứng static (import, call, config, message channel)? (2) Có phân loại được nguyên nhân không? (3) Kiểm chứng tất định + sửa có giảm tỉ lệ đó mà không làm giảm recall không? |
+| Câu hỏi nghiên cứu (nháp) | (1) Trong sơ đồ do các hệ thống hiện có sinh ra, bao nhiêu % cạnh **không có** bằng chứng static (import, call, config, message channel)? (2) Có phân loại được nguyên nhân không? (3) Kiểm chứng deterministic + sửa có giảm tỉ lệ đó mà không làm giảm recall không? |
 | Existing work | Code2UML (kiểm đầu mút), R2ABench (edge hallucination so với tham chiếu, input là yêu cầu), ToCS (code tổng hợp), Code2DFD (rule-based, không có LLM) |
 | Phần có thể còn mở | Đo và giảm cạnh không có căn cứ **trên code thật**, với **ground truth có file/dòng**, cho output của LLM |
 | Chiều sâu kỹ thuật nằm ở đâu | Không phải ở việc gọi LLM, mà ở **bằng chứng cho các quan hệ ngầm**: dependency injection, message broker, REST call qua config, docker-compose. Static analysis đơn giản bỏ sót các quan hệ này (MicroDepGraph recall 0.58). |
@@ -57,7 +57,7 @@ Mỗi ứng viên theo [mẫu thẻ ý tưởng](../../../tham-khao/mau/the-y-tu
 | Existing work | ArDoCo/TransArC/ExArch: truy vết và mâu thuẫn **ở mức thành phần**. **Đã đọc A13 (C4, 2026-12-23):** ArDoCo 2023 chỉ phát hiện UME/MME (phần tử), giữa SAD và SAM (không phải code), và tự ghi việc truy vết quan hệ là hướng tương lai. Chưa thấy bài sau nào của KIT làm mức quan hệ (C2), nhưng chưa đọc hết. |
 | Rủi ro trùng lặp | **Trung bình** (trước là Cao). Mức quan hệ + đối chiếu trực tiếp với code chưa thấy ai làm. Nhưng KIT hoạt động mạnh và liên tục, có thể đang làm; phải so với ArDoCo ở mức phần tử. |
 | Ghi chú | Nếu đi hướng này, benchmark ArDoCo (5 dự án, MIT) là điểm xuất phát tự nhiên |
-| Bằng chứng mới (2026-12-23) | Pilot trên ArDoCo: PCM của MediaStore và TeaStore **lệch code ở mức mũi tên** (kiểm chứng tất định qua `ejbconfig.xml` và lời gọi `Service.X`). Tức là mâu thuẫn mức quan hệ có thật ngay trong benchmark, và LLM baseline vẽ đúng theo code. Xem [02-ardoco](../pilot/02-ardoco.md). n = 2 dự án, chưa biết có phổ biến không. **Cập nhật:** cả 4 dự án đều lệch; nhưng khi đưa mô hình + code, LLM (B1/B2) **phát hiện lệch tốt** (FP = 0, bắt đủ mũi tên sai ở MediaStore và TeaStore; [03-phat-hien-lech](../pilot/03-phat-hien-lech.md)). Vì vậy G3 dưới dạng "LLM không làm được" yếu đi; phần còn mở là đánh giá (GT thiếu) và kiểm chứng nội dung evidence **Cập nhật 2:** dựng thử GT mũi tên tất định + kiểm nội dung evidence trên 3 dự án Java ([04-gt-kiem-chung](../pilot/04-gt-kiem-chung.md)): PCM chỉ đạt R 0.14–0.62 so với GT này; ~7% trích dẫn của LLM đúng vị trí nhưng sai chủ thể. Bộ kiểm còn cần marker viết tay theo dự án và được chỉnh có nhìn dữ liệu. **Cập nhật 3:** kiểm mù trên JabRef ([05](../pilot/05-jabref-kiem-mu.md)): quy tắc phân tầng trong SAD bị code vi phạm 6/9, chính test ArchUnit của JabRef đang tắt và diễn giải khác SAD; LLM bắt 5/6 vi phạm, cả 2 lượt sót cùng 1. |
+| Bằng chứng (2026-12-23) | Lệch ở mức quan hệ có thật ở mọi nguồn đã kiểm: PCM của ArDoCo lệch code ở 4/4 dự án, chỉ đạt recall 0.14–0.73 so với đáp án có bằng chứng ([02-ardoco](../pilot/02-ardoco.md), [04-gt-kiem-chung](../pilot/04-gt-kiem-chung.md)); JabRef: code vi phạm 6/9 quy tắc cấm trong SAD, LLM bắt 5/6 ([05](../pilot/05-jabref-kiem-mu.md)); sơ đồ chủ repo apollo và mall lệch code. Khi được đưa mô hình và code, LLM (B1/B2) phát hiện lệch tốt, không gắn cờ nhầm ([03-phat-hien-lech](../pilot/03-phat-hien-lech.md)). Vì vậy G3 dưới dạng "LLM không làm được" yếu; phần còn mở là đáp án đáng tin và kiểm chứng nội dung bằng chứng. Gộp vào hướng B ở [06](../../../06-huong-nghien-cuu.md) |
 
 ### G4. Mức trừu tượng (granularity) của sơ đồ sinh tự động
 
@@ -73,7 +73,7 @@ Mỗi ứng viên theo [mẫu thẻ ý tưởng](../../../tham-khao/mau/the-y-tu
 | Phân tích repository, trích thực thể và quan hệ | Có: dòng R, S, G | Không phải đóng góp mới |
 | Hiểu đặc tả kiến trúc bằng NL | Có: ExArch, ArTEMiS, ArDoCo | Không phải đóng góp mới |
 | Đối chiếu nhiều nguồn | Có ở mức thành phần (dòng T) | Mức quan hệ: chưa rõ (G3) |
-| Kiểm chứng phần tử bằng evidence | Có cho rule-based (Code2DFD), **chưa thấy cho output của LLM** | Ứng viên mạnh nhất (G1) |
+| Kiểm chứng phần tử bằng evidence | Có cho rule-based (Code2DFD); cho output của LLM chỉ có bước kiểm sau khi sinh của Code2UML (mức class) | Ứng viên mạnh nhất (G1) |
 | Sinh sơ đồ | Có: dòng G | Không phải đóng góp mới |
 | Phát hiện quan hệ không có căn cứ | Một phần (R2ABench so với tham chiếu) | Gắn với G1 |
 | Multi-agent | Có người dùng, không ai chứng minh cần thiết | Chưa có cơ sở để coi là đóng góp |
@@ -107,4 +107,4 @@ Mỗi ứng viên theo [mẫu thẻ ý tưởng](../../../tham-khao/mau/the-y-tu
 - **Nhóm tự gán nhãn thêm** thì cần quy tắc gán nhãn viết sẵn, ít nhất 2 người gán độc lập, và báo cáo inter-rater agreement (ví dụ Cohen's kappa).
 - **Một cạnh "không có căn cứ static" chưa chắc là sai.** Có quan hệ chỉ thấy lúc chạy (reflection, gọi qua service discovery). Cần tách thành ba loại: *có căn cứ*, *mâu thuẫn với code*, *không xác định được bằng static*. Không gộp loại thứ ba vào "hallucination".
 
-**Tóm lại:** phần "engine" hoàn chỉnh là **sản phẩm**, không phải đóng góp nghiên cứu (quy tắc D8). Phần có khả năng thành đóng góp là **một câu hỏi hẹp**, ví dụ G1: *bao nhiêu quan hệ trong sơ đồ LLM sinh ra là không có căn cứ, vì sao, và kiểm chứng tất định giảm được bao nhiêu*. Câu hỏi này chỉ đứng vững nếu WP04–WP05 tái hiện được failure.
+**Tóm lại:** phần "engine" hoàn chỉnh là **sản phẩm**, không phải đóng góp nghiên cứu (quy tắc D8). Phần có khả năng thành đóng góp là **một câu hỏi hẹp**, ví dụ G1: *bao nhiêu quan hệ trong sơ đồ LLM sinh ra là không có căn cứ, vì sao, và kiểm chứng deterministic giảm được bao nhiêu*. WP04–WP05 đã tái hiện được failure ở mức class (khoảng 30% quan hệ không có căn cứ) và ở khâu đưa repo lớn vào; ở mức service thì không.

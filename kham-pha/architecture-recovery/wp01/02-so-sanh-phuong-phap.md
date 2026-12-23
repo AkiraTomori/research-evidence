@@ -12,7 +12,7 @@ Các tiêu chí được chọn theo **chức năng mà ý tưởng ban đầu c
 | K2 | Static analysis | Có dùng AST, dependency graph, parse config không? |
 | K3 | Quan hệ (edge) | Có sinh quan hệ giữa các thành phần không? |
 | K4 | Evidence | Mỗi node/edge có gắn với file/dòng code làm căn cứ không? |
-| K5 | Kiểm chứng tất định | Có kiểm tra node/edge sinh ra bằng phương pháp không dùng LLM không? |
+| K5 | Kiểm chứng deterministic | Có kiểm tra node/edge sinh ra bằng phương pháp không dùng LLM không? |
 | K6 | Đối chiếu nhiều nguồn | Có so tài liệu với code để tìm mâu thuẫn không? |
 | K7 | Ground truth | Đánh giá so với cái gì? |
 | K8 | Kiến trúc agent | Single LLM, pipeline, hay multi-agent? Có ablation chứng minh không? |
@@ -29,7 +29,7 @@ Ký hiệu: ✅ có · ⚠️ một phần · ❌ không · — không áp dụn
 | A04 ArchAgent | Code + tài liệu | ✅ AST graph | ✅ | ❌ | ❌ | ❌ | Tài liệu công khai, người chấm | Pipeline |
 | A05 Hatahet | Code C++ | ✅ (Enterprise Architect) | ✅ | ❌ | ❌ | ❌ | Sơ đồ Rhapsody, 2 ví dụ | Single LLM |
 | A06 Code of Theseus | Code | ✅ Arcan | ✅ | ❌ | ⚠️ render + phần tử đã khai báo | ❌ | Code gốc + test | Single LLM |
-| A09 ROS 2 | Code + launch file | ✅ | ✅ | ? | ⚠️ bước trích node tất định | ❌ | Model tay, 1 case | Pipeline "agent" |
+| A09 ROS 2 | Code + launch file | ✅ | ✅ | ? | ⚠️ bước trích node deterministic | ❌ | Model tay, 1 case | Pipeline "agent" |
 | A10 TransArC | Tài liệu + model + code | ✅ | — (trace link) | ✅ link tới file | ✅ heuristic | ✅ | Gold standard 5 dự án | Không LLM |
 | A11–12 ExArch/ArTEMiS | Tài liệu và/hoặc code | ⚠️ tên package | ❌ chỉ tên component | ⚠️ qua TransArC | ⚠️ | ⚠️ | Gold standard 5 dự án | Single LLM |
 | A13 ArDoCo inconsistency | Tài liệu + model | — | — | ✅ | ✅ heuristic | ✅ UME/MME | Gold standard | Không LLM |
@@ -51,7 +51,7 @@ Ký hiệu: ✅ có · ⚠️ một phần · ❌ không · — không áp dụn
 
 | Khía cạnh | Hiện trạng | Nguồn |
 |---|---|---|
-| Kiểm chứng **từng quan hệ** do LLM sinh với code | Không công trình dòng G nào làm. Code2UML chỉ kiểm hai đầu mút. Code of Theseus đếm tham chiếu tới phần tử chưa khai báo (lỗi render), không kiểm quan hệ có thật không. | A02 §3.7, A06 |
+| Kiểm chứng **từng quan hệ** do LLM sinh với code | Không công trình dòng G nào làm trong vòng sinh. Paper Code2UML chỉ kiểm hai đầu mút; gói replication (10/2026) có thêm bước kiểm deterministic chạy sau khi sinh, mức class ([WP02](../wp02/00-bao-cao-wp02.md)). A27 (ICSA-C 2026) có kế hoạch gắn bằng chứng, chưa có kết quả. Code of Theseus đếm tham chiếu tới phần tử chưa khai báo (lỗi render), không kiểm quan hệ có thật không. | A02 §3.7, A06 |
 | Đo **tỉ lệ cạnh không có căn cứ** trên code thật | R2ABench đo edge hallucination nhưng so với sơ đồ tham chiếu và input là yêu cầu. ToCS đo trên code tổng hợp. | A20, A24 |
 | Quan hệ "ngầm": DI, message broker, config, launch file | Code2DFD xử lý bằng extractor riêng cho từng công nghệ; ROS 2 paper nói quan hệ do launch tạo vẫn khó; ToCS: `calls_api`, `data_flows_to` có recall thấp nhất | A18, A09, A24 |
 | Đánh giá khách quan cho output của LLM | Dòng G chủ yếu dùng LLM judge hoặc cảm nhận người dùng | A01, A03, A06, A07 |

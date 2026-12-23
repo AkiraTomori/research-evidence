@@ -8,7 +8,7 @@
 
 ## Thiết lập
 
-**Dữ liệu.** Code lấy từ ArDoCo/jabref, commit `6269698` (commit của benchmark), sparse checkout gồm 1984 file Java. PCM và UML của benchmark chỉ có **6 component và không có mũi tên nào**. Thứ duy nhất nói về quan hệ là SAD (13 câu).
+**Dữ liệu.** Code lấy từ ArDoCo/jabref, commit `6269698` (commit của benchmark), sparse checkout gồm 1984 file Java. PCM và UML của benchmark chỉ có **6 component và không có quan hệ nào**. Thứ duy nhất nói về quan hệ là SAD (13 câu).
 
 **Chốt trước.** Hai thứ được chốt trước khi chạy:
 - **Quy tắc rút chỉ từ SAD:** [gt/jabref_rules.json](gt/jabref_rules.json).
@@ -18,7 +18,7 @@
 
 SHA-256 của script, cấu hình và quy tắc được ghi ở [gt/jabref_prereg_sha256.txt](gt/jabref_prereg_sha256.txt). Thay đổi duy nhất sau đó là thêm đường dẫn 2 lượt chạy LLM vào `config.json`. Script và quy tắc giữ nguyên hash.
 
-**LLM.** Chạy B2 ×2 với đúng prompt drift của [03](03-phat-hien-lech.md). "Mô hình" đưa vào gồm 6 component, SAD nguyên văn và 3 mũi tên SAD cho phép. Mỗi lượt mất khoảng 20 giây, 9 lượt tool, tương đương ~$0.07 (chạy bằng gói subscription).
+**LLM.** Chạy B2 ×2 với đúng prompt drift của [03](03-phat-hien-lech.md). "Mô hình" đưa vào gồm 6 component, SAD nguyên văn và 3 quan hệ SAD cho phép. Mỗi lượt mất khoảng 20 giây, 9 lượt tool, tương đương ~$0.07 (chạy bằng gói subscription).
 
 ## Kết quả 1: code vi phạm 6/9 quy tắc cấm của SAD
 
@@ -42,9 +42,9 @@ SHA-256 của script, cấu hình và quy tắc được ghi ở [gt/jabref_prer
 
 ## Kết quả 2: bộ kiểm khi chưa được chỉnh
 
-- **25 mũi tên verified**, 3 mũi tên không có bằng chứng.
-- 6 mũi tên chỉ bước quét code tìm ra (LLM không đề xuất). Kiểm tay cả 6: đều là import hoặc lời gọi thật, ví dụ `gui→cli` ở `CLIMessageHandler.java:7`.
-- 1 dương tính giả ở mức file: import chỉ để viết javadoc (`Study.java`). Không làm sai mức mũi tên.
+- **25 quan hệ verified**, 3 quan hệ không có bằng chứng.
+- 6 quan hệ chỉ bước quét code tìm ra (LLM không đề xuất). Kiểm tay cả 6: đều là import hoặc lời gọi thật, ví dụ `gui→cli` ở `CLIMessageHandler.java:7`.
+- 1 dương tính giả ở mức file: import chỉ để viết javadoc (`Study.java`). Không làm sai mức quan hệ.
 - Không phải thêm marker nào. Với ứng dụng Java nguyên khối, import/use đã đủ.
 
 ## Kết quả 3: LLM (B2 ×2)
@@ -64,7 +64,7 @@ SHA-256 của script, cấu hình và quy tắc được ghi ở [gt/jabref_prer
 ## Ý nghĩa
 
 1. Bộ kiểm chạy được trên một dự án **chưa nhìn dữ liệu** mà không cần chỉnh. Điều này làm cảnh báo 1 ở [04](04-gt-kiem-chung.md) nhẹ đi, ít nhất với Java nguyên khối. Với hệ phân tán, marker kênh vẫn phải viết tay.
-2. Tình huống "đặc tả NL ↔ code" trong đề tài có thật trên benchmark: quy tắc NL kiểm được tất định, và code vi phạm 6/9. LLM bắt phần lớn nhưng sót trường hợp tinh vi và trích dẫn có lỗi. Đây là chỗ một bước kiểm chứng tất định có giá trị.
+2. Tình huống "đặc tả NL ↔ code" trong đề tài có thật trên benchmark: quy tắc NL kiểm được deterministic, và code vi phạm 6/9. LLM bắt phần lớn nhưng sót trường hợp tinh vi và trích dẫn có lỗi. Đây là chỗ một bước kiểm chứng deterministic có giá trị.
 3. Có một bước chưa được kiểm: **diễn giải SAD thành quy tắc** (agent tự làm). Test ArchUnit cho thấy chính nhóm JabRef diễn giải khác SAD. Đây là ứng viên cho phần "đặc tả NL" của đề tài, và cũng là rủi ro cho đánh giá.
 
 **Giới hạn:** 1 dự án, 2 lượt; chỉ phụ thuộc tĩnh ở mức import; quy tắc do agent đọc từ SAD.

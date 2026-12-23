@@ -2,13 +2,15 @@
 
 [← Tóm tắt WP01](../00-tom-tat.md)
 
+> Kế hoạch này viết ở cuối WP01 và **đã được thực hiện**: WP02 xong ngày 2026-12-23 ([báo cáo](../wp02/00-bao-cao-wp02.md)). Câu trả lời cho từng câu hỏi ghi ngay trong bảng.
+
 ## 1. Trạng thái các việc của WP01
 
 | Việc | Trạng thái | Ghi chú |
 |---|---|---|
 | Kiểm tra ghi chú sẵn có của nhóm | ✅ Xong | Dùng lại P25, P26, P27 từ khảo sát 2026-12-11 |
 | Xác minh thông tin thư mục các công trình được nêu tên | ⚠️ Phần lớn | ArchView, Code2UML, CIAO, TransArC, ExArch, SARIF, ArchAgent: đã xác minh. UMLBot: chỉ có trang dự án. text2uml: chỉ có bản ghi Zenodo. |
-| Tìm công trình mới và liên quan | ⚠️ Một vòng | Tìm thêm 17 công trình. Chưa chạy citation graph. |
+| Tìm công trình mới và liên quan | ✅ Xong | Tìm thêm 17 công trình; đã chạy citation graph hai đợt (C2, C2b), ma trận nay 34 công trình |
 | Ma trận tài liệu | ✅ Xong | [01](01-ma-tran-tai-lieu.md) |
 | So sánh phương pháp | ✅ Xong | [02](02-so-sanh-phuong-phap.md) |
 | Phân tích gap sơ bộ | ✅ Xong | [03](03-phan-tich-gap-so-bo.md) |
@@ -33,21 +35,21 @@
 |---|---|
 | Q6 | microSecEnD còn tải được không? Truy vết file/dòng có khớp commit cụ thể của từng app không? |
 | Q7 | Static analysis thuần (import graph, MicroDepGraph, Code2DFD) đạt F1 cạnh bao nhiêu trên cùng ground truth? Đây là mốc mà LLM phải vượt. |
-| Q8 | Artifact của CIAO, ArchView, Code2UML có chạy lại được không, và tốn bao nhiêu? |
+| Q8 | Artifact của CIAO, ArchView, Code2UML có chạy lại được không, và tốn bao nhiêu? **Đã trả lời:** cả ba chạy được bằng subscription; CIAO $0.29–9.27 mỗi lượt quy đổi ([pilot/06](../pilot/06-artifact-subscription.md)) |
 | Q9 | Có ground truth có truy vết cho ngôn ngữ ngoài Java không (Python, TypeScript)? |
 
 ### Về dự án (cần người dùng trả lời)
 
 | ID | Câu hỏi | Vì sao cần |
 |---|---|---|
-| Q10 | Ngân sách API cho cả dự án là bao nhiêu? | Quyết định dùng model nào, chạy bao nhiêu repo |
-| Q11 | ~~Nhóm có tiếp cận được kiến trúc sư hoặc chuyên gia nào không?~~ **Đã trả lời (2026-12-23): khó có.** | Áp dụng quy tắc D9: giới hạn claim vào các thuộc tính kiểm chứng được. Xem [phần 4 ở 03](03-phan-tich-gap-so-bo.md#phần-4-hệ-quả-của-việc-không-có-chuyên-gia) |
-| Q12 | Phần cứng: có máy ≥ 16 GB RAM và khoảng 60 GB trống không? GPU? | Replication package TransArC cần khoảng 50 GB, RAM ≥ 16 GB |
-| Q13 | Giảng viên hướng dẫn có yêu cầu gì về loại đóng góp (tool, benchmark, empirical study)? | Ảnh hưởng tới việc chọn G1/G2/G3 |
+| Q10 | Ngân sách API cho cả dự án là bao nhiêu? **Đã trả lời:** dùng subscription (`claude -p`); giảng viên gợi ý thêm nguồn miễn phí | Quyết định dùng model nào, chạy bao nhiêu repo |
+| Q11 | Nhóm có tiếp cận được kiến trúc sư hoặc chuyên gia nào không? **Đã trả lời (2026-12-23): khó có.** | Áp dụng quy tắc D9: giới hạn claim vào các thuộc tính kiểm chứng được. Xem [phần 4 ở 03](03-phan-tich-gap-so-bo.md#phần-4-hệ-quả-của-việc-không-có-chuyên-gia) |
+| Q12 | Phần cứng: có máy ≥ 16 GB RAM và khoảng 60 GB trống không? GPU? **Chưa trả lời;** TransArC (khoảng 50 GB) hoãn | Replication package TransArC cần khoảng 50 GB, RAM ≥ 16 GB |
+| Q13 | Giảng viên hướng dẫn có yêu cầu gì về loại đóng góp (tool, benchmark, empirical study)? **Đã có định hướng:** xây hệ thống giải một vấn đề có thật, có điểm khác so với giải pháp đã có, có độ đo (chat nhóm 17/09, 13/10, 18/10) | Ảnh hưởng tới việc chọn G1/G2/G3 |
 
 ## 3. Kế hoạch đề xuất cho WP02: Audit hệ thống và repository hiện có
 
-*Agent đề xuất, người dùng chưa phê duyệt.*
+*Agent đề xuất; người dùng duyệt và WP02 đã thực hiện ngày 2026-12-23.*
 
 ### Mục tiêu
 
@@ -79,9 +81,9 @@ Với mỗi artifact quan trọng, trả lời: **có tồn tại không, chạy
 - Có ít nhất **một** cặp *(hệ thống LLM sinh sơ đồ, ground truth có truy vết)* chạy được từ đầu đến cuối trên ít nhất 1 ứng dụng.
 - Không artifact nào bị loại khi chưa phân tích nguyên nhân và thử phương án thay thế.
 
-### Cần người dùng xác nhận trước khi bắt đầu WP02
+### Các xác nhận của người dùng trước WP02 (đã có)
 
-1. Đồng ý với khuyến nghị **CONDITIONAL GO** cho Gate 1, hay muốn làm xong điều kiện C1–C4 trước?
-2. Ngân sách API tối đa cho WP02 (đề xuất: dưới $20).
-3. Có cho phép tải replication package TransArC (khoảng 50 GB) không, hay để sau?
-4. Có giữ G3 (đối chiếu tài liệu↔code) trong danh sách không, dù rủi ro trùng lặp cao?
+1. Gate 1: GO sau khi xong điều kiện C1–C4.
+2. Ngân sách: chạy bằng subscription thay cho API trả phí.
+3. TransArC (khoảng 50 GB): hoãn.
+4. G3: giữ, nay gộp vào hướng B ở [06](../../../06-huong-nghien-cuu.md).

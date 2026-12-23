@@ -1,4 +1,4 @@
-# Bộ kiểm tất định cho Spring Cloud (microSecEnD), thăm dò (2026-12-23)
+# Bộ kiểm deterministic cho Spring Cloud (microSecEnD), thăm dò (2026-12-23)
 
 Trạng thái: `Exploring`. Người làm: agent (Claude). **Chưa có người duyệt** luật, ánh xạ hay bảng kiểm mẫu. Chưa có gì được chốt.
 

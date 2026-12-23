@@ -1,4 +1,4 @@
-# Prototype thăm dò hướng 3: agent đề xuất cạnh, bộ kiểm tất định làm trọng tài
+# Prototype thăm dò hướng 3: agent đề xuất cạnh, bộ kiểm deterministic làm trọng tài
 
 > Ngày: 2026-12-23. Trạng thái: **thăm dò rẻ trên tập DEV (MediaStore, TeaStore), n=1 mỗi cấu hình**. Hướng 3 **chưa được chọn**; thư mục này không phải quyết định.
 > Không chạy trên tập test (TEAMMATES, JabRef, BigBlueButton). Không sửa `build_gt.py` hay file GT nào.

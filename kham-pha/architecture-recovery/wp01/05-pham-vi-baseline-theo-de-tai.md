@@ -6,9 +6,9 @@
 |---|---|
 | Ngày | 2026-12-23 |
 | Mục tiêu | **Không** tái lập toàn bộ. Chạy một số ít baseline **khớp với đề tài**, trên phạm vi nhỏ, để tìm **điểm gãy (breakpoint)**: baseline sai ở đâu, sai thế nào, vì sao |
-| Trạng thái | **Đã chạy thử một phần (2026-12-23):** B1/B2 trên 3 app microSecEnD (koushikkothagal, ewolff-kafka, callista). Kết quả: [pilot](../pilot/00-ket-qua-pilot.md). Chưa chạy 2 dự án ArDoCo (code + SAD). |
+| Trạng thái | **Đã chạy:** B1/B2 trên 3 app microSecEnD ([pilot](../pilot/00-ket-qua-pilot.md)); B1/B2 trên MediaStore, TeaStore với code ± SAD ([pilot/02](../pilot/02-ardoco.md)); CIAO, ArchView, Code of Theseus, Code2UML ([pilot/06](../pilot/06-artifact-subscription.md)); B2 và CIAO trên 2 repo lớn apollo, mall ([apollo](../pilot/runs-dev-large/apollo/README.md), [mall](../pilot/runs-dev-large/mall/README.md)). Chưa chạy tập test. |
 
-## 1. Đề tài (người dùng cung cấp, 2026-12-23)
+## 1. Đề tài (đăng ký 2026-11-05)
 
 **"Hệ thống đa tác tử có kiểm chứng bằng bằng chứng để sinh và đánh giá sơ đồ kiến trúc phần mềm từ mã nguồn và đặc tả ngôn ngữ tự nhiên"**: CLC, Kỹ thuật phần mềm, 6 tháng, 6 sinh viên.
 
@@ -24,7 +24,9 @@
 
 > **Lưu ý về multi-agent:** tên đề tài đã cố định hướng "đa tác tử", nên nhóm sẽ xây hệ thống đó. Tuy vậy, đóng góp chỉ được khẳng định khi ablation cho thấy nó tốt hơn single agent. Bằng chứng hiện có (WP01, WP02) **chưa** cho thấy điều này: Code2UML có 5 agent tốn khoảng $2.70/lần chạy, trong khi single-agent chỉ khoảng $0.15–0.36, và họ chưa báo cáo chênh lệch chất lượng ([báo cáo WP02](../wp02/00-bao-cao-wp02.md)).
 
-## 2. Dataset: chọn 4 dự án thay vì 17
+## 2. Dataset cho đợt chạy thử: 4 dự án (2 ArDoCo + 2 trong 17 app microSecEnD)
+
+> 17 app microSecEnD không bị bỏ: cả 17 đã chạy Code2DFD ([wp02 §5](../wp02/00-bao-cao-wp02.md)) và bộ kiểm Spring (3 app dev + 14 app, [spring-verifier](../spring-verifier/README.md)). Chỉ phần chạy LLM (B1/B2) giới hạn ở 3 app (2 app dưới đây và koushikkothagal), vì microSecEnD là tập phụ.
 
 | Dataset | Code | Đặc tả NL | Tham chiếu | Evidence trong GT | Khớp đề tài |
 |---|---|---|---|---|---|
@@ -64,7 +66,7 @@ Với 2 dự án ArDoCo, B1 và B2 chạy **hai điều kiện**: chỉ code, v�
 
 **Chạy bằng gì:** subscription Claude hiện có (Claude Code headless). Mỗi lần chạy ghi: prompt, model ID mà CLI báo về, token (`--output-format json`), thời gian, output, log. Đây là thí nghiệm **thăm dò**. Kết quả so sánh chính thức sau này vẫn cần chạy bằng API (có thể ghim model).
 
-## 4. Chấm điểm (tất định, không dùng LLM làm giám khảo)
+## 4. Chấm điểm (deterministic, không dùng LLM làm giám khảo)
 
 | Đo gì | Cách đo | Ứng với tiêu chí nào trong đề tài |
 |---|---|---|

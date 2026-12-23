@@ -13,16 +13,16 @@ Báo cáo này tổng hợp những gì nhóm đã chạy cho đề tài: baseli
 
 | Gói việc | Trạng thái |
 |---|---|
-| WP01 Literature Review | Xong, Gate 1 GO. Ma trận 26 công trình, so sánh theo 8 tiêu chí |
+| WP01 Literature Review | Xong, Gate 1 GO. Ma trận 34 công trình, so sánh theo 8 tiêu chí |
 | WP02 Existing System Audit | Xong, Gate 2 GO. Audit 12 artifact |
 | WP03 Dataset Discovery & Audit | Conditional: xong, trừ việc người thứ hai duyệt GT và ánh xạ |
-| WP04 Baseline Reproduction | Một phần: đã chạy thăm dò, chưa chạy chính thức trên tập test |
-| WP05 Failure Case Collection | Đã có nhiều điểm gãy, chưa đủ để qua Gate 3 |
-| WP06 đến WP10 | Chưa làm |
+| WP04 Baseline Reproduction | Một phần: đã chạy trên repo nhỏ, microSecEnD và 2 repo lớn (apollo, mall); chưa chạy chính thức trên tập test |
+| WP05 Failure Case Collection | Đủ bằng chứng (mục 7); Gate 3 chờ người dùng xác nhận |
+| WP06 đến WP10 (giải pháp, đánh giá) | Chưa làm; chờ chốt trọng tâm |
 
 ## 2. Thiết lập chung
 
-**Quy ước chiều mũi tên** (người dùng chốt): A → B nghĩa là A gọi hoặc phụ thuộc B. Với kho dữ liệu chỉ tính X → DB.
+**Quy ước chiều quan hệ** (người dùng chốt): A → B nghĩa là A gọi hoặc phụ thuộc B. Với kho dữ liệu chỉ tính X → DB.
 
 **Quy ước chấm** (người dùng chốt): báo hai điểm.
 - Điểm chặt chỉ dùng hai quy ước trên.
@@ -53,10 +53,13 @@ B1 và B2 dùng chung một prompt. Prompt yêu cầu trả về JSON gồm comp
 | BigBlueButton | Test | 12 cạnh verified | Khoảng 1.35M token. Gold standard ArDoCo thiếu code Scala và hai thư mục `api/`, `api2/` |
 | microSecEnD (17 app) | Phụ | 385 cặp sau làm sạch | Dataset của Code2DFD |
 | G-R2A (6 repo) | Phụ | 65 cạnh tham chiếu | Từ benchmark R2ABench |
+| apollo | Dev (repo lớn) | 6 quan hệ từ sơ đồ chủ repo, kiểm với code | Java khoảng 448K token, commit `3e4d152` |
+| mall | Dev (repo lớn) | 12 quan hệ từ sơ đồ chủ repo, tách theo service bằng code | Java khoảng 542K token (414K là code tự sinh), commit `dcaa93b` |
+| Luận văn Dokovic | Ngoài | 540 sơ đồ C3 công khai, chấm bằng bộ kiểm | jhipster, spring-boot-admin, maven 3.9.15 |
 
 Số token là ước lượng (cl100k nhân 1.7, hệ số rút từ 2 lượt chạy CIAO). Ba tập test đều vượt 1M token, nên B1 có thể không chạy được trên chúng. Ngưỡng này chưa được thử trực tiếp.
 
-GT của 5 dự án ArDoCo do bộ kiểm tất định `build_gt.py` dựng (mục 5.1). Vì bộ kiểm nằm trong hướng hệ thống mà nhóm đang cân nhắc, các GT này chỉ dùng làm tập dev. Nhóm đang có bốn nguồn GT độc lập với bộ kiểm:
+GT của 5 dự án ArDoCo do bộ kiểm deterministic `build_gt.py` dựng (mục 5.1). Vì bộ kiểm nằm trong hướng hệ thống mà nhóm đang cân nhắc, các GT này chỉ dùng làm tập dev. Nhóm đang có bốn nguồn GT độc lập với bộ kiểm:
 - microSecEnD đã làm sạch;
 - sơ đồ tham chiếu G-R2A;
 - 9 quy tắc trong tài liệu kiến trúc (SAD) của JabRef;
@@ -123,12 +126,12 @@ Chấm P/R cạnh có hướng với ba loại đáp án:
 | Đáp án | MediaStore | TeaStore |
 |---|---|---|
 | Mô hình tham chiếu PCM của ArDoCo | 0.67 / 0.55 | 0.00 / 0.00 |
-| Wiring trích tất định từ `ejbconfig.xml` | 1.00 / 1.00 | (không áp dụng) |
-| GT verified từ code, so với recovery B1/B2 | 1.00 / 0.69 | 1.00 / 0.33 |
+| Wiring trích deterministic từ `ejbconfig.xml` | 1.00 / 1.00 | (không áp dụng) |
+| GT verified từ code, so với recovery B1/B2 | 1.00 / 0.82 | 1.00 / 0.33 |
 
-Hàng GT verified được chấm trước khi chốt quy ước DB, khi MediaStore còn 13 cạnh. TeaStore bị chấm 0 so với PCM vì PCM vẽ Registry làm trung tâm, còn code cho thấy WebUI gọi thẳng các service.
+Hàng GT verified chấm theo quy ước DB (MediaStore 11 quan hệ). TeaStore bị chấm 0 so với PCM vì PCM vẽ Registry làm trung tâm, còn code cho thấy WebUI gọi thẳng các service.
 
-Ở bài phát hiện lệch giữa mô hình và code (drift), LLM đạt R 0.85 trên MediaStore và R 1.00 trên TeaStore với B1. B2 dao động giữa các lượt: TeaStore từ 0.57 lên 0.71, TEAMMATES từ 0.70 lên 0.90. Trong 10 lượt hợp lệ, LLM không gắn cờ nhầm lần nào. Khi lỡ đưa nhầm code, LLM trả `not_found` và không bịa evidence.
+Ở bài phát hiện lệch giữa mô hình và code (drift), LLM đạt R 1.00 trên MediaStore và TeaStore với B1. B2 dao động giữa các lượt: TeaStore từ 0.57 lên 0.71, TEAMMATES từ 0.70 lên 0.90. Trong 10 lượt hợp lệ, LLM không gắn cờ nhầm lần nào. Khi lỡ đưa nhầm code, LLM trả `not_found` và không bịa evidence.
 
 ### 4.4. CIAO, ArchView, Code of Theseus (MediaStore và TeaStore, n = 1)
 
@@ -140,7 +143,7 @@ Chấm với GT verified, sau khi chốt quy ước DB.
 | ArchView | 0.67 / 0.73 | 1.00 / 0.58 | $2.31 / $6.16 | TeaStore thiếu 5 cạnh X → Registry vì vẽ qua node thư viện `registryclient` |
 | Code of Theseus | 0.50 / 0.55 | 1.00 / 1.00 | $0.30 cả hai | Đồ thị phụ thuộc tĩnh của Arcan không có cạnh EJB → EJB |
 
-CIAO về bản chất cùng loại với B1: gọi LLM trực tiếp trên repo đã làm phẳng. Trên hai dự án nhỏ này, cả hai đều gần trần. CIAO không gắn evidence file và dòng cho mũi tên.
+CIAO về bản chất cùng loại với B1: gọi LLM trực tiếp trên repo đã làm phẳng. Trên hai dự án nhỏ này, cả hai đều gần trần. CIAO không gắn evidence file và dòng cho quan hệ.
 
 ArchView và Code of Theseus sai cùng một kiểu ở MediaStore. Bước trung gian (bản tóm tắt của ArchView, đồ thị package của Arcan) làm mất thông tin wiring trong `ejbconfig.xml`, nên bước sinh tự điền một cấu hình trông hợp lý nhưng sai. ArchView chọn một thứ tự nối chuỗi các bean download. Code of Theseus đoán Facade gọi thẳng 6 EJB.
 
@@ -159,13 +162,39 @@ Nhóm kiểm lại 697 cạnh mà audit của Code2UML gắn "not_found". 438 c�
 
 ### 4.6. R2ABench và SARIF (audit, không phải baseline)
 
-**R2ABench.** Phần thống kê offline tái lập được: 165 phép kiểm khớp file phát hành, 110 unit test qua. Thử đổi judge LLM dùng để ghép node, giữ nguyên cặp sơ đồ: trên 6 case, Edge F1 có case tăng từ 0.12 lên 0.38, node coverage có case giảm từ 0.96 xuống 0.52. Điểm mũi tên của benchmark này không tách được khỏi judge LLM.
+**R2ABench.** Phần thống kê offline tái lập được: 165 phép kiểm khớp file phát hành, 110 unit test qua. Thử đổi judge LLM dùng để ghép node, giữ nguyên cặp sơ đồ: trên 6 case, Edge F1 có case tăng từ 0.12 lên 0.38, node coverage có case giảm từ 0.96 xuống 0.52. Điểm quan hệ của benchmark này không tách được khỏi judge LLM.
 
-**SARIF.** Chạy được trong Docker Ubuntu 22.04 và tất định giữa 2 lượt, nhưng ra 17 cụm trong khi paper báo 15. Output là cụm file, không có mũi tên, nên không dùng làm baseline.
+**SARIF.** Chạy được trong Docker Ubuntu 22.04 và deterministic giữa 2 lượt, nhưng ra 17 cụm trong khi paper báo 15. Output là cụm file, không có quan hệ, nên không dùng làm baseline.
+
+### 4.7. Repo lớn: apollo và mall (n = 1, chấm tay)
+
+Đáp án lấy từ sơ đồ do chủ repo vẽ, rồi kiểm từng quan hệ với code bằng grep. Cả hai sơ đồ đã lệch code: sơ đồ apollo vẽ năm 2018 chỉ có Eureka, trong khi từ 03/2026 bản build mặc định dùng database discovery; sơ đồ mall vẽ Logstash nhưng tính năng này mặc định tắt.
+
+| | apollo (6 quan hệ) | mall (12 quan hệ) |
+|---|---|---|
+| B2 | 3/6 chấm chặt (gộp hai DB); 6/6 nếu coi DB gộp là đúng; $0.07, 93 s | 12/12; $0.09, 26 s |
+| CIAO nguyên bản | Tài liệu rỗng, không báo lỗi (1.59M token, vượt ngưỡng 400K của CIAO); $0 | Tài liệu rỗng, không báo lỗi (561K token); $0 |
+| CIAO đã chỉnh (chỉ Java, bỏ `src/test`) | 6/6; $7.46, 164 s | 9/9 quan hệ không điều kiện, thiếu 3 quan hệ Logstash (không thấy file cấu hình); 983K token Claude, sát giới hạn 1M; $9.27, 278 s |
+
+Sơ đồ mức module và class của CIAO trên apollo, chấm bằng bộ kiểm: module 33/33 quan hệ phụ thuộc có import; class precision 0.91, recall 0.60 trong các class đã vẽ; không thấy quan hệ vẽ thêm, phần thiếu chủ yếu là phụ thuộc vào class cấu hình.
+
+Chi tiết: `pilot/runs-dev-large/apollo/README.md`, `pilot/runs-dev-large/mall/README.md`.
+
+### 4.8. Chấm lại 540 sơ đồ C3 của luận văn Dokovic & Rakocevic (tự động)
+
+Luận văn thạc sĩ Mälardalen (10/2026) chỉ đo độ ổn định giữa các lần chạy. Nhóm chấm độ đúng bằng `build_gt.py`, mỗi class là một thành phần.
+
+| Đầu vào LLM nhận | Precision | Recall |
+|---|---|---|
+| Chỉ code | 0.705 | 0.205 |
+| Code + kết quả Spoon | 0.840 | 0.426 |
+| Chỉ kết quả Spoon | 0.929 | 0.703 |
+
+Với đầu vào chỉ code, 314/388 quan hệ không có bằng chứng cũng không có đường gián tiếp trong code; kiểm tay 4 mẫu đều đúng là LLM vẽ thêm. GPT-4.1 nano đạt precision 0.169 dù luận văn báo độ ổn định cao. Chi tiết: `pilot/ngoai-dokovic-c3/README.md`.
 
 ## 5. Bộ kiểm và kiểm chứng GT
 
-### 5.1. Bộ kiểm tất định `build_gt.py`
+### 5.1. Bộ kiểm deterministic `build_gt.py`
 
 Bộ kiểm gán file cho component theo gold standard của ArDoCo. Cạnh A → B được xác nhận khi code của A có import, dùng kiểu, gọi qua biến, có marker kênh, hoặc có wiring trong config trỏ tới B. Mỗi dự án chạy dưới 1 giây và không tốn token. Bộ kiểm đã được mở rộng sang Scala, Groovy và JS (Meteor).
 
@@ -182,14 +211,14 @@ Nếu chỉ kiểm vị trí, cả 31 trích dẫn sai đều được tính là
 
 ### 5.2. Mô hình tham chiếu lệch code
 
-| Dự án | Mũi tên PCM có bằng chứng trong code | Mũi tên code có mà PCM thiếu |
+| Dự án | Quan hệ PCM có bằng chứng trong code | Quan hệ code có mà PCM thiếu |
 |---|---|---|
 | MediaStore | 6/11 | 3 |
 | TeaStore | 3/6 | Hơn 10 |
 | TEAMMATES | 9/10 | 13, trong đó 1 vi phạm phân tầng thật (`Logic → UI`) |
 | BigBlueButton | 8/12, 4 không kiểm được | 2 |
 
-So với GT verified, PCM chỉ đạt R từ 0.14 (TeaStore) đến 0.62 (MediaStore). PCM là đáp án tệ nhất trong các đáp án đã thử.
+So với GT verified, PCM chỉ đạt R từ 0.14 (TeaStore) đến 0.73 (MediaStore). PCM là đáp án tệ nhất trong các đáp án đã thử.
 
 ### 5.3. Kiểm mù
 
@@ -251,10 +280,17 @@ Nhóm bằng chứng sai:
 - Trích dẫn đúng vị trí nhưng sai chủ thể: 6.7%.
 - Bước trung gian làm mất cấu hình thật, LLM điền cấu hình "hợp lý" (ArchView, Code of Theseus ở MediaStore).
 
+Nhóm gãy ở khâu đưa repo vào:
+- CIAO nguyên bản trả tài liệu rỗng mà không báo lỗi ở 2/2 repo lớn; chỉ chạy được sau khi đổi cấu hình gom file.
+- Ở mức class, LLM chỉ đọc code vẽ thêm và bỏ sót nhiều (precision 0.705, recall 0.205 trên 540 sơ đồ).
+
+Nhóm quan hệ chỉ đúng khi bật cấu hình:
+- Logstash ở mall, Eureka ở apollo: B2 và sơ đồ chủ repo vẽ như luôn đúng; CIAO chỉ đọc Java nên không thấy.
+
 Nhóm lỗi đánh giá:
-- Quy ước chiều mũi tên làm P có hướng đổi gấp đôi (0.40 lên 0.90).
+- Quy ước chiều quan hệ làm P có hướng đổi gấp đôi (0.40 lên 0.90).
 - Judge LLM làm Edge F1 đổi hơn 3 lần trên cùng sơ đồ.
-- Mô hình tham chiếu PCM và GT công bố sẵn lệch code ở cả 4 dự án ArDoCo và ở microSecEnD.
+- Mô hình tham chiếu PCM và GT công bố sẵn lệch code ở cả 4 dự án ArDoCo và ở microSecEnD; sơ đồ chủ repo apollo và mall cũng lệch.
 - Audit của Code2UML gắn "not_found" sai cho ít nhất 63% cạnh.
 - Bộ kiểm của nhóm có recall thấp: khoảng một nửa nhãn no_evidence trong mẫu là bỏ sót.
 
@@ -262,13 +298,13 @@ Nhóm lỗi đánh giá:
 
 | Quyết định | Nội dung |
 |---|---|
-| Đánh giá | Không có chuyên gia; mọi đánh giá phải tất định hoặc có người trong nhóm duyệt |
+| Đánh giá | Không có chuyên gia; mọi đánh giá phải deterministic hoặc có người trong nhóm duyệt |
 | Chạy LLM | Bằng subscription (`claude -p`, Sonnet) |
 | Chiến lược | Ưu tiên thí nghiệm rẻ, tìm điểm gãy trước |
 | Gate 1, Gate 2 | GO |
 | WP03 | Conditional, còn nợ người thứ hai duyệt |
-| Tập dữ liệu | Dev: MediaStore, TeaStore. Test: TEAMMATES, JabRef, BigBlueButton. Phụ: G-R2A, microSecEnD. Không chỉnh prompt hay luật theo kết quả tập test |
-| Chiều mũi tên | A → B = A gọi hoặc phụ thuộc B; DB chỉ tính X → DB |
+| Tập dữ liệu | Dev: MediaStore, TeaStore, apollo, mall. Test: TEAMMATES, JabRef, BigBlueButton. Phụ: G-R2A, microSecEnD. Không chỉnh prompt hay luật theo kết quả tập test |
+| Chiều quan hệ | A → B = A gọi hoặc phụ thuộc B; DB chỉ tính X → DB |
 | Baseline chính thức | B1, B2, CIAO; thêm Code2DFD trên microSecEnD |
 | Chấm điểm | Báo điểm chặt và điểm theo quy ước R1 đến R8 |
 | Exception-only | Điểm chặt tính, điểm theo quy ước không tính; người gán ghi `yes` kèm tag `exception_only` |
@@ -285,8 +321,4 @@ Giới hạn:
 - Số token là ước lượng.
 - Chế độ chấm theo quy ước và quy ước dòng import mới có trong tài liệu, chưa cài vào code.
 
-Việc còn lại:
-1. Chọn trọng tâm đề tài: agent, bộ kiểm hay kết hợp. Đây là quyết định còn mở duy nhất trước WP04.
-2. Người thứ hai gán nhãn phiếu 48 cạnh MediaStore và duyệt: ánh xạ BBB và G-R2A, luật định chiều microSecEnD (gồm 9 cạnh petclinic ngược chiều), mẫu "not_found" của Code2UML, phân loại cạnh bỏ sót của Code2DFD.
-3. Đóng băng giao thức WP04 (model, số lần lặp, SHA của prompt và script chấm) và lập bảng chi phí trước khi chạy tập test.
-4. Cài chế độ chấm hai điểm vào bộ chấm.
+Việc còn lại: xem `08-cau-hoi-mo-va-buoc-tiep.md` (quyết định còn mở, câu hỏi kỹ thuật, bước tiếp theo).

@@ -31,15 +31,15 @@ Trạng thái: **khám phá**, mỗi cấu hình chạy 1 lần. Đây không ph
 
 ## Điểm gãy quan sát được
 
-1. **Hướng mũi tên (BP4)** là nguồn lỗi lớn nhất. Model vẽ theo chiều "ai gọi ai" (`order → postgres`, `service → config_server`). GT microSecEnD lại vẽ theo chiều dòng dữ liệu của DFD (`postgres → order`, `config_server → service`). Đây là hai quy ước khác nhau, chưa hẳn là lỗi. Đề tài phải chốt một quy ước trước khi so sánh.
+1. **Hướng quan hệ (BP4)** trông như nguồn lỗi lớn nhất, nhưng phần lớn là lệch quy ước: model vẽ theo chiều "ai gọi ai" (`order → postgres`), GT microSecEnD vẽ theo chiều dữ liệu của DFD (`postgres → order`). Người dùng đã chốt quy ước "A gọi hoặc phụ thuộc B"; chấm lại với GT đã làm sạch, P có hướng của B2 tăng từ 0.40 lên 0.90 (ewolff-kafka) và từ 0.48 lên 0.88 (callista) ([wp03/02](../wp03/02-js-bbb-va-lam-sach-microsecend.md)).
 2. **Đặt tên** cũng làm điểm sập. Không chuẩn hóa tên thì F1 vô nghĩa. Cần có bước ánh xạ tên và ghi rõ trong log.
 3. **Tác tử đơn khám phá nông.** B2 chỉ dùng 4–6 lượt rồi dừng, nên ở callista nó bỏ sót cả cụm ELK (logstash, elasticsearch, kibana) và user (edge recall 0.52). Ở cấu hình này, B2 kém B1 dù repo vẫn vừa context window.
-4. **Không thấy bịa (BP1/BP7):** 0 thành phần không tồn tại, và 195/195 evidence trỏ đúng file và dòng có thật. Lưu ý là bước kiểm tra này chưa xác nhận *nội dung* dòng đó có thực sự chứng minh mũi tên hay không.
-5. **"FP" chưa chắc là sai.** Lấy ví dụ `product_service → rabbitmq` ở callista: model trích `build.gradle:50 spring-cloud-starter-bus-amqp`. Mũi tên này có bằng chứng thật nhưng gián tiếp, còn GT không có. Đây đúng là loại cạnh "không xác định được bằng static analysis" đã nêu trong [03-phan-tich-gap-so-bo.md](../wp01/03-phan-tich-gap-so-bo.md). GT cũng có lỗi gõ (`product_servive`).
-6. **Mũi tên bị sót (BP3)** đều là quan hệ gián tiếp: `github_repository → config_server` (khai báo qua URL trong config), `auth_server → composite_service` (OAuth token), `turbine → monitor_dashboard`.
+4. **Không thấy bịa (BP1/BP7):** 0 thành phần không tồn tại, và 195/195 evidence trỏ đúng file và dòng có thật. Bước này chỉ kiểm vị trí. Kiểm nội dung về sau (328 trích dẫn, [04](04-gt-kiem-chung.md)) cho thấy 6.7% trích dẫn đúng vị trí nhưng nói về sai thành phần.
+5. **"FP" chưa chắc là sai.** Lấy ví dụ `product_service → rabbitmq` ở callista: model trích `build.gradle:50 spring-cloud-starter-bus-amqp`. Quan hệ này có bằng chứng thật nhưng gián tiếp, còn GT không có. Đây đúng là loại cạnh "không xác định được bằng static analysis" đã nêu trong [03-phan-tich-gap-so-bo.md](../wp01/03-phan-tich-gap-so-bo.md). GT cũng có lỗi gõ (`product_servive`).
+6. **Quan hệ bị sót (BP3)** đều là quan hệ gián tiếp: `github_repository → config_server` (khai báo qua URL trong config), `auth_server → composite_service` (OAuth token), `turbine → monitor_dashboard`.
 
-## Ý nghĩa với đề tài (giả thuyết, chưa kiểm chứng)
+## Ý nghĩa với đề tài
 
-- Với repo nhỏ và vừa, LLM sinh trực tiếp đã khá mạnh nếu bỏ qua chiều mũi tên. Muốn có đất cho multi-agent thì phải tìm ở repo lớn hơn context window, hoặc ở quan hệ gián tiếp.
-- Đóng góp có thể kiểm chứng khách quan nằm ở **kiểm chứng nội dung evidence** và **phân loại mũi tên** (có bằng chứng trực tiếp / gián tiếp / mâu thuẫn), hơn là ở P/R thuần.
-- Mới chạy n=1 trên 3 app, chưa so được giữa các cấu hình. Muốn kết luận phải chạy lặp và thêm app lớn (piggymetrics 83k token).
+- Với repo nhỏ và vừa, LLM sinh trực tiếp đã khá mạnh. Hai repo lớn chạy sau đó (apollo, mall) cho kết quả tương tự ở mức service; chỗ gãy nằm ở khâu đưa repo vào và ở quan hệ gián tiếp ([TOM-TAT-NHANH, mục 4](../../../TOM-TAT-NHANH.md)).
+- Đóng góp có thể kiểm chứng khách quan nằm ở **kiểm chứng nội dung evidence** và **phân loại quan hệ** (có bằng chứng trực tiếp / gián tiếp / mâu thuẫn), hơn là ở P/R thuần.
+- Mỗi cấu hình chạy n = 1 trên 3 app; chưa chạy lặp.

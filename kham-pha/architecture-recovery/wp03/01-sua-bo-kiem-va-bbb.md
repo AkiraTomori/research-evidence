@@ -7,9 +7,9 @@
 | Việc | Kết quả |
 |---|---|
 | Sửa lỗi default package, chạy lại 10 dự án | Lỗi gây **2 cạnh sai**, không phải 1 như đã ghi ở [pilot/07](../pilot/07-g-r2a-kiem-mu.md). Cạnh thứ hai (`SecureApi → Lwm2mServer`, lwm2m) bị bỏ sót khi kiểm tay vì chỉ kiểm 4 mẫu. 4 dự án ArDoCo và 4 repo G-R2A khác không đổi |
-| Output tất định | Phát hiện thứ tự ví dụ evidence thay đổi giữa các lần chạy (duyệt `set`); đã sắp xếp lại. Trạng thái các cạnh vốn không bị ảnh hưởng |
+| Output deterministic | Phát hiện thứ tự ví dụ evidence thay đổi giữa các lần chạy (duyệt `set`); đã sắp xếp lại. Trạng thái các cạnh vốn không bị ảnh hưởng |
 | Mở rộng sang Scala/Groovy | Có cấu hình `languages` (mặc định chỉ Java). 4 dự án ArDoCo cho kết quả giống từng byte sau khi vá |
-| GT BigBlueButton | **10 mũi tên verified** sau khi bổ sung ánh xạ. Gold standard ArDoCo cho BBB **không đủ**: bỏ sót code Scala dùng Redis và thư mục `api/`, `api2/` của bbb-common-web. Mới có hai lượt B2 cũ được chấm: P 0.86 / R 0.60 và P 0.88 / R 0.70 |
+| GT BigBlueButton | **10 quan hệ verified** sau khi bổ sung ánh xạ. Gold standard ArDoCo cho BBB **không đủ**: bỏ sót code Scala dùng Redis và thư mục `api/`, `api2/` của bbb-common-web. Mới có hai lượt B2 cũ được chấm: P 0.86 / R 0.60 và P 0.88 / R 0.70 |
 
 ## 1. Sửa lỗi default package
 
@@ -18,7 +18,7 @@
 **Sửa trong [build_gt.py](../pilot/gt/build_gt.py)** (sau kiểm mù, nên lần chạy lại này **không còn là kiểm mù**):
 1. Bỏ file công cụ build (`.mvn/`, `gradle/wrapper/`).
 2. FQN khai báo ở nhiều component được coi là mơ hồ và không gán cho component nào.
-3. Sắp xếp hit trong cùng dòng để output tất định.
+3. Sắp xếp hit trong cùng dòng để output deterministic.
 
 **Chạy lại 10 dự án** (so với lần chạy trước khi sửa):
 
@@ -39,7 +39,7 @@ Kết quả #3 của pilot/07 sau khi sửa ([analysis_after_fix.txt](../pilot/g
 - Scala: `package` không cần dấu chấm phẩy; khai báo `class/object/trait` (kể cả `case`, `sealed`); import dạng `a.b.C`, `a.b.{C, D => E}`, `a.b._`.
 - Groovy: cú pháp như Java, dấu chấm phẩy tùy chọn.
 - Java giữ nguyên regex cũ. Hồi quy: 4 dự án ArDoCo và 6 repo G-R2A cho kết quả giống từng byte.
-- Chưa hỗ trợ: JS/TS, biến khai báo kiểu Scala (`val x: T`), giao tiếp qua chuỗi tên kênh Redis.
+- Chưa hỗ trợ: biến khai báo kiểu Scala (`val x: T`), giao tiếp qua chuỗi tên kênh Redis. JS (Meteor) được thêm sau, ở [02](02-js-bbb-va-lam-sach-microsecend.md).
 
 ## 3. GT BigBlueButton
 
@@ -72,16 +72,16 @@ Kết quả #3 của pilot/07 sau khi sửa ([analysis_after_fix.txt](../pilot/g
 | FSESL → Redis PubSub | verified | ✅ | |
 | Presentation Conversion → BBB web | verified | ✅ | |
 | Recording Service → BBB web | verified | ❌ | Chỉ quét code tìm ra |
-| HTML5 Client → HTML5 Server | **không kiểm được** | ✅ | JS chưa quét; gold standard gán Client và Server **cùng thư mục** |
-| HTML5 Server → Redis PubSub | **không kiểm được** | ✅ | JS chưa quét |
+| HTML5 Client → HTML5 Server | verified (sau khi quét JS, [02](02-js-bbb-va-lam-sach-microsecend.md)) | ✅ | Gold standard gán Client và Server **cùng thư mục** |
+| HTML5 Server → Redis PubSub | verified (sau khi quét JS) | ✅ | |
 | WebRTC-SFU → Redis PubSub | không có code | ✅ | Repo chỉ có `bbb-webrtc-sfu.placeholder.sh` và script đóng gói |
 | kurento → WebRTC-SFU | không có code | ✅ | |
 | Presentation Conversion → Redis PubSub | không bằng chứng trực tiếp | ✅ | Gián tiếp: Presentation gọi `IBbbWebApiGWApp` (BBB web), BBB web mới publish |
 | Recording Service → Redis DB | không bằng chứng | ✅ | Không thấy Redis; recording dùng Hibernate/SQL. Có thể PCM sai |
 
-(Bộ kiểm báo hai cạnh HTML5 và WebRTC-SFU là `no_evidence` vì component có trong gold standard nhưng không có file Java/Scala/Groovy; bảng trên ghi đúng bản chất.)
+(WebRTC-SFU không có code trong repo nên bộ kiểm báo `no_evidence`; bảng trên ghi đúng bản chất.)
 
-**Chấm lại các nguồn so với 10 cạnh verified:**
+**Chấm các nguồn so với 10 cạnh verified trước khi quét JS** (sau khi quét JS còn 12 cạnh verified, và cả hai lượt B2 có P = 1.00, [02](02-js-bbb-va-lam-sach-microsecend.md)):
 
 | Nguồn | P | R | Ghi chú |
 |---|---|---|---|
@@ -89,12 +89,12 @@ Kết quả #3 của pilot/07 sau khi sửa ([analysis_after_fix.txt](../pilot/g
 | B2-r1 (drift, pilot 03) | 0.86 | 0.60 | FP duy nhất: `HTML5 Server → Redis PubSub` (thực ra chưa kiểm được) |
 | B2-r2 | 0.88 | 0.70 | Như trên |
 
-Nếu bỏ các cạnh chưa kiểm được ra khỏi mẫu số, cả hai lượt B2 có P = 1.00.
+"Chưa kiểm được" ở bảng này là hai cạnh HTML5, nay đã verified.
 
 ## Giới hạn
 
 - `ownership_extra` của BBB do agent thêm **sau khi** xem kết quả v1; ghi rõ trong `config.json`, chưa có người duyệt.
-- JS (HTML5, khoảng 1,100 file) chưa được quét, nên 2/10 cạnh PCM có code không kiểm được. *Cập nhật: đã kiểm JS, cả 2 cạnh verified; B2 P = 1.00, xem [02](02-js-bbb-va-lam-sach-microsecend.md).*
+- JS (HTML5, khoảng 1,100 file) được quét ở [02](02-js-bbb-va-lam-sach-microsecend.md): cả 2 cạnh HTML5 verified; B2 P = 1.00.
 - Giao tiếp qua Redis được kiểm qua việc import thư viện pub/sub, không kiểm tên kênh. "A dùng thư viện PubSub" chưa chứng minh A gửi tới đúng thành phần nhận.
 - Trong `pilot/gt_r2a/`: `analysis.txt` giữ số của lượt kiểm mù; `analysis_after_fix.txt` và `summary.json` là số sau khi sửa.
 - Các lượt B2 trên BBB là lượt cũ của thí nghiệm phát hiện lệch (n = 2), không chạy mới.
