@@ -1,0 +1,14 @@
+Tái lập Table 4 (information flows) của paper Code2DFD, 2026-12-23. Tool: Code2DFD bản 2023 (commit fdd526b). GT: microSecEnD commit ba19a25 (2023-01-26, commit sớm nhất có).
+Per-app paper: wp03/code2dfd_fn/paper_table4_I.tsv (agent đọc từ HTML arXiv v1; FP ô trống = 0, tổng khớp dòng Sum).
+
+Trước điều chỉnh: TP 305 FP 27 FN 80 (R 0.792); 13/17 app khớp đúng TP/FP/FN của paper (yidongnan lệch 1 FN do GT 29 so với 30).
+Ba app lệch và nguyên nhân đã kiểm:
+- spring-petclinic: 21/1/7 -> 27/1/1 (= paper) khi checkout repo config ngoài spring-petclinic-microservices-config về 5b18d48 (2022-12-25).
+  Repo config đã xóa cấu hình Zipkin ngày 2026-05-02 (commit 6c488fb); Code2DFD tải repo config ở HEAD nên mất 6 cạnh tracing_server.
+  Output: petclinic_v2023_config-5b18d48.txt
+- piomin: 9/1/4 -> 12/1/1 (= paper) khi chạy trên blaugmail/clone-sample-spring-oauth2-microservices (repo paper dùng, ghi trong config.ini của Code2DFD).
+  Output: piomin_v2023_blaugmail-clone.txt
+- callista: GT ba19a25 có 42 cạnh, paper 32. Bỏ 10 cạnh X->logstash (Code2DFD bắt 0/10) -> 19/0/13 (= paper).
+  Giả thuyết: GT lúc paper chưa có các cạnh logging này; lịch sử trước ba19a25 ("migrating repo") không công bố nên không kiểm được.
+Sau 3 điều chỉnh: TP 314 FP 27 FN 61 (R 0.837). Paper: 314 / 27 / 62 (R 0.84). Còn lệch 1 FN ở yidongnan (GT 29 cạnh, paper 30).
+GT sửa sau paper: chỉ commit d33ddca (2023-04-06) thay đổi số liệu (~1.4 điểm recall); d33ddca..HEAD giống nhau trên 16 app (piomin JSON lỗi ở d33ddca, sửa ở ef1d7d4).

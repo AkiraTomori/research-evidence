@@ -85,6 +85,7 @@ Ký hiệu cột "Dùng cho": **E** = đánh giá sinh mũi tên (có GT kiểm 
 ## Giới hạn
 
 - Hệ số ×1.7 rút từ 2 điểm (cùng loại nội dung: repo Java làm phẳng); với nội dung khác (JS, XML) hệ số có thể khác.
+- Với app có repo config riêng (Spring Cloud Config), kết quả phụ thuộc cả commit của repo phụ; data card chưa ghi commit này ([03](03-code2dfd-fn-va-tai-lap.md)).
 - Mục 1 và bảng BBB ở trên ghi trạng thái trước khi kiểm JS; số mới nằm ở [02](02-js-bbb-va-lam-sach-microsecend.md).
 - License "không ghi" nghĩa là GitHub API không trả về license và thư mục gốc không có file LICENSE; khi công bố dữ liệu cần kiểm lại.
 - Số GT của G-R2A phụ thuộc ánh xạ node → code do agent đặt; chưa có người thứ hai duyệt.
