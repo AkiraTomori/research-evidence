@@ -31,6 +31,8 @@ CIAO-adapted đã đổi cấu hình gom file của CIAO, nên không còn là C
 
 Ngoài đáp án: CIAO vẽ thêm Client SDK, người dùng, SMTP, webhook, LDAP, OIDC, session store, Kubernetes, Nacos/Consul/Zookeeper. Các mũi tên này có cơ sở trong code (profile tuỳ chọn) nhưng sơ đồ chủ repo không vẽ, nên không tính.
 
+Mức module và class của CIAO-adapted: xem [cham-ciao-module-class](cham-ciao-module-class/README.md). Module 33/33 mũi tên phụ thuộc có import; class precision 0.91, recall 0.60 trong các class đã vẽ, không thấy mũi tên vẽ thêm.
+
 ## Đọc kết quả
 
 - Ở mức service/DB, repo lớn chưa làm baseline gãy về độ đúng: CIAO-adapted đạt 6/6. Chỗ gãy nằm ở khâu đưa repo vào: CIAO nguyên bản trả tài liệu rỗng mà không báo lỗi.
