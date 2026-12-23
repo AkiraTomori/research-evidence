@@ -69,7 +69,7 @@ Ký hiệu cột "Dùng cho": **E** = đánh giá sinh mũi tên (có GT kiểm 
 | shopping-cart | `30fcead`, Apache-2.0 (file LICENSE) | Code2UML (generation + audit) | — | Không có đặc tả; GT là audit của Code2UML (yếu) |
 | Mindustry | `837aa17`, GPL-3.0 | Audit Code2UML | — | Chỉ checkout `.java` |
 | debezium | `1d381a8`, Apache-2.0 | Audit Code2UML | — | Chỉ checkout `.java` |
-| microSecEnD (17 app) | xem [wp02](../wp02/00-bao-cao-wp02.md) | Code2DFD | — | Không có đặc tả NL. Đã làm sạch và định chiều lại theo quy ước bằng luật (162/385 cặp đảo chiều), chưa qua bộ kiểm code; tập phụ ([02](02-js-bbb-va-lam-sach-microsecend.md)) |
+| microSecEnD (17 app) | xem [wp02](../wp02/00-bao-cao-wp02.md) | Code2DFD | — | Không có đặc tả NL. Đã làm sạch và định chiều lại theo quy ước bằng luật (162/385 cặp đảo chiều), tập phụ ([02](02-js-bbb-va-lam-sach-microsecend.md)). Bộ kiểm Spring xác nhận bằng code 196/326 cạnh ở 14 app test; 9 cạnh petclinic ngược chiều với code ([spring-verifier](../spring-verifier/README.md)) |
 
 ## 3. Tổng hợp so với tiêu chí hoàn thành WP03 (đề xuất trước đó)
 
@@ -85,7 +85,7 @@ Ký hiệu cột "Dùng cho": **E** = đánh giá sinh mũi tên (có GT kiểm 
 ## Giới hạn
 
 - Hệ số ×1.7 rút từ 2 điểm (cùng loại nội dung: repo Java làm phẳng); với nội dung khác (JS, XML) hệ số có thể khác.
-- Với app có repo config riêng (Spring Cloud Config), kết quả phụ thuộc cả commit của repo phụ; data card chưa ghi commit này ([03](03-code2dfd-fn-va-tai-lap.md)).
+- Với app có repo config riêng (Spring Cloud Config), kết quả phụ thuộc cả commit của repo phụ; commit đã dùng nằm ở `artifacts/config_repos/manifest.json` (SHA-256 trong [spring-verifier/prereg_sha256.txt](../spring-verifier/prereg_sha256.txt)). Riêng petclinic dùng 127272c, khác 5b18d48 của paper; repo config của jferrater không còn trên GitHub ([03](03-code2dfd-fn-va-tai-lap.md)).
 - Mục 1 và bảng BBB ở trên ghi trạng thái trước khi kiểm JS; số mới nằm ở [02](02-js-bbb-va-lam-sach-microsecend.md).
 - License "không ghi" nghĩa là GitHub API không trả về license và thư mục gốc không có file LICENSE; khi công bố dữ liệu cần kiểm lại.
 - Số GT của G-R2A phụ thuộc ánh xạ node → code do agent đặt; chưa có người thứ hai duyệt.
