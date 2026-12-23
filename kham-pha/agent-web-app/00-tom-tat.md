@@ -43,7 +43,22 @@ Một nghiên cứu thực nghiệm ([arXiv 2608.20903](https://arxiv.org/abs/26
 3. **Con số 13.4% của Claude Code trên Web-Bench thấp bất thường** so với các agent khác, và chưa ai giải thích. Tự chạy lại và phân loại lỗi là bước rẻ, trực tiếp nhất.
 4. **Rủi ro trùng:** ý tưởng phản hồi và tự kiểm đã có nhiều bài. Nếu có gap, nhiều khả năng nằm ở chỗ khác, ví dụ lỗi dồn qua task nối tiếp hoặc backend và dữ liệu (NL2FullStack).
 
-## 5. Bước tiếp theo (đề xuất, chưa duyệt)
+## 5. Rủi ro model mới đã chạm trần (tra ngày 2026-12-24)
+
+- Các số ở mục 1 đo trên model đến Sonnet 4.6 và Opus 4.8. Model Claude hiện tại (họ 5.x) chưa có số đo trên Web-Bench.
+- [llm-stats](https://llm-stats.com/benchmarks/web-bench) (cập nhật 2026-12-23) ghi **Seed 2.1 Pro của ByteDance (chính nhóm làm Web-Bench) đạt 0.784, Seed 2.1 Turbo đạt 0.736**. Trang ghi "Self-reported", "Unverified". Không ghi Pass@1 hay Pass@2, không ghi harness. Bài giới thiệu Seed 2.1 (06/2026), trong phần đã đọc, không nhắc Web-Bench. `Not verified`.
+- Nếu con số này đúng là Pass@1, model mới đã tiến gần ngưỡng loại 85%. Cách duy nhất để biết với Claude hiện tại là tự chạy thử nhỏ.
+
+## 6. Cách gắn Claude Code vào Web-Bench (đọc repo và wiki ngày 2026-12-24)
+
+- Repo: 303 sao, đẩy code lần cuối 2026-04-30, Apache 2.0. 50+ project trong `projects/`, mỗi project có `tasks.jsonl` (20 task) và `test/task-N.spec.js` (Playwright).
+- Có sẵn **Agent Server** cho agent dạng CLI: `agents/qwen-code/main.py` chỉ dựng lệnh `qwen --yolo --prompt "<task + lỗi>"` trong thư mục làm việc. Gắn Claude Code là đổi lệnh này thành `claude -p ...`. Evaluator gọi qua `agentMode: "http"`, `agentEndPoint`. Request gồm `files`, `task`, `error`.
+- Chọn phạm vi bằng `projects`, `startTask`, `endTask`; song song bằng `maxdop`, `httpLimit`.
+- Cài: Node 22+, pnpm 9.12.0, rush 5.140.0, Playwright 1.49.1 (`rush update`, `rush build`, `rush eval`). Wiki có hướng dẫn cho Mac. Agent chạy với quyền bỏ qua xác nhận, nên phải chạy trong Docker hoặc thư mục cách ly.
+- **Chưa rõ:** task hỏng thì project có dừng không; Pass@2 thử lại mấy lần. Wiki không ghi, cần đọc package `@web-bench/evaluator`.
+- **Chi phí:** không nguồn nào ghi. Ước đoán thô (chưa đo): $0.1–0.5 mỗi task với Sonnet, tức $2–10 mỗi project. Sẽ đo trên 3 task đầu rồi báo trước khi chạy tiếp.
+
+## 7. Bước tiếp theo (đề xuất, chưa duyệt)
 
 1. Đọc kỹ repo Web-Bench: cách chạy harness, Docker, cách gắn Claude Code, chi phí ước tính cho một phần nhỏ (ví dụ 2–3 project × 20 task).
 2. Chốt điều kiện dừng trước khi chạy: agent đạt ≥ 85% thì bỏ; ≤ 5% thì bỏ; ở giữa thì đọc tay các ca hỏng, từ một nửa trở lên cùng một kiểu sửa được bằng hệ thống thì mới đi tiếp.
