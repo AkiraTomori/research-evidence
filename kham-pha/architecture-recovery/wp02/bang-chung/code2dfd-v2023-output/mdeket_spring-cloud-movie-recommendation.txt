@@ -1,0 +1,37 @@
+
+
+Information Flows:
+
+{'sender': 'github-repository', 'receiver': 'config-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'config-service', 'receiver': 'recommendation-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'config-service', 'receiver': 'recommendation-client', 'stereotype_instances': ['restful_http']}
+{'sender': 'config-service', 'receiver': 'eureka-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'config-service', 'receiver': 'user-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'config-service', 'receiver': 'movie-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'recommendation-client', 'receiver': 'user-service', 'stereotype_instances': ['load_balanced_link', 'restful_http', 'feign_connection', 'circuit_breaker_link'], 'tagged_values': [('Load Balancer', 'Ribbon'), ('Load Balancer', 'Spring Cloud')]}
+{'sender': 'recommendation-client', 'receiver': 'recommendation-service', 'stereotype_instances': ['load_balanced_link', 'restful_http', 'feign_connection', 'circuit_breaker_link'], 'tagged_values': [('Load Balancer', 'Ribbon'), ('Load Balancer', 'Spring Cloud')]}
+{'sender': 'recommendation-client', 'receiver': 'movie-service', 'stereotype_instances': ['load_balanced_link', 'restful_http', 'feign_connection', 'circuit_breaker_link'], 'tagged_values': [('Load Balancer', 'Ribbon'), ('Load Balancer', 'Spring Cloud')]}
+{'sender': 'database-recommendation-service', 'receiver': 'recommendation-service', 'stereotype_instances': ['jdbc', 'plaintext_credentials_link'], 'tagged_values': [('Username', 'neo4j'), ('Password', 'root')]}
+{'sender': 'database-user-service', 'receiver': 'user-service', 'stereotype_instances': ['jdbc', 'plaintext_credentials_link'], 'tagged_values': [('Password', 'root'), ('Username', 'root')]}
+{'sender': 'eureka-service', 'receiver': 'recommendation-client', 'stereotype_instances': ['restful_http']}
+{'sender': 'user-service', 'receiver': 'eureka-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'movie-service', 'receiver': 'eureka-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'recommendation-service', 'receiver': 'eureka-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'user', 'receiver': 'recommendation-client', 'stereotype_instances': ['restful_http']}
+{'sender': 'recommendation-client', 'receiver': 'user', 'stereotype_instances': ['load_balanced_link', 'restful_http', 'circuit_breaker_link'], 'tagged_values': [('Load Balancer', 'Spring Cloud')]}
+
+Microservices:
+
+{'servicename': 'recommendation-service', 'type': 'service', 'stereotype_instances': ['internal'], 'tagged_values': [('Endpoints', "['/recommendation/movie', '/recommendation/user', '/recommendation/dummyData', '/recommendation/user/{userId}', '/recommendation', '/recommendation/movie/{movieId}', '/recommendation/recommend/user/{userId}']"), ('Port', 8003)]}
+{'servicename': 'config-service', 'type': 'service', 'stereotype_instances': ['configuration_server', 'infrastructural'], 'tagged_values': [('Configuration Server', 'Spring Cloud Config'), ('Port', 8888)]}
+{'servicename': 'recommendation-client', 'type': 'service', 'stereotype_instances': ['monitoring_dashboard', 'load_balancer', 'gateway', 'circuit_breaker', 'infrastructural'], 'tagged_values': [('Load Balancer', 'Ribbon'), ('Endpoints', "['/newuser', '/user/{userId}', '/movie', '/recommendation/dummyData', '/movie/dummyData', '/user', '/api/recommendation/user/{userId}', '/api/userDetails/{userId}', '/api']"), ('Port', 9000), ('Gateway', 'Zuul'), ('Monitoring Dashboard', 'Hystrix'), ('Load Balancer', 'Spring Cloud')]}
+{'servicename': 'eureka-service', 'type': 'service', 'stereotype_instances': ['infrastructural', 'service_discovery'], 'tagged_values': [('Port', 8761), ('Service Discovery', 'Eureka')]}
+{'servicename': 'user-service', 'type': 'service', 'stereotype_instances': ['internal'], 'tagged_values': [('Endpoints', "['/user', '/user/{userId}']"), ('Port', 8001)]}
+{'servicename': 'movie-service', 'type': 'service', 'stereotype_instances': ['internal'], 'tagged_values': [('Port', 8002), ('Endpoints', "['/movie/list', '/movie/dummyData', '/movie', '/movie/{movieId}']")]}
+
+External Components:
+
+{'name': 'github-repository', 'type': 'external_component', 'stereotype_instances': ['entrypoint', 'github_repository'], 'tagged_values': [('URL', 'https://github.com/mdeket/spring-cloud-example-config-repo.git\n')]}
+{'name': 'database-recommendation-service', 'type': 'external_component', 'stereotype_instances': ['external_database', 'exitpoint', 'entrypoint', 'plaintext_credentials'], 'tagged_values': [('Username', 'neo4j'), ('Password', 'root'), ('Port', 7474), ('Database', 'Neo4j')]}
+{'name': 'database-user-service', 'type': 'external_component', 'stereotype_instances': ['external_database', 'exitpoint', 'entrypoint', 'plaintext_credentials'], 'tagged_values': [('Password', 'root'), ('Database', 'MySQL'), ('Username', 'root'), ('Port', 3306)]}
+{'name': 'user', 'type': 'external_component', 'stereotype_instances': ['exitpoint', 'user_stereotype', 'entrypoint']}

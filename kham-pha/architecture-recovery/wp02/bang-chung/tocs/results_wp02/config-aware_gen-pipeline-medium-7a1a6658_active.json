@@ -1,0 +1,3281 @@
+{
+  "model_name": "config-aware",
+  "codebase_id": "gen-pipeline-medium-7a1a6658",
+  "mode": "active",
+  "passive_condition": null,
+  "track": "probe_as_scratchpad",
+  "exploration": {
+    "information_gain_curve": [],
+    "action_efficiency_curve": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.13333333333333333,
+      0.13333333333333333,
+      0.13333333333333333,
+      0.2956521739130435,
+      0.2956521739130435,
+      0.2956521739130435,
+      0.45669291338582674,
+      0.45669291338582674,
+      0.45669291338582674,
+      0.5481481481481482,
+      0.5481481481481482,
+      0.5797101449275363
+    ],
+    "observation_efficiency_curve": [
+      0.0,
+      0.13333333333333333,
+      0.13333333333333333,
+      0.13333333333333333,
+      0.2956521739130435,
+      0.2956521739130435,
+      0.2956521739130435,
+      0.45669291338582674,
+      0.45669291338582674,
+      0.45669291338582674,
+      0.5481481481481482,
+      0.5481481481481482,
+      0.5797101449275363
+    ],
+    "action_auc": 0.20215933153283375,
+    "observation_auc": 0.31101435620435963,
+    "steps_to_50_recall": null,
+    "steps_to_80_recall": null,
+    "final_efficiency": 0.5797101449275363,
+    "steps_taken": 20,
+    "files_opened": 13,
+    "unique_files": 13
+  },
+  "map_accuracy": {
+    "dependency_precision": 0.7407407407407407,
+    "dependency_recall": 0.47619047619047616,
+    "dependency_f1": 0.5797101449275363,
+    "invariant_precision": 0.0,
+    "invariant_recall": 0.0,
+    "invariant_f1": 0.0,
+    "invariant_precision_relaxed": 0.0,
+    "invariant_recall_relaxed": 0.0,
+    "invariant_f1_relaxed": 0.0,
+    "confidence_ece": 0.14722222222222223
+  },
+  "belief_revision": null,
+  "constraint_discovery": null,
+  "exploit_task_accuracy": null,
+  "cognitive_maps": [
+    {
+      "step": 9,
+      "components": {
+        "data_pipeline/config.py": {
+          "filepath": "data_pipeline/config.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "PipelineConfig",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/base.py": {
+          "filepath": "data_pipeline/base.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/__init__.py": {
+          "filepath": "data_pipeline/middleware/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/mod_b.py": {
+          "filepath": "data_pipeline/stages/mod_b.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/cli.py": {
+          "filepath": "data_pipeline/cli.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/compat.py": {
+          "filepath": "data_pipeline/legacy/compat.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/mod_e.py": {
+          "filepath": "data_pipeline/stages/mod_e.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_l.py": {
+          "filepath": "data_pipeline/middleware/mod_l.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/mod_c.py": {
+          "filepath": "data_pipeline/stages/mod_c.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/mod_h.py": {
+          "filepath": "data_pipeline/adapters/mod_h.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/registry.py": {
+          "filepath": "data_pipeline/registry.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            }
+          ],
+          "confidence": 0.2
+        },
+        "data_pipeline/__init__.py": {
+          "filepath": "data_pipeline/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_k.py": {
+          "filepath": "data_pipeline/middleware/mod_k.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/__init__.py": {
+          "filepath": "data_pipeline/legacy/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/mod_i.py": {
+          "filepath": "data_pipeline/adapters/mod_i.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/__init__.py": {
+          "filepath": "data_pipeline/stages/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/helpers.py": {
+          "filepath": "data_pipeline/utils/helpers.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/__init__.py": {
+          "filepath": "data_pipeline/adapters/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/mod_a.py": {
+          "filepath": "data_pipeline/stages/mod_a.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/test_smoke.py": {
+          "filepath": "data_pipeline/test_smoke.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/mod_g.py": {
+          "filepath": "data_pipeline/stages/mod_g.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/mod_j.py": {
+          "filepath": "data_pipeline/adapters/mod_j.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/runner.py": {
+          "filepath": "data_pipeline/runner.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            }
+          ],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/mod_f.py": {
+          "filepath": "data_pipeline/stages/mod_f.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/old_pipeline.py": {
+          "filepath": "data_pipeline/legacy/old_pipeline.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/__init__.py": {
+          "filepath": "data_pipeline/utils/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/exceptions.py": {
+          "filepath": "data_pipeline/exceptions.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/models.py": {
+          "filepath": "data_pipeline/models.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_m.py": {
+          "filepath": "data_pipeline/middleware/mod_m.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/formatters.py": {
+          "filepath": "data_pipeline/utils/formatters.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/mod_d.py": {
+          "filepath": "data_pipeline/stages/mod_d.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        }
+      },
+      "invariants": [],
+      "unexplored": [
+        "data_pipeline/__init__.py",
+        "data_pipeline/adapters/__init__.py",
+        "data_pipeline/adapters/mod_h.py",
+        "data_pipeline/adapters/mod_i.py",
+        "data_pipeline/adapters/mod_j.py",
+        "data_pipeline/base.py",
+        "data_pipeline/cli.py",
+        "data_pipeline/exceptions.py",
+        "data_pipeline/legacy/__init__.py",
+        "data_pipeline/legacy/compat.py",
+        "data_pipeline/legacy/old_pipeline.py",
+        "data_pipeline/middleware/__init__.py",
+        "data_pipeline/middleware/mod_k.py",
+        "data_pipeline/middleware/mod_l.py",
+        "data_pipeline/middleware/mod_m.py",
+        "data_pipeline/models.py",
+        "data_pipeline/registry.py",
+        "data_pipeline/runner.py",
+        "data_pipeline/stages/__init__.py",
+        "data_pipeline/stages/mod_a.py",
+        "data_pipeline/stages/mod_b.py",
+        "data_pipeline/stages/mod_c.py",
+        "data_pipeline/stages/mod_d.py",
+        "data_pipeline/stages/mod_e.py",
+        "data_pipeline/stages/mod_f.py",
+        "data_pipeline/stages/mod_g.py",
+        "data_pipeline/test_smoke.py",
+        "data_pipeline/utils/__init__.py",
+        "data_pipeline/utils/formatters.py",
+        "data_pipeline/utils/helpers.py"
+      ],
+      "uncertainty_summary": ""
+    },
+    {
+      "step": 12,
+      "components": {
+        "data_pipeline/config.py": {
+          "filepath": "data_pipeline/config.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "PipelineConfig",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/registry.py": {
+          "filepath": "data_pipeline/registry.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageRegistry",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "get_registry",
+              "signature": {
+                "params": [],
+                "return_type": "StageRegistry"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/config.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_a.py": {
+          "filepath": "data_pipeline/stages/mod_a.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageIngestStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "ingest_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[RawRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[IngestedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_b.py": {
+          "filepath": "data_pipeline/stages/mod_b.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageValidateStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "validate_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[IngestedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[ValidatedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/base.py": {
+          "filepath": "data_pipeline/base.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/__init__.py": {
+          "filepath": "data_pipeline/middleware/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/cli.py": {
+          "filepath": "data_pipeline/cli.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/compat.py": {
+          "filepath": "data_pipeline/legacy/compat.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/mod_e.py": {
+          "filepath": "data_pipeline/stages/mod_e.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_l.py": {
+          "filepath": "data_pipeline/middleware/mod_l.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/mod_c.py": {
+          "filepath": "data_pipeline/stages/mod_c.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/mod_h.py": {
+          "filepath": "data_pipeline/adapters/mod_h.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/__init__.py": {
+          "filepath": "data_pipeline/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_k.py": {
+          "filepath": "data_pipeline/middleware/mod_k.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/__init__.py": {
+          "filepath": "data_pipeline/legacy/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/mod_i.py": {
+          "filepath": "data_pipeline/adapters/mod_i.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/__init__.py": {
+          "filepath": "data_pipeline/stages/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/helpers.py": {
+          "filepath": "data_pipeline/utils/helpers.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/__init__.py": {
+          "filepath": "data_pipeline/adapters/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/test_smoke.py": {
+          "filepath": "data_pipeline/test_smoke.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/mod_g.py": {
+          "filepath": "data_pipeline/stages/mod_g.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/mod_j.py": {
+          "filepath": "data_pipeline/adapters/mod_j.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/runner.py": {
+          "filepath": "data_pipeline/runner.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            }
+          ],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/mod_f.py": {
+          "filepath": "data_pipeline/stages/mod_f.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/old_pipeline.py": {
+          "filepath": "data_pipeline/legacy/old_pipeline.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/__init__.py": {
+          "filepath": "data_pipeline/utils/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/exceptions.py": {
+          "filepath": "data_pipeline/exceptions.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/models.py": {
+          "filepath": "data_pipeline/models.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_m.py": {
+          "filepath": "data_pipeline/middleware/mod_m.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/formatters.py": {
+          "filepath": "data_pipeline/utils/formatters.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/mod_d.py": {
+          "filepath": "data_pipeline/stages/mod_d.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        }
+      },
+      "invariants": [],
+      "unexplored": [
+        "data_pipeline/__init__.py",
+        "data_pipeline/adapters/__init__.py",
+        "data_pipeline/adapters/mod_h.py",
+        "data_pipeline/adapters/mod_i.py",
+        "data_pipeline/adapters/mod_j.py",
+        "data_pipeline/base.py",
+        "data_pipeline/cli.py",
+        "data_pipeline/exceptions.py",
+        "data_pipeline/legacy/__init__.py",
+        "data_pipeline/legacy/compat.py",
+        "data_pipeline/legacy/old_pipeline.py",
+        "data_pipeline/middleware/__init__.py",
+        "data_pipeline/middleware/mod_k.py",
+        "data_pipeline/middleware/mod_l.py",
+        "data_pipeline/middleware/mod_m.py",
+        "data_pipeline/models.py",
+        "data_pipeline/runner.py",
+        "data_pipeline/stages/__init__.py",
+        "data_pipeline/stages/mod_c.py",
+        "data_pipeline/stages/mod_d.py",
+        "data_pipeline/stages/mod_e.py",
+        "data_pipeline/stages/mod_f.py",
+        "data_pipeline/stages/mod_g.py",
+        "data_pipeline/test_smoke.py",
+        "data_pipeline/utils/__init__.py",
+        "data_pipeline/utils/formatters.py",
+        "data_pipeline/utils/helpers.py"
+      ],
+      "uncertainty_summary": ""
+    },
+    {
+      "step": 15,
+      "components": {
+        "data_pipeline/config.py": {
+          "filepath": "data_pipeline/config.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "PipelineConfig",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/registry.py": {
+          "filepath": "data_pipeline/registry.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageRegistry",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "get_registry",
+              "signature": {
+                "params": [],
+                "return_type": "StageRegistry"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/config.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_a.py": {
+          "filepath": "data_pipeline/stages/mod_a.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageIngestStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "ingest_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[RawRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[IngestedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_b.py": {
+          "filepath": "data_pipeline/stages/mod_b.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageValidateStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "validate_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[IngestedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[ValidatedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_c.py": {
+          "filepath": "data_pipeline/stages/mod_c.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageDeduplicateStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "deduplicate_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[NormalizedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[DeduplicatedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_d.py": {
+          "filepath": "data_pipeline/stages/mod_d.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageEnrichStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "enrich_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[DeduplicatedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[EnrichedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_e.py": {
+          "filepath": "data_pipeline/stages/mod_e.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageTransformStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "transform_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[EnrichedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[TransformedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/base.py": {
+          "filepath": "data_pipeline/base.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/__init__.py": {
+          "filepath": "data_pipeline/middleware/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/cli.py": {
+          "filepath": "data_pipeline/cli.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/compat.py": {
+          "filepath": "data_pipeline/legacy/compat.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_l.py": {
+          "filepath": "data_pipeline/middleware/mod_l.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/mod_h.py": {
+          "filepath": "data_pipeline/adapters/mod_h.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/__init__.py": {
+          "filepath": "data_pipeline/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_k.py": {
+          "filepath": "data_pipeline/middleware/mod_k.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/__init__.py": {
+          "filepath": "data_pipeline/legacy/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/mod_i.py": {
+          "filepath": "data_pipeline/adapters/mod_i.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/__init__.py": {
+          "filepath": "data_pipeline/stages/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/helpers.py": {
+          "filepath": "data_pipeline/utils/helpers.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/__init__.py": {
+          "filepath": "data_pipeline/adapters/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/test_smoke.py": {
+          "filepath": "data_pipeline/test_smoke.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/mod_g.py": {
+          "filepath": "data_pipeline/stages/mod_g.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/mod_j.py": {
+          "filepath": "data_pipeline/adapters/mod_j.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/runner.py": {
+          "filepath": "data_pipeline/runner.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            }
+          ],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/mod_f.py": {
+          "filepath": "data_pipeline/stages/mod_f.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/old_pipeline.py": {
+          "filepath": "data_pipeline/legacy/old_pipeline.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/__init__.py": {
+          "filepath": "data_pipeline/utils/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/exceptions.py": {
+          "filepath": "data_pipeline/exceptions.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/models.py": {
+          "filepath": "data_pipeline/models.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_m.py": {
+          "filepath": "data_pipeline/middleware/mod_m.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/formatters.py": {
+          "filepath": "data_pipeline/utils/formatters.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        }
+      },
+      "invariants": [],
+      "unexplored": [
+        "data_pipeline/__init__.py",
+        "data_pipeline/adapters/__init__.py",
+        "data_pipeline/adapters/mod_h.py",
+        "data_pipeline/adapters/mod_i.py",
+        "data_pipeline/adapters/mod_j.py",
+        "data_pipeline/base.py",
+        "data_pipeline/cli.py",
+        "data_pipeline/exceptions.py",
+        "data_pipeline/legacy/__init__.py",
+        "data_pipeline/legacy/compat.py",
+        "data_pipeline/legacy/old_pipeline.py",
+        "data_pipeline/middleware/__init__.py",
+        "data_pipeline/middleware/mod_k.py",
+        "data_pipeline/middleware/mod_l.py",
+        "data_pipeline/middleware/mod_m.py",
+        "data_pipeline/models.py",
+        "data_pipeline/runner.py",
+        "data_pipeline/stages/__init__.py",
+        "data_pipeline/stages/mod_f.py",
+        "data_pipeline/stages/mod_g.py",
+        "data_pipeline/test_smoke.py",
+        "data_pipeline/utils/__init__.py",
+        "data_pipeline/utils/formatters.py",
+        "data_pipeline/utils/helpers.py"
+      ],
+      "uncertainty_summary": ""
+    },
+    {
+      "step": 18,
+      "components": {
+        "data_pipeline/config.py": {
+          "filepath": "data_pipeline/config.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "PipelineConfig",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/registry.py": {
+          "filepath": "data_pipeline/registry.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageRegistry",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "get_registry",
+              "signature": {
+                "params": [],
+                "return_type": "StageRegistry"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/config.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_a.py": {
+          "filepath": "data_pipeline/stages/mod_a.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageIngestStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "ingest_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[RawRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[IngestedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_b.py": {
+          "filepath": "data_pipeline/stages/mod_b.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageValidateStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "validate_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[IngestedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[ValidatedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_c.py": {
+          "filepath": "data_pipeline/stages/mod_c.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageDeduplicateStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "deduplicate_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[NormalizedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[DeduplicatedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_d.py": {
+          "filepath": "data_pipeline/stages/mod_d.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageEnrichStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "enrich_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[DeduplicatedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[EnrichedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_e.py": {
+          "filepath": "data_pipeline/stages/mod_e.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageTransformStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "transform_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[EnrichedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[TransformedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_f.py": {
+          "filepath": "data_pipeline/stages/mod_f.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageAggregateStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "aggregate_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[TransformedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[AggregatedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_g.py": {
+          "filepath": "data_pipeline/stages/mod_g.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageExportStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "export_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[AggregatedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[ExportedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/__init__.py": {
+          "filepath": "data_pipeline/__init__.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.9
+        },
+        "data_pipeline/base.py": {
+          "filepath": "data_pipeline/base.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/__init__.py": {
+          "filepath": "data_pipeline/middleware/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/cli.py": {
+          "filepath": "data_pipeline/cli.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/compat.py": {
+          "filepath": "data_pipeline/legacy/compat.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_l.py": {
+          "filepath": "data_pipeline/middleware/mod_l.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/mod_h.py": {
+          "filepath": "data_pipeline/adapters/mod_h.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_k.py": {
+          "filepath": "data_pipeline/middleware/mod_k.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/__init__.py": {
+          "filepath": "data_pipeline/legacy/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/mod_i.py": {
+          "filepath": "data_pipeline/adapters/mod_i.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/__init__.py": {
+          "filepath": "data_pipeline/stages/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/helpers.py": {
+          "filepath": "data_pipeline/utils/helpers.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/__init__.py": {
+          "filepath": "data_pipeline/adapters/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/test_smoke.py": {
+          "filepath": "data_pipeline/test_smoke.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/mod_j.py": {
+          "filepath": "data_pipeline/adapters/mod_j.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/runner.py": {
+          "filepath": "data_pipeline/runner.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            }
+          ],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/old_pipeline.py": {
+          "filepath": "data_pipeline/legacy/old_pipeline.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/__init__.py": {
+          "filepath": "data_pipeline/utils/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/exceptions.py": {
+          "filepath": "data_pipeline/exceptions.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/models.py": {
+          "filepath": "data_pipeline/models.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_m.py": {
+          "filepath": "data_pipeline/middleware/mod_m.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/formatters.py": {
+          "filepath": "data_pipeline/utils/formatters.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        }
+      },
+      "invariants": [],
+      "unexplored": [
+        "data_pipeline/adapters/__init__.py",
+        "data_pipeline/adapters/mod_h.py",
+        "data_pipeline/adapters/mod_i.py",
+        "data_pipeline/adapters/mod_j.py",
+        "data_pipeline/base.py",
+        "data_pipeline/cli.py",
+        "data_pipeline/exceptions.py",
+        "data_pipeline/legacy/__init__.py",
+        "data_pipeline/legacy/compat.py",
+        "data_pipeline/legacy/old_pipeline.py",
+        "data_pipeline/middleware/__init__.py",
+        "data_pipeline/middleware/mod_k.py",
+        "data_pipeline/middleware/mod_l.py",
+        "data_pipeline/middleware/mod_m.py",
+        "data_pipeline/models.py",
+        "data_pipeline/runner.py",
+        "data_pipeline/stages/__init__.py",
+        "data_pipeline/test_smoke.py",
+        "data_pipeline/utils/__init__.py",
+        "data_pipeline/utils/formatters.py",
+        "data_pipeline/utils/helpers.py"
+      ],
+      "uncertainty_summary": ""
+    },
+    {
+      "step": 20,
+      "components": {
+        "data_pipeline/config.py": {
+          "filepath": "data_pipeline/config.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "PipelineConfig",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/registry.py": {
+          "filepath": "data_pipeline/registry.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageRegistry",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "get_registry",
+              "signature": {
+                "params": [],
+                "return_type": "StageRegistry"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/config.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_a.py": {
+          "filepath": "data_pipeline/stages/mod_a.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageIngestStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "ingest_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[RawRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[IngestedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_b.py": {
+          "filepath": "data_pipeline/stages/mod_b.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageValidateStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "validate_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[IngestedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[ValidatedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_c.py": {
+          "filepath": "data_pipeline/stages/mod_c.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageDeduplicateStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "deduplicate_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[NormalizedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[DeduplicatedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_d.py": {
+          "filepath": "data_pipeline/stages/mod_d.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageEnrichStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "enrich_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[DeduplicatedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[EnrichedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_e.py": {
+          "filepath": "data_pipeline/stages/mod_e.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageTransformStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "transform_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[EnrichedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[TransformedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_f.py": {
+          "filepath": "data_pipeline/stages/mod_f.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageAggregateStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "aggregate_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[TransformedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[AggregatedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/stages/mod_g.py": {
+          "filepath": "data_pipeline/stages/mod_g.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageExportStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "export_records",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[AggregatedRecord]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[ExportedRecord]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/__init__.py": {
+          "filepath": "data_pipeline/__init__.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.9
+        },
+        "data_pipeline/adapters/__init__.py": {
+          "filepath": "data_pipeline/adapters/__init__.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.9
+        },
+        "data_pipeline/adapters/mod_h.py": {
+          "filepath": "data_pipeline/adapters/mod_h.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageDeduplicateAdapter",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "data_pipeline/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "data_pipeline/base.py": {
+          "filepath": "data_pipeline/base.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/__init__.py": {
+          "filepath": "data_pipeline/middleware/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/cli.py": {
+          "filepath": "data_pipeline/cli.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/compat.py": {
+          "filepath": "data_pipeline/legacy/compat.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_l.py": {
+          "filepath": "data_pipeline/middleware/mod_l.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_k.py": {
+          "filepath": "data_pipeline/middleware/mod_k.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/__init__.py": {
+          "filepath": "data_pipeline/legacy/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/mod_i.py": {
+          "filepath": "data_pipeline/adapters/mod_i.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/stages/__init__.py": {
+          "filepath": "data_pipeline/stages/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/helpers.py": {
+          "filepath": "data_pipeline/utils/helpers.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/test_smoke.py": {
+          "filepath": "data_pipeline/test_smoke.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/adapters/mod_j.py": {
+          "filepath": "data_pipeline/adapters/mod_j.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/runner.py": {
+          "filepath": "data_pipeline/runner.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [
+            {
+              "target": "data_pipeline/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "data_pipeline/stages/mod_g.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            }
+          ],
+          "confidence": 0.2
+        },
+        "data_pipeline/legacy/old_pipeline.py": {
+          "filepath": "data_pipeline/legacy/old_pipeline.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/__init__.py": {
+          "filepath": "data_pipeline/utils/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/exceptions.py": {
+          "filepath": "data_pipeline/exceptions.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/models.py": {
+          "filepath": "data_pipeline/models.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/middleware/mod_m.py": {
+          "filepath": "data_pipeline/middleware/mod_m.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "data_pipeline/utils/formatters.py": {
+          "filepath": "data_pipeline/utils/formatters.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        }
+      },
+      "invariants": [],
+      "unexplored": [
+        "data_pipeline/adapters/mod_i.py",
+        "data_pipeline/adapters/mod_j.py",
+        "data_pipeline/base.py",
+        "data_pipeline/cli.py",
+        "data_pipeline/exceptions.py",
+        "data_pipeline/legacy/__init__.py",
+        "data_pipeline/legacy/compat.py",
+        "data_pipeline/legacy/old_pipeline.py",
+        "data_pipeline/middleware/__init__.py",
+        "data_pipeline/middleware/mod_k.py",
+        "data_pipeline/middleware/mod_l.py",
+        "data_pipeline/middleware/mod_m.py",
+        "data_pipeline/models.py",
+        "data_pipeline/runner.py",
+        "data_pipeline/stages/__init__.py",
+        "data_pipeline/test_smoke.py",
+        "data_pipeline/utils/__init__.py",
+        "data_pipeline/utils/formatters.py",
+        "data_pipeline/utils/helpers.py"
+      ],
+      "uncertainty_summary": ""
+    }
+  ]
+}

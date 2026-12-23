@@ -18,6 +18,38 @@ Mỗi hướng mới thêm một mục theo mẫu dưới đây; mục chưa bi�
 | Câu hỏi còn mở | `TBD` |
 ```
 
+## Domain: Architecture Recovery & sinh sơ đồ kiến trúc
+
+WP01 ngày 2026-12-23: [kham-pha/architecture-recovery/](kham-pha/architecture-recovery/00-tom-tat.md). Đây là bước đào sâu nhánh F của domain Repository Understanding bên dưới. Trạng thái mọi hướng: `Exploring`. Chưa chọn hướng nào.
+
+### G1. Kiểm chứng quan hệ trong sơ đồ kiến trúc do LLM sinh bằng evidence tất định
+
+| Mục | Nội dung |
+|---|---|
+| Vấn đề nghiên cứu | Bao nhiêu quan hệ trong sơ đồ LLM sinh ra là không có căn cứ trong code; kiểm chứng tất định có giảm được không |
+| Paper / hệ thống đã đề cập | Code2UML, ArchView, CIAO, R2ABench, ToCS, Code2DFD ([ma trận](kham-pha/architecture-recovery/01-ma-tran-tai-lieu.md)) |
+| Baseline / benchmark | CIAO, ArchView (LLM); Code2DFD, MicroDepGraph (static); ground truth microSecEnD (17 app Java, truy vết file/dòng) |
+| Source code cần kiểm tra | github.com/tuhh-softsec/code2DFD; Zenodo 18710540 (CIAO); Zenodo 18772573 (ArchView) |
+| Khả năng tái lập | `Not verified` |
+| Research gap tiềm năng | `Needs investigation`: [G1](kham-pha/architecture-recovery/03-phan-tich-gap-so-bo.md) |
+| Câu hỏi còn mở | Static analysis thuần đã đủ tốt chưa? Nhóm TUHH đã thử LLM trên microSecEnD chưa? |
+| Cập nhật WP02 (2026-12-23) | Code2DFD tái lập một phần: edge P 0.975 / R 0.753 → static chính xác nhưng bỏ sót ~25% cạnh. Code2UML đã kiểm chứng tất định cạnh class diagram → G1 thu hẹp thành **G1a** (quan hệ kiến trúc giữa service) và **G1b** (association chưa phân xử). [Báo cáo WP02](kham-pha/architecture-recovery/wp02/00-bao-cao-wp02.md) |
+| Cập nhật pilot (2026-12-23) | B1/B2 (Claude sonnet) trên 3 app: không bịa thành phần, 195/195 evidence trỏ đúng file:dòng có thật; lỗi chính là chiều mũi tên, đặt tên, cạnh gián tiếp. Gợi ý (giả thuyết): giá trị của G1a nằm ở kiểm chứng *nội dung* evidence và phân loại cạnh trực tiếp/gián tiếp, chưa phải ở P/R. Xem [pilot](kham-pha/architecture-recovery/pilot/00-ket-qua-pilot.md) |
+
+### G3. Đối chiếu tài liệu↔code ở mức quan hệ
+
+| Mục | Nội dung |
+|---|---|
+| Vấn đề nghiên cứu | Tài liệu nói có quan hệ mà code không có, hoặc ngược lại |
+| Paper / hệ thống đã đề cập | ArDoCo, TransArC, ExArch, ArTEMiS, LiSSA, Agent's Map vs Territory |
+| Baseline / benchmark | Benchmark ArDoCo 5 dự án (MediaStore, TeaStore, TEAMMATES, BigBlueButton, JabRef) |
+| Source code cần kiểm tra | github.com/ArDoCo/Replication-Package-ICSE24_Recovering-Trace-Links-Between-Software-Documentation-And-Code (khoảng 50 GB) |
+| Khả năng tái lập | `Not verified` |
+| Research gap tiềm năng | `Needs investigation`: [G3](kham-pha/architecture-recovery/03-phan-tich-gap-so-bo.md) (rủi ro trùng lặp cao) |
+| Câu hỏi còn mở | ArDoCo đã phát hiện mâu thuẫn ở mức quan hệ chưa? |
+
+G2 (benchmark có truy vết) và G4 (mức trừu tượng): xem [03-gap](kham-pha/architecture-recovery/03-phan-tich-gap-so-bo.md).
+
 ## Domain: Repository Understanding
 
 Khảo sát DISCOVER ngày 2026-12-11: [kham-pha/repository-understanding/](kham-pha/repository-understanding/00-tom-tat.md). Trạng thái mọi hướng: `Exploring`. Chưa chọn hướng nào.

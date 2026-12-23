@@ -1,0 +1,140 @@
+{
+    "edges": [
+        {
+            "sender": "rabbit",
+            "receiver": "service-two"
+        },
+        {
+            "sender": "rabbit",
+            "receiver": "service-one"
+        },
+        {
+            "sender": "service-one",
+            "receiver": "rabbit"
+        },
+        {
+            "sender": "service-two",
+            "receiver": "rabbit"
+        },
+        {
+            "sender": "api-gateway",
+            "receiver": "scope"
+        },
+        {
+            "sender": "service-one",
+            "receiver": "scope"
+        },
+        {
+            "sender": "service-two",
+            "receiver": "scope"
+        },
+        {
+            "sender": "kibana",
+            "receiver": "scope"
+        },
+        {
+            "sender": "consul2",
+            "receiver": "scope"
+        },
+        {
+            "sender": "rabbit",
+            "receiver": "scope"
+        },
+        {
+            "sender": "consul3",
+            "receiver": "scope"
+        },
+        {
+            "sender": "logstash",
+            "receiver": "scope"
+        },
+        {
+            "sender": "elasticsearch",
+            "receiver": "scope"
+        },
+        {
+            "sender": "web-application",
+            "receiver": "scope"
+        },
+        {
+            "sender": "consul",
+            "receiver": "scope"
+        },
+        {
+            "sender": "service-one-db",
+            "receiver": "scope"
+        },
+        {
+            "sender": "service-two-db",
+            "receiver": "scope"
+        },
+        {
+            "sender": "service-one-db",
+            "receiver": "service-one"
+        },
+        {
+            "sender": "service-two-db",
+            "receiver": "service-two"
+        },
+        {
+            "sender": "consul2",
+            "receiver": "consul"
+        },
+        {
+            "sender": "consul3",
+            "receiver": "consul"
+        },
+        {
+            "sender": "consul3",
+            "receiver": "consul2"
+        },
+        {
+            "sender": "user",
+            "receiver": "web-application"
+        },
+        {
+            "sender": "web-application",
+            "receiver": "user"
+        },
+        {
+            "sender": "api-gateway",
+            "receiver": "service-two"
+        },
+        {
+            "sender": "api-gateway",
+            "receiver": "service-one"
+        },
+        {
+            "sender": "consul",
+            "receiver": "api-gateway"
+        },
+        {
+            "sender": "consul",
+            "receiver": "service-one"
+        },
+        {
+            "sender": "consul",
+            "receiver": "service-two"
+        },
+        {
+            "sender": "elasticsearch",
+            "receiver": "kibana"
+        },
+        {
+            "sender": "logstash",
+            "receiver": "elasticsearch"
+        },
+        {
+            "sender": "service-one",
+            "receiver": "logstash"
+        },
+        {
+            "sender": "service-two",
+            "receiver": "logstash"
+        },
+        {
+            "sender": "web-application",
+            "receiver": "api-gateway"
+        }
+    ]
+}

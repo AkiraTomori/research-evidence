@@ -1,0 +1,44 @@
+{
+    "edges": [
+        {
+            "sender": "database-auth-server",
+            "receiver": "auth-server"
+        },
+        {
+            "sender": "database-gateway-server",
+            "receiver": "gateway-server"
+        },
+        {
+            "sender": "discovery-server",
+            "receiver": "gateway-server"
+        },
+        {
+            "sender": "auth-server",
+            "receiver": "discovery-server"
+        },
+        {
+            "sender": "account-service",
+            "receiver": "discovery-server"
+        },
+        {
+            "sender": "user",
+            "receiver": "gateway-server"
+        },
+        {
+            "sender": "gateway-server",
+            "receiver": "user"
+        },
+        {
+            "sender": "gateway-server",
+            "receiver": "account-service"
+        },
+        {
+            "sender": "gateway-server",
+            "receiver": "auth-server"
+        },
+        {
+            "sender": "gateway-server",
+            "receiver": "gateway-server"
+        }
+    ]
+}

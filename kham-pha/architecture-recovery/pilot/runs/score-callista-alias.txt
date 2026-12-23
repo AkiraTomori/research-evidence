@@ -1,0 +1,20 @@
+== callistaenterprise_blog-microservices  [kham-pha/architecture-recovery/pilot/runs/callista/B1]
+nodes         P=1.00 R=0.94 (TP 16, FP 0, FN 1)
+edges dir     P=0.58 R=0.58 (TP 25, FP 18, FN 18)
+edges undir   P=0.86 R=0.88 (TP 37, FP 6, FN 5)
+evidence     ok 73 | file khong ton tai 0 | dong ngoai file 0 | muc khong co evidence 0
+nodes FP []
+nodes FN ['github_repository']
+edges FP (nguoc huong so voi GT) [('auth_server', 'config_server'), ('composite_service', 'config_server'), ('edge_server', 'config_server'), ('edge_server', 'discovery_server'), ('kibana', 'elasticsearch'), ('monitor_dashboard', 'config_server'), ('product_service', 'config_server'), ('recommendation_service', 'config_server'), ('review_service', 'config_server'), ('turbine_server', 'config_server'), ('turbine_server', 'rabbitmq'), ('zipkin_server', 'rabbitmq')]
+edges FP (khac) [('auth_server', 'rabbitmq'), ('edge_server', 'rabbitmq'), ('monitor_dashboard', 'rabbitmq'), ('product_service', 'rabbitmq'), ('recommendation_service', 'rabbitmq'), ('review_service', 'rabbitmq')]
+edges FN [('auth_server', 'composite_service'), ('edge_server', 'auth_server'), ('github_repository', 'config_server'), ('monitor_dashboard', 'discovery_server'), ('turbine_server', 'monitor_dashboard')]
+== callistaenterprise_blog-microservices  [kham-pha/architecture-recovery/pilot/runs/callista/B2]
+nodes         P=1.00 R=0.71 (TP 12, FP 0, FN 5)
+edges dir     P=0.48 R=0.28 (TP 12, FP 13, FN 31)
+edges undir   P=0.88 R=0.52 (TP 22, FP 3, FN 20)
+evidence     ok 47 | file khong ton tai 0 | dong ngoai file 0 | muc khong co evidence 0
+nodes FP []
+nodes FN ['elasticsearch', 'github_repository', 'kibana', 'logstash', 'user']
+edges FP (nguoc huong so voi GT) [('auth_server', 'config_server'), ('composite_service', 'config_server'), ('edge_server', 'config_server'), ('monitor_dashboard', 'config_server'), ('product_service', 'config_server'), ('recommendation_service', 'config_server'), ('review_service', 'config_server'), ('turbine_server', 'config_server'), ('turbine_server', 'rabbitmq'), ('zipkin_server', 'rabbitmq')]
+edges FP (khac) [('product_service', 'rabbitmq'), ('recommendation_service', 'rabbitmq'), ('review_service', 'rabbitmq')]
+edges FN [('auth_server', 'composite_service'), ('auth_server', 'logstash'), ('composite_service', 'logstash'), ('config_server', 'logstash'), ('discovery_server', 'edge_server'), ('discovery_server', 'logstash'), ('edge_server', 'auth_server'), ('edge_server', 'logstash'), ('edge_server', 'user'), ('elasticsearch', 'kibana'), ('github_repository', 'config_server'), ('logstash', 'elasticsearch'), ('monitor_dashboard', 'discovery_server'), ('monitor_dashboard', 'logstash'), ('product_service', 'logstash'), ('recommendation_service', 'logstash'), ('review_service', 'logstash'), ('turbine_server', 'monitor_dashboard'), ('user', 'auth_server'), ('user', 'edge_server'), ('zipkin_server', 'logstash')]

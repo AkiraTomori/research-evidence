@@ -1,0 +1,398 @@
+app	edge	trang_thai_snapshot	file	line	noi_dung_dong
+anilallewar_microservices-basics-spring-boot	github-repository -> configserver	ok	config-server/src/main/resources/application.yml	6	uri: https://github.com/anilallewar/microservices-basics-cloud-config
+anilallewar_microservices-basics-spring-boot	configserver -> web-portal	ok	web-portal/src/main/resources/bootstrap.yml	6	uri: http://localhost:8888
+anilallewar_microservices-basics-spring-boot	configserver -> user-webservice	ok	user-webservice/src/main/resources/bootstrap.yml	17	uri: http://configserver:8888
+anilallewar_microservices-basics-spring-boot	auth-server -> user-webservice	ok	user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java	34	@EnableOAuth2Client
+anilallewar_microservices-basics-spring-boot	configserver -> api-gateway	ok	api-gateway/src/main/resources/bootstrap.yml	14	uri: http://configserver:8888
+anilallewar_microservices-basics-spring-boot	auth-server -> api-gateway	file_khong_ton_tai	api-gateway.yml	27	
+anilallewar_microservices-basics-spring-boot	configserver -> comments-webservice	ok	comments-webservice/src/main/resources/bootstrap.yml	11	uri: http://localhost:8888
+anilallewar_microservices-basics-spring-boot	configserver -> auth-server	ok	auth-server/src/main/resources/bootstrap.yml	14	uri: http://configserver:8888
+anilallewar_microservices-basics-spring-boot	mysqldb -> auth-server	file_khong_ton_tai	auth-server.yml	24	
+anilallewar_microservices-basics-spring-boot	configserver -> webservice-registry	ok	webservice-registry/src/main/resources/bootstrap.yml	6	uri: http://localhost:8888
+anilallewar_microservices-basics-spring-boot	configserver -> task-webservice	ok	task-webservice/src/main/resources/bootstrap.yml	19	uri: http://configserver:8888
+anilallewar_microservices-basics-spring-boot	auth-server -> task-webservice	ok	task-webservice/src/main/java/com/anilallewar/microservices/task/TaskApplication.java	42	@EnableOAuth2Client
+anilallewar_microservices-basics-spring-boot	configserver -> zipkin-tracing	ok	zipkin-server/src/main/resources/bootstrap.yml	9	uri: http://localhost:8888
+anilallewar_microservices-basics-spring-boot	task-webservice -> comments-webservice	ok	task-webservice/src/main/java/com/anilallewar/microservices/task/apis/CommentsService.java	93	return restTemplate.getForObject(String.format("http://comments-webservice/comments/%s", taskId),
+anilallewar_microservices-basics-spring-boot	task-webservice -> webservice-registry	ok	task-webservice/src/main/java/com/anilallewar/microservices/task/TaskApplication.java	6	import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+anilallewar_microservices-basics-spring-boot	task-webservice -> zipkin-tracing	file_khong_ton_tai	task-webservice.yml	12	
+anilallewar_microservices-basics-spring-boot	task-webservice -> web-portal	ok	task-webservice/src/main/java/com/anilallewar/microservices/task/apis/CommentsService.java	69	@HystrixCommand(fallbackMethod = "getFallbackCommentsForTask", commandProperties = {
+anilallewar_microservices-basics-spring-boot	web-portal -> webservice-registry	file_khong_ton_tai	web-portal.yml	30	
+anilallewar_microservices-basics-spring-boot	user-webservice -> webservice-registry	ok	user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java	5	import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+anilallewar_microservices-basics-spring-boot	user-webservice -> zipkin_tracing	file_khong_ton_tai	user-webservice.yml	12	
+anilallewar_microservices-basics-spring-boot	auth-server -> webservice-registry	ok	auth-server/src/main/java/com/anilallewar/microservices/auth/AuthServerApplication.java	5	import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+anilallewar_microservices-basics-spring-boot	comments-webservice -> webservice-registry	ok	comments-webservice/src/main/java/com/anilallewar/microservices/comments/CommentsApplication.java	5	import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+anilallewar_microservices-basics-spring-boot	comments-webservice -> zipkin-tracing	file_khong_ton_tai	comments-webservice.yml	11	
+anilallewar_microservices-basics-spring-boot	webservice-registry -> api-gateway	ok	api-gateway/src/main/java/com/anilallewar/microservices/gateway/GatewayApplication.java	6	import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+anilallewar_microservices-basics-spring-boot	user -> api-gateway	khong_phai_url	implicit		
+anilallewar_microservices-basics-spring-boot	api-gateway -> user	khong_phai_url	implicit		
+anilallewar_microservices-basics-spring-boot	api-gateway -> user-webservice	file_khong_ton_tai	api-gateway.yml	72	
+anilallewar_microservices-basics-spring-boot	api-gateway -> task-webservice	file_khong_ton_tai	api-gateway.yml	75	
+anilallewar_microservices-basics-spring-boot	api-gateway -> zipkin-tracing	file_khong_ton_tai	api-gateway.yml	11	
+apssouza22_java-microservice	github-repository -> config-server	ok	config-server/src/main/resources/application.yml	12	uri: https://github.com/apssouza22/java-microservice
+apssouza22_java-microservice	config-server -> oauth	ok	oauth-server/src/main/resources/bootstrap.yml	5	uri: http://config:8888
+apssouza22_java-microservice	admin -> config-server	ok	admin-server/src/main/resources/bootstrap.yml	5	uri: http://config:8888
+apssouza22_java-microservice	config-server -> api-gateway	ok	api-gateway/src/main/resources/bootstrap.yml	5	uri: http://config:8888
+apssouza22_java-microservice	config-server -> eureka-server	ok	eureka-server/src/main/resources/bootstrap.yml	5	uri: http://config:8888
+apssouza22_java-microservice	config-server -> mailer	ok	mail-service/src/main/resources/bootstrap.yml	5	uri: http://config:8888
+apssouza22_java-microservice	config-server -> user	ok	user-service/src/main/resources/bootstrap.yml	5	uri: http://config:8888
+apssouza22_java-microservice	config-server -> reminder	ok	remainder-service/src/main/resources/bootstrap.yml	5	uri: http://config:8888
+apssouza22_java-microservice	kafka -> mailer	ok	mail-service/src/main/java/com/apssouza/mailservice/integration/reminder/EventInput.java	33	@StreamListener(
+apssouza22_java-microservice	reminder -> kafka	ok	remainder-service/src/main/java/com/apssouza/integrations/socket/TodoSocketController.java	17	@SendTo("/topic/todos")
+apssouza22_java-microservice	proxy -> api-gateway	ok	proxy/default.conf	4	server gateway:8018;
+apssouza22_java-microservice	oauth -> user	ok	oauth-server/src/main/java/com/apssouza/clients/UserClient.java	15	@FeignClient("user")
+apssouza22_java-microservice	api-gateway -> user	ok	api-gateway/src/main/java/com/apssouza/clients/UserClient.java	16	@FeignClient("user")
+apssouza22_java-microservice	user -> eureka-server	span_vuot_dong	master/config-server/src/main/resources/offline-repository/user.properties	2	spring.application.name = user
+apssouza22_java-microservice	eureka-server -> admin	ok	admin-server/src/main/java/de/codecentric/boot/admin/SpringBootAdminApplication.java	20	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+apssouza22_java-microservice	api-gateway -> eureka-server	ok	master/config-server/src/main/resources/offline-repository/api-gateway.properties	2	spring.application.name = api-gateway
+apssouza22_java-microservice	oauth -> eureka-server	span_vuot_dong	master/config-server/src/main/resources/offline-repository/oauth.properties	2	spring.application.name = oauth
+apssouza22_java-microservice	mailer -> eureka-server	dong_trong	master/config-server/src/main/resources/offline-repository/mailer.properties	4	
+apssouza22_java-microservice	reminder -> eureka-server	ok	remainder-service/src/main/java/com/apssouza/configuration/ServiceDiscoveryConfiguration.java	3	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+apssouza22_java-microservice	admin -> oauth	span_vuot_dong	master/config-server/src/main/resources/offline-repository/oauth.properties	14	#spring admin
+apssouza22_java-microservice	admin -> api-gateway	span_vuot_dong	master/config-server/src/main/resources/offline-repository/api-gateway.properties	14	#spring admin
+apssouza22_java-microservice	admin -> mailer	span_vuot_dong	master/config-server/src/main/resources/offline-repository/mailer.properties	7	#spring admin
+apssouza22_java-microservice	admin -> user	span_vuot_dong	master/config-server/src/main/resources/offline-repository/user.properties	14	#spring admin
+apssouza22_java-microservice	admin -> reminder	span_vuot_dong	master/config-server/src/main/resources/offline-repository/reminder.properties	13	#spring admin
+apssouza22_java-microservice	oauth -> logstash	ok	oauth-server/src/main/resources/docker/filebeat.yml	5	- elk:5044
+apssouza22_java-microservice	admin -> logstash	ok	admin-server/src/main/resources/docker/filebeat.yml	5	- elk:5044
+apssouza22_java-microservice	api-gateway -> logstash	ok	api-gateway/src/main/resources/docker/filebeat.yml	5	- elk:5044
+apssouza22_java-microservice	eureka-server -> logstash	ok	eureka-server/src/main/resources/docker/filebeat.yml	5	- elk:5044
+apssouza22_java-microservice	proxy -> logstash	khong_phai_url	implicit		
+apssouza22_java-microservice	mailer -> logstash	ok	mail-service/src/main/resources/docker/filebeat.yml	5	- elk:5044
+apssouza22_java-microservice	user -> logstash	ok	user-service/src/main/resources/docker/filebeat.yml	5	- elk:5044
+apssouza22_java-microservice	config-server -> logstash	ok	config-server/src/main/resources/docker/filebeat.yml	5	- elk:5044
+apssouza22_java-microservice	reminder -> logstash	ok	remainder-service/src/main/resources/docker/filebeat.yml	5	- elk:5044
+apssouza22_java-microservice	zookeeper -> kafka	khong_phai_url	implicit		
+apssouza22_java-microservice	zookeeper -> oauth	ok	oauth-server/src/main/resources/bootstrap.yml	5	uri: http://config:8888
+apssouza22_java-microservice	zookeeper -> admin	ok	admin-server/src/main/resources/bootstrap.yml	5	uri: http://config:8888
+apssouza22_java-microservice	zookeeper -> api-gateway	ok	api-gateway/src/main/resources/bootstrap.yml	5	uri: http://config:8888
+apssouza22_java-microservice	zookeeper -> eureka-server	ok	eureka-server/src/main/resources/bootstrap.yml	5	uri: http://config:8888
+apssouza22_java-microservice	zookeeper -> mailer	ok	mail-service/src/main/resources/bootstrap.yml	5	uri: http://config:8888
+apssouza22_java-microservice	zookeeper -> user	ok	user-service/src/main/resources/bootstrap.yml	5	uri: http://config:8888
+apssouza22_java-microservice	zookeeper -> reminder	ok	remainder-service/src/main/resources/bootstrap.yml	5	uri: http://config:8888
+callistaenterprise_blog-microservices	config-server -> recommendation-service	ok	microservices/core/recommendation-service/src/main/resources/bootstrap.yml	30	uri: https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888
+callistaenterprise_blog-microservices	config-server -> product-service	ok	microservices/core/product-service/src/main/resources/bootstrap.yml	18	uri: https://localhost:8888
+callistaenterprise_blog-microservices	config-server -> review-service	ok	microservices/core/review-service/src/main/resources/bootstrap.yml	18	uri: https://localhost:8888
+callistaenterprise_blog-microservices	config-server -> composite-service	ok	microservices/composite/product-composite-service/src/main/resources/bootstrap.yml	30	uri: https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888
+callistaenterprise_blog-microservices	config-server -> monitor-dashboard	ok	microservices/support/monitor-dashboard/src/main/resources/bootstrap.yml	18	uri: https://localhost:8888
+callistaenterprise_blog-microservices	config-server -> auth-server	ok	microservices/support/auth-server/src/main/resources/bootstrap.yml	18	uri: https://localhost:8888
+callistaenterprise_blog-microservices	config-server -> turbine-server	ok	microservices/support/turbine/src/main/resources/bootstrap.yml	15	uri: https://localhost:8888
+callistaenterprise_blog-microservices	rabbitmq -> turbine-server	ok	microservices/support/turbine/src/main/resources/application.yml	33	spring.rabbitmq:
+callistaenterprise_blog-microservices	rabbitmq -> zipkin-server	span_vuot_dong	microservices/support/zipkin-server/src/main/resources/application.yml	4	spring.rabbitmq.port: 5672
+callistaenterprise_blog-microservices	config-server -> rabbitmq	ok	microservices/support/config-server/src/main/resources/application.yml	16	spring.rabbitmq:
+callistaenterprise_blog-microservices	config-server -> edge-server	ok	microservices/support/edge-server/src/main/resources/bootstrap.yml	18	uri: https://localhost:8888
+callistaenterprise_blog-microservices	discovery-server -> edge-server	file_khong_ton_tai	edge-server.yml	105	
+callistaenterprise_blog-microservices	review-service -> discovery-server	ok	microservices/core/review-service/src/main/java/se/callista/microservices/core/review/ReviewServiceApplication.java	11	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+callistaenterprise_blog-microservices	recommendation-service -> discovery-server	ok	microservices/core/recommendation-service/src/main/java/se/callista/microservices/core/recommendation/RecommendationServiceApplication.java	7	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+callistaenterprise_blog-microservices	config-server -> discovery-server	ok	microservices/support/config-server/src/main/java/se/callista/microservises/support/ConfigServerApplication.java	10	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+callistaenterprise_blog-microservices	turbine-server -> discovery-server	ok	microservices/support/turbine/src/main/resources/application.yml	88	defaultZone: http://ml-public-ds-1.cfapps.io/eureka/
+callistaenterprise_blog-microservices	composite-service -> discovery-server	ok	microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/ProductCompositeServiceApplication.java	8	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+callistaenterprise_blog-microservices	composite-service -> rabbitmq	ok	microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/service/ProductCompositeIntegration.java	45	@HystrixCommand(fallbackMethod = "defaultProduct")
+callistaenterprise_blog-microservices	composite-service -> product-service	ok	microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/service/ProductCompositeIntegration.java	50	String url = "http://product-service/product/" + productId;
+callistaenterprise_blog-microservices	composite-service -> recommendation-service	ok	microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/service/ProductCompositeIntegration.java	85	String url = "http://recommendation-service/recommendation?productId=" + productId;
+callistaenterprise_blog-microservices	composite-service -> review-service	ok	microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/service/ProductCompositeIntegration.java	125	String url = "http://review-service/review?productId=" + productId;
+callistaenterprise_blog-microservices	auth-server -> composite-service	file_khong_ton_tai	composite-service.yml	15	
+callistaenterprise_blog-microservices	product-service -> discovery-server	ok	microservices/core/product-service/src/main/java/se/callista/microservices/core/product/ProductServiceApplication.java	8	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+callistaenterprise_blog-microservices	user -> edge-server	khong_phai_url	implicit		
+callistaenterprise_blog-microservices	edge-server -> user	khong_phai_url	implicit		
+callistaenterprise_blog-microservices	edge-server -> composite-service	file_khong_ton_tai	edge-server.yml	64	
+callistaenterprise_blog-microservices	edge-server -> auth-server	file_khong_ton_tai	edge-server.yml	18	
+callistaenterprise_blog-microservices	turbine-server -> monitor-dashboard	ok	microservices/support/turbine/src/main/java/se/callista/microservises/support/turbine/TurbineApplication.java	11	import org.springframework.cloud.netflix.turbine.stream.EnableTurbineStream;
+callistaenterprise_blog-microservices	monitor-dashboard -> discovery-server	file_khong_ton_tai	monitor-dashboard.yml	57	
+callistaenterprise_blog-microservices	github-repository -> config-server	ok	microservices/support/config-server/src/main/resources/application.yml	12	spring.cloud.config.server.git.uri: file:///${PWD}/../../../../blog-microservices-config/
+callistaenterprise_blog-microservices	elasticsearch -> kibana	khong_phai_url	implicit		
+callistaenterprise_blog-microservices	discovery-server -> logstash	ok	docker-compose-with-elk.yml	61	syslog-address: "tcp://127.0.0.1:25826"
+callistaenterprise_blog-microservices	config-server -> logstash	ok	docker-compose-with-elk.yml	84	syslog-address: "tcp://127.0.0.1:25826"
+callistaenterprise_blog-microservices	auth-server -> logstash	ok	docker-compose-with-elk.yml	101	syslog-address: "tcp://127.0.0.1:25826"
+callistaenterprise_blog-microservices	product-servive -> logstash	ok	docker-compose-with-elk.yml	121	syslog-address: "tcp://127.0.0.1:25826"
+callistaenterprise_blog-microservices	recommendation-service -> logstash	ok	docker-compose-with-elk.yml	136	syslog-address: "tcp://127.0.0.1:25826"
+callistaenterprise_blog-microservices	review-service -> logstash	ok	docker-compose-with-elk.yml	151	syslog-address: "tcp://127.0.0.1:25826"
+callistaenterprise_blog-microservices	composite-service -> logstash	ok	docker-compose-with-elk.yml	166	syslog-address: "tcp://127.0.0.1:25826"
+callistaenterprise_blog-microservices	monitor-dashboard -> logstash	ok	docker-compose-with-elk.yml	183	syslog-address: "tcp://127.0.0.1:25826"
+callistaenterprise_blog-microservices	edge-server -> logstash	ok	docker-compose-with-elk.yml	200	syslog-address: "tcp://127.0.0.1:25826"
+callistaenterprise_blog-microservices	zipkin-server -> logstash	ok	docker-compose-with-elk.yml	217	syslog-address: "tcp://127.0.0.1:25826"
+callistaenterprise_blog-microservices	logstash -> elasticsearch	khong_phai_url	implicit		
+ewolff_microservice	order -> catalog	ok	microservice-demo/microservice-demo-order/src/main/java/com/ewolff/microservice/order/clients/CatalogClient.java	86	PagedModel<Item> pagedResources = restTemplate.getForObject(
+ewolff_microservice	order -> customer	ok	microservice-demo/microservice-demo-order/src/main/java/com/ewolff/microservice/order/clients/CustomerClient.java	107	return restTemplate.getForObject(customerURL() + customerId,
+ewolff_microservice	zuul -> customer	ok	microservice-demo/microservice-demo-zuul-server/src/main/resources/static/index.html	7	href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" />
+ewolff_microservice	zuul -> catalog	ok	microservice-demo/microservice-demo-zuul-server/src/main/resources/static/index.html	7	href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" />
+ewolff_microservice	zuul -> order	ok	microservice-demo/microservice-demo-zuul-server/src/main/resources/static/index.html	7	href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" />
+ewolff_microservice	customer -> eureka	span_vuot_dong	master/microservice-demo/microservice-demo-customer/src/main/resources/application.properties	5	spring.application.name=customer
+ewolff_microservice	turbine -> eureka	ok	microservice-demo/microservice-demo-turbine-server/src/main/java/com/ewolff/microservice/turbine/TurbineApplication.java	5	import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+ewolff_microservice	order -> eureka	ok	microservice-demo/microservice-demo-order/src/main/java/com/ewolff/microservice/order/OrderApp.java	6	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+ewolff_microservice	order -> turbine	ok	microservice-demo/microservice-demo-order/src/main/java/com/ewolff/microservice/order/clients/CatalogClient.java	73	@HystrixCommand(fallbackMethod = "priceCache", commandProperties = {
+ewolff_microservice	catalog -> eureka	ok	microservice-demo/microservice-demo-catalog/src/main/java/com/ewolff/microservice/catalog/CatalogApp.java	8	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+ewolff_microservice	eureka -> zuul	ok	microservice-demo/microservice-demo-zuul-server/src/main/resources/bootstrap.yml	11	defaultZone: http://eureka:8761/eureka/
+ewolff_microservice	user -> zuul	khong_phai_url	implicit		
+ewolff_microservice	zuul -> user	khong_phai_url	implicit		
+ewolff_microservice-kafka	kafka -> shipping	file_khong_ton_tai	OrderKafkaListener.java	23	
+ewolff_microservice-kafka	kafka -> invoicing	file_khong_ton_tai	OrderKafkaListener.java	23	
+ewolff_microservice-kafka	order -> kafka	ok	microservice-kafka/microservice-kafka-order/src/main/java/com/ewolff/microservice/order/logic/OrderService.java	33	private void fireOrderCreatedEvent(Order order) {
+ewolff_microservice-kafka	zookeeper -> kafka	khong_phai_url	implicit		
+ewolff_microservice-kafka	postgres -> invoicing	ok	master/microservice-kafka/microservice-kafka-invoicing/src/main/resources/application.properties	10	spring.jpa.hibernate.ddl-auto=update
+ewolff_microservice-kafka	postgres -> order	ok	master/microservice-kafka/microservice-kafka-order/src/main/resources/application.properties	8	spring.jpa.hibernate.ddl-auto=update
+ewolff_microservice-kafka	postgres -> shipping	ok	master/microservice-kafka/microservice-kafka-shipping/src/main/resources/application.properties	10	spring.jpa.hibernate.ddl-auto=update
+ewolff_microservice-kafka	apache -> order	dong_trong	docker/apache/000-default.conf	13	
+ewolff_microservice-kafka	apache -> shipping	dong_trong	docker/apache/000-default.conf	16	
+ewolff_microservice-kafka	apache -> invoicing	dong_trong	docker/apache/000-default.conf	19	
+ewolff_microservice-kafka	user -> apache	khong_phai_url	implicit		
+ewolff_microservice-kafka	apache -> user	khong_phai_url	implicit		
+fernandoabcampos_spring-netflix-oss-microservices	github-repository -> config-server	ok	config-server/src/main/resources/application.yml	11	uri: https://github.com/fernandoabcampos/microservices-config.git
+fernandoabcampos_spring-netflix-oss-microservices	config-server -> monitor-dashboard	ok	monitor-dashboard/src/main/resources/bootstrap.yml	6	uri: http://localhost:9090
+fernandoabcampos_spring-netflix-oss-microservices	config-server -> card-statement-composite	ok	card-statement-composite/src/main/resources/bootstrap.yml	12	uri: http://config-server:9090
+fernandoabcampos_spring-netflix-oss-microservices	config-server -> card-service	ok	card-service/src/main/resources/bootstrap.yml	6	uri: http://localhost:9090
+fernandoabcampos_spring-netflix-oss-microservices	config-server -> discovery-service	ok	discovery-service/src/main/resources/bootstrap.yml	6	uri: http://localhost:9090
+fernandoabcampos_spring-netflix-oss-microservices	config-server -> statement-service	ok	statement-service/src/main/resources/bootstrap.yml	12	uri: http://config-server:9090
+fernandoabcampos_spring-netflix-oss-microservices	config-server -> turbine	ok	turbine/src/main/resources/bootstrap.yml	12	uri: http://config-server:9090
+fernandoabcampos_spring-netflix-oss-microservices	config-server -> edge-server	ok	edge-server/src/main/resources/bootstrap.yml	6	uri: http://localhost:9090
+fernandoabcampos_spring-netflix-oss-microservices	card-service -> discovery-service	file_khong_ton_tai	MASTER/card-service.yml	18	
+fernandoabcampos_spring-netflix-oss-microservices	statement-service -> discovery-service	file_khong_ton_tai	MASTER/statement-service.yml	7	
+fernandoabcampos_spring-netflix-oss-microservices	turbine -> discovery-service	file_khong_ton_tai	MASTER/turbine.yml	15	
+fernandoabcampos_spring-netflix-oss-microservices	monitor-dashboard -> discovery-service	file_khong_ton_tai	MASTER/monitor-dashboard.yml	11	
+fernandoabcampos_spring-netflix-oss-microservices	card-statement-composite -> discovery-service	file_khong_ton_tai	MASTER/card-statement-composite.yml	17	
+fernandoabcampos_spring-netflix-oss-microservices	card-statement-composite -> card-service	ok	card-statement-composite/src/main/java/com/spring/netflix/oss/microservices/service/CardClient.java	5	@FeignClient(name = "card-service")
+fernandoabcampos_spring-netflix-oss-microservices	card-statement-composite -> statement-service	ok	card-statement-composite/src/main/java/com/spring/netflix/oss/microservices/service/StatementClient.java	5	@FeignClient(name = "statement-service")
+fernandoabcampos_spring-netflix-oss-microservices	card-statement-composite -> rabbitmq	ok	card-statement-composite/pom.xml	55	<artifactId>spring-cloud-netflix-hystrix-amqp</artifactId>
+fernandoabcampos_spring-netflix-oss-microservices	discovery-service -> edge-server	ok	edge-server/src/main/java/com/spring/netflix/oss/microservices/EdgeServerApplication.java	5	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+fernandoabcampos_spring-netflix-oss-microservices	user -> edge-server	khong_phai_url	implicit		
+fernandoabcampos_spring-netflix-oss-microservices	edge-server -> user	khong_phai_url	implicit		
+fernandoabcampos_spring-netflix-oss-microservices	edge-server -> card-statement-composite	file_khong_ton_tai	MASTER/edge-server.yml	23	
+fernandoabcampos_spring-netflix-oss-microservices	edge-server -> statement-service	file_khong_ton_tai	MASTER/edge-server.yml	19	
+fernandoabcampos_spring-netflix-oss-microservices	edge-server -> card-service	file_khong_ton_tai	MASTER/edge-server.yml	15	
+fernandoabcampos_spring-netflix-oss-microservices	turbine -> monitor-dashboard	ok	turbine/src/main/java/com/spring/netflix/oss/microservices/TurbineApplication.java	9	@EnableTurbineAmqp
+fernandoabcampos_spring-netflix-oss-microservices	rabbitmq -> turbine	ok	turbine/src/main/java/com/spring/netflix/oss/microservices/TurbineApplication.java	9	@EnableTurbineAmqp
+georgwittberger_apache-spring-boot-microservice-example	user -> apache-server	khong_phai_url	implicit		
+georgwittberger_apache-spring-boot-microservice-example	apache-server -> user	khong_phai_url	implicit		
+georgwittberger_apache-spring-boot-microservice-example	apache-server -> product-service	span_vuot_dong	apache-configuration/httpd-microservice-example.conf	26	# Pass requests to the product service.
+georgwittberger_apache-spring-boot-microservice-example	apache-server -> cart-service	span_vuot_dong	apache-configuration/httpd-microservice-example.conf	30	# Pass requests to the cart service.
+georgwittberger_apache-spring-boot-microservice-example	apache-server -> content-service	ok	apache-configuration/httpd-microservice-example.conf	34	# Pass any other requests to the content service (must be last).
+georgwittberger_apache-spring-boot-microservice-example	cart-service -> product-service	ok	cart-service/src/main/java/io/github/georgwittberger/microserviceexample/cartservice/cart/CartService.java	26	Product product = restTemplate.getForObject(productServiceURL + productSeoName, Product.class);
+jferrater_tap-and-eat-microservices	github-repository -> config-service	ok	ConfigService/src/main/resources/application.yml	12	uri: https://github.com/jferrater/ConfigData
+jferrater_tap-and-eat-microservices	config-service -> account-service	ok	AccountService/src/main/resources/bootstrap.yml	5	uri: http://localhost:8888
+jferrater_tap-and-eat-microservices	config-service -> foodtray-service	ok	FoodTrayService/src/main/resources/bootstrap.yml	5	uri: http://localhost:8888
+jferrater_tap-and-eat-microservices	config-service -> price-service	ok	PriceService/src/main/resources/bootstrap.yml	4	uri: http://localhost:8888
+jferrater_tap-and-eat-microservices	config-service -> store-service	ok	StoreService/src/main/resources/bootstrap.yml	7	uri: http://localhost:8888
+jferrater_tap-and-eat-microservices	config-service -> customer-service	ok	CustomerService/src/main/resources/bootstrap.yml	8	uri: http://localhost:8888
+jferrater_tap-and-eat-microservices	config-service -> item-service	ok	ItemService/src/main/resources/bootstrap.yml	5	uri: http://localhost:8888
+jferrater_tap-and-eat-microservices	foodtray-service -> ITEM-SERVICE	ok	FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/repository/ItemServiceRepository.java	15	@FeignClient(value="ITEM-SERVICE", fallback=ItemServiceFallback.class)
+jferrater_tap-and-eat-microservices	foodtray-service -> PRICE-SERVICE	ok	FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/repository/PriceServiceRepository.java	15	@FeignClient(value="PRICE-SERVICE", fallback=PriceServiceRepository.class)
+jferrater_tap-and-eat-microservices	item-service -> discovery-service	ok	ItemService/src/main/java/com/github/joffryferrater/itemservice/ItemServiceApplication.java	11	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+jferrater_tap-and-eat-microservices	customer-service -> discovery-service	ok	CustomerService/src/main/java/com/github/joffryferrater/customerservice/CustomerServiceApplication.java	5	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+jferrater_tap-and-eat-microservices	account-service -> discovery-service	ok	AccountService/src/main/resources/application.yml	5	defaultZone: http://localhost:8888/eureka/
+jferrater_tap-and-eat-microservices	foodtray-service -> discovery-service	ok	FoodTrayService/src/main/resources/application.yml	5	defaultZone: http://localhost:8888/eureka/
+jferrater_tap-and-eat-microservices	config-service -> discovery-service	ok	ConfigService/src/main/resources/application.yml	5	defaultZone: http://localhost:8888/eureka/
+jferrater_tap-and-eat-microservices	price-service -> discovery-service	ok	PriceService/src/main/resources/application.yml	5	defaultZone: http://localhost:8888/eureka/
+jferrater_tap-and-eat-microservices	store-service -> discovery-service	ok	StoreService/src/main/resources/application.yml	5	defaultZone: http://localhost:8888/eureka/
+koushikkothagal_spring-boot-microservices-workshop	movie-catalog-service -> ratings-data-service	ok	movie-catalog-service/src/main/java/io/javabrains/moviecatalogservice/resources/CatalogResource.java	32	UserRating userRating = restTemplate.getForObject("http://ratings-data-service/ratingsdata/user/" + 
+koushikkothagal_spring-boot-microservices-workshop	movie-catalog-service -> movie-info-service	ok	movie-catalog-service/src/main/java/io/javabrains/moviecatalogservice/resources/CatalogResource.java	32	UserRating userRating = restTemplate.getForObject("http://ratings-data-service/ratingsdata/user/" + 
+koushikkothagal_spring-boot-microservices-workshop	external_website -> movie-info-service	ok	movie-info-service/src/main/java/io/javabrains/movieinfoservice/resources/MovieResource.java	24	MovieSummary movieSummary = restTemplate.getForObject("https://api.themoviedb.org/3/movie/" + movieI
+koushikkothagal_spring-boot-microservices-workshop	movie-catalog-service -> discovery-server	ok	movie-catalog-service/src/main/java/io/javabrains/moviecatalogservice/MovieCatalogServiceApplication.java	6	import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+koushikkothagal_spring-boot-microservices-workshop	ratings-data-service -> discovery-server	ok	ratings-data-service/pom.xml	29	<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+koushikkothagal_spring-boot-microservices-workshop	movie-info-service -> discovery-server	ok	movie-info-service/src/main/java/io/javabrains/movieinfoservice/MovieInfoServiceApplication.java	5	import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+mdeket_spring-cloud-movie-recommendation	github-repository -> config-service	ok	master/config-service/src/main/resources/application.properties	2	spring.application.name= config-service
+mdeket_spring-cloud-movie-recommendation	config-service -> recommendation-service	ok	master/recommendation-service/src/main/resources/bootstrap.properties	1	spring.application.name=recommendation-service
+mdeket_spring-cloud-movie-recommendation	config-service -> recommendation-client	ok	master/recommendation-client/src/main/resources/bootstrap.properties	1	spring.application.name=recommendation-client
+mdeket_spring-cloud-movie-recommendation	config-service -> eureka-service	ok	master/eureka-service/src/main/resources/bootstrap.properties	1	spring.application.name=eureka-service
+mdeket_spring-cloud-movie-recommendation	config-service -> user-service	ok	master/user-service/src/main/resources/bootstrap.properties	1	spring.application.name=user-service
+mdeket_spring-cloud-movie-recommendation	config-service -> movie-service	ok	master/movie-service/src/main/resources/bootstrap.properties	1	spring.application.name=movie-service
+mdeket_spring-cloud-movie-recommendation	recommendation-client -> user-service	ok	recommendation-client/src/main/java/com/example/service/UserService.java	19	@FeignClient("user-service")
+mdeket_spring-cloud-movie-recommendation	recommendation-client -> recommendation-service	ok	recommendation-client/src/main/java/com/example/service/RecommendationService.java	16	@FeignClient("recommendation-service")
+mdeket_spring-cloud-movie-recommendation	recommendation-client -> movie-service	ok	recommendation-client/src/main/java/com/example/service/MovieService.java	17	@FeignClient("movie-service")
+mdeket_spring-cloud-movie-recommendation	database-movie-service -> movie-service	file_khong_ton_tai	recommendation-service-default.yml#L4https://github.com/mdeket/spring-cloud-example-config-repo/blob/master/user-service-default.yml	7	
+mdeket_spring-cloud-movie-recommendation	database-recommendation-service -> recommendation-service	file_khong_ton_tai	recommendation-service-default.yml	4	
+mdeket_spring-cloud-movie-recommendation	database-user-service -> user-service	file_khong_ton_tai	user-service-default.yml	7	
+mdeket_spring-cloud-movie-recommendation	user-service -> eureka-service	ok	user-service/src/main/java/com/example/UserServiceApplication.java	5	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+mdeket_spring-cloud-movie-recommendation	movie-service -> eureka-service	ok	movie-service/src/main/java/com/example/MovieServiceApplication.java	5	import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+mdeket_spring-cloud-movie-recommendation	recommendation-service -> eureka-service	ok	recommendation-service/src/main/java/com/example/RecommendationServiceApplication.java	5	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+mdeket_spring-cloud-movie-recommendation	eureka-service -> recommendation-client	ok	recommendation-client/src/main/java/com/example/RecommendationClientApplication.java	6	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+mdeket_spring-cloud-movie-recommendation	user -> recommendation-client	khong_phai_url	implicit		
+mdeket_spring-cloud-movie-recommendation	recommendation-client -> user	khong_phai_url	implicit		
+mudigal-technologies_microservices-sample	rabbit -> service-one	file_khong_ton_tai	ServiceOneRabbitMessageConsumer.java	36	
+mudigal-technologies_microservices-sample	rabbit -> service-two	file_khong_ton_tai	ServiceTwoRabbitMessageConsumer.java	34	
+mudigal-technologies_microservices-sample	service-one -> rabbit	file_khong_ton_tai	ServiceOneRabbitMessageProducer.java	34	
+mudigal-technologies_microservices-sample	service-two -> rabbit	file_khong_ton_tai	ServiceTwoRabbitMessageProducer.java	36	
+mudigal-technologies_microservices-sample	api-gateway -> scope	khong_phai_url	implicit for weavescope		
+mudigal-technologies_microservices-sample	service-one -> scope	khong_phai_url	implicit for weavescope		
+mudigal-technologies_microservices-sample	service-two -> scope	khong_phai_url	implicit for weavescope		
+mudigal-technologies_microservices-sample	web-application -> scope	khong_phai_url	implicit for weavescope		
+mudigal-technologies_microservices-sample	kibana -> scope	khong_phai_url	implicit for weavescope		
+mudigal-technologies_microservices-sample	service-one-db -> scope	khong_phai_url	implicit for weavescope		
+mudigal-technologies_microservices-sample	service-two-db -> scope	khong_phai_url	implicit for weavescope		
+mudigal-technologies_microservices-sample	consul2 -> scope	khong_phai_url	implicit for weavescope		
+mudigal-technologies_microservices-sample	consul3 -> scope	khong_phai_url	implicit for weavescope		
+mudigal-technologies_microservices-sample	rabbit -> scope	khong_phai_url	implicit for weavescope		
+mudigal-technologies_microservices-sample	logstash -> scope	khong_phai_url	implicit for weavescope		
+mudigal-technologies_microservices-sample	elasticsearch -> scope	khong_phai_url	implicit for weavescope		
+mudigal-technologies_microservices-sample	consul -> scope	khong_phai_url	implicit for weavescope		
+mudigal-technologies_microservices-sample	consul2 -> consul	span_vuot_dong	build/docker/docker-compose.yml	170	- consul
+mudigal-technologies_microservices-sample	consul3 -> consul	span_vuot_dong	build/docker/docker-compose.yml	183	- consul
+mudigal-technologies_microservices-sample	consul3 -> consul2	span_vuot_dong	build/docker/docker-compose.yml	184	- consul2
+mudigal-technologies_microservices-sample	service-one-db -> service-one	ok	service-one/src/main/resources/application.yml	59	mongodb.uri: mongodb://service-one-db/service-one
+mudigal-technologies_microservices-sample	service-two-db -> service-two	ok	service-two/src/main/resources/application.yml	43	url: jdbc:h2:mem:service-two
+mudigal-technologies_microservices-sample	user -> api-gateway	khong_phai_url	implicit		
+mudigal-technologies_microservices-sample	api-gateway -> user	khong_phai_url	implicit		
+mudigal-technologies_microservices-sample	api-gateway -> service-two	ok	api-gateway/src/main/resources/application.yml	29	serviceId: Service-Two
+mudigal-technologies_microservices-sample	api-gateway -> service-one	ok	api-gateway/src/main/resources/application.yml	26	serviceId: Service-One
+mudigal-technologies_microservices-sample	consul -> api-gateway	ok	api-gateway/src/main/resources/application.yml	40	host: consul
+mudigal-technologies_microservices-sample	consul -> service-one	ok	service-one/src/main/resources/application.yml	51	host: consul
+mudigal-technologies_microservices-sample	consul -> service-two	ok	service-two/src/main/resources/application.yml	62	host: consul
+mudigal-technologies_microservices-sample	elasticsearch -> kibana	khong_phai_url	implicit		
+mudigal-technologies_microservices-sample	logstash -> elasticsearch	khong_phai_url	implicit		
+mudigal-technologies_microservices-sample	service-one -> logstash	ok	service-one/src/main/resources/application.yml	67	logstash.servers: logstash:5001
+mudigal-technologies_microservices-sample	service-two -> logstash	ok	service-two/src/main/resources/application.yml	89	servers: logstash:5001
+mudigal-technologies_microservices-sample	web-application -> user	khong_phai_url	implicit		
+mudigal-technologies_microservices-sample	user -> web-application	khong_phai_url	implicit		
+mudigal-technologies_microservices-sample	web-application -> api-gateway	ok	web-application/src/app/service/gateway/gateway.service.ts	13	return this.httpClient.get<DataResponse>('http://' + window.location.hostname + ':8080/' + service);
+piomin_sample-spring-oauth2-microservices	database-auth-server -> auth-server	ok	auth/src/main/resources/application.yml	8	url: jdbc:mysql://192.168.99.100:33306/default?useSSL=false
+piomin_sample-spring-oauth2-microservices	database-gateway-server -> gateway-server	ok	gateway/src/main/resources/application.yml	8	url: jdbc:mysql://192.168.99.100:33306/default?useSSL=false
+piomin_sample-spring-oauth2-microservices	account-service -> discovery-server	ok	account/src/main/java/pl/piomin/services/account/AccountService.java	5	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+piomin_sample-spring-oauth2-microservices	customer-service -> discovery-server	file_khong_ton_tai	customer/src/main/java/pl/piomin/services/customer/CustomerApplication.java	5	
+piomin_sample-spring-oauth2-microservices	customer-service -> account-server	file_khong_ton_tai	customer/src/main/java/pl/piomin/services/customer/client/AccountClient.java	10	
+piomin_sample-spring-oauth2-microservices	auth-server -> discovery-server	span_vuot_dong	auth/src/main/java/pl/piomin/services/auth/AuthServer.java	7	import org.springframework.boot.SpringApplication;
+piomin_sample-spring-oauth2-microservices	discovery-server -> gateway-server	ok	gateway/src/main/resources/application.yml	31	defaultZone: http://localhost:8761/eureka/
+piomin_sample-spring-oauth2-microservices	user -> gateway-server	khong_phai_url	implicit		
+piomin_sample-spring-oauth2-microservices	gateway-server -> user	khong_phai_url	implicit		
+piomin_sample-spring-oauth2-microservices	gateway-server -> account-service	ok	gateway/src/main/resources/application.yml	25	serviceId: account-service
+piomin_sample-spring-oauth2-microservices	gateway-server -> auth-server	ok	gateway/src/main/resources/application.yml	21	serviceId: auth-server
+piomin_sample-spring-oauth2-microservices	auth-server -> account-service	dong_trong	account/src/main/resources/application.yml	20	
+piomin_sample-spring-oauth2-microservices	auth-server -> customer-service	file_khong_ton_tai	customer/src/main/resources/application.yml	16	
+piomin_sample-spring-oauth2-microservices	gateway-server -> gateway-server	ok	gateway/src/main/resources/application.yml	39	accessTokenUri: http://localhost:8765/uua/oauth/token
+rohitghatol_spring-boot-microservices	github-repository -> configserver	ok	config-server/src/main/resources/application.yml	6	uri: https://github.com/anilallewar/sample-config
+rohitghatol_spring-boot-microservices	configserver -> web-portal	ok	web-portal/src/main/resources/bootstrap.yml	14	uri: http://192.168.59.103:8888
+rohitghatol_spring-boot-microservices	configserver -> user-webservice	ok	user-webservice/src/main/resources/bootstrap.yml	11	uri: http://localhost:8888
+rohitghatol_spring-boot-microservices	auth-server -> user-webservice	file_khong_ton_tai	user-webservice.yml	10	
+rohitghatol_spring-boot-microservices	configserver -> api-gateway	ok	api-gateway/src/main/resources/bootstrap.yml	6	uri: http://localhost:8888
+rohitghatol_spring-boot-microservices	configserver -> comments-webservice	ok	comments-webservice/src/main/resources/bootstrap.yml	11	uri: http://localhost:8888
+rohitghatol_spring-boot-microservices	configserver -> auth-server	ok	auth-server/src/main/resources/bootstrap.yml	14	uri: http://192.168.59.103:8888
+rohitghatol_spring-boot-microservices	configserver -> webservice-registry	ok	webservice-registry/src/main/resources/bootstrap.yml	6	uri: http://localhost:8888
+rohitghatol_spring-boot-microservices	configserver -> task-webservice	ok	task-webservice/src/main/resources/bootstrap.yml	11	uri: http://localhost:8888
+rohitghatol_spring-boot-microservices	auth-server -> task-webservice	ok	task-webservice/src/main/java/com/rohitghatol/microservices/task/config/OAuthClientConfiguration.java	21	@EnableOAuth2Client
+rohitghatol_spring-boot-microservices	task-webservice -> comments-webservice	ok	task-webservice/src/main/java/com/rohitghatol/microservices/task/apis/CommentsService.java	71	return restTemplate.getForObject(String.format("http://comments-webservice/comments/%s", taskId),
+rohitghatol_spring-boot-microservices	auth-server -> comments-webservice	file_khong_ton_tai	comments-webservice.yml	10	
+rohitghatol_spring-boot-microservices	database-api-gateway -> api-gateway	file_khong_ton_tai	api-gateway.yml	64	
+rohitghatol_spring-boot-microservices	database-auth-server -> auth-server	file_khong_ton_tai	auth-server.yml	20	
+rohitghatol_spring-boot-microservices	user-webservice -> webservice-registry	file_khong_ton_tai	user-webservice.yml	7	
+rohitghatol_spring-boot-microservices	web-portal -> webservice-registry	file_khong_ton_tai	web-portal.yml	7	
+rohitghatol_spring-boot-microservices	comments-webservice -> webservice-registry	file_khong_ton_tai	comments-webservice.yml	33	
+rohitghatol_spring-boot-microservices	auth-server -> webservice-registry	file_khong_ton_tai	auth-server.yml	10	
+rohitghatol_spring-boot-microservices	task-webservice -> webservice-registry	ok	task-webservice/src/main/java/com/rohitghatol/microservices/task/Application.java	9	import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+rohitghatol_spring-boot-microservices	webservice-registry -> api-gateway	file_khong_ton_tai	api-gateway.yml	31	
+rohitghatol_spring-boot-microservices	user -> api-gateway	khong_phai_url	implicit		
+rohitghatol_spring-boot-microservices	api-gateway -> user	khong_phai_url	implicit		
+rohitghatol_spring-boot-microservices	api-gateway -> auth-server	file_khong_ton_tai	api-gateway.yml	6	
+rohitghatol_spring-boot-microservices	api-gateway -> user-webservice	file_khong_ton_tai	api-gateway.yml	20	
+rohitghatol_spring-boot-microservices	api-gateway -> task-webservice	file_khong_ton_tai	api-gateway.yml	21	
+rohitghatol_spring-boot-microservices	api-gateway -> web-portal	file_khong_ton_tai	api-gateway.yml	22	
+shabbirdwd53_springboot-microservice	github-repository -> CONFIG-SERVER	ok	cloud-config-server/src/main/resources/application.yml	11	uri: https://github.com/shabbirdwd53/config-server
+shabbirdwd53_springboot-microservice	CONFIG-SERVER -> API-GATEWAY	ok	cloud-gateway/src/main/resources/bootstrap.yml	5	uri: http://localhost:9296
+shabbirdwd53_springboot-microservice	CONFIG-SERVER -> DEPARTMENT-SERVICE	ok	department-service/src/main/resources/bootstrap.yml	5	uri: http://localhost:9296
+shabbirdwd53_springboot-microservice	CONFIG-SERVER -> HYSTRIX-DASHBOARD	ok	hystrix-dashboard/src/main/resources/bootstrap.yml	5	uri: http://localhost:9296
+shabbirdwd53_springboot-microservice	CONFIG-SERVER -> USER-SERVICE	ok	user-service/src/main/resources/bootstrap.yml	5	uri: http://localhost:9296
+shabbirdwd53_springboot-microservice	CONFIG-SERVER -> service-registry	ok	cloud-config-server/pom.xml	29	<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+shabbirdwd53_springboot-microservice	USER-SERVICE -> service-registry	ok	user-service/src/main/java/com/dailycodebuffer/user/UserServiceApplication.java	6	import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+shabbirdwd53_springboot-microservice	USER-SERVICE -> DEPARTMENT-SERVICE	ok	user-service/src/main/java/com/dailycodebuffer/user/service/UserService.java	33	restTemplate.getForObject("http://DEPARTMENT-SERVICE/departments/" + user.getDepartmentId()
+shabbirdwd53_springboot-microservice	DEPARTMENT-SERVICE -> service-registry	ok	department-service/src/main/java/com/dailycodebuffer/department/DepartmentServiceApplication.java	5	import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+shabbirdwd53_springboot-microservice	HYSTRIX-DASHBOARD -> service-registry	ok	hystrix-dashboard/src/main/java/com/dailycodebuffer/hystrix/dashboard/HystrixDashboardApplication.java	5	import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+shabbirdwd53_springboot-microservice	service-registry -> API-GATEWAY	ok	cloud-gateway/pom.xml	33	<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+shabbirdwd53_springboot-microservice	user -> API-GATEWAY	khong_phai_url	implicit		
+shabbirdwd53_springboot-microservice	API-GATEWAY -> user	khong_phai_url	implicit		
+shabbirdwd53_springboot-microservice	API-GATEWAY -> DEPARTMENT-SERVICE	ok	cloud-gateway/src/main/resources/application.yml	10	- id: USER-SERVICE
+shabbirdwd53_springboot-microservice	API-GATEWAY -> USER-SERVICE	ok	cloud-gateway/src/main/resources/application.yml	10	- id: USER-SERVICE
+shabbirdwd53_springboot-microservice	DEPARTMENT-SERVICE -> zipkin-server	ok	department-service/src/main/resources/application.yml	8	base-url: http://127.0.0.1:9411/
+shabbirdwd53_springboot-microservice	USER-SERVICE -> zipkin-server	ok	user-service/src/main/resources/application.yml	8	base-url: http://127.0.0.1:9411/
+shabbirdwd53_springboot-microservice	zipkin-server -> hystrix-dashboard	khong_phai_url	implicit		
+spring-petclinic_spring-petclinic-microservices	github-repository -> config-server	ok	spring-petclinic-config-server/src/main/resources/application.yml	7	uri: https://github.com/spring-petclinic/spring-petclinic-microservices-config
+spring-petclinic_spring-petclinic-microservices	config-server -> discovery-server	ok	spring-petclinic-discovery-server/src/main/resources/application.yml	5	import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}
+spring-petclinic_spring-petclinic-microservices	config-server -> admin-server	ok	spring-petclinic-admin-server/src/main/resources/application.yml	5	import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}
+spring-petclinic_spring-petclinic-microservices	config-server -> vets-service	file_khong_ton_tai	vets-service.yml	9	
+spring-petclinic_spring-petclinic-microservices	config-server -> api-gateway	ok	spring-petclinic-api-gateway/src/main/resources/application.yml	35	import: configserver:http://config-server:8888
+spring-petclinic_spring-petclinic-microservices	config-server -> customers-service	ok	spring-petclinic-customers-service/src/main/resources/application.yml	11	activate:
+spring-petclinic_spring-petclinic-microservices	config-server -> visits-service	ok	spring-petclinic-visits-service/src/main/resources/application.yml	11	activate:
+spring-petclinic_spring-petclinic-microservices	config-server -> tracing-server	file_khong_ton_tai	tracing-server.yml	15	
+spring-petclinic_spring-petclinic-microservices	visits-service -> discovery-server	ok	spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/VisitsServiceApplication.java	20	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+spring-petclinic_spring-petclinic-microservices	customers-service -> discovery-server	ok	spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/CustomersServiceApplication.java	20	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+spring-petclinic_spring-petclinic-microservices	admin-server -> discovery-server	file_khong_ton_tai	admin-server.yml	12	
+spring-petclinic_spring-petclinic-microservices	vets-service -> discovery-server	ok	spring-petclinic-vets-service/pom.xml	62	<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+spring-petclinic_spring-petclinic-microservices	tracing-server -> discovery-server	file_khong_ton_tai	tracing-server.yml	20	
+spring-petclinic_spring-petclinic-microservices	discovery-server -> api-gateway	ok	spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java	26	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+spring-petclinic_spring-petclinic-microservices	user -> api-gateway	khong_phai_url	implicit		
+spring-petclinic_spring-petclinic-microservices	api-gateway -> user	khong_phai_url	implicit		
+spring-petclinic_spring-petclinic-microservices	api-gateway -> visits-service	ok	spring-petclinic-api-gateway/src/main/resources/application.yml	9	- id: vets-service
+spring-petclinic_spring-petclinic-microservices	api-gateway -> customers-service	ok	spring-petclinic-api-gateway/src/main/resources/application.yml	9	- id: vets-service
+spring-petclinic_spring-petclinic-microservices	api-gateway -> vets-service	ok	spring-petclinic-api-gateway/src/main/resources/application.yml	9	- id: vets-service
+spring-petclinic_spring-petclinic-microservices	vets-service -> tracing-server	file_khong_ton_tai	vets-service.yml	22	
+spring-petclinic_spring-petclinic-microservices	api-gateway -> tracing-server	file_khong_ton_tai	api-gateway.yml	26	
+spring-petclinic_spring-petclinic-microservices	customers-service -> tracing-server	file_khong_ton_tai	customers-service.yml	14	
+spring-petclinic_spring-petclinic-microservices	visits-service -> tracing-server	file_khong_ton_tai	visits-service.yml	14	
+spring-petclinic_spring-petclinic-microservices	admin-server -> prometheus-server	dong_vuot_qua_file	docker/prometheus/Dockerfile	11	
+spring-petclinic_spring-petclinic-microservices	prometheus-server -> grafana-server	span_vuot_dong	docker/grafana/provisioning/datasources/all.yml	10	url: http://prometheus-server:9090
+spring-petclinic_spring-petclinic-microservices	api-gateway -> prometheus-server	dong_vuot_qua_file	docker/prometheus/Dockerfile	16	
+spring-petclinic_spring-petclinic-microservices	customers-service -> prometheus-server	dong_vuot_qua_file	docker/prometheus/Dockerfile	21	
+spring-petclinic_spring-petclinic-microservices	visits-service -> prometheus-server	dong_vuot_qua_file	docker/prometheus/Dockerfile	26	
+spring-petclinic_spring-petclinic-microservices	vets-service -> prometheus-server	dong_vuot_qua_file	docker/prometheus/Dockerfile	31	
+sqshq_piggymetrics	config -> statistics-service	ok	statistics-service/src/main/resources/bootstrap.yml	6	uri: http://config:8888
+sqshq_piggymetrics	config -> account-service	ok	account-service/src/main/resources/bootstrap.yml	6	uri: http://config:8888
+sqshq_piggymetrics	config -> notification-service	ok	notification-service/src/main/resources/bootstrap.yml	6	uri: http://config:8888
+sqshq_piggymetrics	config -> turbine-stream-service	ok	turbine-stream-service/src/main/resources/bootstrap.yml	6	uri: http://config:8888
+sqshq_piggymetrics	config -> registry	ok	registry/src/main/resources/bootstrap.yml	6	uri: http://config:8888
+sqshq_piggymetrics	config -> monitoring	ok	monitoring/src/main/resources/bootstrap.yml	6	uri: http://config:8888
+sqshq_piggymetrics	config -> auth-service	ok	auth-service/src/main/resources/bootstrap.yml	6	uri: http://config:8888
+sqshq_piggymetrics	config -> gateway	ok	gateway/src/main/resources/bootstrap.yml	6	uri: http://config:8888
+sqshq_piggymetrics	statistics-mongodb -> statistics-service	ok	config/src/main/resources/shared/statistics-service.yml	13	host: statistics-mongodb
+sqshq_piggymetrics	account-mongodb -> account-service	ok	config/src/main/resources/shared/account-service.yml	13	host: account-mongodb
+sqshq_piggymetrics	notification-mongodb -> notification-service	ok	config/src/main/resources/shared/notification-service.yml	31	host: notification-mongodb
+sqshq_piggymetrics	auth-mongodb -> auth-service	ok	config/src/main/resources/shared/auth-service.yml	4	host: auth-mongodb
+sqshq_piggymetrics	registry -> config	ok	registry/src/main/resources/bootstrap.yml	6	uri: http://config:8888
+sqshq_piggymetrics	account-service -> registry	ok	account-service/pom.xml	41	<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+sqshq_piggymetrics	account-service -> auth-service	ok	account-service/src/main/java/com/piggymetrics/account/client/AuthServiceClient.java	9	@FeignClient(name = "auth-service")
+sqshq_piggymetrics	notification-service -> account-service	ok	notification-service/src/main/java/com/piggymetrics/notification/client/AccountServiceClient.java	9	@FeignClient(name = "account-service")
+sqshq_piggymetrics	account-service -> statistics-service	ok	account-service/src/main/java/com/piggymetrics/account/client/StatisticsServiceClient.java	10	@FeignClient(name = "statistics-service", fallback = StatisticsServiceClientFallback.class)
+sqshq_piggymetrics	turbine-stream-service -> registry	file_khong_ton_tai	turbine-stream-service/pom 2.xml	26	
+sqshq_piggymetrics	notification-service -> registry	file_khong_ton_tai	notification-service/src/main/java/com/piggymetrics/notification/NotificationServiceApplication 2.java	7	
+sqshq_piggymetrics	statistics-service -> registry	ok	statistics-service/pom.xml	41	<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+sqshq_piggymetrics	auth-service -> registry	ok	auth-service/src/main/java/com/piggymetrics/auth/AuthApplication.java	5	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+sqshq_piggymetrics	registry -> gateway	ok	gateway/pom.xml	33	<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+sqshq_piggymetrics	user -> gateway	khong_phai_url	implicit		
+sqshq_piggymetrics	gateway -> user	khong_phai_url	implicit		
+sqshq_piggymetrics	gateway -> notification-service	ok	config/src/main/resources/shared/gateway.yml	40	serviceId: notification-service
+sqshq_piggymetrics	gateway -> statistics-service	ok	config/src/main/resources/shared/gateway.yml	34	serviceId: statistics-service
+sqshq_piggymetrics	gateway -> account-service	ok	config/src/main/resources/shared/gateway.yml	28	serviceId: account-service
+sqshq_piggymetrics	gateway -> auth-service	ok	config/src/main/resources/shared/gateway.yml	22	url: http://auth-service:5000
+sqshq_piggymetrics	auth-service -> statistics-service	ok	config/src/main/resources/shared/statistics-service.yml	6	accessTokenUri: http://auth-service:5000/uaa/oauth/token
+sqshq_piggymetrics	auth-service -> account-service	ok	config/src/main/resources/shared/account-service.yml	6	accessTokenUri: http://auth-service:5000/uaa/oauth/token
+sqshq_piggymetrics	auth-service -> notification-service	ok	config/src/main/resources/shared/notification-service.yml	6	accessTokenUri: http://auth-service:5000/uaa/oauth/token
+sqshq_piggymetrics	turbine-stream-service -> monitoring	ok	turbine-stream-service/src/main/java/com/piggymetrics/turbine/TurbineStreamServiceApplication.java	6	import org.springframework.cloud.netflix.turbine.stream.EnableTurbineStream;
+sqshq_piggymetrics	rabbitmq -> turbine-stream-service	ok	turbine-stream-service/src/main/java/com/piggymetrics/turbine/TurbineStreamServiceApplication.java	6	import org.springframework.cloud.netflix.turbine.stream.EnableTurbineStream;
+sqshq_piggymetrics	statistics-service -> rabbitmq	ok	turbine-stream-service/src/main/java/com/piggymetrics/turbine/TurbineStreamServiceApplication.java	6	import org.springframework.cloud.netflix.turbine.stream.EnableTurbineStream;
+sqshq_piggymetrics	account-service -> rabbitmq	ok	turbine-stream-service/src/main/java/com/piggymetrics/turbine/TurbineStreamServiceApplication.java	6	import org.springframework.cloud.netflix.turbine.stream.EnableTurbineStream;
+sqshq_piggymetrics	notification-service -> rabbitmq	ok	turbine-stream-service/src/main/java/com/piggymetrics/turbine/TurbineStreamServiceApplication.java	6	import org.springframework.cloud.netflix.turbine.stream.EnableTurbineStream;
+sqshq_piggymetrics	external-website -> statistics-service	ok	config/src/main/resources/shared/statistics-service.yml	25	url: https://api.exchangeratesapi.io
+sqshq_piggymetrics	notification-service -> mail-server	ok	config/src/main/resources/shared/notification-service.yml	37	host: smtp.gmail.com
+yidongnan_spring-cloud-netflix-example	config-server -> service-a	ok	service-a/src/main/resources/bootstrap.yml	11	service-id: config-server
+yidongnan_spring-cloud-netflix-example	config-server -> service-b	ok	service-b/src/main/resources/bootstrap.yml	14	service-id: config-server
+yidongnan_spring-cloud-netflix-example	service-a -> service-b	ok	service-a/src/main/java/net/devh/feign/ServiceBClient.java	12	@FeignClient(name = "service-b")
+yidongnan_spring-cloud-netflix-example	hystrix-dashboard -> eureka-server	ok	hystrix-dashboard/build.gradle	2	compile("org.springframework.cloud:spring-cloud-starter-netflix-eureka-client")
+yidongnan_spring-cloud-netflix-example	admin-dashboard -> hystrix-dashboard	dong_vuot_qua_file	hystrix-dashboard/build.gradle	23	
+yidongnan_spring-cloud-netflix-example	admin-dashboard -> service-b	span_vuot_dong	service-b/src/main/resources/bootstrap.yml	39	include: "*"
+yidongnan_spring-cloud-netflix-example	admin-dashboard -> eureka-server	ok	admin-dashboard/src/main/resources/bootstrap.yml	15	defaultZone: http://localhost:8761/eureka/
+yidongnan_spring-cloud-netflix-example	admin-dashboard -> rabbitmq	ok	docker-compose.yml	54	- "rabbitmq"
+yidongnan_spring-cloud-netflix-example	admin-dashboard -> zuul	ok	docker-compose.yml	58	- "zuul"
+yidongnan_spring-cloud-netflix-example	service-a -> eureka-server	ok	service-a/src/main/resources/bootstrap.yml	83	defaultZone: http://eureka-server:8761/eureka/
+yidongnan_spring-cloud-netflix-example	service-a -> rabbitmq	ok	service-a/src/main/resources/bootstrap.yml	18	rabbitmq:
+yidongnan_spring-cloud-netflix-example	service-b -> rabbitmq	ok	service-b/src/main/resources/bootstrap.yml	18	max-interval: 10000
+yidongnan_spring-cloud-netflix-example	service-a -> hystrix-dashboard	ok	service-a/src/main/java/net/devh/hystrix/HystrixWrappedServiceBClient.java	22	@HystrixCommand(groupKey = "helloGroup", fallbackMethod = "fallBackCall")
+yidongnan_spring-cloud-netflix-example	config-server -> eureka-server	ok	config-server/src/main/resources/bootstrap.yml	24	defaultZone: http://localhost:8761/eureka/
+yidongnan_spring-cloud-netflix-example	config-server -> rabbitmq	ok	config-server/src/main/resources/bootstrap.yml	9	rabbitmq:
+yidongnan_spring-cloud-netflix-example	admin-dashboarrd -> config-server	ok	config-server/src/main/resources/bootstrap.yml	29	include: "*"
+yidongnan_spring-cloud-netflix-example	admin-dashboarrd -> service-a	ok	service-a/src/main/resources/bootstrap.yml	30	include: "*"
+yidongnan_spring-cloud-netflix-example	service-b -> eureka-server	ok	service-b/src/main/java/net/devh/B1ServiceApplication.java	5	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+yidongnan_spring-cloud-netflix-example	eureka-server -> zuul	ok	zuul/src/main/resources/bootstrap.yml	20	defaultZone: http://localhost:8761/eureka/
+yidongnan_spring-cloud-netflix-example	user -> zuul	khong_phai_url	implicit		
+yidongnan_spring-cloud-netflix-example	zuul -> user	khong_phai_url	implicit		
+yidongnan_spring-cloud-netflix-example	zuul -> service-a	ok	zuul/src/main/resources/bootstrap.yml	82	serviceId: service-a
+yidongnan_spring-cloud-netflix-example	zuul -> config-server	span_vuot_dong	docker-compose.yml	70	- "zipkin"
+yidongnan_spring-cloud-netflix-example	zuul -> rabbitmq	ok	docker-compose.yml	69	- "rabbitmq"
+yidongnan_spring-cloud-netflix-example	service-a -> zipkin	ok	service-a/src/main/resources/bootstrap.yml	68	base-url: http://zipkin:9411/
+yidongnan_spring-cloud-netflix-example	service-b -> zipkin	ok	service-b/src/main/resources/bootstrap.yml	55	base-url: http://zipkin:9411/
+yidongnan_spring-cloud-netflix-example	service-b -> hystrix-dashboard	ok	docker-compose.yml	34	- "hystrix-dashboard"
+yidongnan_spring-cloud-netflix-example	rabbitmq -> zipkin	ok	service-a/build.gradle	12	compile('org.springframework.cloud:spring-cloud-starter-bus-amqp')
+yidongnan_spring-cloud-netflix-example	zuul -> zipkin	ok	zuul/src/main/resources/bootstrap.yml	60	base-url: http://zipkin:9411/

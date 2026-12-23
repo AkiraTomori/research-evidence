@@ -17,6 +17,16 @@ Thông tin dự án còn thiếu được liệt kê tại [01-boi-canh-va-uu-ti
 
 *Do agent đề xuất, người dùng chưa phê duyệt.*
 
+> **Cập nhật 2026-12-23 (sau pilot):** đề tài đã đăng ký. Bước tiếp theo đề xuất (chưa duyệt):
+> 1. Người dùng chốt quy ước chiều mũi tên (ai gọi ai, hay dòng dữ liệu như microSecEnD).
+> 2. Chạy B1/B2 trên 2 dự án ArDoCo (code + SAD) để kiểm tra phần "đặc tả NL" của đề tài.
+> 3. Thêm 1 app lớn hơn context window (piggymetrics, 83k token) và chạy lặp ×3 ở chỗ có điểm gãy.
+> 4. Viết bộ kiểm chứng *nội dung* evidence (dòng trích có thật sự chứng minh mũi tên không).
+>
+> Tiến độ: [tóm tắt domain](kham-pha/architecture-recovery/00-tom-tat.md).
+
+> **Cập nhật 2026-12-23:** domain được thu hẹp về Architecture Recovery. WP01 đã xong; câu hỏi mở và kế hoạch WP02 nằm ở [04-cau-hoi-mo-va-ke-hoach-wp02](kham-pha/architecture-recovery/04-cau-hoi-mo-va-ke-hoach-wp02.md). Việc đầu tiên thuộc về người dùng: xác nhận Gate 1, ngân sách API và việc tải dữ liệu lớn.
+
 > **Cập nhật 2026-12-11:** bước 2–3 đã làm cho domain Repository Understanding ([tóm tắt khám phá](kham-pha/repository-understanding/00-tom-tat.md)). Kế hoạch chi tiết cho bước 4–7 của domain này nằm ở [lộ trình](kham-pha/repository-understanding/07-lo-trinh.md). Câu hỏi còn thiếu bằng chứng của domain cũng được liệt kê ở đó.
 
 1. **Điền các ràng buộc dự án** còn thiếu. Chưa có chúng thì chưa đánh giá được tính khả thi.

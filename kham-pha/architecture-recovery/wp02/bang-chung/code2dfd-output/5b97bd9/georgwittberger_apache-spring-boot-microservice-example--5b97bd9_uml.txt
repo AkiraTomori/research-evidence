@@ -1,0 +1,23 @@
+
+@startuml
+skinparam monochrome true
+skinparam ClassBackgroundColor White
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+
+digraph dfd2{
+    node[shape=record]
+        product_service [label = "{Service: product_service | --internal--\n'Port': 11081\n}" shape = Mrecord];
+        cart_service [label = "{Service: cart_service | --internal--\n'Port': 11082\n}" shape = Mrecord];
+        content_service [label = "{Service: content_service | --internal--\n'Port': 11080\n}" shape = Mrecord];
+        apache_server [label = "{Service: apache_server | --infrastructural--\n--web_server--\n'Web Server': 'Apache httpd'\n}" shape = Mrecord];
+        user [label = "{External Entity: user | --exitpoint--\n--user_stereotype--\n--entrypoint--\n}"];
+        user -> apache_server [label = " --restful_http--\n"]
+        apache_server -> user [label = " --restful_http--\n"]
+        apache_server -> product_service [label = " --restful_http--\n"]
+        apache_server -> cart_service [label = " --restful_http--\n"]
+        apache_server -> content_service [label = " --restful_http--\n"]
+
+}
+@enduml

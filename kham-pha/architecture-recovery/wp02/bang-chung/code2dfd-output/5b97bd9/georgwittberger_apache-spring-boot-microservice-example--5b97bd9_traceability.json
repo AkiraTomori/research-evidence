@@ -1,0 +1,116 @@
+{
+    "nodes": {
+        "product-service": {
+            "file": "product-service/pom.xml",
+            "line": 7,
+            "span": "[14:29]",
+            "sub_items": {
+                "Port": {
+                    "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/georgwittberger_apache-spring-boot-microservice-example/product-service/src/main/resources/application.yml",
+                    "line": 2,
+                    "span": "(8, 13)"
+                },
+                "internal": {
+                    "file": "heuristic",
+                    "line": "heuristic",
+                    "span": "heuristic"
+                }
+            }
+        },
+        "cart-service": {
+            "file": "cart-service/pom.xml",
+            "line": 7,
+            "span": "[14:26]",
+            "sub_items": {
+                "Port": {
+                    "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/georgwittberger_apache-spring-boot-microservice-example/cart-service/src/main/resources/application.yml",
+                    "line": 2,
+                    "span": "(8, 13)"
+                },
+                "internal": {
+                    "file": "heuristic",
+                    "line": "heuristic",
+                    "span": "heuristic"
+                }
+            }
+        },
+        "content-service": {
+            "file": "content-service/pom.xml",
+            "line": 7,
+            "span": "[14:29]",
+            "sub_items": {
+                "Port": {
+                    "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/georgwittberger_apache-spring-boot-microservice-example/content-service/src/main/resources/application.yml",
+                    "line": 2,
+                    "span": "(8, 13)"
+                },
+                "internal": {
+                    "file": "heuristic",
+                    "line": "heuristic",
+                    "span": "heuristic"
+                }
+            }
+        },
+        "apache-server": {
+            "file": "apache-configuration/httpd-microservice-example.conf",
+            "line": "24",
+            "span": "(4, 13)",
+            "sub_items": {
+                "infrastructural": {
+                    "file": "heuristic, based on stereotype web_server",
+                    "line": "heuristic, based on stereotype web_server",
+                    "span": "heuristic, based on stereotype web_server"
+                }
+            }
+        },
+        "user": {
+            "file": "implicit",
+            "line": "implicit",
+            "span": "implicit",
+            "sub_items": {
+                "user_stereotype": {
+                    "file": "implicit",
+                    "line": "implicit",
+                    "span": "implicit"
+                },
+                "entrypoint": {
+                    "file": "heuristic",
+                    "line": "heuristic",
+                    "span": "heuristic"
+                },
+                "exitpoint": {
+                    "file": "heuristic",
+                    "line": "heuristic",
+                    "span": "heuristic"
+                }
+            }
+        }
+    },
+    "edges": {
+        "user -> apache-server": {
+            "file": "implicit",
+            "line": "implicit",
+            "span": "implicit"
+        },
+        "apache-server -> user": {
+            "file": "implicit",
+            "line": "implicit",
+            "span": "implicit"
+        },
+        "apache-server -> product-service": {
+            "file": "apache-configuration/httpd-microservice-example.conf",
+            "line": 26,
+            "span": "span"
+        },
+        "apache-server -> cart-service": {
+            "file": "apache-configuration/httpd-microservice-example.conf",
+            "line": 30,
+            "span": "span"
+        },
+        "apache-server -> content-service": {
+            "file": "apache-configuration/httpd-microservice-example.conf",
+            "line": 34,
+            "span": "span"
+        }
+    }
+}

@@ -1,0 +1,276 @@
+{
+    "microservices": [
+        {
+            "name": "api-gateway",
+            "type": "service",
+            "stereotype_instances": [
+                "infrastructural",
+                "gateway",
+                "circuit_breaker"
+            ],
+            "tagged_values": [
+                [
+                    "Circuit Breaker",
+                    "Hystrix"
+                ],
+                [
+                    "Gateway",
+                    "Spring Cloud Gateway"
+                ],
+                [
+                    "Port",
+                    9191
+                ]
+            ]
+        },
+        {
+            "name": "department-service",
+            "type": "service",
+            "stereotype_instances": [
+                "internal",
+                "local_logging"
+            ],
+            "tagged_values": [
+                [
+                    "Endpoints",
+                    "['/departments/{id}', '/departments']"
+                ],
+                [
+                    "Logging Technology",
+                    "Lombok"
+                ],
+                [
+                    "Port",
+                    9001
+                ]
+            ]
+        },
+        {
+            "name": "config-server",
+            "type": "service",
+            "stereotype_instances": [
+                "infrastructural",
+                "configuration_server"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    9296
+                ],
+                [
+                    "Configuration Server",
+                    "Spring Cloud Config"
+                ]
+            ]
+        },
+        {
+            "name": "hystrix-dashboard",
+            "type": "service",
+            "stereotype_instances": [
+                "infrastructural",
+                "monitoring_dashboard"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    9295
+                ],
+                [
+                    "Monitoring Dashboard",
+                    "Hystrix"
+                ]
+            ]
+        },
+        {
+            "name": "service-registry",
+            "type": "service",
+            "stereotype_instances": [
+                "service_discovery",
+                "infrastructural"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    8761
+                ],
+                [
+                    "Service Discovery",
+                    "Eureka"
+                ]
+            ]
+        },
+        {
+            "name": "user-service",
+            "type": "service",
+            "stereotype_instances": [
+                "internal",
+                "local_logging",
+                "load_balancer"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    9002
+                ],
+                [
+                    "Endpoints",
+                    "['/users', '/users/{id}']"
+                ],
+                [
+                    "Logging Technology",
+                    "Lombok"
+                ],
+                [
+                    "Load Balancer",
+                    "Spring Cloud"
+                ]
+            ]
+        },
+        {
+            "name": "zipkin-server",
+            "stereotype_instances": [
+                "infrastructural",
+                "tracing_server"
+            ],
+            "tagged_values": [
+                [
+                    "Tracing Server",
+                    "Zipkin"
+                ]
+            ],
+            "type": "service"
+        }
+    ],
+    "information_flows": [
+        {
+            "sender": "github-repository",
+            "receiver": "config-server",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "config-server",
+            "receiver": "api-gateway",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "config-server",
+            "receiver": "department-service",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "config-server",
+            "receiver": "hystrix-dashboard",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "config-server",
+            "receiver": "user-service",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "hystrix-dashboard",
+            "receiver": "service-registry",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "service-registry",
+            "receiver": "api-gateway",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "config-server",
+            "receiver": "service-registry",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "department-service",
+            "receiver": "service-registry",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "user-service",
+            "receiver": "service-registry",
+            "stereotype_instances": [
+                "restful_http",
+                "load_balanced_link"
+            ],
+            "tagged_values": [
+                [
+                    "Load Balancer",
+                    "Spring Cloud"
+                ]
+            ]
+        },
+        {
+            "sender": "user",
+            "receiver": "api-gateway",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "api-gateway",
+            "receiver": "user",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "api-gateway",
+            "receiver": "user-service",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "api-gateway",
+            "receiver": "department-service",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        }
+    ],
+    "external_components": [
+        {
+            "name": "github-repository",
+            "type": "external_component",
+            "stereotype_instances": [
+                "github_repository",
+                "entrypoint"
+            ],
+            "tagged_values": [
+                [
+                    "URL",
+                    "https://github.com/shabbirdwd53/config-server"
+                ]
+            ]
+        },
+        {
+            "name": "user",
+            "type": "external_component",
+            "stereotype_instances": [
+                "user_stereotype",
+                "exitpoint",
+                "entrypoint"
+            ]
+        }
+    ]
+}

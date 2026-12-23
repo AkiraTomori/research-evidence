@@ -1,0 +1,18 @@
+Microservices:
+
+{'name': 'product-service', 'type': 'service', 'stereotype_instances': ['internal'], 'tagged_values': [('Port', 11081)]}
+{'name': 'cart-service', 'type': 'service', 'stereotype_instances': ['internal'], 'tagged_values': [('Port', 11082)]}
+{'name': 'content-service', 'type': 'service', 'stereotype_instances': ['internal'], 'tagged_values': [('Port', 11080)]}
+{'name': 'apache-server', 'stereotype_instances': ['infrastructural', 'web_server'], 'tagged_values': [('Web Server', 'Apache httpd')], 'type': 'service'}
+
+Information Flows:
+
+{'sender': 'user', 'receiver': 'apache-server', 'stereotype_instances': ['restful_http']}
+{'sender': 'apache-server', 'receiver': 'user', 'stereotype_instances': ['restful_http']}
+{'sender': 'apache-server', 'receiver': 'product-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'apache-server', 'receiver': 'cart-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'apache-server', 'receiver': 'content-service', 'stereotype_instances': ['restful_http']}
+
+External Components:
+
+{'name': 'user', 'type': 'external_component', 'stereotype_instances': ['exitpoint', 'user_stereotype', 'entrypoint']}

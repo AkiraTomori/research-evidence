@@ -1,0 +1,36 @@
+
+@startuml
+skinparam monochrome true
+skinparam ClassBackgroundColor White
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+
+digraph dfd2{
+    node[shape=record]
+        invoicing [label = "{Service: invoicing | --internal--\n--local_logging--\n'Port': 8080\n}" shape = Mrecord];
+        order [label = "{Service: order | --internal--\n'Endpoints': '[\'/"order\']'\n'Port': 8080\n}" shape = Mrecord];
+        shipping [label = "{Service: shipping | --internal--\n--local_logging--\n'Port': 8080\n}" shape = Mrecord];
+        apache [label = "{Service: apache | --web_server--\n--infrastructural--\n'Web Server': 'Apache httpd'\n'Port': 8080\n}" shape = Mrecord];
+        kafka [label = "{Service: kafka | --message_broker--\n--infrastructural--\n'Message Broker': 'Kafka'\n}" shape = Mrecord];
+        zookeeper [label = "{Service: zookeeper | --configuration_server--\n--infrastructural--\n'Configuration Server': 'ZooKeeper'\n}" shape = Mrecord];
+        postgres [label = "{Service: postgres | --plaintext_credentials--\n--database--\n'Username': 'dbuser'\n'Database': 'PostgreSQL'\n'Password': 'dbpass'\n}" shape = Mrecord];
+        user [label = "{External Entity: user | --entrypoint--\n--user_stereotype--\n--exitpoint--\n}"];
+        kafka -> shipping [label = " --message_consumer_kafka--\n--restful_http--\n'Consumer Topic': 'order'\n"]
+        kafka -> invoicing [label = " --message_consumer_kafka--\n--restful_http--\n'Consumer Topic': 'order'\n"]
+        order -> kafka [label = " --message_producer_kafka--\n--restful_http--\n'Producer Topic': 'order'\n"]
+        postgres -> invoicing [label = " --jdbc--\n--plaintext_credentials_link--\n'Username': 'dbuser'\n 'Password': 'dbpass'\n"]
+        postgres -> order [label = " --jdbc--\n--plaintext_credentials_link--\n'Username': 'dbuser'\n 'Password': 'dbpass'\n"]
+        postgres -> shipping [label = " --jdbc--\n--plaintext_credentials_link--\n'Username': 'dbuser'\n 'Password': 'dbpass'\n"]
+        apache -> order [label = " --restful_http--\n"]
+        apache -> shipping [label = " --restful_http--\n"]
+        apache -> invoicing [label = " --restful_http--\n"]
+        order -> order [label = " --restful_http--\n"]
+        shipping -> kafka [label = " --restful_http--\n"]
+        invoicing -> kafka [label = " --restful_http--\n"]
+        zookeeper -> kafka [label = " --restful_http--\n"]
+        user -> apache [label = " --restful_http--\n"]
+        apache -> user [label = " --restful_http--\n"]
+
+}
+@enduml

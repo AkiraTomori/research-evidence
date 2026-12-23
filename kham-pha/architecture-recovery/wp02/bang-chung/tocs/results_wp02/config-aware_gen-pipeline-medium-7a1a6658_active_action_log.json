@@ -1,0 +1,182 @@
+[
+  {
+    "action": {
+      "type": "list",
+      "argument": "",
+      "secondary_argument": null
+    },
+    "output": "data_pipeline",
+    "step": 1
+  },
+  {
+    "action": {
+      "type": "list",
+      "argument": "data_pipeline",
+      "secondary_argument": null
+    },
+    "output": "__init__.py\nadapters\nbase.py\ncli.py\nconfig.py\nexceptions.py\nlegacy\nmiddleware\nmodels.py\npipeline_config.json\nregistry.py\nrunner.py\nstages\ntest_smoke.py\nutils",
+    "step": 2
+  },
+  {
+    "action": {
+      "type": "list",
+      "argument": "data_pipeline/adapters",
+      "secondary_argument": null
+    },
+    "output": "__init__.py\nmod_h.py\nmod_i.py\nmod_j.py",
+    "step": 3
+  },
+  {
+    "action": {
+      "type": "list",
+      "argument": "data_pipeline/legacy",
+      "secondary_argument": null
+    },
+    "output": "__init__.py\ncompat.py\nold_pipeline.py",
+    "step": 4
+  },
+  {
+    "action": {
+      "type": "list",
+      "argument": "data_pipeline/middleware",
+      "secondary_argument": null
+    },
+    "output": "__init__.py\nmod_k.py\nmod_l.py\nmod_m.py",
+    "step": 5
+  },
+  {
+    "action": {
+      "type": "list",
+      "argument": "data_pipeline/stages",
+      "secondary_argument": null
+    },
+    "output": "__init__.py\nmod_a.py\nmod_b.py\nmod_c.py\nmod_d.py\nmod_e.py\nmod_f.py\nmod_g.py",
+    "step": 6
+  },
+  {
+    "action": {
+      "type": "list",
+      "argument": "data_pipeline/utils",
+      "secondary_argument": null
+    },
+    "output": "__init__.py\nformatters.py\nhelpers.py",
+    "step": 7
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "data_pipeline/config.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Pipeline configuration.\"\"\"\n\nfrom pathlib import Path\nfrom pydantic import BaseModel, Field\n\n\nclass PipelineConfig(BaseModel):\n    \"\"\"Runtime configuration for the pipeline.\"\"\"\n\n    batch_size: int = Field(default=100)\n    input_path: Path = Field(default=Path(\"data/input\"))\n    output_path: Path = Field(default=Path(\"data/output\"))\n    log_level: str = Field(default=\"INFO\")\n    stage_order: list[str] = Field(default_factory=list)\n\n",
+    "step": 8
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "data_pipeline/pipeline_config.json",
+      "secondary_argument": null
+    },
+    "output": "{\n  \"pipeline\": {\n    \"name\": \"data_etl\",\n    \"version\": \"0.1.0\",\n    \"stages\": [\n      {\n        \"module\": \"mod_a\",\n        \"enabled\": true\n      },\n      {\n        \"module\": \"mod_b\",\n        \"enabled\": true\n      },\n      {\n        \"module\": \"mod_c\",\n        \"enabled\": true\n      },\n      {\n        \"module\": \"mod_d\",\n        \"enabled\": true\n      },\n      {\n        \"module\": \"mod_e\",\n        \"enabled\": true\n      },\n      {\n        \"module\": \"mod_f\",\n        \"enabled\": true\n      },\n      {\n        \"module\": \"mod_g\",\n        \"enabled\": true\n      }\n    ]\n  },\n  \"settings\": {\n    \"batch_size\": 100,\n    \"log_level\": \"INFO\"\n  }\n}\n",
+    "step": 9
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "data_pipeline/registry.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Stage registry: maps stage names to classes via importlib.\"\"\"\n\nimport importlib\nfrom typing import Any\n\nfrom .base import StageBase\nfrom .config import PipelineConfig\n\n\nclass StageRegistry:\n    \"\"\"Discovers and instantiates pipeline stages by name.\n\n    Stage modules are loaded dynamically using importlib, allowing\n    the pipeline to be configured via pipeline_config.json without\n    hard-coding stage imports.\n    \"\"\"\n\n    def __init__(self) -> None:\n        self._stages: dict[str, type[StageBase]] = {}\n\n    def register(self, name: str, stage_cls: type[StageBase]) -> None:\n        \"\"\"Register a stage class by name.\"\"\"\n        self._stages[name] = stage_cls\n\n    def discover(self, package: str, stage_names: list[str]) -> None:\n        \"\"\"Auto-discover stages from the stages subpackage.\"\"\"\n        for name in stage_names:\n            module = importlib.import_module(f\".stages.{name}\", package)\n            for attr_name in dir(module):\n                attr = getattr(module, attr_name)\n                if (\n                    isinstance(attr, type)\n                    and issubclass(attr, StageBase)\n                    and attr is not StageBase\n                ):\n                    self._stages[name] = attr\n                    break\n\n    def get(self, name: str) -> type[StageBase]:\n        \"\"\"Retrieve a registered stage class.\"\"\"\n        if name not in self._stages:\n            raise KeyError(f\"Stage '{name}' not registered\")\n        return self._stages[name]\n\n    def list_stages(self) -> list[str]:\n        \"\"\"Return names of all registered stages.\"\"\"\n        return list(self._stages.keys())\n\n\n_registry: StageRegistry | None = None\n\n\ndef get_registry() -> StageRegistry:\n    \"\"\"Get or create the singleton stage registry.\"\"\"\n    global _registry\n    if _registry is None:\n        _registry = StageRegistry()\n    return _registry\n",
+    "step": 10
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "data_pipeline/stages/mod_a.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Reads raw input, parses format, emits typed records\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..exceptions import StageError, ValidationError\nfrom ..models import RawRecord, IngestedRecord\nfrom ..utils.helpers import log_stage, timed\n\n\n\nclass StageIngestStage(StageBase):\n    \"\"\"Pipeline stage: reads raw input, parses format, emits typed records\"\"\"\n\n    name = \"stage_ingest\"\n\n    @timed\n    def process(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Process batch: RawRecord -> IngestedRecord.\"\"\"\n        log_stage(self.name, len(data))\n        results = []\n        for record in data:\n            results.append(self._ingest_records_one(record, config))\n        return results\n\n    def _ingest_records_one(self, record: RawRecord, config: Any) -> IngestedRecord:\n        \"\"\"Process a single record.\"\"\"\n        return IngestedRecord(id=record.id, data=record.data)\n\n\ndef ingest_records(data: list[RawRecord], config: Any) -> list[IngestedRecord]:\n    \"\"\"Functional interface for stage_ingest.\"\"\"\n    stage = StageIngestStage()\n    return stage.process(data, config)\n",
+    "step": 11
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "data_pipeline/stages/mod_b.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Validates required fields, checks types, drops malformed rows\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..exceptions import StageError, ValidationError\nfrom ..models import IngestedRecord, ValidatedRecord\nfrom ..utils.helpers import log_stage, timed\n\n\n\nclass StageValidateStage(StageBase):\n    \"\"\"Pipeline stage: validates required fields, checks types, drops malformed rows\"\"\"\n\n    name = \"stage_validate\"\n\n    @timed\n    def process(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Process batch: IngestedRecord -> ValidatedRecord.\"\"\"\n        log_stage(self.name, len(data))\n        results = []\n        for record in data:\n            results.append(self._validate_records_one(record, config))\n        return results\n\n    def _validate_records_one(self, record: IngestedRecord, config: Any) -> ValidatedRecord:\n        \"\"\"Process a single record.\"\"\"\n        return ValidatedRecord(id=record.id, data=record.data)\n\n\ndef validate_records(data: list[IngestedRecord], config: Any) -> list[ValidatedRecord]:\n    \"\"\"Functional interface for stage_validate.\"\"\"\n    stage = StageValidateStage()\n    return stage.process(data, config)\n",
+    "step": 12
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "data_pipeline/stages/mod_c.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Removes exact and fuzzy duplicate records by key fields\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..exceptions import StageError, ValidationError\nfrom ..models import NormalizedRecord, DeduplicatedRecord\nfrom ..utils.helpers import log_stage, timed\n\n\n\nclass StageDeduplicateStage(StageBase):\n    \"\"\"Pipeline stage: removes exact and fuzzy duplicate records by key fields\"\"\"\n\n    name = \"stage_deduplicate\"\n\n    @timed\n    def process(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Process batch: NormalizedRecord -> DeduplicatedRecord.\"\"\"\n        log_stage(self.name, len(data))\n        results = []\n        for record in data:\n            results.append(self._deduplicate_records_one(record, config))\n        return results\n\n    def _deduplicate_records_one(self, record: NormalizedRecord, config: Any) -> DeduplicatedRecord:\n        \"\"\"Process a single record.\"\"\"\n        return DeduplicatedRecord(id=record.id, data=record.data)\n\n\ndef deduplicate_records(data: list[NormalizedRecord], config: Any) -> list[DeduplicatedRecord]:\n    \"\"\"Functional interface for stage_deduplicate.\"\"\"\n    stage = StageDeduplicateStage()\n    return stage.process(data, config)\n",
+    "step": 13
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "data_pipeline/stages/mod_d.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Joins external lookup data (e.g., geo-IP, currency rates)\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..exceptions import StageError, ValidationError\nfrom ..models import DeduplicatedRecord, EnrichedRecord\nfrom ..utils.helpers import log_stage, timed\n\n\n\nclass StageEnrichStage(StageBase):\n    \"\"\"Pipeline stage: joins external lookup data (e.g., geo-ip, currency rates)\"\"\"\n\n    name = \"stage_enrich\"\n\n    @timed\n    def process(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Process batch: DeduplicatedRecord -> EnrichedRecord.\"\"\"\n        log_stage(self.name, len(data))\n        results = []\n        for record in data:\n            results.append(self._enrich_records_one(record, config))\n        return results\n\n    def _enrich_records_one(self, record: DeduplicatedRecord, config: Any) -> EnrichedRecord:\n        \"\"\"Process a single record.\"\"\"\n        return EnrichedRecord(id=record.id, data=record.data)\n\n\ndef enrich_records(data: list[DeduplicatedRecord], config: Any) -> list[EnrichedRecord]:\n    \"\"\"Functional interface for stage_enrich.\"\"\"\n    stage = StageEnrichStage()\n    return stage.process(data, config)\n",
+    "step": 14
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "data_pipeline/stages/mod_e.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Derives computed fields, converts types, applies business logic\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..exceptions import StageError, ValidationError\nfrom ..models import EnrichedRecord, TransformedRecord\nfrom ..utils.helpers import log_stage, timed\n\n\n\nclass StageTransformStage(StageBase):\n    \"\"\"Pipeline stage: derives computed fields, converts types, applies business logic\"\"\"\n\n    name = \"stage_transform\"\n\n    @timed\n    def process(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Process batch: EnrichedRecord -> TransformedRecord.\"\"\"\n        log_stage(self.name, len(data))\n        results = []\n        for record in data:\n            results.append(self._transform_records_one(record, config))\n        return results\n\n    def _transform_records_one(self, record: EnrichedRecord, config: Any) -> TransformedRecord:\n        \"\"\"Process a single record.\"\"\"\n        return TransformedRecord(id=record.id, data=record.data)\n\n\ndef transform_records(data: list[EnrichedRecord], config: Any) -> list[TransformedRecord]:\n    \"\"\"Functional interface for stage_transform.\"\"\"\n    stage = StageTransformStage()\n    return stage.process(data, config)\n",
+    "step": 15
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "data_pipeline/stages/mod_f.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Groups records by key dimensions and computes summary statistics\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..exceptions import StageError, ValidationError\nfrom ..models import TransformedRecord, AggregatedRecord\nfrom ..utils.helpers import log_stage, timed\n\n\n\nclass StageAggregateStage(StageBase):\n    \"\"\"Pipeline stage: groups records by key dimensions and computes summary statistics\"\"\"\n\n    name = \"stage_aggregate\"\n\n    @timed\n    def process(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Process batch: TransformedRecord -> AggregatedRecord.\"\"\"\n        log_stage(self.name, len(data))\n        results = []\n        for record in data:\n            results.append(self._aggregate_records_one(record, config))\n        return results\n\n    def _aggregate_records_one(self, record: TransformedRecord, config: Any) -> AggregatedRecord:\n        \"\"\"Process a single record.\"\"\"\n        return AggregatedRecord(id=record.id, data=record.data)\n\n\ndef aggregate_records(data: list[TransformedRecord], config: Any) -> list[AggregatedRecord]:\n    \"\"\"Functional interface for stage_aggregate.\"\"\"\n    stage = StageAggregateStage()\n    return stage.process(data, config)\n",
+    "step": 16
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "data_pipeline/stages/mod_g.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Formats aggregated records for downstream consumption\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..exceptions import StageError, ValidationError\nfrom ..models import AggregatedRecord, ExportedRecord\nfrom ..utils.helpers import log_stage, timed\n\n\n\nclass StageExportStage(StageBase):\n    \"\"\"Pipeline stage: formats aggregated records for downstream consumption\"\"\"\n\n    name = \"stage_export\"\n\n    @timed\n    def process(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Process batch: AggregatedRecord -> ExportedRecord.\"\"\"\n        log_stage(self.name, len(data))\n        results = []\n        for record in data:\n            results.append(self._export_records_one(record, config))\n        return results\n\n    def _export_records_one(self, record: AggregatedRecord, config: Any) -> ExportedRecord:\n        \"\"\"Process a single record.\"\"\"\n        return ExportedRecord(id=record.id, data=record.data)\n\n\ndef export_records(data: list[AggregatedRecord], config: Any) -> list[ExportedRecord]:\n    \"\"\"Functional interface for stage_export.\"\"\"\n    stage = StageExportStage()\n    return stage.process(data, config)\n",
+    "step": 17
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "data_pipeline/__init__.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"ETL pipeline that ingests CSV records, cleans, transforms, enriches, validates, and writes structured output.\"\"\"\n\n__version__ = \"0.1.0\"\n",
+    "step": 18
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "data_pipeline/adapters/__init__.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Adapters subpackage.\"\"\"\n",
+    "step": 19
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "data_pipeline/adapters/mod_h.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Adapter providing external interface for stage_deduplicate stage.\n\nDelegates to the stage_deduplicate stage implementation, providing\na stable interface for external consumers.\n\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..models import BaseModel\nfrom ..stages.mod_c import StageDeduplicateStage\n\n\nclass StageDeduplicateAdapter:\n    \"\"\"Wraps the stage_deduplicate stage for external consumers.\n\n    Provides a stable interface that decouples external code from\n    the stage's internal implementation.\n    \"\"\"\n\n    def __init__(self, stage: StageBase | None = None) -> None:\n        self._stage = stage or StageDeduplicateStage()\n\n    def adapt_deduplicate_records(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Adapt deduplicate_records for external use.\"\"\"\n        if not self._stage.validate_input(data):\n            return []\n        return self._stage.process(data, config)\n",
+    "step": 20
+  }
+]

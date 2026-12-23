@@ -1,0 +1,108 @@
+{
+    "edges": [
+        {
+            "sender": "config-server",
+            "receiver": "service-a"
+        },
+        {
+            "sender": "config-server",
+            "receiver": "service-b"
+        },
+        {
+            "sender": "config-server",
+            "receiver": "rabbitmq"
+        },
+        {
+            "sender": "service-b",
+            "receiver": "hystrix-dashboard"
+        },
+        {
+            "sender": "service-b",
+            "receiver": "rabbitmq"
+        },
+        {
+            "sender": "service-b",
+            "receiver": "zipkin"
+        },
+        {
+            "sender": "service-a",
+            "receiver": "service-b"
+        },
+        {
+            "sender": "service-a",
+            "receiver": "hystrix-dashboard"
+        },
+        {
+            "sender": "service-a",
+            "receiver": "rabbitmq"
+        },
+        {
+            "sender": "service-a",
+            "receiver": "zipkin"
+        },
+        {
+            "sender": "admin-dashboard",
+            "receiver": "rabbitmq"
+        },
+        {
+            "sender": "admin-dashboard",
+            "receiver": "service-a"
+        },
+        {
+            "sender": "admin-dashboard",
+            "receiver": "service-b"
+        },
+        {
+            "sender": "admin-dashboard",
+            "receiver": "zuul"
+        },
+        {
+            "sender": "admin-dashboard",
+            "receiver": "hystrix-dashboard"
+        },
+        {
+            "sender": "zuul",
+            "receiver": "service-a"
+        },
+        {
+            "sender": "zuul",
+            "receiver": "rabbitmq"
+        },
+        {
+            "sender": "zuul",
+            "receiver": "zipkin"
+        },
+        {
+            "sender": "eureka-server",
+            "receiver": "zuul"
+        },
+        {
+            "sender": "config-server",
+            "receiver": "eureka-server"
+        },
+        {
+            "sender": "hystrix-dashboard",
+            "receiver": "eureka-server"
+        },
+        {
+            "sender": "service-a",
+            "receiver": "eureka-server"
+        },
+        {
+            "sender": "service-b",
+            "receiver": "eureka-server"
+        },
+        {
+            "sender": "admin-dashboard",
+            "receiver": "eureka-server"
+        },
+        {
+            "sender": "user",
+            "receiver": "zuul"
+        },
+        {
+            "sender": "zuul",
+            "receiver": "user"
+        }
+    ]
+}

@@ -1,0 +1,60 @@
+{
+    "edges": [
+        {
+            "sender": "github-repository",
+            "receiver": "config-server"
+        },
+        {
+            "sender": "config-server",
+            "receiver": "api-gateway"
+        },
+        {
+            "sender": "config-server",
+            "receiver": "department-service"
+        },
+        {
+            "sender": "config-server",
+            "receiver": "hystrix-dashboard"
+        },
+        {
+            "sender": "config-server",
+            "receiver": "user-service"
+        },
+        {
+            "sender": "hystrix-dashboard",
+            "receiver": "service-registry"
+        },
+        {
+            "sender": "service-registry",
+            "receiver": "api-gateway"
+        },
+        {
+            "sender": "config-server",
+            "receiver": "service-registry"
+        },
+        {
+            "sender": "department-service",
+            "receiver": "service-registry"
+        },
+        {
+            "sender": "user-service",
+            "receiver": "service-registry"
+        },
+        {
+            "sender": "user",
+            "receiver": "api-gateway"
+        },
+        {
+            "sender": "api-gateway",
+            "receiver": "user"
+        },
+        {
+            "sender": "api-gateway",
+            "receiver": "user-service"
+        },
+        {
+            "sender": "api-gateway",
+            "receiver": "department-service"
+        }
+    ]
+}

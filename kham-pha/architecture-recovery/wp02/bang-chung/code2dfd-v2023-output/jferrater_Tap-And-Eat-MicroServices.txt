@@ -1,0 +1,35 @@
+
+
+Information Flows:
+
+{'sender': 'github-repository', 'receiver': 'config-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'config-service', 'receiver': 'account-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'config-service', 'receiver': 'foodtray-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'config-service', 'receiver': 'price-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'config-service', 'receiver': 'store-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'config-service', 'receiver': 'customer-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'config-service', 'receiver': 'item-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'foodtray-service', 'receiver': 'ITEM-SERVICE', 'stereotype_instances': ['load_balanced_link', 'circuit_breaker_link', 'feign_connection', 'restful_http'], 'tagged_values': [('Load Balancer', 'Ribbon')]}
+{'sender': 'foodtray-service', 'receiver': 'PRICE-SERVICE', 'stereotype_instances': ['load_balanced_link', 'circuit_breaker_link', 'feign_connection', 'restful_http'], 'tagged_values': [('Load Balancer', 'Ribbon')]}
+{'sender': 'config-service', 'receiver': 'discovery-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'item-service', 'receiver': 'discovery-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'foodtray-service', 'receiver': 'discovery-service', 'stereotype_instances': ['circuit_breaker_link', 'restful_http']}
+{'sender': 'price-service', 'receiver': 'discovery-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'customer-service', 'receiver': 'discovery-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'account-service', 'receiver': 'discovery-service', 'stereotype_instances': ['restful_http']}
+{'sender': 'store-service', 'receiver': 'discovery-service', 'stereotype_instances': ['restful_http']}
+
+Microservices:
+
+{'servicename': 'account-service', 'type': 'service', 'stereotype_instances': ['internal'], 'tagged_values': [('Endpoints', "['/accounts']"), ('Port', 8000)]}
+{'servicename': 'config-service', 'type': 'service', 'stereotype_instances': ['configuration_server', 'infrastructural'], 'tagged_values': [('Configuration Server', 'Spring Cloud Config'), ('Port', 8167), ('Port', 8888)]}
+{'servicename': 'foodtray-service', 'type': 'service', 'stereotype_instances': ['monitoring_dashboard', 'circuit_breaker', 'infrastructural'], 'tagged_values': [('Circuit Breaker', 'Hystrix'), ('Monitoring Dashboard', 'Hystrix'), ('Port', 8005)]}
+{'servicename': 'discovery-service', 'type': 'service', 'stereotype_instances': ['service_discovery', 'infrastructural'], 'tagged_values': [('Port', 8002), ('Service Discovery', 'Eureka'), ('Port', 8888)]}
+{'servicename': 'price-service', 'type': 'service', 'stereotype_instances': ['internal'], 'tagged_values': [('Endpoints', "['/prices']"), ('Port', 8002), ('Port', 8001)]}
+{'servicename': 'store-service', 'type': 'service', 'stereotype_instances': ['internal'], 'tagged_values': [('Endpoints', "['/stores']"), ('Port', 8003)]}
+{'servicename': 'customer-service', 'type': 'service', 'stereotype_instances': ['internal'], 'tagged_values': [('Port', 8002), ('Endpoints', "['/customers']")]}
+{'servicename': 'item-service', 'type': 'service', 'stereotype_instances': ['internal'], 'tagged_values': [('Endpoints', "['/items']"), ('Port', 8004)]}
+
+External Components:
+
+{'name': 'github-repository', 'type': 'external_component', 'stereotype_instances': ['github_repository', 'entrypoint'], 'tagged_values': [('URL', 'https://github.com/jferrater/ConfigData')]}

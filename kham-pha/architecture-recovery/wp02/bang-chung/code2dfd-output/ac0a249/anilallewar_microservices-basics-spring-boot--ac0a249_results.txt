@@ -1,0 +1,39 @@
+Microservices:
+
+{'name': 'web-portal', 'type': 'service', 'gradle_path': 'web-portal/build.gradle', 'stereotype_instances': ['monitoring_server', 'monitoring_dashboard', 'infrastructural'], 'tagged_values': [('Monitoring Dashboard', 'Hystrix'), ('Monitoring Server', 'Turbine')]}
+{'name': 'user-webservice', 'type': 'service', 'gradle_path': 'user-webservice/build.gradle', 'stereotype_instances': ['resource_server', 'internal', 'authentication_scope_all_requests'], 'tagged_values': [('Endpoints', "['/', '/{userName}']")]}
+{'name': 'api-gateway', 'type': 'service', 'gradle_path': 'api-gateway/build.gradle', 'stereotype_instances': ['gateway', 'csrf_disabled', 'load_balancer', 'infrastructural'], 'tagged_values': [('Load Balancer', 'Ribbon'), ('Gateway', 'Zuul')]}
+{'name': 'comments-webservice', 'type': 'service', 'gradle_path': 'comments-webservice/build.gradle', 'stereotype_instances': ['resource_server', 'internal'], 'tagged_values': [('Endpoints', "['/comments', '/comments/{taskId}']")]}
+{'name': 'auth-server', 'type': 'service', 'gradle_path': 'auth-server/build.gradle', 'stereotype_instances': ['resource_server', 'infrastructural', 'authorization_server'], 'tagged_values': [('Authorization Server', 'Spring OAuth2'), ('Endpoints', "['/me']")]}
+{'name': 'webservice-registry', 'type': 'service', 'gradle_path': 'webservice-registry/build.gradle', 'stereotype_instances': ['service_discovery', 'infrastructural'], 'tagged_values': [('Service Discovery', 'Eureka')]}
+{'name': 'task-webservice', 'type': 'service', 'gradle_path': 'task-webservice/build.gradle', 'stereotype_instances': ['internal', 'circuit_breaker', 'load_balancer', 'resource_server', 'authentication_scope_all_requests'], 'tagged_values': [('Load Balancer', 'Spring Cloud'), ('Endpoints', "['/', '/{taskId}', '/usertask/{userName}']")]}
+{'name': 'configserver', 'type': 'service', 'gradle_path': 'config-server/build.gradle', 'stereotype_instances': ['configuration_server', 'infrastructural'], 'tagged_values': [('Port', 8888), ('Configuration Server', 'Spring Cloud Config')]}
+{'name': 'zipkin-tracing', 'type': 'service', 'gradle_path': 'zipkin-server/build.gradle', 'stereotype_instances': ['internal'], 'tagged_values': []}
+{'name': 'zipkinserver', 'type': 'service', 'stereotype_instances': ['internal'], 'tagged_values': [('Port', 9411)]}
+{'name': 'mysqldb', 'type': 'service', 'stereotype_instances': ['internal'], 'tagged_values': [('Port', 3306)]}
+
+Information Flows:
+
+{'sender': 'github-repository', 'receiver': 'configserver', 'stereotype_instances': ['restful_http']}
+{'sender': 'configserver', 'receiver': 'web-portal', 'stereotype_instances': ['restful_http']}
+{'sender': 'configserver', 'receiver': 'user-webservice', 'stereotype_instances': ['restful_http']}
+{'sender': 'configserver', 'receiver': 'api-gateway', 'stereotype_instances': ['restful_http']}
+{'sender': 'configserver', 'receiver': 'comments-webservice', 'stereotype_instances': ['restful_http']}
+{'sender': 'configserver', 'receiver': 'auth-server', 'stereotype_instances': ['restful_http']}
+{'sender': 'configserver', 'receiver': 'webservice-registry', 'stereotype_instances': ['restful_http']}
+{'sender': 'configserver', 'receiver': 'task-webservice', 'stereotype_instances': ['restful_http']}
+{'sender': 'configserver', 'receiver': 'zipkin-tracing', 'stereotype_instances': ['restful_http']}
+{'sender': 'task-webservice', 'receiver': 'comments-webservice', 'stereotype_instances': ['restful_http', 'circuit_breaker_link', 'load_balanced_link'], 'tagged_values': [('Load Balancer', 'Spring Cloud')]}
+{'sender': 'auth-server', 'receiver': 'webservice-registry', 'stereotype_instances': ['restful_http']}
+{'sender': 'task-webservice', 'receiver': 'webservice-registry', 'stereotype_instances': ['restful_http', 'circuit_breaker_link', 'load_balanced_link'], 'tagged_values': [('Load Balancer', 'Spring Cloud')]}
+{'sender': 'webservice-registry', 'receiver': 'api-gateway', 'stereotype_instances': ['restful_http']}
+{'sender': 'user-webservice', 'receiver': 'webservice-registry', 'stereotype_instances': ['restful_http']}
+{'sender': 'web-portal', 'receiver': 'webservice-registry', 'stereotype_instances': ['restful_http']}
+{'sender': 'comments-webservice', 'receiver': 'webservice-registry', 'stereotype_instances': ['restful_http']}
+{'sender': 'user', 'receiver': 'api-gateway', 'stereotype_instances': ['restful_http']}
+{'sender': 'api-gateway', 'receiver': 'user', 'stereotype_instances': ['restful_http']}
+
+External Components:
+
+{'name': 'github-repository', 'type': 'external_component', 'stereotype_instances': ['github_repository', 'entrypoint'], 'tagged_values': [('URL', 'https://github.com/anilallewar/microservices-basics-cloud-config')]}
+{'name': 'user', 'type': 'external_component', 'stereotype_instances': ['exitpoint', 'entrypoint', 'user_stereotype']}

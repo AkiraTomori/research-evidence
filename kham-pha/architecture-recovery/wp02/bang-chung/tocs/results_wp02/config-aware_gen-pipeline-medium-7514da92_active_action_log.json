@@ -1,0 +1,182 @@
+[
+  {
+    "action": {
+      "type": "list",
+      "argument": "",
+      "secondary_argument": null
+    },
+    "output": "text_processor",
+    "step": 1
+  },
+  {
+    "action": {
+      "type": "list",
+      "argument": "text_processor",
+      "secondary_argument": null
+    },
+    "output": "__init__.py\nadapters\nbase.py\ncli.py\nconfig.py\nexceptions.py\nlegacy\nmiddleware\nmodels.py\npipeline_config.json\nregistry.py\nrunner.py\nstages\ntest_smoke.py\nutils",
+    "step": 2
+  },
+  {
+    "action": {
+      "type": "list",
+      "argument": "text_processor/adapters",
+      "secondary_argument": null
+    },
+    "output": "__init__.py\nmod_g.py\nmod_h.py",
+    "step": 3
+  },
+  {
+    "action": {
+      "type": "list",
+      "argument": "text_processor/legacy",
+      "secondary_argument": null
+    },
+    "output": "__init__.py\ncompat.py\nold_pipeline.py",
+    "step": 4
+  },
+  {
+    "action": {
+      "type": "list",
+      "argument": "text_processor/middleware",
+      "secondary_argument": null
+    },
+    "output": "__init__.py\nmod_i.py\nmod_j.py",
+    "step": 5
+  },
+  {
+    "action": {
+      "type": "list",
+      "argument": "text_processor/stages",
+      "secondary_argument": null
+    },
+    "output": "__init__.py\nmod_a.py\nmod_b.py\nmod_c.py\nmod_d.py\nmod_e.py\nmod_f.py",
+    "step": 6
+  },
+  {
+    "action": {
+      "type": "list",
+      "argument": "text_processor/utils",
+      "secondary_argument": null
+    },
+    "output": "__init__.py\nformatters.py\nhelpers.py",
+    "step": 7
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "text_processor/config.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Pipeline configuration.\"\"\"\n\nfrom pathlib import Path\nfrom pydantic import BaseModel, Field\n\n\nclass PipelineConfig(BaseModel):\n    \"\"\"Runtime configuration for the pipeline.\"\"\"\n\n    batch_size: int = Field(default=100)\n    input_path: Path = Field(default=Path(\"data/input\"))\n    output_path: Path = Field(default=Path(\"data/output\"))\n    log_level: str = Field(default=\"INFO\")\n    stage_order: list[str] = Field(default_factory=list)\n\n",
+    "step": 8
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "text_processor/pipeline_config.json",
+      "secondary_argument": null
+    },
+    "output": "{\n  \"pipeline\": {\n    \"name\": \"text_processing\",\n    \"version\": \"0.1.0\",\n    \"stages\": [\n      {\n        \"module\": \"mod_a\",\n        \"enabled\": true\n      },\n      {\n        \"module\": \"mod_b\",\n        \"enabled\": true\n      },\n      {\n        \"module\": \"mod_c\",\n        \"enabled\": true\n      },\n      {\n        \"module\": \"mod_d\",\n        \"enabled\": true\n      },\n      {\n        \"module\": \"mod_e\",\n        \"enabled\": true\n      },\n      {\n        \"module\": \"mod_f\",\n        \"enabled\": true\n      }\n    ]\n  },\n  \"settings\": {\n    \"batch_size\": 100,\n    \"log_level\": \"INFO\"\n  }\n}\n",
+    "step": 9
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "text_processor/registry.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Stage registry: maps stage names to classes via importlib.\"\"\"\n\nimport importlib\nfrom typing import Any\n\nfrom .base import StageBase\nfrom .config import PipelineConfig\n\n\nclass StageRegistry:\n    \"\"\"Discovers and instantiates pipeline stages by name.\n\n    Stage modules are loaded dynamically using importlib, allowing\n    the pipeline to be configured via pipeline_config.json without\n    hard-coding stage imports.\n    \"\"\"\n\n    def __init__(self) -> None:\n        self._stages: dict[str, type[StageBase]] = {}\n\n    def register(self, name: str, stage_cls: type[StageBase]) -> None:\n        \"\"\"Register a stage class by name.\"\"\"\n        self._stages[name] = stage_cls\n\n    def discover(self, package: str, stage_names: list[str]) -> None:\n        \"\"\"Auto-discover stages from the stages subpackage.\"\"\"\n        for name in stage_names:\n            module = importlib.import_module(f\".stages.{name}\", package)\n            for attr_name in dir(module):\n                attr = getattr(module, attr_name)\n                if (\n                    isinstance(attr, type)\n                    and issubclass(attr, StageBase)\n                    and attr is not StageBase\n                ):\n                    self._stages[name] = attr\n                    break\n\n    def get(self, name: str) -> type[StageBase]:\n        \"\"\"Retrieve a registered stage class.\"\"\"\n        if name not in self._stages:\n            raise KeyError(f\"Stage '{name}' not registered\")\n        return self._stages[name]\n\n    def list_stages(self) -> list[str]:\n        \"\"\"Return names of all registered stages.\"\"\"\n        return list(self._stages.keys())\n\n\n_registry: StageRegistry | None = None\n\n\ndef get_registry() -> StageRegistry:\n    \"\"\"Get or create the singleton stage registry.\"\"\"\n    global _registry\n    if _registry is None:\n        _registry = StageRegistry()\n    return _registry\n",
+    "step": 10
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "text_processor/stages/mod_a.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Splits text into sentences and tokens with position offsets\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..exceptions import StageError, ValidationError\nfrom ..models import RawDocument, TokenizedDocument\nfrom ..utils.helpers import log_stage, timed\n\n\n\nclass StageTokenizeStage(StageBase):\n    \"\"\"Pipeline stage: splits text into sentences and tokens with position offsets\"\"\"\n\n    name = \"stage_tokenize\"\n\n    @timed\n    def process(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Process batch: RawDocument -> TokenizedDocument.\"\"\"\n        log_stage(self.name, len(data))\n        results = []\n        for record in data:\n            results.append(self._tokenize_documents_one(record, config))\n        return results\n\n    def _tokenize_documents_one(self, record: RawDocument, config: Any) -> TokenizedDocument:\n        \"\"\"Process a single record.\"\"\"\n        return TokenizedDocument(id=record.id, data=record.data)\n\n\ndef tokenize_documents(data: list[RawDocument], config: Any) -> list[TokenizedDocument]:\n    \"\"\"Functional interface for stage_tokenize.\"\"\"\n    stage = StageTokenizeStage()\n    return stage.process(data, config)\n",
+    "step": 11
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "text_processor/stages/mod_b.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Lowercases, applies Unicode normalization, strips accents\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..exceptions import StageError, ValidationError\nfrom ..models import TokenizedDocument, NormalizedDocument\nfrom ..utils.helpers import log_stage, timed\n\n\n\nclass StageNormalizeStage(StageBase):\n    \"\"\"Pipeline stage: lowercases, applies unicode normalization, strips accents\"\"\"\n\n    name = \"stage_normalize\"\n\n    @timed\n    def process(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Process batch: TokenizedDocument -> NormalizedDocument.\"\"\"\n        log_stage(self.name, len(data))\n        results = []\n        for record in data:\n            results.append(self._normalize_documents_one(record, config))\n        return results\n\n    def _normalize_documents_one(self, record: TokenizedDocument, config: Any) -> NormalizedDocument:\n        \"\"\"Process a single record.\"\"\"\n        return NormalizedDocument(id=record.id, data=record.data)\n\n\ndef normalize_documents(data: list[TokenizedDocument], config: Any) -> list[NormalizedDocument]:\n    \"\"\"Functional interface for stage_normalize.\"\"\"\n    stage = StageNormalizeStage()\n    return stage.process(data, config)\n",
+    "step": 12
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "text_processor/stages/mod_c.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Removes stopwords and high-frequency noise tokens\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..exceptions import StageError, ValidationError\nfrom ..models import NormalizedDocument, FilteredDocument\nfrom ..utils.helpers import log_stage, timed\n\n\n\nclass StageStopwordsStage(StageBase):\n    \"\"\"Pipeline stage: removes stopwords and high-frequency noise tokens\"\"\"\n\n    name = \"stage_stopwords\"\n\n    @timed\n    def process(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Process batch: NormalizedDocument -> FilteredDocument.\"\"\"\n        log_stage(self.name, len(data))\n        results = []\n        for record in data:\n            results.append(self._remove_stopwords_one(record, config))\n        return results\n\n    def _remove_stopwords_one(self, record: NormalizedDocument, config: Any) -> FilteredDocument:\n        \"\"\"Process a single record.\"\"\"\n        return FilteredDocument(id=record.id, data=record.data)\n\n\ndef remove_stopwords(data: list[NormalizedDocument], config: Any) -> list[FilteredDocument]:\n    \"\"\"Functional interface for stage_stopwords.\"\"\"\n    stage = StageStopwordsStage()\n    return stage.process(data, config)\n",
+    "step": 13
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "text_processor/stages/mod_d.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Reduces tokens to lemma forms using morphological analysis\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..exceptions import StageError, ValidationError\nfrom ..models import FilteredDocument, LemmatizedDocument\nfrom ..utils.helpers import log_stage, timed\n\n\n\nclass StageLemmatizeStage(StageBase):\n    \"\"\"Pipeline stage: reduces tokens to lemma forms using morphological analysis\"\"\"\n\n    name = \"stage_lemmatize\"\n\n    @timed\n    def process(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Process batch: FilteredDocument -> LemmatizedDocument.\"\"\"\n        log_stage(self.name, len(data))\n        results = []\n        for record in data:\n            results.append(self._lemmatize_documents_one(record, config))\n        return results\n\n    def _lemmatize_documents_one(self, record: FilteredDocument, config: Any) -> LemmatizedDocument:\n        \"\"\"Process a single record.\"\"\"\n        return LemmatizedDocument(id=record.id, data=record.data)\n\n\ndef lemmatize_documents(data: list[FilteredDocument], config: Any) -> list[LemmatizedDocument]:\n    \"\"\"Functional interface for stage_lemmatize.\"\"\"\n    stage = StageLemmatizeStage()\n    return stage.process(data, config)\n",
+    "step": 14
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "text_processor/stages/mod_e.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Generates extractive summaries from classified documents\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..exceptions import StageError, ValidationError\nfrom ..models import ClassifiedDocument, SummarizedDocument\nfrom ..utils.helpers import log_stage, timed\n\n\n\nclass StageSummarizeStage(StageBase):\n    \"\"\"Pipeline stage: generates extractive summaries from classified documents\"\"\"\n\n    name = \"stage_summarize\"\n\n    @timed\n    def process(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Process batch: ClassifiedDocument -> SummarizedDocument.\"\"\"\n        log_stage(self.name, len(data))\n        results = []\n        for record in data:\n            results.append(self._summarize_documents_one(record, config))\n        return results\n\n    def _summarize_documents_one(self, record: ClassifiedDocument, config: Any) -> SummarizedDocument:\n        \"\"\"Process a single record.\"\"\"\n        return SummarizedDocument(id=record.id, data=record.data)\n\n\ndef summarize_documents(data: list[ClassifiedDocument], config: Any) -> list[SummarizedDocument]:\n    \"\"\"Functional interface for stage_summarize.\"\"\"\n    stage = StageSummarizeStage()\n    return stage.process(data, config)\n",
+    "step": 15
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "text_processor/stages/mod_f.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Builds inverted index entries for search and retrieval\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..exceptions import StageError, ValidationError\nfrom ..models import SummarizedDocument, IndexedDocument\nfrom ..utils.helpers import log_stage, timed\n\n\n\nclass StageIndexStage(StageBase):\n    \"\"\"Pipeline stage: builds inverted index entries for search and retrieval\"\"\"\n\n    name = \"stage_index\"\n\n    @timed\n    def process(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Process batch: SummarizedDocument -> IndexedDocument.\"\"\"\n        log_stage(self.name, len(data))\n        results = []\n        for record in data:\n            results.append(self._index_documents_one(record, config))\n        return results\n\n    def _index_documents_one(self, record: SummarizedDocument, config: Any) -> IndexedDocument:\n        \"\"\"Process a single record.\"\"\"\n        return IndexedDocument(id=record.id, data=record.data)\n\n\ndef index_documents(data: list[SummarizedDocument], config: Any) -> list[IndexedDocument]:\n    \"\"\"Functional interface for stage_index.\"\"\"\n    stage = StageIndexStage()\n    return stage.process(data, config)\n",
+    "step": 16
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "text_processor/__init__.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"NLP pipeline that reads documents, tokenizes, normalizes, analyzes sentiment/entities, and produces summaries.\"\"\"\n\n__version__ = \"0.1.0\"\n",
+    "step": 17
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "text_processor/adapters/__init__.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Adapters subpackage.\"\"\"\n",
+    "step": 18
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "text_processor/adapters/mod_g.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Adapter providing external interface for stage_tokenize stage.\n\nDelegates to the stage_tokenize stage implementation, providing\na stable interface for external consumers.\n\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..models import BaseModel\nfrom ..stages.mod_a import StageTokenizeStage\n\n\nclass StageTokenizeAdapter:\n    \"\"\"Wraps the stage_tokenize stage for external consumers.\n\n    Provides a stable interface that decouples external code from\n    the stage's internal implementation.\n    \"\"\"\n\n    def __init__(self, stage: StageBase | None = None) -> None:\n        self._stage = stage or StageTokenizeStage()\n\n    def adapt_tokenize_documents(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Adapt tokenize_documents for external use.\"\"\"\n        if not self._stage.validate_input(data):\n            return []\n        return self._stage.process(data, config)\n",
+    "step": 19
+  },
+  {
+    "action": {
+      "type": "open",
+      "argument": "text_processor/adapters/mod_h.py",
+      "secondary_argument": null
+    },
+    "output": "\"\"\"Adapter providing external interface for stage_index stage.\n\nDelegates to the stage_index stage implementation, providing\na stable interface for external consumers.\n\"\"\"\n\nfrom typing import Any\n\nfrom ..base import StageBase\nfrom ..models import BaseModel\nfrom ..stages.mod_f import StageIndexStage\n\n\nclass StageIndexAdapter:\n    \"\"\"Wraps the stage_index stage for external consumers.\n\n    Provides a stable interface that decouples external code from\n    the stage's internal implementation.\n    \"\"\"\n\n    def __init__(self, stage: StageBase | None = None) -> None:\n        self._stage = stage or StageIndexStage()\n\n    def adapt_index_documents(self, data: list[Any], config: Any) -> list[Any]:\n        \"\"\"Adapt index_documents for external use.\"\"\"\n        if not self._stage.validate_input(data):\n            return []\n        return self._stage.process(data, config)\n",
+    "step": 20
+  }
+]

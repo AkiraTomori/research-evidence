@@ -1,0 +1,569 @@
+{
+    "microservices": [
+        {
+            "name": "api-gateway",
+            "type": "service",
+            "stereotype_instances": [
+                "load_balancer",
+                "infrastructural",
+                "gateway"
+            ],
+            "tagged_values": [
+                [
+                    "Gateway",
+                    "Zuul"
+                ],
+                [
+                    "Load Balancer",
+                    "Ribbon"
+                ],
+                [
+                    "Port",
+                    8080
+                ]
+            ]
+        },
+        {
+            "name": "service-one",
+            "type": "service",
+            "stereotype_instances": [
+                "internal",
+                "local_logging"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    8082
+                ]
+            ]
+        },
+        {
+            "name": "service-two",
+            "type": "service",
+            "stereotype_instances": [
+                "internal",
+                "local_logging"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    8084
+                ]
+            ]
+        },
+        {
+            "name": "kibana",
+            "type": "service",
+            "stereotype_instances": [
+                "monitoring_dashboard",
+                "infrastructural"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    5601
+                ],
+                [
+                    "Monitoring Dashboard",
+                    "Kibana"
+                ]
+            ]
+        },
+        {
+            "name": "consul2",
+            "type": "service",
+            "stereotype_instances": [
+                "service_discovery",
+                "infrastructural"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    8500
+                ],
+                [
+                    "Service Discovery",
+                    "Consul"
+                ]
+            ]
+        },
+        {
+            "name": "rabbit",
+            "type": "service",
+            "stereotype_instances": [
+                "plaintext_credentials",
+                "message_broker",
+                "infrastructural"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    15672
+                ],
+                [
+                    "Message Broker",
+                    "RabbitMQ"
+                ],
+                [
+                    "Username",
+                    "mudigal"
+                ],
+                [
+                    "Password",
+                    "mudigal"
+                ]
+            ]
+        },
+        {
+            "name": "consul3",
+            "type": "service",
+            "stereotype_instances": [
+                "service_discovery",
+                "infrastructural"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    8500
+                ],
+                [
+                    "Service Discovery",
+                    "Consul"
+                ]
+            ]
+        },
+        {
+            "name": "logstash",
+            "type": "service",
+            "stereotype_instances": [
+                "logging_server",
+                "infrastructural"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    5001
+                ],
+                [
+                    "Logging Server",
+                    "Logstash"
+                ]
+            ]
+        },
+        {
+            "name": "elasticsearch",
+            "type": "service",
+            "stereotype_instances": [
+                "search_engine",
+                "infrastructural"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    9200
+                ],
+                [
+                    "Search Engine",
+                    "Elasticsearch"
+                ]
+            ]
+        },
+        {
+            "name": "web-application",
+            "type": "service",
+            "stereotype_instances": [
+                "web_application",
+                "infrastructural"
+            ],
+            "tagged_values": [
+                [
+                    "Web Application",
+                    "Nginx"
+                ],
+                [
+                    "Port",
+                    80
+                ]
+            ]
+        },
+        {
+            "name": "consul",
+            "type": "service",
+            "stereotype_instances": [
+                "service_discovery",
+                "infrastructural"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    8500
+                ],
+                [
+                    "Service Discovery",
+                    "Consul"
+                ]
+            ]
+        },
+        {
+            "name": "scope",
+            "type": "service",
+            "stereotype_instances": [
+                "monitoring_dashboard",
+                "infrastructural"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    4040
+                ],
+                [
+                    "Monitoring Dashboard",
+                    "Weave Scope"
+                ]
+            ]
+        },
+        {
+            "name": "service-one-db",
+            "type": "database_component",
+            "stereotype_instances": [
+                "database"
+            ],
+            "tagged_values": [
+                [
+                    "Database",
+                    "MongoDB"
+                ],
+                [
+                    "Port",
+                    27017
+                ]
+            ]
+        },
+        {
+            "name": "service-two-db",
+            "type": "database_component",
+            "stereotype_instances": [
+                "plaintext_credentials",
+                "database"
+            ],
+            "tagged_values": [
+                [
+                    "Username",
+                    "service-two"
+                ],
+                [
+                    "Port",
+                    3310
+                ],
+                [
+                    "Database",
+                    "MySQL"
+                ],
+                [
+                    "Password",
+                    "service-two"
+                ]
+            ]
+        }
+    ],
+    "information_flows": [
+        {
+            "sender": "rabbit",
+            "receiver": "service-two",
+            "stereotype_instances": [
+                "message_consumer_rabbitmq",
+                "restful_http"
+            ],
+            "tagged_values": [
+                [
+                    "Queue",
+                    "com.mudigal.microservices-sample.service-two"
+                ]
+            ]
+        },
+        {
+            "sender": "rabbit",
+            "receiver": "service-one",
+            "stereotype_instances": [
+                "message_consumer_rabbitmq",
+                "restful_http"
+            ],
+            "tagged_values": [
+                [
+                    "Queue",
+                    "com.mudigal.microservices-sample.service-one"
+                ]
+            ]
+        },
+        {
+            "sender": "service-one",
+            "receiver": "rabbit",
+            "stereotype_instances": [
+                "message_producer_rabbitmq",
+                "plaintext_credentials_link",
+                "restful_http"
+            ],
+            "tagged_values": [
+                [
+                    "Producer Exchange",
+                    "None"
+                ],
+                [
+                    "Routing Key",
+                    "None"
+                ]
+            ]
+        },
+        {
+            "sender": "service-two",
+            "receiver": "rabbit",
+            "stereotype_instances": [
+                "message_producer_rabbitmq",
+                "plaintext_credentials_link",
+                "restful_http"
+            ],
+            "tagged_values": [
+                [
+                    "Producer Exchange",
+                    "None"
+                ],
+                [
+                    "Routing Key",
+                    "None"
+                ]
+            ]
+        },
+        {
+            "sender": "api-gateway",
+            "receiver": "scope",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "service-one",
+            "receiver": "scope",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "service-two",
+            "receiver": "scope",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "kibana",
+            "receiver": "scope",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "consul2",
+            "receiver": "scope",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "rabbit",
+            "receiver": "scope",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "consul3",
+            "receiver": "scope",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "logstash",
+            "receiver": "scope",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "elasticsearch",
+            "receiver": "scope",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "web-application",
+            "receiver": "scope",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "consul",
+            "receiver": "scope",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "service-one-db",
+            "receiver": "scope",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "service-two-db",
+            "receiver": "scope",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "service-one-db",
+            "receiver": "service-one",
+            "stereotype_instances": [
+                "jdbc"
+            ]
+        },
+        {
+            "sender": "service-two-db",
+            "receiver": "service-two",
+            "stereotype_instances": [
+                "jdbc",
+                "plaintext_credentials_link"
+            ],
+            "tagged_values": [
+                [
+                    "Username",
+                    "service-two"
+                ],
+                [
+                    "Password",
+                    "service-two"
+                ]
+            ]
+        },
+        {
+            "sender": "consul2",
+            "receiver": "consul",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "consul3",
+            "receiver": "consul",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "consul3",
+            "receiver": "consul2",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "user",
+            "receiver": "web-application",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "web-application",
+            "receiver": "user",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "api-gateway",
+            "receiver": "service-two",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "api-gateway",
+            "receiver": "service-one",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "consul",
+            "receiver": "api-gateway",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "consul",
+            "receiver": "service-one",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "consul",
+            "receiver": "service-two",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "elasticsearch",
+            "receiver": "kibana",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "logstash",
+            "receiver": "elasticsearch",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "service-one",
+            "receiver": "logstash",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "service-two",
+            "receiver": "logstash",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "web-application",
+            "receiver": "api-gateway",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        }
+    ],
+    "external_components": [
+        {
+            "name": "user",
+            "type": "external_component",
+            "stereotype_instances": [
+                "entrypoint",
+                "user_stereotype",
+                "exitpoint"
+            ]
+        }
+    ]
+}

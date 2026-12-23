@@ -1,0 +1,59 @@
+
+
+Information Flows:
+
+{'sender': 'rabbit', 'receiver': 'service-one', 'stereotype_instances': ['restful_http', 'message_consumer_rabbitmq'], 'tagged_values': [('Queue', 'com.mudigal.microservices-sample.service-one')]}
+{'sender': 'rabbit', 'receiver': 'service-two', 'stereotype_instances': ['restful_http', 'message_consumer_rabbitmq'], 'tagged_values': [('Queue', 'com.mudigal.microservices-sample.service-two')]}
+{'sender': 'service-two', 'receiver': 'rabbit', 'stereotype_instances': ['restful_http', 'plaintext_credentials_link', 'message_producer_rabbitmq'], 'tagged_values': [('Routing Key', 'None'), ('Producer Exchange', 'None')]}
+{'sender': 'service-one', 'receiver': 'rabbit', 'stereotype_instances': ['restful_http', 'plaintext_credentials_link', 'message_producer_rabbitmq'], 'tagged_values': [('Routing Key', 'None'), ('Producer Exchange', 'None')]}
+{'sender': 'api-gateway', 'receiver': 'scope', 'stereotype_instances': ['restful_http']}
+{'sender': 'service-one', 'receiver': 'scope', 'stereotype_instances': ['restful_http']}
+{'sender': 'service-two', 'receiver': 'scope', 'stereotype_instances': ['restful_http']}
+{'sender': 'consul3', 'receiver': 'scope', 'stereotype_instances': ['restful_http']}
+{'sender': 'web-application', 'receiver': 'scope', 'stereotype_instances': ['restful_http']}
+{'sender': 'consul', 'receiver': 'scope', 'stereotype_instances': ['restful_http']}
+{'sender': 'consul2', 'receiver': 'scope', 'stereotype_instances': ['restful_http']}
+{'sender': 'service-two-db', 'receiver': 'scope', 'stereotype_instances': ['restful_http']}
+{'sender': 'service-one-db', 'receiver': 'scope', 'stereotype_instances': ['restful_http']}
+{'sender': 'kibana', 'receiver': 'scope', 'stereotype_instances': ['restful_http']}
+{'sender': 'rabbit', 'receiver': 'scope', 'stereotype_instances': ['restful_http']}
+{'sender': 'elasticsearch', 'receiver': 'scope', 'stereotype_instances': ['restful_http']}
+{'sender': 'logstash', 'receiver': 'scope', 'stereotype_instances': ['restful_http']}
+{'sender': 'service-one-db', 'receiver': 'service-one', 'stereotype_instances': ['jdbc']}
+{'sender': 'service-two-db', 'receiver': 'service-two', 'stereotype_instances': ['jdbc', 'plaintext_credentials_link'], 'tagged_values': [('Username', 'service-two'), ('Password', 'service-two')]}
+{'sender': 'consul2', 'receiver': 'consul', 'stereotype_instances': ['restful_http']}
+{'sender': 'consul3', 'receiver': 'consul', 'stereotype_instances': ['restful_http']}
+{'sender': 'consul3', 'receiver': 'consul2', 'stereotype_instances': ['restful_http']}
+{'sender': 'user', 'receiver': 'web-application', 'stereotype_instances': ['restful_http']}
+{'sender': 'web-application', 'receiver': 'user', 'stereotype_instances': ['restful_http']}
+{'sender': 'api-gateway', 'receiver': 'service-two', 'stereotype_instances': ['restful_http']}
+{'sender': 'api-gateway', 'receiver': 'service-one', 'stereotype_instances': ['restful_http']}
+{'sender': 'consul', 'receiver': 'api-gateway', 'stereotype_instances': ['restful_http']}
+{'sender': 'consul', 'receiver': 'service-one', 'stereotype_instances': ['restful_http']}
+{'sender': 'consul', 'receiver': 'service-two', 'stereotype_instances': ['restful_http']}
+{'sender': 'elasticsearch', 'receiver': 'kibana', 'stereotype_instances': ['restful_http']}
+{'sender': 'logstash', 'receiver': 'elasticsearch', 'stereotype_instances': ['restful_http']}
+{'sender': 'service-one', 'receiver': 'logstash', 'stereotype_instances': ['restful_http']}
+{'sender': 'service-two', 'receiver': 'logstash', 'stereotype_instances': ['restful_http']}
+{'sender': 'web-application', 'receiver': 'api-gateway', 'stereotype_instances': ['restful_http']}
+
+Microservices:
+
+{'servicename': 'api-gateway', 'type': 'service', 'stereotype_instances': ['infrastructural', 'load_balancer', 'gateway'], 'tagged_values': [('Load Balancer', 'Ribbon'), ('Gateway', 'Zuul'), ('Port', 8080)]}
+{'servicename': 'service-one', 'type': 'service', 'stereotype_instances': ['local_logging', 'internal'], 'tagged_values': [('Port', 8082)]}
+{'servicename': 'service-two', 'type': 'service', 'stereotype_instances': ['local_logging', 'internal'], 'tagged_values': [('Port', 8084)]}
+{'servicename': 'consul3', 'type': 'service', 'stereotype_instances': ['infrastructural', 'service_discovery'], 'tagged_values': [('Port', 8500), ('Service Discovery', 'Consul')]}
+{'servicename': 'web-application', 'type': 'service', 'stereotype_instances': ['infrastructural', 'web_application'], 'tagged_values': [('Port', 80), ('Web Application', 'Nginx')]}
+{'servicename': 'consul', 'type': 'service', 'stereotype_instances': ['infrastructural', 'service_discovery'], 'tagged_values': [('Port', 8500), ('Service Discovery', 'Consul')]}
+{'servicename': 'scope', 'type': 'service', 'stereotype_instances': ['infrastructural', 'monitoring_dashboard'], 'tagged_values': [('Port', 4040), ('Monitoring Dashboard', 'Weave Scope')]}
+{'servicename': 'consul2', 'type': 'service', 'stereotype_instances': ['infrastructural', 'service_discovery'], 'tagged_values': [('Port', 8500), ('Service Discovery', 'Consul')]}
+{'servicename': 'service-two-db', 'type': 'database_component', 'stereotype_instances': ['database', 'plaintext_credentials'], 'tagged_values': [('Username', 'service-two'), ('Database', 'MySQL'), ('Password', 'service-two'), ('Port', 3310)]}
+{'servicename': 'service-one-db', 'type': 'database_component', 'stereotype_instances': ['database', 'plaintext_credentials'], 'tagged_values': [('Port', 27017), ('Username', 'service-one'), ('Password', 'service-one'), ('Database', 'MongoDB')]}
+{'servicename': 'kibana', 'type': 'service', 'stereotype_instances': ['infrastructural', 'monitoring_dashboard'], 'tagged_values': [('Port', 5601), ('Monitoring Dashboard', 'Kibana')]}
+{'servicename': 'rabbit', 'type': 'service', 'stereotype_instances': ['message_broker', 'infrastructural', 'plaintext_credentials'], 'tagged_values': [('Username', 'mudigal'), ('Password', 'mudigal'), ('Port', 15672), ('Message Broker', 'RabbitMQ')]}
+{'servicename': 'elasticsearch', 'type': 'service', 'stereotype_instances': ['infrastructural', 'search_engine'], 'tagged_values': [('Search Engine', 'Elasticsearch'), ('Port', 9200)]}
+{'servicename': 'logstash', 'type': 'service', 'stereotype_instances': ['infrastructural', 'logging_server'], 'tagged_values': [('Logging Server', 'Logstash'), ('Port', 5001)]}
+
+External Components:
+
+{'name': 'user', 'type': 'external_component', 'stereotype_instances': ['entrypoint', 'user_stereotype', 'exitpoint']}

@@ -1,0 +1,32 @@
+/private/tmp/claude-501/s/794563691079/scratchpad/av_stats/run/statistics_paper.py:98: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+
+============================== ANALYZING: Clarity ==============================
+Friedman Test: Q=196.4404, p=2.1883e-41
+
+============================== ANALYZING: Completeness ==============================
+Friedman Test: Q=17.9793, p=1.2457e-03
+
+============================== ANALYZING: Consistency ==============================
+Friedman Test: Q=49.3684, p=4.8917e-10
+
+LaTeX Table Code:
+\begin{tabular}{llrrll}
+\toprule
+Metric & Comparison & p-value & r (Effect) & Interpretation & Sig \\
+\midrule
+Clarity & AV vs GPA (Claude Code) & 0.000000 & 0.828729 & large & Yes \\
+Clarity & AV vs Few-Shot (FS) & 0.000292 & 0.370024 & medium & Yes \\
+Clarity & AV vs One-Shot (OS) & 0.000000 & 0.527619 & large & Yes \\
+Clarity & AV vs Zero-Shot (ZS) & 0.000000 & 0.461737 & medium & Yes \\
+Completeness & AV vs GPA (Claude Code) & 0.120187 & -0.194444 & small & No \\
+Completeness & AV vs Few-Shot (FS) & 0.000242 & -0.421053 & medium & Yes \\
+Completeness & AV vs One-Shot (OS) & 0.088758 & -0.233333 & small & No \\
+Completeness & AV vs Zero-Shot (ZS) & 0.326989 & -0.137255 & small & No \\
+Consistency & AV vs GPA (Claude Code) & 0.000000 & 0.595506 & large & Yes \\
+Consistency & AV vs Few-Shot (FS) & 0.000542 & 0.362637 & medium & Yes \\
+Consistency & AV vs One-Shot (OS) & 0.000000 & 0.571429 & large & Yes \\
+Consistency & AV vs Zero-Shot (ZS) & 0.000172 & 0.381443 & medium & Yes \\
+\bottomrule
+\end{tabular}
+

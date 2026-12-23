@@ -1,0 +1,30 @@
+
+@startuml
+skinparam monochrome true
+skinparam ClassBackgroundColor White
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+
+digraph dfd2{
+    node[shape=record]
+        auth_server [label = "{Service: auth_server | --resource_server--\n--authorization_server--\n--infrastructural--\n'Port': 9999\n'Authorization Server': 'Spring OAuth2'\n}" shape = Mrecord];
+        discovery_server [label = "{Service: discovery_server | --service_discovery--\n--infrastructural--\n'Port': 8761\n'Service Discovery': 'Eureka'\n}" shape = Mrecord];
+        account_service [label = "{Service: account_service | --resource_server--\n--internal--\n'Port': 2222\n}" shape = Mrecord];
+        gateway_server [label = "{Service: gateway_server | --gateway--\n--load_balancer--\n--token_server--\n--basic_authentication--\n--infrastructural--\n'Gateway': 'Zuul'\n'Load Balancer': 'Ribbon'\n'Port': 8765\n}" shape = Mrecord];
+        database_auth_server [label = "{External Entity: database_auth_server | --plaintext_credentials--\n--external_database--\n--exitpoint--\n--entrypoint--\n'Username': 'default'\n'Password': 'default'\n'Database': 'MySQL'\n}"];
+        database_gateway_server [label = "{External Entity: database_gateway_server | --plaintext_credentials--\n--external_database--\n--exitpoint--\n--entrypoint--\n'Username': 'default'\n'Password': 'default'\n'Database': 'MySQL'\n}"];
+        user [label = "{External Entity: user | --exitpoint--\n--entrypoint--\n--user_stereotype--\n}"];
+        database_auth_server -> auth_server [label = " --plaintext_credentials_link--\n--jdbc--\n'Username': 'default'\n 'Password': 'default'\n"]
+        database_gateway_server -> gateway_server [label = " --plaintext_credentials_link--\n--jdbc--\n'Username': 'default'\n 'Password': 'default'\n"]
+        discovery_server -> gateway_server [label = " --restful_http--\n"]
+        auth_server -> discovery_server [label = " --restful_http--\n"]
+        account_service -> discovery_server [label = " --restful_http--\n"]
+        user -> gateway_server [label = " --restful_http--\n"]
+        gateway_server -> user [label = " --restful_http--\n"]
+        gateway_server -> account_service [label = " --restful_http--\n"]
+        gateway_server -> auth_server [label = " --restful_http--\n"]
+        gateway_server -> gateway_server [label = " --restful_http--\n--auth_provider--\n"]
+
+}
+@enduml

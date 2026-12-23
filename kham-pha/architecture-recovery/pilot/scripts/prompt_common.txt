@@ -1,0 +1,11 @@
+You are recovering the software ARCHITECTURE of a microservice system from its source code.
+Produce a component diagram at the level of deployable units: services, databases, message brokers, infrastructure servers (gateway, discovery, config, monitoring...), and external entities (users, external websites/repos).
+Rules:
+- Component names: use the docker-compose service key, else spring.application.name, else the module directory name; lowercase, words joined by "_".
+- An edge A -> B means A communicates with B (A is the initiator: caller, producer, client, registers-with, reads-config-from, writes-to).
+- Every component and every edge MUST cite at least one evidence location (file path relative to repo root + line number) that supports it. Do not invent locations.
+- Do not add components or edges you cannot support with evidence.
+Return ONLY one JSON object, no prose, with this schema:
+{"components":[{"name":str,"type":"service|database|broker|infrastructure|external","evidence":[{"file":str,"line":int}]}],
+ "edges":[{"source":str,"target":str,"kind":"sync_call|async_message|db_access|service_discovery|config|gateway_route|logging|monitoring|other","evidence":[{"file":str,"line":int}]}],
+ "plantuml":"@startuml ... @enduml component diagram"}

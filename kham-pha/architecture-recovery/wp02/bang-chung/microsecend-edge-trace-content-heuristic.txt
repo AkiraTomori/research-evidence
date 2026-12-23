@@ -1,0 +1,16 @@
+Tong trace vi tri hop le: 260
+{'chi_nhac_dau_nay': 51, 'khong_nhac_ten': 123, 'nhac_dau_kia': 86}
+
+Mau ngau nhien 12 truong hop dong khong nhac ten service nao (seed=7):
+ - callistaenterprise_blog-micr | review-service -> logstash | docker-compose-with-elk.yml L151 | syslog-address: "tcp://127.0.0.1:25826"
+ - yidongnan_spring-cloud-netfl | zuul -> service-a | bootstrap.yml L82 | serviceId: service-a
+ - apssouza22_java-microservice | config-server -> logstash | filebeat.yml L5 | - elk:5044
+ - ewolff_microservice | order -> eureka | OrderApp.java L6 | import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+ - rohitghatol_spring-boot-micr | configserver -> web-portal | bootstrap.yml L14 | uri: http://192.168.59.103:8888
+ - anilallewar_microservices-ba | auth-server -> webservice-registry | AuthServerApplication.java L5 | import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+ - apssouza22_java-microservice | kafka -> mailer | EventInput.java L33 | @StreamListener(
+ - spring-petclinic_spring-petc | vets-service -> discovery-server | pom.xml L62 | <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+ - jferrater_tap-and-eat-micros | foodtray-service -> discovery-service | application.yml L5 | defaultZone: http://localhost:8888/eureka/
+ - apssouza22_java-microservice | reminder -> eureka-server | ServiceDiscoveryConfiguration.java L3 | import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+ - ewolff_microservice | order -> catalog | CatalogClient.java L86 | PagedModel<Item> pagedResources = restTemplate.getForObject(
+ - koushikkothagal_spring-boot- | ratings-data-service -> discovery-server | pom.xml L29 | <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>

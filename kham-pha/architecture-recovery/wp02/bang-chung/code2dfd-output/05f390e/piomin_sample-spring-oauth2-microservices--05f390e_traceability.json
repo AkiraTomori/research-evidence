@@ -1,0 +1,191 @@
+{
+    "nodes": {
+        "auth-server": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/auth/src/main/resources/application.yml",
+            "line": 6,
+            "span": "(10:21)",
+            "sub_items": {
+                "Port": {
+                    "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/auth/src/main/resources/application.yml",
+                    "line": 2,
+                    "span": "(8, 20)"
+                },
+                "authorization_server": {
+                    "file": "auth/src/main/java/pl/piomin/services/auth/AuthServer.java",
+                    "line": "19",
+                    "span": "(0, 26)"
+                },
+                "resource_server": {
+                    "file": "auth/src/main/java/pl/piomin/services/auth/AuthServer.java",
+                    "line": "21",
+                    "span": "(0, 21)"
+                },
+                "infrastructural": {
+                    "file": "heuristic, based on stereotype authorization_server",
+                    "line": "heuristic, based on stereotype authorization_server",
+                    "span": "heuristic, based on stereotype authorization_server"
+                }
+            }
+        },
+        "discovery-server": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/discovery/src/main/resources/application.yml",
+            "line": 6,
+            "span": "(10:26)",
+            "sub_items": {
+                "Port": {
+                    "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/discovery/src/main/resources/application.yml",
+                    "line": 2,
+                    "span": "(8, 20)"
+                },
+                "service_discovery": {
+                    "file": "discovery/src/main/java/pl/piomin/services/discovery/DiscoveryServer.java",
+                    "line": "8",
+                    "span": "(0, 19)"
+                },
+                "infrastructural": {
+                    "file": "heuristic, based on stereotype service_discovery",
+                    "line": "heuristic, based on stereotype service_discovery",
+                    "span": "heuristic, based on stereotype service_discovery"
+                }
+            }
+        },
+        "account-service": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/account/src/main/resources/application.yml",
+            "line": 6,
+            "span": "(10:25)",
+            "sub_items": {
+                "Port": {
+                    "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/account/src/main/resources/application.yml",
+                    "line": 2,
+                    "span": "(8, 20)"
+                },
+                "resource_server": {
+                    "file": "account/src/main/java/pl/piomin/services/account/AccountService.java",
+                    "line": "10",
+                    "span": "(0, 21)"
+                },
+                "internal": {
+                    "file": "heuristic",
+                    "line": "heuristic",
+                    "span": "heuristic"
+                }
+            }
+        },
+        "gateway-server": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/gateway/src/main/resources/application.yml",
+            "line": 6,
+            "span": "(10:24)",
+            "sub_items": {
+                "Port": {
+                    "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/gateway/src/main/resources/application.yml",
+                    "line": 2,
+                    "span": "(8, 20)"
+                },
+                "basic_authentication": {
+                    "file": "gateway/src/main/java/pl/piomin/services/gateway/SecurityConfig.java",
+                    "line": "9",
+                    "span": "(67, 79)"
+                },
+                "gateway": {
+                    "file": "gateway/src/main/java/pl/piomin/services/gateway/GatewayServer.java",
+                    "line": "15",
+                    "span": "(0, 16)"
+                },
+                "token_server": {
+                    "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/gateway/src/main/resources/application.yml",
+                    "line": 39,
+                    "span": "(23, 60)"
+                },
+                "infrastructural": {
+                    "file": "heuristic, based on stereotype gateway",
+                    "line": "heuristic, based on stereotype gateway",
+                    "span": "heuristic, based on stereotype gateway"
+                }
+            }
+        },
+        "database-auth-server": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/auth/src/main/resources/application.yml",
+            "line": 8,
+            "span": "(10, 64)"
+        },
+        "database-gateway-server": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/gateway/src/main/resources/application.yml",
+            "line": 8,
+            "span": "(10, 64)"
+        },
+        "user": {
+            "file": "implicit",
+            "line": "implicit",
+            "span": "implicit",
+            "sub_items": {
+                "user_stereotype": {
+                    "file": "implicit",
+                    "line": "implicit",
+                    "span": "implicit"
+                },
+                "entrypoint": {
+                    "file": "heuristic",
+                    "line": "heuristic",
+                    "span": "heuristic"
+                },
+                "exitpoint": {
+                    "file": "heuristic",
+                    "line": "heuristic",
+                    "span": "heuristic"
+                }
+            }
+        }
+    },
+    "edges": {
+        "database-auth-server -> auth-server": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/auth/src/main/resources/application.yml",
+            "line": 8,
+            "span": "(10, 64)"
+        },
+        "database-gateway-server -> gateway-server": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/gateway/src/main/resources/application.yml",
+            "line": 8,
+            "span": "(10, 64)"
+        },
+        "auth-server -> discovery-server": {
+            "file": "auth/src/main/java/pl/piomin/services/auth/AuthServer.java",
+            "line": "10",
+            "span": "(50, 71)"
+        },
+        "account-service -> discovery-server": {
+            "file": "account/src/main/java/pl/piomin/services/account/AccountService.java",
+            "line": "5",
+            "span": "(50, 71)"
+        },
+        "discovery-server -> gateway-server": {
+            "file": "gateway/src/main/java/pl/piomin/services/gateway/GatewayServer.java",
+            "line": "9",
+            "span": "(50, 71)"
+        },
+        "user -> gateway-server": {
+            "file": "implicit",
+            "line": "implicit",
+            "span": "implicit"
+        },
+        "gateway-server -> user": {
+            "file": "implicit",
+            "line": "implicit",
+            "span": "implicit"
+        },
+        "gateway-server -> account-service": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/gateway/src/main/resources/application.yml",
+            "line": 25,
+            "span": "(17, 32)"
+        },
+        "gateway-server -> auth-server": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/gateway/src/main/resources/application.yml",
+            "line": 21,
+            "span": "(17, 28)"
+        },
+        "gateway-server -> gateway-server": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/piomin_sample-spring-oauth2-microservices/gateway/src/main/resources/application.yml",
+            "line": 39,
+            "span": "(23, 60)"
+        }
+    }
+}

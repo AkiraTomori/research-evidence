@@ -1,0 +1,89 @@
+# WP01: Khảo sát tài liệu: Architecture Recovery & sinh sơ đồ kiến trúc (tóm tắt)
+
+[← Trang chính](../../RESEARCH_CONTEXT.md)
+
+| | |
+|---|---|
+| Work package | **WP01: Literature Review** (theo research brief của nhóm, 2026-12-23) |
+| Ngày khảo sát | 2026-12-23 |
+| Người thực hiện | Agent (Claude) |
+| Phạm vi bằng chứng | Phần WP01 bên dưới chỉ dựa trên paper, README, trang dự án. Kết quả chạy thật nằm ở WP02 và pilot (xem bảng tiến độ). |
+| Đã chọn đề tài? | **Có (đã đăng ký, 2026-12-23).** Xem [05-pham-vi-baseline-theo-de-tai](05-pham-vi-baseline-theo-de-tai.md). Phần WP01 viết trước khi có đề tài. |
+| Quan hệ với khảo sát trước | Là bước đào sâu nhánh **F. Architecture & Evolution** của [khảo sát Repository Understanding](../repository-understanding/00-tom-tat.md) (2026-12-11). Các paper P25, P26, P27 ở đó được dùng lại. |
+
+## Đọc theo thứ tự nào?
+
+| File | Nội dung | Đọc khi |
+|---|---|---|
+| 00-tom-tat.md | File này: kết luận chính, khuyến nghị Gate 1 | Đọc đầu tiên |
+| [01-ma-tran-tai-lieu.md](01-ma-tran-tai-lieu.md) | Ma trận 26 công trình: bài toán, input/output, cách đánh giá, artifact, mức độ đã xác minh | Cần tra cứu một paper cụ thể |
+| [02-so-sanh-phuong-phap.md](02-so-sanh-phuong-phap.md) | So sánh các phương pháp theo 8 tiêu chí (evidence, verification, ground truth, multi-agent...) | Muốn biết "ai đã làm gì" |
+| [03-phan-tich-gap-so-bo.md](03-phan-tich-gap-so-bo.md) | Quan sát có bằng chứng, các gap **ứng viên** và rủi ro trùng lặp | Thảo luận hướng đi |
+| [04-cau-hoi-mo-va-ke-hoach-wp02.md](04-cau-hoi-mo-va-ke-hoach-wp02.md) | Câu hỏi chưa giải quyết, kế hoạch WP02, việc cần người dùng xác nhận | Lên kế hoạch tuần tới |
+| [wp02/00-bao-cao-wp02.md](wp02/00-bao-cao-wp02.md) | **WP02 (2026-12-23):** audit 12 artifact, tái lập Code2DFD, kiểm tra ground truth microSecEnD, phát hiện trùng lặp với Code2UML | Sau khi đọc file này |
+| [05-pham-vi-baseline-theo-de-tai.md](05-pham-vi-baseline-theo-de-tai.md) | Đề tài đã đăng ký, chọn dataset/baseline thu hẹp, các loại điểm gãy BP1–BP7 | Trước khi chạy baseline |
+| [pilot/00-ket-qua-pilot.md](pilot/00-ket-qua-pilot.md) | Chạy thử B1 (LLM trực tiếp) và B2 (tác tử đơn) trên 3 app microSecEnD | Xem điểm gãy đầu tiên |
+| [pilot/01-archview.md](pilot/01-archview.md) | Tải ArchView, chạy lại thống kê RQ1 | Khi cân nhắc dùng ArchView |
+
+## Tiến độ theo research brief (Master Prompt), cập nhật 2026-12-23
+
+| WP / Gate | Trạng thái | Đã làm | Còn thiếu |
+|---|---|---|---|
+| WP01 Literature Review → **Gate 1** | ✅ Xong, CONDITIONAL GO | Ma trận 26 công trình, so sánh 8 tiêu chí, gap G1–G4 (G4 `On Hold`) | Điều kiện C1–C4 (bên dưới) |
+| WP02 Existing System Audit → **Gate 2** | ✅ Xong, CONDITIONAL GO | Audit 12 artifact; tái lập một phần Code2DFD (Docker, 2 phiên bản); xác nhận Code2UML đã có kiểm chứng quan hệ class diagram nên G1 thu hẹp thành G1a/G1b | Chưa audit R2ABench |
+| WP03 Dataset Discovery & Audit | 🟡 Một phần | Audit ground truth microSecEnD (lỗi trace, tên không nhất quán, thiếu SHA); kiểm tra PCM của ArDoCo (5 dự án); ArchView: GT chỉ là ảnh | Chưa chốt quy ước chiều mũi tên; chưa làm sạch GT |
+| WP04 Baseline Reproduction | 🟡 Một phần | Code2DFD (static); B1/B2 qua `claude -p` trên 3 app (n=1); chạy lại thống kê ArchView (không khớp bảng đi kèm) | Chưa chạy ArDoCo (code + SAD); chưa có app lớn; chưa lặp |
+| WP05 Failure Case Collection → **Gate 3** | 🟡 Bắt đầu | Điểm gãy đầu tiên: chiều mũi tên, đặt tên, tác tử đơn khám phá nông, cạnh gián tiếp (xem [pilot](pilot/00-ket-qua-pilot.md)) | Chưa đủ để qua Gate 3 |
+| WP06–WP10 (root cause, giải pháp, giả thuyết, thiết kế đánh giá, đề cương) → Gate 4–7 | ⬜ Chưa làm | | |
+
+Các quyết định của người dùng trong quá trình làm: không có chuyên gia đánh giá ([D9](../../01-boi-canh-va-uu-tien.md)); G4 `On Hold`; đề tài đã đăng ký; thu hẹp phạm vi, tìm điểm gãy thay vì tái lập 17 app; cho tải ArchView. Chi tiết theo thời gian ở [nhật ký quyết định](../../07-nhat-ky-quyet-dinh.md).
+
+## Bài toán, nói ngắn gọn
+
+Ý tưởng ban đầu của nhóm: một công cụ đọc **source code** và **tài liệu đặc tả bằng ngôn ngữ tự nhiên**, rút ra các thành phần kiến trúc và quan hệ giữa chúng, đối chiếu hai nguồn, **kiểm chứng từng phần tử bằng bằng chứng trong code**, rồi sinh sơ đồ kiến trúc và chỉ ra quan hệ không có căn cứ.
+
+Khảo sát cho thấy ý tưởng này **chạm vào bốn dòng nghiên cứu đã có**:
+
+| Dòng nghiên cứu | Đại diện | Mức độ trưởng thành |
+|---|---|---|
+| 1. Architecture recovery cổ điển (clustering file thành module) | SARIF (FSE 2023), SemRef (ICSE 2026), ARCADE, Lutellier et al. (TSE 2017) | Trưởng thành, có ground truth và metric chuẩn (MoJoFM, a2a) |
+| 2. LLM sinh tài liệu/sơ đồ kiến trúc từ code | ArchView, CIAO, Code2UML, ArchAgent, Hatahet et al., Code of Theseus, CodeWiki | **Rất mới (2025–2026)**, phần lớn là preprint, đánh giá yếu |
+| 3. Truy vết và phát hiện mâu thuẫn giữa tài liệu kiến trúc và code | ArDoCo, TransArC (ICSE 2024), ExArch (ICSA 2025), LiSSA (ICSE 2025) | Trưởng thành, có benchmark 5 dự án và gold standard |
+| 4. Trích xuất kiến trúc bằng static analysis có truy vết dòng code | Code2DFD (JSS), dataset microSecEnD | Có dataset với **truy vết file/dòng cho từng phần tử**, nhưng chỉ Java/Spring |
+
+Ngoài ra có hai nhánh lân cận: sinh sơ đồ từ **yêu cầu** (R2ABench, NOMAD, Text2UML) và **conformance checking** (Agent's Map vs Territory, LLM phát hiện vi phạm ADR).
+
+## Năm phát hiện chính
+
+Mỗi phát hiện có nguồn trong [01](01-ma-tran-tai-lieu.md) và phân tích trong [03](03-phan-tich-gap-so-bo.md).
+
+1. **Không công trình LLM nào trong số đã đọc gắn từng phần tử sơ đồ với bằng chứng file/dòng, cũng không kiểm chứng quan hệ một cách tất định (deterministic).** Gần nhất là Code2UML, nhưng metric "Relationship Precision" của nó chỉ kiểm tra hai đầu mút **có tồn tại** trong IR, không kiểm tra quan hệ đó **có thật** trong code (Code2UML §3.7, công thức 2). *Độ tin cậy: trung bình.* Mới đọc 7 paper thuộc dòng 2, qua một vòng tìm kiếm.
+2. **Quan hệ (edge) khó hơn thành phần (node) rất nhiều**, ở cả ba bối cảnh độc lập: R2ABench có Edge F1 không quá 0.1758 trong khi NodeCov đạt 0.67–0.85; trong ToCS, recall của cạnh `calls_api` tối đa 0.15; Code2DFD có recall 1.00 cho service nhưng 0.84 cho information flow.
+3. **Cách đánh giá là điểm yếu chung** của dòng 2: CIAO chỉ hỏi cảm nhận của developer; ArchView, Code of Theseus, CodeWiki dùng LLM-as-judge; ArchAgent dùng kỹ sư chấm F1 so với tài liệu công khai. Không ai báo cáo tỉ lệ cạnh sai theo cách kiểm chứng được.
+4. **"Đối chiếu tài liệu với code" không phải ý tưởng mới.** Nhóm KIT (ArDoCo → TransArC → ExArch → ArTEMiS) đã làm truy vết SAD↔model↔code với F1 khoảng 0.82–0.87 và phát hiện mâu thuẫn (thành phần có trong model mà tài liệu không nhắc, và ngược lại). Mọi đóng góp về "reconcile" phải so trực tiếp với dòng này.
+5. **Chưa có bằng chứng multi-agent là cần thiết.** Không paper nào trong domain so sánh multi-agent với single-agent bằng ablation sạch. Code2UML (5 agent) không có baseline nào; ArchView thắng Claude Code nhưng khác nhau ở nhiều yếu tố cùng lúc; ToCS dùng một agent. Điều này khớp với kết quả chung ở [khảo sát trước](../repository-understanding/00-tom-tat.md) (P15, P17).
+
+## Khuyến nghị Gate 1: **CONDITIONAL GO**
+
+> Gate 1: *Existing research is understood and compared.*
+
+**Lý do GO:** đã xác định bốn dòng nghiên cứu chính, đọc trực tiếp các paper trọng tâm (ArchView, CIAO, Code2UML, ArchAgent, TransArC/ExArch, Code2DFD, R2ABench, ToCS, Code of Theseus), có bảng so sánh theo tiêu chí và một số quan sát lặp lại qua nhiều nguồn độc lập.
+
+**Điều kiện, phải xong trước hoặc trong WP02:**
+
+| # | Điều kiện | Vì sao |
+|---|---|---|
+| C1 | Đối chiếu bảng gốc (PDF) cho các số liệu đang đánh dấu `[tóm tắt]` trong [01](01-ma-tran-tai-lieu.md) | Một phần số liệu được trích qua công cụ tóm tắt, chưa so với văn bản gốc |
+| C2 | Chạy thêm một vòng tìm kiếm theo citation graph (ai trích ArchView, CIAO, Code2UML, TransArC) | Phát hiện 1 dựa trên một vòng tìm kiếm: "chưa thấy" không có nghĩa là "không có" |
+| C3 | Xác nhận UMLBot và text2uml là gì | Hiện chỉ tìm được trang tài liệu dự án và một bản ghi Zenodo, không có paper |
+| C4 | Đọc full text ArDoCo inconsistency detection (ICSA 2023) | Đây là đối thủ trực tiếp nhất của phần "phát hiện mâu thuẫn", nhưng mới biết qua tóm tắt |
+
+**Chưa nên làm:** viết đề cương, chọn kiến trúc multi-agent, hay khẳng định research gap. Bước tiếp theo là **kiểm tra artifact có chạy được không** (WP02), xem [04](04-cau-hoi-mo-va-ke-hoach-wp02.md).
+
+## Giới hạn của đợt khảo sát này
+
+- **Số liệu trích qua công cụ:** các paper dài được đọc qua công cụ fetch. Phần đầu (khoảng 40k ký tự) là văn bản gốc; phần sau là tóm tắt do model tạo. Số liệu từ phần sau được đánh dấu `[tóm tắt]`.
+- Code2UML được đọc full text bằng cách trích văn bản từ PDF.
+- Nhiều paper trọng tâm là **preprint 2026 chưa qua bình duyệt** (CIAO, Code2UML, ArchAgent, ToCS, R2ABench, Code of Theseus).
+- **Khảo sát chưa đầy đủ đến 2026-12-23:** công cụ tìm kiếm có thể chưa index các bài mới nhất (tháng 11–12/2026).
+- Chưa có ràng buộc ngân sách API và phần cứng, nên chưa đánh giá được tính khả thi thật.

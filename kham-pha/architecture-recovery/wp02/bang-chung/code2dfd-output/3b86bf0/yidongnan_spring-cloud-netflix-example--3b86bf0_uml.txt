@@ -1,0 +1,49 @@
+
+@startuml
+skinparam monochrome true
+skinparam ClassBackgroundColor White
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+
+digraph dfd2{
+    node[shape=record]
+        service_a [label = "{Service: service_a | --circuit_breaker--\n--internal--\n--csrf_disabled--\n'Port': 8080\n'Circuit Breaker': 'Hystrix'\n}" shape = Mrecord];
+        eureka_server [label = "{Service: eureka_server | --infrastructural--\n--service_discovery--\n--csrf_disabled--\n'Service Discovery': 'Eureka'\n'Port': 8761\n}" shape = Mrecord];
+        admin_dashboard [label = "{Service: admin_dashboard | --administration_server--\n--infrastructural--\n--csrf_disabled--\n'Port': 8040\n'Administration Server': 'Spring Boot Admin'\n}" shape = Mrecord];
+        hystrix_dashboard [label = "{Service: hystrix_dashboard | --monitoring_dashboard--\n--infrastructural--\n--monitoring_server--\n--csrf_disabled--\n'Port': 8050\n'Monitoring Dashboard': 'Hystrix'\n'Monitoring Server': 'Turbine'\n}" shape = Mrecord];
+        service_b [label = "{Service: service_b | --internal--\n--csrf_disabled--\n'Port': 8070\n}" shape = Mrecord];
+        zuul [label = "{Service: zuul | --load_balancer--\n--gateway--\n--infrastructural--\n--csrf_disabled--\n'Load Balancer': 'Ribbon'\n'Gateway': 'Zuul'\n'Port': 8060\n}" shape = Mrecord];
+        config_server [label = "{Service: config_server | --configuration_server--\n--infrastructural--\n--csrf_disabled--\n'Configuration Server': 'Spring Cloud Config'\n'Port': 8100\n}" shape = Mrecord];
+        zipkin [label = "{Service: zipkin | --infrastructural--\n--tracing_server--\n'Tracing Server': 'Zipkin'\n'Port': 9411\n}" shape = Mrecord];
+        rabbitmq [label = "{Service: rabbitmq | --message_broker--\n--infrastructural--\n--tracing_server--\n'Tracing Server': 'Zipkin'\n'Port': 4369\n'Message Broker': 'RabbitMQ'\n}" shape = Mrecord];
+        user [label = "{External Entity: user | --entrypoint--\n--user_stereotype--\n--exitpoint--\n}"];
+        config_server -> service_a [label = " --restful_http--\n"]
+        config_server -> service_b [label = " --restful_http--\n"]
+        config_server -> rabbitmq [label = " --restful_http--\n"]
+        service_b -> hystrix_dashboard [label = " --restful_http--\n"]
+        service_b -> rabbitmq [label = " --restful_http--\n"]
+        service_b -> zipkin [label = " --restful_http--\n"]
+        service_a -> service_b [label = " --restful_http--\n"]
+        service_a -> hystrix_dashboard [label = " --restful_http--\n"]
+        service_a -> rabbitmq [label = " --restful_http--\n"]
+        service_a -> zipkin [label = " --restful_http--\n"]
+        admin_dashboard -> rabbitmq [label = " --restful_http--\n"]
+        admin_dashboard -> service_a [label = " --restful_http--\n"]
+        admin_dashboard -> service_b [label = " --restful_http--\n"]
+        admin_dashboard -> zuul [label = " --restful_http--\n"]
+        admin_dashboard -> hystrix_dashboard [label = " --restful_http--\n"]
+        zuul -> service_a [label = " --restful_http--\n"]
+        zuul -> rabbitmq [label = " --restful_http--\n"]
+        zuul -> zipkin [label = " --restful_http--\n"]
+        eureka_server -> zuul [label = " --restful_http--\n"]
+        config_server -> eureka_server [label = " --restful_http--\n"]
+        hystrix_dashboard -> eureka_server [label = " --restful_http--\n"]
+        service_a -> eureka_server [label = " --restful_http--\n"]
+        service_b -> eureka_server [label = " --restful_http--\n"]
+        admin_dashboard -> eureka_server [label = " --restful_http--\n"]
+        user -> zuul [label = " --restful_http--\n"]
+        zuul -> user [label = " --restful_http--\n"]
+
+}
+@enduml

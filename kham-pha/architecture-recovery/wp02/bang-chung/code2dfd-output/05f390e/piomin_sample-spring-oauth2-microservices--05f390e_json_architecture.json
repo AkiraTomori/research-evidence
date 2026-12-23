@@ -1,0 +1,235 @@
+{
+    "microservices": [
+        {
+            "name": "auth-server",
+            "type": "service",
+            "stereotype_instances": [
+                "resource_server",
+                "authorization_server",
+                "infrastructural"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    9999
+                ],
+                [
+                    "Authorization Server",
+                    "Spring OAuth2"
+                ]
+            ]
+        },
+        {
+            "name": "discovery-server",
+            "type": "service",
+            "stereotype_instances": [
+                "service_discovery",
+                "infrastructural"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    8761
+                ],
+                [
+                    "Service Discovery",
+                    "Eureka"
+                ]
+            ]
+        },
+        {
+            "name": "account-service",
+            "type": "service",
+            "stereotype_instances": [
+                "resource_server",
+                "internal"
+            ],
+            "tagged_values": [
+                [
+                    "Port",
+                    2222
+                ]
+            ]
+        },
+        {
+            "name": "gateway-server",
+            "type": "service",
+            "stereotype_instances": [
+                "gateway",
+                "load_balancer",
+                "token_server",
+                "basic_authentication",
+                "infrastructural"
+            ],
+            "tagged_values": [
+                [
+                    "Gateway",
+                    "Zuul"
+                ],
+                [
+                    "Load Balancer",
+                    "Ribbon"
+                ],
+                [
+                    "Port",
+                    8765
+                ]
+            ]
+        }
+    ],
+    "information_flows": [
+        {
+            "sender": "database-auth-server",
+            "receiver": "auth-server",
+            "stereotype_instances": [
+                "plaintext_credentials_link",
+                "jdbc"
+            ],
+            "tagged_values": [
+                [
+                    "Username",
+                    "default"
+                ],
+                [
+                    "Password",
+                    "default"
+                ]
+            ]
+        },
+        {
+            "sender": "database-gateway-server",
+            "receiver": "gateway-server",
+            "stereotype_instances": [
+                "plaintext_credentials_link",
+                "jdbc"
+            ],
+            "tagged_values": [
+                [
+                    "Username",
+                    "default"
+                ],
+                [
+                    "Password",
+                    "default"
+                ]
+            ]
+        },
+        {
+            "sender": "discovery-server",
+            "receiver": "gateway-server",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "auth-server",
+            "receiver": "discovery-server",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "account-service",
+            "receiver": "discovery-server",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "user",
+            "receiver": "gateway-server",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "gateway-server",
+            "receiver": "user",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "gateway-server",
+            "receiver": "account-service",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "gateway-server",
+            "receiver": "auth-server",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "gateway-server",
+            "receiver": "gateway-server",
+            "stereotype_instances": [
+                "restful_http",
+                "auth_provider"
+            ],
+            "tagged_values": []
+        }
+    ],
+    "external_components": [
+        {
+            "name": "database-auth-server",
+            "type": "external_component",
+            "stereotype_instances": [
+                "plaintext_credentials",
+                "external_database",
+                "exitpoint",
+                "entrypoint"
+            ],
+            "tagged_values": [
+                [
+                    "Username",
+                    "default"
+                ],
+                [
+                    "Password",
+                    "default"
+                ],
+                [
+                    "Database",
+                    "MySQL"
+                ]
+            ]
+        },
+        {
+            "name": "database-gateway-server",
+            "type": "external_component",
+            "stereotype_instances": [
+                "plaintext_credentials",
+                "external_database",
+                "exitpoint",
+                "entrypoint"
+            ],
+            "tagged_values": [
+                [
+                    "Username",
+                    "default"
+                ],
+                [
+                    "Password",
+                    "default"
+                ],
+                [
+                    "Database",
+                    "MySQL"
+                ]
+            ]
+        },
+        {
+            "name": "user",
+            "type": "external_component",
+            "stereotype_instances": [
+                "exitpoint",
+                "entrypoint",
+                "user_stereotype"
+            ]
+        }
+    ]
+}

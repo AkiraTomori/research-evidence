@@ -1,0 +1,62 @@
+
+@startuml
+skinparam monochrome true
+skinparam ClassBackgroundColor White
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+
+digraph dfd2{
+    node[shape=record]
+        api_gateway [label = "{Service: api_gateway | --load_balancer--\n--infrastructural--\n--gateway--\n'Gateway': 'Zuul'\n'Load Balancer': 'Ribbon'\n'Port': 8080\n}" shape = Mrecord];
+        service_one [label = "{Service: service_one | --internal--\n--local_logging--\n'Port': 8082\n}" shape = Mrecord];
+        service_two [label = "{Service: service_two | --internal--\n--local_logging--\n'Port': 8084\n}" shape = Mrecord];
+        kibana [label = "{Service: kibana | --monitoring_dashboard--\n--infrastructural--\n'Port': 5601\n'Monitoring Dashboard': 'Kibana'\n}" shape = Mrecord];
+        consul2 [label = "{Service: consul2 | --service_discovery--\n--infrastructural--\n'Port': 8500\n'Service Discovery': 'Consul'\n}" shape = Mrecord];
+        rabbit [label = "{Service: rabbit | --plaintext_credentials--\n--message_broker--\n--infrastructural--\n'Port': 15672\n'Message Broker': 'RabbitMQ'\n'Username': 'mudigal'\n'Password': 'mudigal'\n}" shape = Mrecord];
+        consul3 [label = "{Service: consul3 | --service_discovery--\n--infrastructural--\n'Port': 8500\n'Service Discovery': 'Consul'\n}" shape = Mrecord];
+        logstash [label = "{Service: logstash | --logging_server--\n--infrastructural--\n'Port': 5001\n'Logging Server': 'Logstash'\n}" shape = Mrecord];
+        elasticsearch [label = "{Service: elasticsearch | --search_engine--\n--infrastructural--\n'Port': 9200\n'Search Engine': 'Elasticsearch'\n}" shape = Mrecord];
+        web_application [label = "{Service: web_application | --web_application--\n--infrastructural--\n'Web Application': 'Nginx'\n'Port': 80\n}" shape = Mrecord];
+        consul [label = "{Service: consul | --service_discovery--\n--infrastructural--\n'Port': 8500\n'Service Discovery': 'Consul'\n}" shape = Mrecord];
+        scope [label = "{Service: scope | --monitoring_dashboard--\n--infrastructural--\n'Port': 4040\n'Monitoring Dashboard': 'Weave Scope'\n}" shape = Mrecord];
+        service_one_db [label = "|{Service: service_one_db | --database--\n'Database': 'MongoDB'\n'Port': 27017\n}"]
+        service_two_db [label = "{Service: service_two_db | --plaintext_credentials--\n--database--\n'Username': 'service-two'\n'Port': 3310\n'Database': 'MySQL'\n'Password': 'service-two'\n}" shape = Mrecord];
+        user [label = "{External Entity: user | --entrypoint--\n--user_stereotype--\n--exitpoint--\n}"];
+        rabbit -> service_two [label = " --restful_http--\n--message_consumer_rabbitmq--\n'Queue': 'com.mudigal.microservices-sample.service-two'\n"]
+        rabbit -> service_one [label = " --restful_http--\n--message_consumer_rabbitmq--\n'Queue': 'com.mudigal.microservices-sample.service-one'\n"]
+        service_one -> rabbit [label = " --message_producer_rabbitmq--\n--plaintext_credentials_link--\n--restful_http--\n'Producer Exchange': 'None'\n 'Routing Key': 'None'\n"]
+        service_two -> rabbit [label = " --message_producer_rabbitmq--\n--plaintext_credentials_link--\n--restful_http--\n'Producer Exchange': 'None'\n 'Routing Key': 'None'\n"]
+        api_gateway -> scope [label = " --restful_http--\n"]
+        service_one -> scope [label = " --restful_http--\n"]
+        service_two -> scope [label = " --restful_http--\n"]
+        kibana -> scope [label = " --restful_http--\n"]
+        consul2 -> scope [label = " --restful_http--\n"]
+        rabbit -> scope [label = " --restful_http--\n"]
+        consul3 -> scope [label = " --restful_http--\n"]
+        logstash -> scope [label = " --restful_http--\n"]
+        elasticsearch -> scope [label = " --restful_http--\n"]
+        web_application -> scope [label = " --restful_http--\n"]
+        consul -> scope [label = " --restful_http--\n"]
+        service_one_db -> scope [label = " --restful_http--\n"]
+        service_two_db -> scope [label = " --restful_http--\n"]
+        service_one_db -> service_one [label = " --jdbc--\n"]
+        service_two_db -> service_two [label = " --jdbc--\n--plaintext_credentials_link--\n'Username': 'service-two'\n 'Password': 'service-two'\n"]
+        consul2 -> consul [label = " --restful_http--\n"]
+        consul3 -> consul [label = " --restful_http--\n"]
+        consul3 -> consul2 [label = " --restful_http--\n"]
+        user -> web_application [label = " --restful_http--\n"]
+        web_application -> user [label = " --restful_http--\n"]
+        api_gateway -> service_two [label = " --restful_http--\n"]
+        api_gateway -> service_one [label = " --restful_http--\n"]
+        consul -> api_gateway [label = " --restful_http--\n"]
+        consul -> service_one [label = " --restful_http--\n"]
+        consul -> service_two [label = " --restful_http--\n"]
+        elasticsearch -> kibana [label = " --restful_http--\n"]
+        logstash -> elasticsearch [label = " --restful_http--\n"]
+        service_one -> logstash [label = " --restful_http--\n"]
+        service_two -> logstash [label = " --restful_http--\n"]
+        web_application -> api_gateway [label = " --restful_http--\n"]
+
+}
+@enduml

@@ -1,0 +1,396 @@
+{
+    "nodes": {
+        "api-gateway": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/api-gateway/src/main/resources/application.yml",
+            "line": 4,
+            "span": "(20:31)",
+            "sub_items": {
+                "Port": {
+                    "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/api-gateway/src/main/resources/application.yml",
+                    "line": 19,
+                    "span": "(8, 12)"
+                },
+                "gateway": {
+                    "file": "api-gateway/src/main/java/com/mudigal/ApiGatewayApplication.java",
+                    "line": "17",
+                    "span": "(0, 16)"
+                },
+                "infrastructural": {
+                    "file": "heuristic, based on stereotype gateway",
+                    "line": "heuristic, based on stereotype gateway",
+                    "span": "heuristic, based on stereotype gateway"
+                }
+            }
+        },
+        "service-one": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/service-one/src/main/resources/application.yml",
+            "line": 4,
+            "span": "(20:31)",
+            "sub_items": {
+                "Port": {
+                    "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/service-one/src/main/resources/application.yml",
+                    "line": 26,
+                    "span": "(8, 12)"
+                },
+                "local_logging": {
+                    "file": "service-one/src/main/java/com/mudigal/one/service/impl/ServiceOneRabbitMessageProducer.java",
+                    "line": "4",
+                    "span": "(17, 30)"
+                },
+                "internal": {
+                    "file": "heuristic",
+                    "line": "heuristic",
+                    "span": "heuristic"
+                }
+            }
+        },
+        "service-two": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/service-two/src/main/resources/application.yml",
+            "line": 4,
+            "span": "(20:31)",
+            "sub_items": {
+                "Port": {
+                    "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/service-two/src/main/resources/application.yml",
+                    "line": 28,
+                    "span": "(8, 12)"
+                },
+                "local_logging": {
+                    "file": "service-two/src/main/java/com/mudigal/two/service/impl/ServiceTwoRabbitMessageProducer.java",
+                    "line": "8",
+                    "span": "(17, 30)"
+                },
+                "internal": {
+                    "file": "heuristic",
+                    "line": "heuristic",
+                    "span": "heuristic"
+                }
+            }
+        },
+        "kibana": {
+            "file": "build/docker/docker-compose.yml",
+            "line": 214,
+            "span": "[2:8]",
+            "sub_items": {
+                "monitoring_dashboard": {
+                    "file": "heuristic, based on image",
+                    "line": "heuristic, based on image",
+                    "span": "heuristic, based on image"
+                },
+                "infrastructural": {
+                    "file": "heuristic, based on stereotype monitoring_dashboard",
+                    "line": "heuristic, based on stereotype monitoring_dashboard",
+                    "span": "heuristic, based on stereotype monitoring_dashboard"
+                }
+            }
+        },
+        "consul2": {
+            "file": "build/docker/docker-compose.yml",
+            "line": 160,
+            "span": "[2:9]",
+            "sub_items": {
+                "infrastructural": {
+                    "file": "heuristic, based on stereotype service_discovery",
+                    "line": "heuristic, based on stereotype service_discovery",
+                    "span": "heuristic, based on stereotype service_discovery"
+                }
+            }
+        },
+        "rabbit": {
+            "file": "build/docker/docker-compose.yml",
+            "line": 126,
+            "span": "[2:8]",
+            "sub_items": {
+                "message_broker": {
+                    "file": "heuristic, based on image in Docker Compose",
+                    "line": "heuristic, based on image in Docker Compose",
+                    "span": "heuristic, based on image in Docker Compose"
+                },
+                "infrastructural": {
+                    "file": "heuristic, based on stereotype message_broker",
+                    "line": "heuristic, based on stereotype message_broker",
+                    "span": "heuristic, based on stereotype message_broker"
+                }
+            }
+        },
+        "consul3": {
+            "file": "build/docker/docker-compose.yml",
+            "line": 173,
+            "span": "[2:9]",
+            "sub_items": {
+                "infrastructural": {
+                    "file": "heuristic, based on stereotype service_discovery",
+                    "line": "heuristic, based on stereotype service_discovery",
+                    "span": "heuristic, based on stereotype service_discovery"
+                }
+            }
+        },
+        "logstash": {
+            "file": "build/docker/docker-compose.yml",
+            "line": 261,
+            "span": "[2:10]",
+            "sub_items": {
+                "infrastructural": {
+                    "file": "heuristic, based on stereotype logging_server",
+                    "line": "heuristic, based on stereotype logging_server",
+                    "span": "heuristic, based on stereotype logging_server"
+                }
+            }
+        },
+        "elasticsearch": {
+            "file": "build/docker/docker-compose.yml",
+            "line": 233,
+            "span": "[2:15]",
+            "sub_items": {
+                "infrastructural": {
+                    "file": "heuristic, based on stereotype search_engine",
+                    "line": "heuristic, based on stereotype search_engine",
+                    "span": "heuristic, based on stereotype search_engine"
+                }
+            }
+        },
+        "web-application": {
+            "file": "build/docker/docker-compose.yml",
+            "line": 108,
+            "span": "[2:17]",
+            "sub_items": {
+                "infrastructural": {
+                    "file": "heuristic, based on stereotype web_application",
+                    "line": "heuristic, based on stereotype web_application",
+                    "span": "heuristic, based on stereotype web_application"
+                }
+            }
+        },
+        "consul": {
+            "file": "build/docker/docker-compose.yml",
+            "line": 149,
+            "span": "[2:8]",
+            "sub_items": {
+                "infrastructural": {
+                    "file": "heuristic, based on stereotype service_discovery",
+                    "line": "heuristic, based on stereotype service_discovery",
+                    "span": "heuristic, based on stereotype service_discovery"
+                }
+            }
+        },
+        "scope": {
+            "file": "build/docker/docker-compose.yml",
+            "line": 191,
+            "span": "[2:7]",
+            "sub_items": {
+                "infrastructural": {
+                    "file": "heuristic, based on stereotype monitoring_dashboard",
+                    "line": "heuristic, based on stereotype monitoring_dashboard",
+                    "span": "heuristic, based on stereotype monitoring_dashboard"
+                }
+            }
+        },
+        "service-one-db": {
+            "file": "build/docker/docker-compose.yml",
+            "line": 45,
+            "span": "[2:16]",
+            "sub_items": {
+                "database": {
+                    "file": "heuristic, based on image",
+                    "line": "heuristic, based on image",
+                    "span": "heuristic, based on image"
+                }
+            }
+        },
+        "service-two-db": {
+            "file": "build/docker/docker-compose.yml",
+            "line": 88,
+            "span": "[2:16]",
+            "sub_items": {
+                "database": {
+                    "file": "heuristic, based on image",
+                    "line": "heuristic, based on image",
+                    "span": "heuristic, based on image"
+                }
+            }
+        },
+        "user": {
+            "file": "implicit",
+            "line": "implicit",
+            "span": "implicit",
+            "sub_items": {
+                "user_stereotype": {
+                    "file": "implicit",
+                    "line": "implicit",
+                    "span": "implicit"
+                },
+                "entrypoint": {
+                    "file": "heuristic",
+                    "line": "heuristic",
+                    "span": "heuristic"
+                },
+                "exitpoint": {
+                    "file": "heuristic",
+                    "line": "heuristic",
+                    "span": "heuristic"
+                }
+            }
+        }
+    },
+    "edges": {
+        "rabbit -> service-two": {
+            "file": "ServiceTwoRabbitMessageConsumer.java",
+            "line": 34,
+            "span": "<re.Match object; span=(2, 17), match='@RabbitListener'>"
+        },
+        "rabbit -> service-one": {
+            "file": "ServiceOneRabbitMessageConsumer.java",
+            "line": 36,
+            "span": "<re.Match object; span=(1, 16), match='@RabbitListener'>"
+        },
+        "service-one -> rabbit": {
+            "file": "ServiceOneRabbitMessageProducer.java",
+            "line": 34,
+            "span": "<re.Match object; span=(8, 37), match='rabbitTemplate.convertAndSend'>"
+        },
+        "service-two -> rabbit": {
+            "file": "ServiceTwoRabbitMessageProducer.java",
+            "line": 36,
+            "span": "<re.Match object; span=(11, 40), match='rabbitTemplate.convertAndSend'>"
+        },
+        "api-gateway -> scope": {
+            "file": "implicit for weavescope",
+            "line": "implicit for weavescope",
+            "span": "implicit for weavescope"
+        },
+        "service-one -> scope": {
+            "file": "implicit for weavescope",
+            "line": "implicit for weavescope",
+            "span": "implicit for weavescope"
+        },
+        "service-two -> scope": {
+            "file": "implicit for weavescope",
+            "line": "implicit for weavescope",
+            "span": "implicit for weavescope"
+        },
+        "kibana -> scope": {
+            "file": "implicit for weavescope",
+            "line": "implicit for weavescope",
+            "span": "implicit for weavescope"
+        },
+        "consul2 -> scope": {
+            "file": "implicit for weavescope",
+            "line": "implicit for weavescope",
+            "span": "implicit for weavescope"
+        },
+        "rabbit -> scope": {
+            "file": "implicit for weavescope",
+            "line": "implicit for weavescope",
+            "span": "implicit for weavescope"
+        },
+        "consul3 -> scope": {
+            "file": "implicit for weavescope",
+            "line": "implicit for weavescope",
+            "span": "implicit for weavescope"
+        },
+        "logstash -> scope": {
+            "file": "implicit for weavescope",
+            "line": "implicit for weavescope",
+            "span": "implicit for weavescope"
+        },
+        "elasticsearch -> scope": {
+            "file": "implicit for weavescope",
+            "line": "implicit for weavescope",
+            "span": "implicit for weavescope"
+        },
+        "web-application -> scope": {
+            "file": "implicit for weavescope",
+            "line": "implicit for weavescope",
+            "span": "implicit for weavescope"
+        },
+        "consul -> scope": {
+            "file": "implicit for weavescope",
+            "line": "implicit for weavescope",
+            "span": "implicit for weavescope"
+        },
+        "service-one-db -> scope": {
+            "file": "implicit for weavescope",
+            "line": "implicit for weavescope",
+            "span": "implicit for weavescope"
+        },
+        "service-two-db -> scope": {
+            "file": "implicit for weavescope",
+            "line": "implicit for weavescope",
+            "span": "implicit for weavescope"
+        },
+        "service-one-db -> service-one": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/service-one/src/main/resources/application.yml",
+            "line": 59,
+            "span": "(18, 54)"
+        },
+        "service-two-db -> service-two": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/service-two/src/main/resources/application.yml",
+            "line": 72,
+            "span": "(10, 79)"
+        },
+        "user -> api-gateway": {
+            "file": "implicit",
+            "line": "implicit",
+            "span": "implicit"
+        },
+        "api-gateway -> user": {
+            "file": "implicit",
+            "line": "implicit",
+            "span": "implicit"
+        },
+        "api-gateway -> service-two": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/api-gateway/src/main/resources/application.yml",
+            "line": 29,
+            "span": "(17, 28)"
+        },
+        "api-gateway -> service-one": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/api-gateway/src/main/resources/application.yml",
+            "line": 26,
+            "span": "(17, 28)"
+        },
+        "consul -> api-gateway": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/api-gateway/src/main/resources/application.yml",
+            "line": 40,
+            "span": "(13, 19)"
+        },
+        "consul -> service-one": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/service-one/src/main/resources/application.yml",
+            "line": 51,
+            "span": "(13, 19)"
+        },
+        "consul -> service-two": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/service-two/src/main/resources/application.yml",
+            "line": 62,
+            "span": "(13, 19)"
+        },
+        "elasticsearch -> kibana": {
+            "file": "implicit",
+            "line": "implicit",
+            "span": "implicit"
+        },
+        "logstash -> elasticsearch": {
+            "file": "implicit",
+            "line": "implicit",
+            "span": "implicit"
+        },
+        "service-one -> logstash": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/service-one/src/main/resources/application.yml",
+            "line": 67,
+            "span": "(19, 32)"
+        },
+        "service-two -> logstash": {
+            "file": "/Users/thaiminhhuy/docs/Research/artifacts/run_c2d/src/mudigal-technologies_microservices-sample/service-two/src/main/resources/application.yml",
+            "line": 89,
+            "span": "(12, 25)"
+        },
+        "web-application -> user": {
+            "file": "implicit",
+            "line": "implicit",
+            "span": "implicit"
+        },
+        "user -> web-application": {
+            "file": "implicit",
+            "line": "implicit",
+            "span": "implicit"
+        }
+    }
+}

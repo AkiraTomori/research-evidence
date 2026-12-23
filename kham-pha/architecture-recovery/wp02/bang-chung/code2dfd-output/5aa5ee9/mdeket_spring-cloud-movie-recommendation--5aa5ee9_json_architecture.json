@@ -1,0 +1,272 @@
+{
+    "microservices": [
+        {
+            "name": "recommendation-service",
+            "type": "service",
+            "stereotype_instances": [
+                "internal"
+            ],
+            "tagged_values": [
+                [
+                    "Endpoints",
+                    "['/recommendation', '/recommendation/movie/{movieId}', '/recommendation/recommend/user/{userId}', '/recommendation/dummyData', '/recommendation/user', '/recommendation/movie', '/recommendation/user/{userId}']"
+                ]
+            ]
+        },
+        {
+            "name": "config-service",
+            "type": "service",
+            "stereotype_instances": [
+                "infrastructural",
+                "configuration_server"
+            ],
+            "tagged_values": [
+                [
+                    "Configuration Server",
+                    "Spring Cloud Config"
+                ],
+                [
+                    "Port",
+                    8888
+                ]
+            ]
+        },
+        {
+            "name": "recommendation-client",
+            "type": "service",
+            "stereotype_instances": [
+                "load_balancer",
+                "infrastructural",
+                "gateway",
+                "monitoring_dashboard",
+                "circuit_breaker"
+            ],
+            "tagged_values": [
+                [
+                    "Load Balancer",
+                    "Ribbon"
+                ],
+                [
+                    "Endpoints",
+                    "['/api', '/api/recommendation/user/{userId}', '/newuser', '/recommendation/dummyData', '/movie/dummyData', '/user/{userId}', '/api/userDetails/{userId}', '/user', '/movie']"
+                ],
+                [
+                    "Load Balancer",
+                    "Spring Cloud"
+                ],
+                [
+                    "Monitoring Dashboard",
+                    "Hystrix"
+                ],
+                [
+                    "Gateway",
+                    "Zuul"
+                ]
+            ]
+        },
+        {
+            "name": "eureka-service",
+            "type": "service",
+            "stereotype_instances": [
+                "infrastructural",
+                "service_discovery"
+            ],
+            "tagged_values": [
+                [
+                    "Service Discovery",
+                    "Eureka"
+                ]
+            ]
+        },
+        {
+            "name": "user-service",
+            "type": "service",
+            "stereotype_instances": [
+                "internal"
+            ],
+            "tagged_values": [
+                [
+                    "Endpoints",
+                    "['/user', '/user/{userId}']"
+                ]
+            ]
+        },
+        {
+            "name": "movie-service",
+            "type": "service",
+            "stereotype_instances": [
+                "internal"
+            ],
+            "tagged_values": [
+                [
+                    "Endpoints",
+                    "['/movie/dummyData', '/movie', '/movie/{movieId}', '/movie/list']"
+                ]
+            ]
+        }
+    ],
+    "information_flows": [
+        {
+            "sender": "github-repository",
+            "receiver": "config-service",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "config-service",
+            "receiver": "recommendation-service",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "config-service",
+            "receiver": "recommendation-client",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "config-service",
+            "receiver": "eureka-service",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "config-service",
+            "receiver": "user-service",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "config-service",
+            "receiver": "movie-service",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "recommendation-client",
+            "receiver": "user-service",
+            "stereotype_instances": [
+                "load_balanced_link",
+                "circuit_breaker_link",
+                "restful_http"
+            ],
+            "tagged_values": [
+                [
+                    "Load Balancer",
+                    "Spring Cloud"
+                ]
+            ]
+        },
+        {
+            "sender": "recommendation-client",
+            "receiver": "recommendation-service",
+            "stereotype_instances": [
+                "load_balanced_link",
+                "circuit_breaker_link",
+                "restful_http"
+            ],
+            "tagged_values": [
+                [
+                    "Load Balancer",
+                    "Spring Cloud"
+                ]
+            ]
+        },
+        {
+            "sender": "recommendation-client",
+            "receiver": "movie-service",
+            "stereotype_instances": [
+                "load_balanced_link",
+                "circuit_breaker_link",
+                "restful_http"
+            ],
+            "tagged_values": [
+                [
+                    "Load Balancer",
+                    "Spring Cloud"
+                ]
+            ]
+        },
+        {
+            "sender": "eureka-service",
+            "receiver": "recommendation-client",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "recommendation-service",
+            "receiver": "eureka-service",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "user-service",
+            "receiver": "eureka-service",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "movie-service",
+            "receiver": "eureka-service",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "user",
+            "receiver": "recommendation-client",
+            "stereotype_instances": [
+                "restful_http"
+            ]
+        },
+        {
+            "sender": "recommendation-client",
+            "receiver": "user",
+            "stereotype_instances": [
+                "load_balanced_link",
+                "circuit_breaker_link",
+                "restful_http"
+            ],
+            "tagged_values": [
+                [
+                    "Load Balancer",
+                    "Spring Cloud"
+                ]
+            ]
+        }
+    ],
+    "external_components": [
+        {
+            "name": "github-repository",
+            "type": "external_component",
+            "stereotype_instances": [
+                "github_repository",
+                "entrypoint"
+            ],
+            "tagged_values": [
+                [
+                    "URL",
+                    "https://github.com/mdeket/spring-cloud-example-config-repo.git\n"
+                ]
+            ]
+        },
+        {
+            "name": "user",
+            "type": "external_component",
+            "stereotype_instances": [
+                "entrypoint",
+                "user_stereotype",
+                "exitpoint"
+            ]
+        }
+    ]
+}

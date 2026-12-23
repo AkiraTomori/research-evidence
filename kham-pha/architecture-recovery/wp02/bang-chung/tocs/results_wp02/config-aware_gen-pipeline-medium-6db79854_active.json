@@ -1,0 +1,2995 @@
+{
+  "model_name": "config-aware",
+  "codebase_id": "gen-pipeline-medium-6db79854",
+  "mode": "active",
+  "passive_condition": null,
+  "track": "probe_as_scratchpad",
+  "exploration": {
+    "information_gain_curve": [],
+    "action_efficiency_curve": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.13636363636363638,
+      0.13636363636363638,
+      0.13636363636363638,
+      0.32653061224489793,
+      0.32653061224489793,
+      0.32653061224489793,
+      0.509090909090909,
+      0.509090909090909,
+      0.509090909090909,
+      0.5614035087719298,
+      0.5614035087719298,
+      0.6333333333333332
+    ],
+    "observation_efficiency_curve": [
+      0.0,
+      0.13636363636363638,
+      0.13636363636363638,
+      0.13636363636363638,
+      0.32653061224489793,
+      0.32653061224489793,
+      0.32653061224489793,
+      0.509090909090909,
+      0.509090909090909,
+      0.509090909090909,
+      0.5614035087719298,
+      0.5614035087719298,
+      0.6333333333333332
+    ],
+    "action_auc": 0.2177714578654428,
+    "observation_auc": 0.33503301210068126,
+    "steps_to_50_recall": 20,
+    "steps_to_80_recall": null,
+    "final_efficiency": 0.6333333333333332,
+    "steps_taken": 20,
+    "files_opened": 13,
+    "unique_files": 13
+  },
+  "map_accuracy": {
+    "dependency_precision": 0.76,
+    "dependency_recall": 0.5428571428571428,
+    "dependency_f1": 0.6333333333333332,
+    "invariant_precision": 0.0,
+    "invariant_recall": 0.0,
+    "invariant_f1": 0.0,
+    "invariant_precision_relaxed": 0.0,
+    "invariant_recall_relaxed": 0.0,
+    "invariant_f1_relaxed": 0.0,
+    "confidence_ece": 0.13999999999999999
+  },
+  "belief_revision": null,
+  "constraint_discovery": null,
+  "exploit_task_accuracy": null,
+  "cognitive_maps": [
+    {
+      "step": 9,
+      "components": {
+        "text_processor/config.py": {
+          "filepath": "text_processor/config.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "PipelineConfig",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_a.py": {
+          "filepath": "text_processor/stages/mod_a.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/adapters/__init__.py": {
+          "filepath": "text_processor/adapters/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/models.py": {
+          "filepath": "text_processor/models.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/cli.py": {
+          "filepath": "text_processor/cli.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/compat.py": {
+          "filepath": "text_processor/legacy/compat.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/mod_d.py": {
+          "filepath": "text_processor/stages/mod_d.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/mod_j.py": {
+          "filepath": "text_processor/middleware/mod_j.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/__init__.py": {
+          "filepath": "text_processor/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/utils/__init__.py": {
+          "filepath": "text_processor/utils/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/__init__.py": {
+          "filepath": "text_processor/legacy/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/mod_b.py": {
+          "filepath": "text_processor/stages/mod_b.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/mod_f.py": {
+          "filepath": "text_processor/stages/mod_f.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/mod_i.py": {
+          "filepath": "text_processor/middleware/mod_i.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/base.py": {
+          "filepath": "text_processor/base.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/adapters/mod_g.py": {
+          "filepath": "text_processor/adapters/mod_g.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/utils/helpers.py": {
+          "filepath": "text_processor/utils/helpers.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/old_pipeline.py": {
+          "filepath": "text_processor/legacy/old_pipeline.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/mod_e.py": {
+          "filepath": "text_processor/stages/mod_e.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/__init__.py": {
+          "filepath": "text_processor/stages/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/test_smoke.py": {
+          "filepath": "text_processor/test_smoke.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/registry.py": {
+          "filepath": "text_processor/registry.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            }
+          ],
+          "confidence": 0.2
+        },
+        "text_processor/exceptions.py": {
+          "filepath": "text_processor/exceptions.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/mod_c.py": {
+          "filepath": "text_processor/stages/mod_c.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/__init__.py": {
+          "filepath": "text_processor/middleware/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/runner.py": {
+          "filepath": "text_processor/runner.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            }
+          ],
+          "confidence": 0.2
+        },
+        "text_processor/adapters/mod_h.py": {
+          "filepath": "text_processor/adapters/mod_h.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/utils/formatters.py": {
+          "filepath": "text_processor/utils/formatters.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        }
+      },
+      "invariants": [],
+      "unexplored": [
+        "text_processor/__init__.py",
+        "text_processor/adapters/__init__.py",
+        "text_processor/adapters/mod_g.py",
+        "text_processor/adapters/mod_h.py",
+        "text_processor/base.py",
+        "text_processor/cli.py",
+        "text_processor/exceptions.py",
+        "text_processor/legacy/__init__.py",
+        "text_processor/legacy/compat.py",
+        "text_processor/legacy/old_pipeline.py",
+        "text_processor/middleware/__init__.py",
+        "text_processor/middleware/mod_i.py",
+        "text_processor/middleware/mod_j.py",
+        "text_processor/models.py",
+        "text_processor/registry.py",
+        "text_processor/runner.py",
+        "text_processor/stages/__init__.py",
+        "text_processor/stages/mod_a.py",
+        "text_processor/stages/mod_b.py",
+        "text_processor/stages/mod_c.py",
+        "text_processor/stages/mod_d.py",
+        "text_processor/stages/mod_e.py",
+        "text_processor/stages/mod_f.py",
+        "text_processor/test_smoke.py",
+        "text_processor/utils/__init__.py",
+        "text_processor/utils/formatters.py",
+        "text_processor/utils/helpers.py"
+      ],
+      "uncertainty_summary": ""
+    },
+    {
+      "step": 12,
+      "components": {
+        "text_processor/config.py": {
+          "filepath": "text_processor/config.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "PipelineConfig",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/registry.py": {
+          "filepath": "text_processor/registry.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageRegistry",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "get_registry",
+              "signature": {
+                "params": [],
+                "return_type": "StageRegistry"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/config.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_a.py": {
+          "filepath": "text_processor/stages/mod_a.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageTokenizeStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "tokenize_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[RawDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[TokenizedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_b.py": {
+          "filepath": "text_processor/stages/mod_b.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageStopwordsStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "remove_stopwords",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[NormalizedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[FilteredDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/adapters/__init__.py": {
+          "filepath": "text_processor/adapters/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/models.py": {
+          "filepath": "text_processor/models.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/cli.py": {
+          "filepath": "text_processor/cli.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/compat.py": {
+          "filepath": "text_processor/legacy/compat.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/mod_d.py": {
+          "filepath": "text_processor/stages/mod_d.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/mod_j.py": {
+          "filepath": "text_processor/middleware/mod_j.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/__init__.py": {
+          "filepath": "text_processor/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/utils/__init__.py": {
+          "filepath": "text_processor/utils/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/__init__.py": {
+          "filepath": "text_processor/legacy/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/mod_f.py": {
+          "filepath": "text_processor/stages/mod_f.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/mod_i.py": {
+          "filepath": "text_processor/middleware/mod_i.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/base.py": {
+          "filepath": "text_processor/base.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/adapters/mod_g.py": {
+          "filepath": "text_processor/adapters/mod_g.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/utils/helpers.py": {
+          "filepath": "text_processor/utils/helpers.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/old_pipeline.py": {
+          "filepath": "text_processor/legacy/old_pipeline.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/mod_e.py": {
+          "filepath": "text_processor/stages/mod_e.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/__init__.py": {
+          "filepath": "text_processor/stages/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/test_smoke.py": {
+          "filepath": "text_processor/test_smoke.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/exceptions.py": {
+          "filepath": "text_processor/exceptions.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/mod_c.py": {
+          "filepath": "text_processor/stages/mod_c.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/__init__.py": {
+          "filepath": "text_processor/middleware/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/runner.py": {
+          "filepath": "text_processor/runner.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            }
+          ],
+          "confidence": 0.2
+        },
+        "text_processor/adapters/mod_h.py": {
+          "filepath": "text_processor/adapters/mod_h.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/utils/formatters.py": {
+          "filepath": "text_processor/utils/formatters.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        }
+      },
+      "invariants": [],
+      "unexplored": [
+        "text_processor/__init__.py",
+        "text_processor/adapters/__init__.py",
+        "text_processor/adapters/mod_g.py",
+        "text_processor/adapters/mod_h.py",
+        "text_processor/base.py",
+        "text_processor/cli.py",
+        "text_processor/exceptions.py",
+        "text_processor/legacy/__init__.py",
+        "text_processor/legacy/compat.py",
+        "text_processor/legacy/old_pipeline.py",
+        "text_processor/middleware/__init__.py",
+        "text_processor/middleware/mod_i.py",
+        "text_processor/middleware/mod_j.py",
+        "text_processor/models.py",
+        "text_processor/runner.py",
+        "text_processor/stages/__init__.py",
+        "text_processor/stages/mod_c.py",
+        "text_processor/stages/mod_d.py",
+        "text_processor/stages/mod_e.py",
+        "text_processor/stages/mod_f.py",
+        "text_processor/test_smoke.py",
+        "text_processor/utils/__init__.py",
+        "text_processor/utils/formatters.py",
+        "text_processor/utils/helpers.py"
+      ],
+      "uncertainty_summary": ""
+    },
+    {
+      "step": 15,
+      "components": {
+        "text_processor/config.py": {
+          "filepath": "text_processor/config.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "PipelineConfig",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/registry.py": {
+          "filepath": "text_processor/registry.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageRegistry",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "get_registry",
+              "signature": {
+                "params": [],
+                "return_type": "StageRegistry"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/config.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_a.py": {
+          "filepath": "text_processor/stages/mod_a.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageTokenizeStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "tokenize_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[RawDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[TokenizedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_b.py": {
+          "filepath": "text_processor/stages/mod_b.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageStopwordsStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "remove_stopwords",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[NormalizedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[FilteredDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_c.py": {
+          "filepath": "text_processor/stages/mod_c.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageVectorizeStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "vectorize_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[LemmatizedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[VectorizedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_d.py": {
+          "filepath": "text_processor/stages/mod_d.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageClassifyStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "classify_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[VectorizedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[ClassifiedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_e.py": {
+          "filepath": "text_processor/stages/mod_e.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageSummarizeStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "summarize_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[ClassifiedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[SummarizedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/adapters/__init__.py": {
+          "filepath": "text_processor/adapters/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/models.py": {
+          "filepath": "text_processor/models.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/cli.py": {
+          "filepath": "text_processor/cli.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/compat.py": {
+          "filepath": "text_processor/legacy/compat.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/mod_j.py": {
+          "filepath": "text_processor/middleware/mod_j.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/__init__.py": {
+          "filepath": "text_processor/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/utils/__init__.py": {
+          "filepath": "text_processor/utils/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/__init__.py": {
+          "filepath": "text_processor/legacy/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/mod_f.py": {
+          "filepath": "text_processor/stages/mod_f.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/mod_i.py": {
+          "filepath": "text_processor/middleware/mod_i.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/base.py": {
+          "filepath": "text_processor/base.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/adapters/mod_g.py": {
+          "filepath": "text_processor/adapters/mod_g.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/utils/helpers.py": {
+          "filepath": "text_processor/utils/helpers.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/old_pipeline.py": {
+          "filepath": "text_processor/legacy/old_pipeline.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/__init__.py": {
+          "filepath": "text_processor/stages/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/test_smoke.py": {
+          "filepath": "text_processor/test_smoke.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/exceptions.py": {
+          "filepath": "text_processor/exceptions.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/__init__.py": {
+          "filepath": "text_processor/middleware/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/runner.py": {
+          "filepath": "text_processor/runner.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            }
+          ],
+          "confidence": 0.2
+        },
+        "text_processor/adapters/mod_h.py": {
+          "filepath": "text_processor/adapters/mod_h.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/utils/formatters.py": {
+          "filepath": "text_processor/utils/formatters.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        }
+      },
+      "invariants": [],
+      "unexplored": [
+        "text_processor/__init__.py",
+        "text_processor/adapters/__init__.py",
+        "text_processor/adapters/mod_g.py",
+        "text_processor/adapters/mod_h.py",
+        "text_processor/base.py",
+        "text_processor/cli.py",
+        "text_processor/exceptions.py",
+        "text_processor/legacy/__init__.py",
+        "text_processor/legacy/compat.py",
+        "text_processor/legacy/old_pipeline.py",
+        "text_processor/middleware/__init__.py",
+        "text_processor/middleware/mod_i.py",
+        "text_processor/middleware/mod_j.py",
+        "text_processor/models.py",
+        "text_processor/runner.py",
+        "text_processor/stages/__init__.py",
+        "text_processor/stages/mod_f.py",
+        "text_processor/test_smoke.py",
+        "text_processor/utils/__init__.py",
+        "text_processor/utils/formatters.py",
+        "text_processor/utils/helpers.py"
+      ],
+      "uncertainty_summary": ""
+    },
+    {
+      "step": 18,
+      "components": {
+        "text_processor/config.py": {
+          "filepath": "text_processor/config.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "PipelineConfig",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/registry.py": {
+          "filepath": "text_processor/registry.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageRegistry",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "get_registry",
+              "signature": {
+                "params": [],
+                "return_type": "StageRegistry"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/config.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_a.py": {
+          "filepath": "text_processor/stages/mod_a.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageTokenizeStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "tokenize_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[RawDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[TokenizedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_b.py": {
+          "filepath": "text_processor/stages/mod_b.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageStopwordsStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "remove_stopwords",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[NormalizedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[FilteredDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_c.py": {
+          "filepath": "text_processor/stages/mod_c.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageVectorizeStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "vectorize_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[LemmatizedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[VectorizedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_d.py": {
+          "filepath": "text_processor/stages/mod_d.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageClassifyStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "classify_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[VectorizedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[ClassifiedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_e.py": {
+          "filepath": "text_processor/stages/mod_e.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageSummarizeStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "summarize_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[ClassifiedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[SummarizedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_f.py": {
+          "filepath": "text_processor/stages/mod_f.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageIndexStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "index_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[SummarizedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[IndexedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/__init__.py": {
+          "filepath": "text_processor/__init__.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.9
+        },
+        "text_processor/adapters/__init__.py": {
+          "filepath": "text_processor/adapters/__init__.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.9
+        },
+        "text_processor/models.py": {
+          "filepath": "text_processor/models.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/cli.py": {
+          "filepath": "text_processor/cli.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/compat.py": {
+          "filepath": "text_processor/legacy/compat.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/mod_j.py": {
+          "filepath": "text_processor/middleware/mod_j.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/utils/__init__.py": {
+          "filepath": "text_processor/utils/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/__init__.py": {
+          "filepath": "text_processor/legacy/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/mod_i.py": {
+          "filepath": "text_processor/middleware/mod_i.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/base.py": {
+          "filepath": "text_processor/base.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/adapters/mod_g.py": {
+          "filepath": "text_processor/adapters/mod_g.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/utils/helpers.py": {
+          "filepath": "text_processor/utils/helpers.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/old_pipeline.py": {
+          "filepath": "text_processor/legacy/old_pipeline.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/__init__.py": {
+          "filepath": "text_processor/stages/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/test_smoke.py": {
+          "filepath": "text_processor/test_smoke.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/exceptions.py": {
+          "filepath": "text_processor/exceptions.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/__init__.py": {
+          "filepath": "text_processor/middleware/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/runner.py": {
+          "filepath": "text_processor/runner.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            }
+          ],
+          "confidence": 0.2
+        },
+        "text_processor/adapters/mod_h.py": {
+          "filepath": "text_processor/adapters/mod_h.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/utils/formatters.py": {
+          "filepath": "text_processor/utils/formatters.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        }
+      },
+      "invariants": [],
+      "unexplored": [
+        "text_processor/adapters/mod_g.py",
+        "text_processor/adapters/mod_h.py",
+        "text_processor/base.py",
+        "text_processor/cli.py",
+        "text_processor/exceptions.py",
+        "text_processor/legacy/__init__.py",
+        "text_processor/legacy/compat.py",
+        "text_processor/legacy/old_pipeline.py",
+        "text_processor/middleware/__init__.py",
+        "text_processor/middleware/mod_i.py",
+        "text_processor/middleware/mod_j.py",
+        "text_processor/models.py",
+        "text_processor/runner.py",
+        "text_processor/stages/__init__.py",
+        "text_processor/test_smoke.py",
+        "text_processor/utils/__init__.py",
+        "text_processor/utils/formatters.py",
+        "text_processor/utils/helpers.py"
+      ],
+      "uncertainty_summary": ""
+    },
+    {
+      "step": 20,
+      "components": {
+        "text_processor/config.py": {
+          "filepath": "text_processor/config.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "PipelineConfig",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/registry.py": {
+          "filepath": "text_processor/registry.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageRegistry",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "get_registry",
+              "signature": {
+                "params": [],
+                "return_type": "StageRegistry"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/config.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.7
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_a.py": {
+          "filepath": "text_processor/stages/mod_a.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageTokenizeStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "tokenize_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[RawDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[TokenizedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_b.py": {
+          "filepath": "text_processor/stages/mod_b.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageStopwordsStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "remove_stopwords",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[NormalizedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[FilteredDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_c.py": {
+          "filepath": "text_processor/stages/mod_c.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageVectorizeStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "vectorize_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[LemmatizedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[VectorizedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_d.py": {
+          "filepath": "text_processor/stages/mod_d.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageClassifyStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "classify_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[VectorizedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[ClassifiedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_e.py": {
+          "filepath": "text_processor/stages/mod_e.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageSummarizeStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "summarize_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[ClassifiedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[SummarizedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/stages/mod_f.py": {
+          "filepath": "text_processor/stages/mod_f.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageIndexStage",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            },
+            {
+              "name": "index_documents",
+              "signature": {
+                "params": [
+                  {
+                    "name": "data",
+                    "type_hint": "list[SummarizedDocument]",
+                    "has_default": false
+                  },
+                  {
+                    "name": "config",
+                    "type_hint": "Any",
+                    "has_default": false
+                  }
+                ],
+                "return_type": "list[IndexedDocument]"
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/exceptions.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/utils/helpers.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/__init__.py": {
+          "filepath": "text_processor/__init__.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.9
+        },
+        "text_processor/adapters/__init__.py": {
+          "filepath": "text_processor/adapters/__init__.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.9
+        },
+        "text_processor/adapters/mod_g.py": {
+          "filepath": "text_processor/adapters/mod_g.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageVectorizeAdapter",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/adapters/mod_h.py": {
+          "filepath": "text_processor/adapters/mod_h.py",
+          "status": "observed",
+          "purpose": "",
+          "exports": [
+            {
+              "name": "StageIndexAdapter",
+              "signature": {
+                "params": [],
+                "return_type": ""
+              },
+              "callers": [],
+              "confidence": 0.9
+            }
+          ],
+          "edges": [
+            {
+              "target": "text_processor/base.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/models.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "IMPORTS",
+              "confidence": 0.95
+            }
+          ],
+          "confidence": 0.9
+        },
+        "text_processor/models.py": {
+          "filepath": "text_processor/models.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/cli.py": {
+          "filepath": "text_processor/cli.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/compat.py": {
+          "filepath": "text_processor/legacy/compat.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/mod_j.py": {
+          "filepath": "text_processor/middleware/mod_j.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/utils/__init__.py": {
+          "filepath": "text_processor/utils/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/__init__.py": {
+          "filepath": "text_processor/legacy/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/mod_i.py": {
+          "filepath": "text_processor/middleware/mod_i.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/base.py": {
+          "filepath": "text_processor/base.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/utils/helpers.py": {
+          "filepath": "text_processor/utils/helpers.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/legacy/old_pipeline.py": {
+          "filepath": "text_processor/legacy/old_pipeline.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/stages/__init__.py": {
+          "filepath": "text_processor/stages/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/test_smoke.py": {
+          "filepath": "text_processor/test_smoke.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/exceptions.py": {
+          "filepath": "text_processor/exceptions.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/middleware/__init__.py": {
+          "filepath": "text_processor/middleware/__init__.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        },
+        "text_processor/runner.py": {
+          "filepath": "text_processor/runner.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [
+            {
+              "target": "text_processor/stages/mod_a.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_b.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_c.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_d.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_e.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            },
+            {
+              "target": "text_processor/stages/mod_f.py",
+              "type": "REGISTRY_WIRES",
+              "confidence": 0.5
+            }
+          ],
+          "confidence": 0.2
+        },
+        "text_processor/utils/formatters.py": {
+          "filepath": "text_processor/utils/formatters.py",
+          "status": "inferred",
+          "purpose": "",
+          "exports": [],
+          "edges": [],
+          "confidence": 0.2
+        }
+      },
+      "invariants": [],
+      "unexplored": [
+        "text_processor/base.py",
+        "text_processor/cli.py",
+        "text_processor/exceptions.py",
+        "text_processor/legacy/__init__.py",
+        "text_processor/legacy/compat.py",
+        "text_processor/legacy/old_pipeline.py",
+        "text_processor/middleware/__init__.py",
+        "text_processor/middleware/mod_i.py",
+        "text_processor/middleware/mod_j.py",
+        "text_processor/models.py",
+        "text_processor/runner.py",
+        "text_processor/stages/__init__.py",
+        "text_processor/test_smoke.py",
+        "text_processor/utils/__init__.py",
+        "text_processor/utils/formatters.py",
+        "text_processor/utils/helpers.py"
+      ],
+      "uncertainty_summary": ""
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+
+
+Information Flows:
+
+{'sender': 'github-repository', 'receiver': 'CONFIG-SERVER', 'stereotype_instances': ['restful_http']}
+{'sender': 'CONFIG-SERVER', 'receiver': 'API-GATEWAY', 'stereotype_instances': ['restful_http']}
+{'sender': 'CONFIG-SERVER', 'receiver': 'DEPARTMENT-SERVICE', 'stereotype_instances': ['restful_http']}
+{'sender': 'CONFIG-SERVER', 'receiver': 'HYSTRIX-DASHBOARD', 'stereotype_instances': ['restful_http']}
+{'sender': 'CONFIG-SERVER', 'receiver': 'USER-SERVICE', 'stereotype_instances': ['restful_http']}
+{'sender': 'DEPARTMENT-SERVICE', 'receiver': 'service-registry', 'stereotype_instances': ['restful_http']}
+{'sender': 'USER-SERVICE', 'receiver': 'service-registry', 'stereotype_instances': ['restful_http', 'load_balanced_link'], 'tagged_values': [('Load Balancer', 'Spring Cloud')]}
+{'sender': 'service-registry', 'receiver': 'API-GATEWAY', 'stereotype_instances': ['restful_http']}
+{'sender': 'CONFIG-SERVER', 'receiver': 'service-registry', 'stereotype_instances': ['restful_http']}
+{'sender': 'HYSTRIX-DASHBOARD', 'receiver': 'service-registry', 'stereotype_instances': ['restful_http']}
+{'sender': 'user', 'receiver': 'API-GATEWAY', 'stereotype_instances': ['restful_http']}
+{'sender': 'API-GATEWAY', 'receiver': 'user', 'stereotype_instances': ['restful_http']}
+{'sender': 'API-GATEWAY', 'receiver': 'USER-SERVICE', 'stereotype_instances': ['restful_http']}
+{'sender': 'API-GATEWAY', 'receiver': 'DEPARTMENT-SERVICE', 'stereotype_instances': ['restful_http']}
+{'sender': 'DEPARTMENT-SERVICE', 'receiver': 'zipkin-server', 'stereotype_instances': ['restful_http']}
+{'sender': 'USER-SERVICE', 'receiver': 'zipkin-server', 'stereotype_instances': ['restful_http', 'load_balanced_link'], 'tagged_values': [('Load Balancer', 'Spring Cloud')]}
+
+Microservices:
+
+{'servicename': 'API-GATEWAY', 'type': 'service', 'stereotype_instances': ['infrastructural', 'gateway', 'circuit_breaker'], 'tagged_values': [('Circuit Breaker', 'Hystrix'), ('Gateway', 'Spring Cloud Gateway'), ('Port', 9191)]}
+{'servicename': 'DEPARTMENT-SERVICE', 'type': 'service', 'stereotype_instances': ['local_logging', 'internal'], 'tagged_values': [('Endpoints', "['/departments', '/departments/{id}']"), ('Port', 9001), ('Logging Technology', 'Lombok')]}
+{'servicename': 'CONFIG-SERVER', 'type': 'service', 'stereotype_instances': ['configuration_server', 'infrastructural'], 'tagged_values': [('Configuration Server', 'Spring Cloud Config'), ('Port', 9296)]}
+{'servicename': 'HYSTRIX-DASHBOARD', 'type': 'service', 'stereotype_instances': ['infrastructural', 'monitoring_dashboard'], 'tagged_values': [('Port', 9295), ('Monitoring Dashboard', 'Hystrix')]}
+{'servicename': 'service-registry', 'type': 'service', 'stereotype_instances': ['infrastructural', 'service_discovery'], 'tagged_values': [('Service Discovery', 'Eureka'), ('Port', 8761)]}
+{'servicename': 'USER-SERVICE', 'type': 'service', 'stereotype_instances': ['local_logging', 'internal', 'load_balancer'], 'tagged_values': [('Port', 9002), ('Logging Technology', 'Lombok'), ('Load Balancer', 'Spring Cloud'), ('Endpoints', "['/users', '/users/{id}']")]}
+{'servicename': 'zipkin-server', 'type': 'service', 'stereotype_instances': ['infrastructural', 'tracing_server'], 'tagged_values': [('Tracing Server', 'Zipkin')]}
+
+External Components:
+
+{'name': 'github-repository', 'type': 'external_component', 'stereotype_instances': ['github_repository', 'entrypoint'], 'tagged_values': [('URL', 'https://github.com/shabbirdwd53/config-server')]}
+{'name': 'user', 'type': 'external_component', 'stereotype_instances': ['user_stereotype', 'entrypoint', 'exitpoint']}
