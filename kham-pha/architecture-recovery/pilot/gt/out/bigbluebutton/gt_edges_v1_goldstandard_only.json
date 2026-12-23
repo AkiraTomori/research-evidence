@@ -1,0 +1,218 @@
+{
+ "project": "bigbluebutton",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "Apps->Redis DB",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "Apps->Redis PubSub",
+   "status": "verified",
+   "kinds": {
+    "redis_pubsub_lib": 10
+   },
+   "n_hits": 10,
+   "examples": [
+    "akka-bbb-apps/src/main/scala/org/bigbluebutton/Boot.scala:7 (redis_pubsub_lib)",
+    "akka-bbb-apps/src/main/scala/org/bigbluebutton/Boot.scala:7 (redis_pubsub_lib)",
+    "akka-bbb-apps/src/main/scala/org/bigbluebutton/Boot.scala:7 (redis_pubsub_lib)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "BBB web->Presentation Conversion",
+   "status": "verified",
+   "kinds": {
+    "import": 7,
+    "use": 12,
+    "var_use": 13
+   },
+   "n_hits": 32,
+   "examples": [
+    "bigbluebutton-web/grails-app/controllers/org/bigbluebutton/web/controllers/PresentationController.groovy:23 (import)",
+    "bigbluebutton-web/grails-app/controllers/org/bigbluebutton/web/controllers/PresentationController.groovy:31 (import)",
+    "bigbluebutton-web/grails-app/controllers/org/bigbluebutton/web/controllers/PresentationController.groovy:188 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BBB web->Recording Service",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "bigbluebutton-web/src/main/groovy/org/bigbluebutton/api/RecordingServiceHelperImp.groovy:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BBB web->Redis DB",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "BBB web->Redis PubSub",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "FSESL->FreeSWITCH",
+   "status": "verified",
+   "kinds": {
+    "import": 9,
+    "use": 11
+   },
+   "n_hits": 20,
+   "examples": [
+    "akka-bbb-fsesl/src/main/scala/org/bigbluebutton/Boot.scala:7 (import)",
+    "akka-bbb-fsesl/src/main/scala/org/bigbluebutton/Boot.scala:8 (import)",
+    "akka-bbb-fsesl/src/main/scala/org/bigbluebutton/Boot.scala:8 (import)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "FSESL->Redis PubSub",
+   "status": "verified",
+   "kinds": {
+    "redis_pubsub_lib": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "akka-bbb-fsesl/src/main/scala/org/bigbluebutton/Boot.scala:4 (redis_pubsub_lib)",
+    "akka-bbb-fsesl/src/main/scala/org/bigbluebutton/Boot.scala:4 (redis_pubsub_lib)",
+    "akka-bbb-fsesl/src/main/scala/org/bigbluebutton/freeswitch/VoiceConferenceService.scala:7 (redis_pubsub_lib)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "HTML5 Client->HTML5 Server",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "HTML5 Server->Redis PubSub",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "Presentation Conversion->BBB web",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "Presentation Conversion->Redis PubSub",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Recording Service->Redis DB",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Redis PubSub->Redis DB",
+   "status": "excluded_convention_sink",
+   "kinds": {
+    "import": 2,
+    "use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "bbb-common-message/src/main/java/org/bigbluebutton/common2/redis/pubsub/MessageReceiver.java:7 (import)",
+    "bbb-common-message/src/main/java/org/bigbluebutton/common2/redis/pubsub/MessageReceiver.java:20 (use)",
+    "bbb-common-message/src/main/java/org/bigbluebutton/common2/redis/pubsub/MessageSender.java:9 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebRTC-SFU->Redis PubSub",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "kurento->WebRTC-SFU",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  }
+ ]
+}

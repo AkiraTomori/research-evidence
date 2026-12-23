@@ -8,6 +8,8 @@
 
 **Quy ước chiều mũi tên** (người dùng chốt 2026-12-23): A → B nghĩa là A phụ thuộc hoặc gọi B, mũi tên đi từ bên gọi sang bên bị gọi; với DB chỉ tính X → DB.
 
+> **Cập nhật 2026-12-23 (sau khi sửa lỗi, không còn là kiểm mù):** lỗi default package gây **2 cạnh sai**, không phải 1. Cạnh thứ hai là `SecureApi → Lwm2mServer` (lwm2m), nằm trong nhóm "khớp chiều" và bị bỏ sót vì lúc kiểm tay chỉ kiểm 4 mẫu. Sau khi sửa: 13 khớp chiều (không phải 14), 10 không bằng chứng (không phải 9), 22 cạnh code-only (không phải 23). Bảng dưới giữ nguyên số của lượt kiểm mù đã chốt trước. Chi tiết: [wp03/01](../wp03/01-sua-bo-kiem-va-bbb.md).
+
 ## Kết luận nhanh
 
 - **Sơ đồ tham chiếu khớp code kém.** Trong 65 mũi tên tham chiếu của 6 repo, chỉ 33 (51%) nối hai thành phần có code Java. Trong 33 cạnh đó, **14 khớp chiều**, 10 chỉ có trong code **theo chiều ngược** (sơ đồ vẽ luồng dữ liệu, không vẽ phụ thuộc), và 9 không có bằng chứng tĩnh. Code có thêm 23 phụ thuộc mà sơ đồ không vẽ.

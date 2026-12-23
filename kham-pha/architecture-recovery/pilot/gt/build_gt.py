@@ -14,24 +14,35 @@ CF = json.load(open(cfgp)); C = CF[proj]; base = os.path.dirname(os.path.abspath
 P = lambda x: os.path.normpath(os.path.join(base, x))
 repo = P(C['repo'])
 pref = [(r[2].rstrip('/'), r[1].split(': ', 1)[1]) for r in list(csv.reader(open(P(C['goldstandard']))))[1:] if r[1].startswith('Component: ')]
+pref += [(x[0].rstrip('/'), x[1]) for x in C.get('ownership_extra', [])]  # thêm 2026-12-23: ánh xạ bổ sung do agent đặt, ghi rõ trong config
 def owner(f):
     f = f.lstrip('./'); b = max(((p, c) for p, c in pref if f == p or f.startswith(p + '/') or (p.endswith('.java') and f == p) or f.startswith(p)), key=lambda x: len(x[0]), default=(None, None))
     return b[1]
 is_test = lambda f: '/src/test/' in f or '/test/' in f.split('src/', 1)[-1][:6] or f.startswith(('src/test/', 'src/e2e/'))
 # --- quét file Java: package, type khai báo
 files = {}
+EXTS = tuple('.' + x for x in C.get('languages', ['java']))  # thêm 2026-12-23 cho BigBlueButton: mặc định chỉ Java
 for dp, _, fs in os.walk(repo):
     for fn in fs:
-        if fn.endswith('.java'):
-            rel = os.path.relpath(os.path.join(dp, fn), repo); files[rel] = open(os.path.join(dp, fn), errors='ignore').read().splitlines()
-pkg_of, fqn_comp, pkg_comps = {}, {}, collections.defaultdict(set)
+        if fn.endswith(EXTS):
+            rel = os.path.relpath(os.path.join(dp, fn), repo)
+            if re.search(r'(^|/)\.mvn/|(^|/)gradle/wrapper/', rel): continue  # sửa 2026-12-23 (sau kiểm mù G-R2A): bỏ file công cụ build
+            files[rel] = open(os.path.join(dp, fn), errors='ignore').read().splitlines()
+pkg_of, fqn_comp, pkg_comps, ambiguous = {}, {}, collections.defaultdict(set), set()
 for rel, L in files.items():
-    pk = next((m.group(1) for l in L if (m := re.match(r'\s*package\s+([\w.]+)\s*;', l))), '')
+    pkre = r'\s*package\s+([\w.]+)\s*;' if rel.endswith('.java') else r'\s*package\s+([\w.]+)\s*;?\s*$'
+    pk = next((m.group(1) for l in L if (m := re.match(pkre, l))), '')
     pkg_of[rel] = pk; c = owner(rel)
     if not c: continue
     for l in L:
         m = re.match(r'\s*(?:public\s+|protected\s+|private\s+)?(?:abstract\s+|final\s+|static\s+)*(?:class|interface|enum|@interface)\s+(\w+)', l)
-        if m: fqn_comp[f'{pk}.{m.group(1)}'] = c; pkg_comps[pk].add(c)
+        if not m and rel.endswith('.scala'):
+            m = re.match(r'\s*(?:(?:private|protected)(?:\[\w+\])?\s+|sealed\s+|final\s+|abstract\s+|case\s+|implicit\s+)*(?:class|object|trait)\s+(\w+)', l)
+        if m:
+            q = f'{pk}.{m.group(1)}'
+            if q in fqn_comp and fqn_comp[q] != c: ambiguous.add(q)  # cùng FQN khai báo ở nhiều component (vd. default package giữa các module)
+            fqn_comp[q] = c; pkg_comps[pk].add(c)
+for q in ambiguous: fqn_comp.pop(q, None)  # sửa 2026-12-23: không gán FQN mơ hồ cho component nào
 same_pkg_types = collections.defaultdict(dict)  # pkg -> {Name: comp}
 for q, c in fqn_comp.items(): same_pkg_types[q.rsplit('.', 1)[0]][q.rsplit('.', 1)[1]] = c
 chan = [(re.compile(x['regex']), x['target'], x.get('kind', 'channel'), None) for x in C.get('channels', []) if not x.get('on_import')]
@@ -56,16 +67,27 @@ comment = lambda l: l.lstrip().startswith(('//', '*', '/*'))
 # hits[(A,T)] = list of (file, line, kind, test)
 hits = collections.defaultdict(list); hit_lines = collections.defaultdict(set)  # (file,T) -> {line}
 unowned_hits = collections.Counter()
+def import_entries(rel, l):
+    """(FQN, wildcard?) của một dòng import. Java: giữ đúng regex cũ. Scala/Groovy: thêm 2026-12-23."""
+    if rel.endswith('.java'):
+        m = re.match(r'\s*import\s+(?:static\s+)?([\w.]+?)(\.\*)?\s*;', l)
+        return [(m.group(1), bool(m.group(2)))] if m else []
+    m = re.match(r'\s*import\s+(?:static\s+)?([\w.]+?)(?:\.(\*|_)|\.\{([^}]*)\})?\s*;?\s*$', l)
+    if not m: return []
+    base, wild, sel = m.groups()
+    if sel:
+        parts = [x.split('=>')[0].strip() for x in sel.split(',') if x.strip()]
+        return [(base + '.' + x, False) for x in parts if x != '_'] + ([(base, True)] if '_' in parts else [])
+    return [(base, bool(wild))]
 for rel, L in files.items():
     a = owner(rel); names = {}
     for n, c in same_pkg_types.get(pkg_of[rel], {}).items(): names[n] = c
     for i, l in enumerate(L, 1):
-        m = re.match(r'\s*import\s+(?:static\s+)?([\w.]+?)(\.\*)?\s*;', l)
-        if not m: continue
-        q = m.group(1); t = None
+      for q, wild in import_entries(rel, l):
+        t = None
         for r, tt, k in chan_imp:
             if r.search(q) and a and a != tt: hits[(a, tt)].append((rel, i, k, is_test(rel))); hit_lines[(rel, tt)].add(i)
-        if m.group(2) and q in pkg_comps and len(pkg_comps[q]) == 1: t = next(iter(pkg_comps[q]))
+        if wild and q in pkg_comps and len(pkg_comps[q]) == 1: t = next(iter(pkg_comps[q]))
         else:
             for k in (q, q.rsplit('.', 1)[0]):  # import static pkg.Type.member
                 if k in fqn_comp: t = fqn_comp[k]; names[k.rsplit('.', 1)[1]] = t; break
@@ -90,7 +112,7 @@ for rel, L in files.items():
             for v in vrx.findall(l): found.add((var[v], 'var_use'))
         for r, t, k, only in chan:
             if r.search(l) and (only is None or only == a): found.add((t, k))
-        for t, k in found:
+        for t, k in sorted(found):  # sắp xếp để output tất định (set có thứ tự hash ngẫu nhiên)
             if a and a != t: hits[(a, t)].append((rel, i, k, is_test(rel))); hit_lines[(rel, t)].add(i)
             elif not a: unowned_hits[t] += 1
 for s_, rname, t_, i in cfg_edges:

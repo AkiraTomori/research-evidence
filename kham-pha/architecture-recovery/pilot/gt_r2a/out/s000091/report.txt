@@ -1,4 +1,4 @@
-== s000091: 55 file java, 12 ứng viên | {'no_evidence': 5, 'no_code_owner': 6, 'verified': 1} | hit trong file không thuộc component nào: {'BootstrapServer': 6}
+== s000091: 53 file java, 12 ứng viên | {'no_evidence': 6, 'no_code_owner': 6} | hit trong file không thuộc component nào: {'BootstrapServer': 6}
   no_evidence        BootstrapServer->Lwm2mClientOne              {}                                    PCM
   no_code_owner      BootstrapServer->Platform                    {}                                    PCM
   no_evidence        BootstrapServer->SecureApi                   {}                                    PCM
@@ -9,8 +9,7 @@
   no_code_owner      Platform->BootstrapServer                    {}                                    PCM
   no_code_owner      Platform->Lwm2mServer                        {}                                    PCM
   no_code_owner      Platform->SecureApi                          {}                                    PCM
-  verified           SecureApi->Lwm2mServer                       {'use': 1}                            PCM
+  no_evidence        SecureApi->Lwm2mServer                       {}                                    PCM
   no_code_owner      SecureApi->Platform                          {}                                    PCM
   -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
-  -- P/R so với GT verified (1 mũi tên):
-  PCM              P=0.08 R=1.00 (TP 1, FP 11, FN 0)  FP: ['BootstrapServer->Lwm2mClientOne', 'BootstrapServer->Platform', 'BootstrapServer->SecureApi', 'Lwm2mClientOne->BootstrapServer']
+  -- P/R so với GT verified (0 mũi tên):

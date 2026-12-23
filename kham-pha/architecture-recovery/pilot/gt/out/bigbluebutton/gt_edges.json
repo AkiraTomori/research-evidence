@@ -1,0 +1,286 @@
+{
+ "project": "bigbluebutton",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "Apps->Redis DB",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "akka-bbb-apps/src/main/scala/org/bigbluebutton/endpoint/redis/ExportAnnotationsActor.scala:6 (import)",
+    "akka-bbb-apps/src/main/scala/org/bigbluebutton/endpoint/redis/ExportAnnotationsActor.scala:37 (use)",
+    "akka-bbb-apps/src/main/scala/org/bigbluebutton/endpoint/redis/RedisRecorderActor.scala:6 (import)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "Apps->Redis PubSub",
+   "status": "verified",
+   "kinds": {
+    "import": 8,
+    "use": 12
+   },
+   "n_hits": 20,
+   "examples": [
+    "akka-bbb-apps/src/main/scala/org/bigbluebutton/Boot.scala:7 (import)",
+    "akka-bbb-apps/src/main/scala/org/bigbluebutton/Boot.scala:7 (import)",
+    "akka-bbb-apps/src/main/scala/org/bigbluebutton/Boot.scala:7 (import)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "BBB web->Presentation Conversion",
+   "status": "verified",
+   "kinds": {
+    "import": 12,
+    "use": 17,
+    "var_use": 15
+   },
+   "n_hits": 44,
+   "examples": [
+    "bbb-common-web/src/main/java/org/bigbluebutton/api2/IBbbWebApiGWApp.java:14 (import)",
+    "bbb-common-web/src/main/java/org/bigbluebutton/api2/IBbbWebApiGWApp.java:60 (use)",
+    "bbb-common-web/src/main/java/org/bigbluebutton/api/MeetingService.java:46 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BBB web->Recording Service",
+   "status": "verified",
+   "kinds": {
+    "use": 6,
+    "var_use": 23,
+    "import": 2
+   },
+   "n_hits": 31,
+   "examples": [
+    "bbb-common-web/src/main/java/org/bigbluebutton/api/MeetingService.java:79 (use)",
+    "bbb-common-web/src/main/java/org/bigbluebutton/api/MeetingService.java:495 (var_use)",
+    "bbb-common-web/src/main/java/org/bigbluebutton/api/MeetingService.java:499 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BBB web->Redis DB",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "bbb-common-web/src/main/java/org/bigbluebutton/api/MeetingService.java:45 (import)",
+    "bbb-common-web/src/main/java/org/bigbluebutton/api/MeetingService.java:85 (use)",
+    "bbb-common-web/src/main/java/org/bigbluebutton/api/MeetingService.java:341 (var_use)"
+   ],
+   "sources": [
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "BBB web->Redis PubSub",
+   "status": "verified",
+   "kinds": {
+    "import": 4,
+    "use": 8
+   },
+   "n_hits": 12,
+   "examples": [
+    "bbb-common-web/src/main/scala/org/bigbluebutton/api2/BbbWebApiGWApp.scala:10 (import)",
+    "bbb-common-web/src/main/scala/org/bigbluebutton/api2/BbbWebApiGWApp.scala:53 (use)",
+    "bbb-common-web/src/main/scala/org/bigbluebutton/api2/bus/MessageSenderActor.scala:7 (import)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "FSESL->FreeSWITCH",
+   "status": "verified",
+   "kinds": {
+    "import": 9,
+    "use": 11
+   },
+   "n_hits": 20,
+   "examples": [
+    "akka-bbb-fsesl/src/main/scala/org/bigbluebutton/Boot.scala:7 (import)",
+    "akka-bbb-fsesl/src/main/scala/org/bigbluebutton/Boot.scala:8 (import)",
+    "akka-bbb-fsesl/src/main/scala/org/bigbluebutton/Boot.scala:8 (import)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "FSESL->Redis PubSub",
+   "status": "verified",
+   "kinds": {
+    "import": 5,
+    "use": 6
+   },
+   "n_hits": 11,
+   "examples": [
+    "akka-bbb-fsesl/src/main/scala/org/bigbluebutton/Boot.scala:4 (import)",
+    "akka-bbb-fsesl/src/main/scala/org/bigbluebutton/Boot.scala:4 (import)",
+    "akka-bbb-fsesl/src/main/scala/org/bigbluebutton/Boot.scala:24 (use)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "HTML5 Client->HTML5 Server",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "HTML5 Server->Redis PubSub",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "Presentation Conversion->BBB web",
+   "status": "verified",
+   "kinds": {
+    "import": 7,
+    "use": 13,
+    "var_use": 9
+   },
+   "n_hits": 29,
+   "examples": [
+    "bbb-common-web/src/main/java/org/bigbluebutton/presentation/OfficeToPdfConversionSuccessFilter.java:25 (import)",
+    "bbb-common-web/src/main/java/org/bigbluebutton/presentation/OfficeToPdfConversionSuccessFilter.java:33 (use)",
+    "bbb-common-web/src/main/java/org/bigbluebutton/presentation/OfficeToPdfConversionSuccessFilter.java:37 (use)"
+   ],
+   "sources": [
+    "PCM",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "Presentation Conversion->Redis PubSub",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Recording Service->BBB web",
+   "status": "verified",
+   "kinds": {
+    "import": 30,
+    "use": 117,
+    "var_use": 66
+   },
+   "n_hits": 213,
+   "examples": [
+    "bbb-common-web/src/main/java/org/bigbluebutton/api2/IRecordingService.java:6 (import)",
+    "bbb-common-web/src/main/java/org/bigbluebutton/api2/IRecordingService.java:7 (import)",
+    "bbb-common-web/src/main/java/org/bigbluebutton/api2/IRecordingService.java:10 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Recording Service->Redis DB",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Redis DB->Redis PubSub",
+   "status": "excluded_convention_sink",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "bbb-common-message/src/main/scala/org/bigbluebutton/common2/redis/RedisStorageProvider.scala:5 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Redis PubSub->Redis DB",
+   "status": "excluded_convention_sink",
+   "kinds": {
+    "import": 2,
+    "use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "bbb-common-message/src/main/java/org/bigbluebutton/common2/redis/pubsub/MessageReceiver.java:7 (import)",
+    "bbb-common-message/src/main/java/org/bigbluebutton/common2/redis/pubsub/MessageReceiver.java:20 (use)",
+    "bbb-common-message/src/main/java/org/bigbluebutton/common2/redis/pubsub/MessageSender.java:9 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebRTC-SFU->Redis PubSub",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "kurento->WebRTC-SFU",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  }
+ ]
+}

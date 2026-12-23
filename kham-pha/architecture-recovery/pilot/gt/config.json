@@ -130,5 +130,43 @@
    "../drift/runs/jabref/B2-r1/raw.json",
    "../drift/runs/jabref/B2-r2/raw.json"
   ]
+ },
+ "bigbluebutton": {
+  "repo": "../../../../artifacts/ardoco_code/bigbluebutton",
+  "goldstandard": "../../../../artifacts/ardoco_benchmark/bigbluebutton/goldstandards/goldstandard_sam_2021-code_2023.csv",
+  "pcm": "../runs-ardoco/bigbluebutton/gt_pcm.json",
+  "languages": [
+   "java",
+   "scala",
+   "groovy"
+  ],
+  "sink_components": [
+   "Redis DB",
+   "Redis PubSub"
+  ],
+  "channels": [],
+  "_note": "2026-12-23. KHÔNG phải kiểm mù (agent đã xem marker BBB ở pilot 02). v1 = chỉ gold standard ArDoCo + 1 marker import common2.redis -> PubSub (gán nhầm RedisStorageProvider). v2 (bản này) = bỏ marker, thêm ownership_extra sau khi kiểm tay v1: file Scala common2.redis (RedisStorageProvider -> Redis DB, còn lại -> Redis PubSub) và bbb-common-web api/, api2/ -> BBB web. JS (HTML5) chưa quét.",
+  "drift_runs": [
+   "../drift/runs/bigbluebutton/B2-r1/raw.json",
+   "../drift/runs/bigbluebutton/B2-r2/raw.json"
+  ],
+  "ownership_extra": [
+   [
+    "bbb-common-message/src/main/scala/org/bigbluebutton/common2/redis/RedisStorageProvider.scala",
+    "Redis DB"
+   ],
+   [
+    "bbb-common-message/src/main/scala/org/bigbluebutton/common2/redis/",
+    "Redis PubSub"
+   ],
+   [
+    "bbb-common-web/src/main/java/org/bigbluebutton/api/",
+    "BBB web"
+   ],
+   [
+    "bbb-common-web/src/main/scala/org/bigbluebutton/api2/",
+    "BBB web"
+   ]
+  ]
  }
 }

@@ -47,17 +47,17 @@ Ký hiệu cột "Dùng cho": **E** = đánh giá sinh mũi tên (có GT kiểm 
 | TeaStore | `bdc4902`; Apache-2.0 (file LICENSE) | SAD 2020 | PCM 2020/2022 | 21 verified, 3 không bằng chứng | Không | E, S, D | Giao tiếp REST qua client library; marker kênh thêm sau khi nhìn evidence LLM |
 | TEAMMATES | `b24519a`; GPL-2.0 (GitHub) | SAD 2021 | PCM 2021/2023 | 20 verified, 2 chỉ exception, 1 không bằng chứng | Không | E, S, D | **Vượt 1M token.** SAD 2021, code 2023: lệch thời gian |
 | JabRef | `6269698`; MIT (GitHub); sparse clone | SAD 2021 | PCM 2021/2023 | 25 verified, 3 không bằng chứng; 9 quy tắc cấm rút từ SAD | **Có** (chốt SHA-256 trước khi chạy) | E, S, D | **Vượt 1M token.** Code vi phạm 6/9 quy tắc SAD; test ArchUnit tương ứng đang tắt |
-| BigBlueButton | `8fa2507`; LGPL-3.0 (GitHub) | SAD 2021 | PCM 2021/2023 | **Chưa dựng** | — | (D) | Vượt 1M token; đa ngôn ngữ (Java/Scala/JS); nhiều kênh giao tiếp giữa tiến trình. Bộ kiểm hiện chưa xử lý được (xem [pilot/07](../pilot/07-g-r2a-kiem-mu.md)) |
+| BigBlueButton | `8fa2507`; LGPL-3.0 (GitHub) | SAD 2021 | PCM 2021/2023 | **10 verified** (v2: gold standard + `ownership_extra` do agent thêm); 2 cạnh HTML5 chưa kiểm được (JS); 2 không có code | Không | E, S, D | Vượt 1M token; Java/Scala/Groovy/JS; giao tiếp qua Redis pub/sub. Gold standard ArDoCo thiếu code Scala và `api/`, `api2/`. Xem [01](01-sua-bo-kiem-va-bbb.md) |
 
 ### 2b. R2ABench G-R2A (nguồn: gói R2ABench người dùng tải tay, SHA-256 `b4b8ccc6…0575a6`; code clone theo `source_ref`)
 
 | Mẫu / Repo | Commit, license | Đặc tả NL | Tham chiếu | GT mũi tên của nhóm | Kiểm mù? | Dùng cho | Ghi chú |
 |---|---|---|---|---|---|---|---|
 | s000001 jseats | `3e4c068`, LGPL-3.0 | SRS (LLM sinh, người duyệt) | Sơ đồ luồng dữ liệu | 14 verified (ánh xạ 7 node) | Có | E (nhỏ), S, D | Sơ đồ vẽ luồng dữ liệu: 5/6 cạnh kiểm được chỉ khớp theo chiều ngược |
-| s000003 prediction-cards | `99dae56`, không ghi | SRS | Sơ đồ hệ thống | 1 verified (**sai**, lỗi default package) | Có | — | Mọi cạnh tham chiếu đi qua smart contract hoặc frontend JS |
+| s000003 prediction-cards | `99dae56`, không ghi | SRS | Sơ đồ hệ thống | 0 verified (1 cạnh sai do lỗi default package, đã sửa) | Có | — | Mọi cạnh tham chiếu đi qua smart contract hoặc frontend JS |
 | s000007 http-proxy | `9d52311`, không ghi | SRS | Sơ đồ nền tảng | 2 (đều do nâng cạnh) | Có | D | Sơ đồ vẽ cả nền tảng không có trong repo |
 | s000045 QAPM | `5e46e74`, MIT (file LICENSE) | SRS | Sơ đồ module SDK | 8 verified | Có | E (nhỏ), S, D | Ánh xạ có 2 chỗ phán đoán (Collect, Plugin) |
-| s000091 lwm2m | `caea581`, MIT | SRS | Sơ đồ nhiều tiến trình | 1 verified | Có | D | Giao tiếp CoAP/HTTP giữa tiến trình, phân tích tĩnh không thấy |
+| s000091 lwm2m | `caea581`, MIT | SRS | Sơ đồ nhiều tiến trình | 0 verified (1 cạnh sai do lỗi default package, đã sửa) | Có | D | Giao tiếp CoAP/HTTP giữa tiến trình, phân tích tĩnh không thấy |
 | s000095 gpslogger | `ab89422`, GPL-2.0 (file LICENSE.md; GitHub: NOASSERTION) | SRS | Sơ đồ thành phần app | 27 verified (ánh xạ 13 node) | Có | E, S, D | Sơ đồ thiếu `GpsLoggingService` (thành phần trung tâm) |
 | s000060 auditor | — | SRS | — | — | — | — | Repo không còn (404) |
 | s000033 airflow-spark | — | SRS | Sơ đồ hạ tầng | — | — | — | Chủ yếu Python, sơ đồ chỉ vẽ Docker |
@@ -75,9 +75,9 @@ Ký hiệu cột "Dùng cho": **E** = đánh giá sinh mũi tên (có GT kiểm 
 
 | Tiêu chí | Hiện trạng |
 |---|---|
-| ≥ 5–6 dự án có đủ code + đặc tả + GT mũi tên kiểm chứng | **4 dự án ArDoCo** (MediaStore, TeaStore, TEAMMATES, JabRef). Có thể thêm jseats, QAPM, gpslogger (G-R2A) nhưng GT dựa trên ánh xạ do agent đặt và đặc tả do LLM sinh |
-| ≥ 2 dự án kiểm mù | JabRef + 6 repo G-R2A (lần kiểm mù G-R2A lộ 1 lỗi bộ kiểm, chưa sửa) |
-| ≥ 1 dự án vượt context, có GT | **TEAMMATES, JabRef** (ước lượng) |
+| ≥ 5–6 dự án có đủ code + đặc tả + GT mũi tên kiểm chứng | **5 dự án ArDoCo** (MediaStore, TeaStore, TEAMMATES, JabRef, BigBlueButton; BBB có 2/10 cạnh PCM có code chưa kiểm được). Có thể thêm jseats, QAPM, gpslogger (G-R2A) nhưng GT dựa trên ánh xạ do agent đặt và đặc tả do LLM sinh |
+| ≥ 2 dự án kiểm mù | JabRef + 6 repo G-R2A (lần kiểm mù G-R2A lộ 1 lỗi bộ kiểm gây 2 cạnh sai; đã sửa, [01](01-sua-bo-kiem-va-bbb.md)) |
+| ≥ 1 dự án vượt context, có GT | **TEAMMATES, JabRef, BigBlueButton** (ước lượng) |
 | Mỗi dự án có data card | ✅ (file này) |
 | Người thứ hai kiểm một mẫu GT | ❌ Chưa |
 

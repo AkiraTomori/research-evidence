@@ -1,0 +1,26 @@
+== bigbluebutton: 835 file java, 18 ứng viên | {'verified': 10, 'no_evidence': 5, 'excluded_convention_sink': 2, 'no_code_owner': 1} | hit trong file không thuộc component nào: {'BBB web': 23}
+  verified           Apps->Redis DB                               {'import': 2, 'use': 2}               PCM,drift:B2-r1,drift:B2-r2
+  verified           Apps->Redis PubSub                           {'import': 8, 'use': 12}              PCM,drift:B2-r1,drift:B2-r2
+  verified           BBB web->Presentation Conversion             {'import': 12, 'use': 17, 'var_use': 15}chi_code_scan
+  verified           BBB web->Recording Service                   {'use': 6, 'var_use': 23, 'import': 2}chi_code_scan
+  verified           BBB web->Redis DB                            {'import': 1, 'use': 2, 'var_use': 3} drift:B2-r1,drift:B2-r2
+  verified           BBB web->Redis PubSub                        {'import': 4, 'use': 8}               PCM,drift:B2-r1,drift:B2-r2
+  verified           FSESL->FreeSWITCH                            {'import': 9, 'use': 11}              PCM,drift:B2-r1,drift:B2-r2
+  verified           FSESL->Redis PubSub                          {'import': 5, 'use': 6}               PCM,drift:B2-r1,drift:B2-r2
+  no_evidence        HTML5 Client->HTML5 Server                   {}                                    PCM
+  no_evidence        HTML5 Server->Redis PubSub                   {}                                    PCM,drift:B2-r1,drift:B2-r2
+  verified           Presentation Conversion->BBB web             {'import': 7, 'use': 13, 'var_use': 9}PCM,drift:B2-r2
+  no_evidence        Presentation Conversion->Redis PubSub        {}                                    PCM
+  verified           Recording Service->BBB web                   {'import': 30, 'use': 117, 'var_use': 66}chi_code_scan
+  no_evidence        Recording Service->Redis DB                  {}                                    PCM
+  excluded_convention_sinkRedis DB->Redis PubSub                       {'use': 1}                            chi_code_scan
+  excluded_convention_sinkRedis PubSub->Redis DB                       {'import': 2, 'use': 2}               chi_code_scan
+  no_evidence        WebRTC-SFU->Redis PubSub                     {}                                    PCM
+  no_code_owner      kurento->WebRTC-SFU                          {}                                    PCM
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  drift:B2-r1      n=17  đúng_nội_dung=8   đúng_chủ_thể_không_marker=4   sai_chủ_thể=5   sai_vị_trí=0  vd: ['Apps->Redis DB @ RedisStorageProvider.scala:11 (thuộc Redis DB)', 'Apps->Redis PubSub @ Boot.scala:99']
+  drift:B2-r2      n=15  đúng_nội_dung=11  đúng_chủ_thể_không_marker=1   sai_chủ_thể=3   sai_vị_trí=0  vd: ['FSESL->FreeSWITCH @ ConnectionManager.java:34 (thuộc FreeSWITCH)', 'HTML5 Server->Redis PubSub @ redis.js:135 (thuộc HTML5 Client)']
+  -- P/R so với GT verified (10 mũi tên):
+  PCM              P=0.50 R=0.60 (TP 6, FP 6, FN 4)  FP: ['HTML5 Client->HTML5 Server', 'HTML5 Server->Redis PubSub', 'Presentation Conversion->Redis PubSub', 'Recording Service->Redis DB']
+  drift:B2-r1      P=0.86 R=0.60 (TP 6, FP 1, FN 4)  FP: ['HTML5 Server->Redis PubSub']
+  drift:B2-r2      P=0.88 R=0.70 (TP 7, FP 1, FN 3)  FP: ['HTML5 Server->Redis PubSub']
