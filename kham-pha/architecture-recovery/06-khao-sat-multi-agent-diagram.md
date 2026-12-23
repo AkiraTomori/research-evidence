@@ -49,6 +49,25 @@ Mức đọc: **F** = full text/HTML, **A** = abstract hoặc trang tóm tắt, 
 | **MAS-ProVe** (arXiv [2602.03053](https://arxiv.org/abs/2602.03053)) | Kiểm chứng theo quá trình trong hệ multi-agent chỉ giúp ổn định khi bài toán vốn đã giải được | S |
 | **Agent's Map** (A25), **ADR violations** (A26) | Conformance: đối chiếu tài liệu với code. Không sinh sơ đồ | xem [01](01-ma-tran-tai-lieu.md) |
 
+### 1d. Ngoài domain: single-agent hay multi-agent? (thêm 2026-12-23)
+
+Bối cảnh: người dùng chỉ ra bài [The Decoder (25/10/2026)](https://the-decoder.com/anthropic-says-one-ai-agent-beats-many-subagents-now-that-models-can-handle-complexity-alone/), đưa tin Anthropic khuyên gộp subagent vào một vòng agent.
+
+| Nguồn | Kết luận chính | Khi nào multi-agent vẫn có ích | Đọc |
+|---|---|---|---|
+| **Anthropic, "When to fold subagents into your main agent loop"** ([bài gốc](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop), 22/10/2026; [kit](https://github.com/anthropics/single-agent-loop-kit)) | Model mới tự xử lý kế hoạch phức tạp trong một vòng lặp; một khách hàng chạy nhanh hơn ~2 lần. **Không có bảng benchmark**, chủ yếu là kinh nghiệm triển khai | *"effective at verification, parallel work, and modular permissioning"*; *"black-box verification"*; khi context bị phình làm giảm chất lượng; khi cần chạy song song với context mới | F |
+| **Anthropic, multi-agent research system** ([bài](https://www.anthropic.com/engineering/built-multi-agent-research-system), 06/2025) | Multi-agent hơn single-agent 90.2% trên eval nghiên cứu nội bộ, nhưng tốn ~15× token so với chat. Riêng số token đã giải thích 80% phương sai | Việc dàn rộng, song song, giá trị cao đủ bù chi phí | F |
+| **What Do Additional Agents Buy?** (arXiv [2612.28759](https://arxiv.org/abs/2612.28759), 12/2026) | Cùng test-time compute: *"SAS match or beat every MAS"*, rẻ hơn tới 3 lần | Chỉ với model cũ hoặc yếu (Sonnet 4.6, Qwen3-235B) | A |
+| **Towards a Science of Scaling Agent Systems** (arXiv [2512.08296](https://arxiv.org/abs/2512.08296)) | 260 cấu hình, chuẩn hóa tool/prompt/compute. Lợi ích của việc phối hợp giảm dần khi baseline đơn đã mạnh; dao động từ +80.8% (tài chính, chia nhỏ được) đến −70.0% (lập kế hoạch tuần tự). Task dùng nhiều tool chịu thêm overhead | Task chia nhỏ được. Kiến trúc **có verification tập trung** ít lan truyền lỗi hơn | A |
+| **Single-agent vs MAS, multi-hop, cùng ngân sách token** (arXiv [2604.02460](https://arxiv.org/abs/2604.02460)) | Cùng ngân sách token suy luận, SAS ngang hoặc hơn MAS. Cảnh báo: cách kiểm soát ngân sách qua API có thể thổi phồng lợi ích của MAS | Khi context của agent đơn bị suy giảm, hoặc tốn nhiều compute hơn | A |
+| **MAST: Why Do Multi-Agent LLM Systems Fail?** (arXiv [2503.13657](https://arxiv.org/abs/2503.13657)) | 1642 trace từ 7 framework; 14 kiểu lỗi. Lợi ích của MAS thường nhỏ so với single-agent hoặc best-of-N. Nhóm lỗi "task verification": không kiểm hoặc kiểm thiếu 8.2%, kiểm sai 9.1% | Có verifier không phải là thuốc tiên | F (một phần) |
+| **Cognition, "Don't Build Multi-Agents"** ([blog](https://cognition.com/blog/dont-build-multi-agents), 06/2025) | Ý kiến, không có thí nghiệm: nhiều agent cộng tác dễ tạo hệ thống mong manh; mặc định nên dùng agent đơn tuyến tính | — | F |
+
+**Ý nghĩa cho đề tài:**
+1. Trên model mạnh và với cùng compute, giả thuyết "multi-agent tốt hơn single-agent" **dễ sai**. Điều này khớp với pilot của nhóm (B1/B2 đã gần trần trên dự án nhỏ) và với gap G-a.
+2. Lý do được nhiều nguồn công nhận để tách agent là **kiểm chứng độc lập (black-box verification)**, cô lập context khi repo lớn, và chạy song song. Nhưng MAST cho thấy verifier bằng LLM vẫn kiểm thiếu hoặc kiểm sai.
+3. So sánh multi với single **bắt buộc phải cân cùng ngân sách token**, và mỗi cấu hình phải chạy nhiều lần.
+
 ## 2. Còn thiếu gì (gap)
 
 Mỗi gap nêu bằng chứng từ tài liệu và từ pilot của nhóm. Loại gap đặt theo danh sách trong trang training.
