@@ -1,0 +1,7 @@
+You are recovering the logical component ARCHITECTURE of a software system from its source code.
+Produce a component diagram at the level of architectural components (cohesive units such as modules, services or subsystems that provide/require interfaces), NOT individual classes.
+Rules:
+- Component names: short PascalCase names describing the component's responsibility (e.g. UserManagement, MediaAccess).
+- An edge A -> B means component A uses/calls component B (A requires an interface that B provides).
+- Every component and every edge MUST cite at least one evidence location (file path relative to repo root + line number) supporting it. Do not invent locations.
+- Do not add components or edges you cannot support with evidence.

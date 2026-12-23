@@ -24,6 +24,7 @@
 | [05-pham-vi-baseline-theo-de-tai.md](05-pham-vi-baseline-theo-de-tai.md) | Đề tài đã đăng ký, chọn dataset/baseline thu hẹp, các loại điểm gãy BP1–BP7 | Trước khi chạy baseline |
 | [pilot/00-ket-qua-pilot.md](pilot/00-ket-qua-pilot.md) | Chạy thử B1 (LLM trực tiếp) và B2 (tác tử đơn) trên 3 app microSecEnD | Xem điểm gãy đầu tiên |
 | [pilot/01-archview.md](pilot/01-archview.md) | Tải ArchView, chạy lại thống kê RQ1 | Khi cân nhắc dùng ArchView |
+| [pilot/02-ardoco.md](pilot/02-ardoco.md) | B1/B2 trên MediaStore, TeaStore (code ± SAD): **PCM lệch code ở mức mũi tên** | Đọc trước khi bàn gap G3 |
 
 ## Tiến độ theo research brief (Master Prompt), cập nhật 2026-12-23
 
@@ -33,7 +34,7 @@
 | WP02 Existing System Audit → **Gate 2** | ✅ Xong, CONDITIONAL GO | Audit 12 artifact; tái lập một phần Code2DFD (Docker, 2 phiên bản); xác nhận Code2UML đã có kiểm chứng quan hệ class diagram nên G1 thu hẹp thành G1a/G1b | Chưa audit R2ABench |
 | WP03 Dataset Discovery & Audit | 🟡 Một phần | Audit ground truth microSecEnD (lỗi trace, tên không nhất quán, thiếu SHA); kiểm tra PCM của ArDoCo (5 dự án); ArchView: GT chỉ là ảnh | Chưa chốt quy ước chiều mũi tên; chưa làm sạch GT |
 | WP04 Baseline Reproduction | 🟡 Một phần | Code2DFD (static); B1/B2 qua `claude -p` trên 3 app (n=1); chạy lại thống kê ArchView (không khớp bảng đi kèm) | Chưa chạy ArDoCo (code + SAD); chưa có app lớn; chưa lặp |
-| WP05 Failure Case Collection → **Gate 3** | 🟡 Bắt đầu | Điểm gãy đầu tiên: chiều mũi tên, đặt tên, tác tử đơn khám phá nông, cạnh gián tiếp (xem [pilot](pilot/00-ket-qua-pilot.md)) | Chưa đủ để qua Gate 3 |
+| WP05 Failure Case Collection → **Gate 3** | 🟡 Bắt đầu | Điểm gãy: chiều mũi tên, đặt tên, tác tử đơn khám phá nông, cạnh gián tiếp ([pilot](pilot/00-ket-qua-pilot.md)); **mô hình tham chiếu ArDoCo lệch code ở mức mũi tên** ở cả 2 dự án ([02-ardoco](pilot/02-ardoco.md)) | Chưa đủ để qua Gate 3 |
 | WP06–WP10 (root cause, giải pháp, giả thuyết, thiết kế đánh giá, đề cương) → Gate 4–7 | ⬜ Chưa làm | | |
 
 Các quyết định của người dùng trong quá trình làm: không có chuyên gia đánh giá ([D9](../../01-boi-canh-va-uu-tien.md)); G4 `On Hold`; đề tài đã đăng ký; thu hẹp phạm vi, tìm điểm gãy thay vì tái lập 17 app; cho tải ArchView. Chi tiết theo thời gian ở [nhật ký quyết định](../../07-nhat-ky-quyet-dinh.md).

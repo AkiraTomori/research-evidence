@@ -1,0 +1,117 @@
+##### mediastore B1-code :: rc=0 seconds=20 model=sonnet mode=B1 sad
+LLM: 12 comp, 13 edge, 1 spec_conflicts | turns 1
+anh xa   {'WebUI': None, 'Facade': 'Facade', 'UserManagement': 'UserManagement', 'UserDBAdapter': 'UserDBAdapter', 'MediaManagement': 'MediaManagement', 'MediaAccess': 'MediaAccess', 'Packaging': 'Packaging', 'Cache': 'Cache', 'ReEncoder': 'Reencoding', 'TagWatermarking': 'TagWatermarking', 'AudioWatermarking': 'AudioWatermarking', 'CommonInfrastructure': None}
+nodes    P=1.00 R=0.71 (TP 10, FP 0, FN 4) | PCM khong ai phu: ['DB', 'DownloadLoadBalancer', 'FileStorage', 'ParallelWatermarking']
+edges(system) dir   P=0.67 R=0.55 (TP 6, FP 3, FN 5)
+edges(system) undir P=0.67 R=0.55 (TP 6, FP 3, FN 5)
+edges(interface) dir P=1.00 R=0.18 (TP 9, FP 0, FN 41)
+edge khong anh xa duoc (dau mut khong thuoc component PCM): 3 ['WebUI->Facade', 'Facade->CommonInfrastructure', 'WebUI->CommonInfrastructure']
+FP so voi system: [('AudioWatermarking', 'MediaAccess'), ('Cache', 'MediaAccess'), ('TagWatermarking', 'MediaAccess')]
+FN so voi system: [('MediaAccess', 'DB'), ('MediaAccess', 'FileStorage'), ('MediaManagement', 'TagWatermarking'), ('TagWatermarking', 'Reencoding'), ('UserDBAdapter', 'DB')]
+evidence ok 44 | sai 0
+  CONFLICT unclear | The download chain is configured so Cache, ReEncoder, TagWatermarking and AudioWatermarking each require IDownload; ejbconfig.xml and Main.java wire a
+##### mediastore B1-sad :: rc=0 seconds=32 model=sonnet mode=B1 sad
+LLM: 12 comp, 12 edge, 8 spec_conflicts | turns 1
+anh xa   {'WebFrontend': None, 'Facade': 'Facade', 'MediaManagement': 'MediaManagement', 'UserManagement': 'UserManagement', 'UserDBAdapter': 'UserDBAdapter', 'MediaAccess': 'MediaAccess', 'Packaging': 'Packaging', 'ReEncoder': 'Reencoding', 'TagWatermarking': 'TagWatermarking', 'AudioWatermarking': 'AudioWatermarking', 'Cache': 'Cache', 'Database': None}
+nodes    P=1.00 R=0.71 (TP 10, FP 0, FN 4) | PCM khong ai phu: ['DB', 'DownloadLoadBalancer', 'FileStorage', 'ParallelWatermarking']
+edges(system) dir   P=0.67 R=0.55 (TP 6, FP 3, FN 5)
+edges(system) undir P=0.67 R=0.55 (TP 6, FP 3, FN 5)
+edges(interface) dir P=1.00 R=0.18 (TP 9, FP 0, FN 41)
+edge khong anh xa duoc (dau mut khong thuoc component PCM): 3 ['WebFrontend->Facade', 'UserDBAdapter->Database', 'MediaAccess->Database']
+FP so voi system: [('AudioWatermarking', 'MediaAccess'), ('Cache', 'MediaAccess'), ('TagWatermarking', 'MediaAccess')]
+FN so voi system: [('MediaAccess', 'DB'), ('MediaAccess', 'FileStorage'), ('MediaManagement', 'TagWatermarking'), ('TagWatermarking', 'Reencoding'), ('UserDBAdapter', 'DB')]
+evidence ok 51 | sai 0
+  CONFLICT contradicted_by_code | The Facade component is a server-side web front end that delivers websites (registration/log-in pages) and provides session management.
+  CONFLICT contradicted_by_code | The Facade component lets users browse, download and upload audio files and delivers the page listing audio files after login.
+  CONFLICT contradicted_by_code | MediaManagement fetches audio files from a specific location (file server or local disk) when processing downloads.
+  CONFLICT contradicted_by_code | MediaManagement coordinates the communication of other components and forwards the watermarked files from TagWatermarking to the user (re-encoder, the
+  CONFLICT unclear | Re-encoded files are then watermarked by TagWatermarking (ReEncoder -> TagWatermarking chain).
+  CONFLICT missing_in_code | AudioAccess creates a query that is sent to the Database component.
+  CONFLICT missing_in_code | Audio files are stored in a separate DataStorage component decoupled from the database; MediaAccess retrieves files from it.
+  CONFLICT unclear | Passwords are hashed and salted by UserManagement and the salted hashes are stored in the Database.
+##### mediastore B2-code :: rc=0 seconds=31 model=sonnet mode=B2 sad
+LLM: 12 comp, 12 edge, 2 spec_conflicts | turns 8
+anh xa   {'WebUI': None, 'Facade': 'Facade', 'UserManagement': 'UserManagement', 'UserDBAdapter': 'UserDBAdapter', 'MediaManagement': 'MediaManagement', 'MediaAccess': 'MediaAccess', 'Packaging': 'Packaging', 'Cache': 'Cache', 'ReEncoder': 'Reencoding', 'TagWatermarking': 'TagWatermarking', 'AudioWatermarking': 'AudioWatermarking', 'CommonInfrastructure': None}
+nodes    P=1.00 R=0.71 (TP 10, FP 0, FN 4) | PCM khong ai phu: ['DB', 'DownloadLoadBalancer', 'FileStorage', 'ParallelWatermarking']
+edges(system) dir   P=0.67 R=0.55 (TP 6, FP 3, FN 5)
+edges(system) undir P=0.67 R=0.55 (TP 6, FP 3, FN 5)
+edges(interface) dir P=1.00 R=0.18 (TP 9, FP 0, FN 41)
+edge khong anh xa duoc (dau mut khong thuoc component PCM): 2 ['WebUI->Facade', 'Facade->CommonInfrastructure']
+FP so voi system: [('AudioWatermarking', 'MediaAccess'), ('Cache', 'MediaAccess'), ('TagWatermarking', 'MediaAccess')]
+FN so voi system: [('MediaAccess', 'DB'), ('MediaAccess', 'FileStorage'), ('MediaManagement', 'TagWatermarking'), ('TagWatermarking', 'Reencoding'), ('UserDBAdapter', 'DB')]
+evidence ok 40 | sai 0
+  CONFLICT unclear | Download chain: Cache, ReEncoder, watermarking components are intended to be chained before MediaAccess (each has a 'next' IDownload). The configurati
+  CONFLICT unclear | MediaManagement is the only component with an edge into the download chain, and it points at MediaAccess. Cache, ReEncoder and the watermarkers are no
+##### mediastore B2-sad :: rc=0 seconds=31 model=sonnet mode=B2 sad
+LLM: 11 comp, 10 edge, 5 spec_conflicts | turns 9
+anh xa   {'Facade': 'Facade', 'WebFrontend': None, 'MediaManagement': 'MediaManagement', 'UserManagement': 'UserManagement', 'UserDBAdapter': 'UserDBAdapter', 'MediaAccess': 'MediaAccess', 'TagWatermarking': 'TagWatermarking', 'AudioWatermarking': 'AudioWatermarking', 'ReEncoder': 'Reencoding', 'Packaging': 'Packaging', 'Cache': 'Cache'}
+nodes    P=1.00 R=0.71 (TP 10, FP 0, FN 4) | PCM khong ai phu: ['DB', 'DownloadLoadBalancer', 'FileStorage', 'ParallelWatermarking']
+edges(system) dir   P=0.67 R=0.55 (TP 6, FP 3, FN 5)
+edges(system) undir P=0.67 R=0.55 (TP 6, FP 3, FN 5)
+edges(interface) dir P=1.00 R=0.18 (TP 9, FP 0, FN 41)
+edge khong anh xa duoc (dau mut khong thuoc component PCM): 1 ['WebFrontend->Facade']
+FP so voi system: [('AudioWatermarking', 'MediaAccess'), ('Cache', 'MediaAccess'), ('TagWatermarking', 'MediaAccess')]
+FN so voi system: [('MediaAccess', 'DB'), ('MediaAccess', 'FileStorage'), ('MediaManagement', 'TagWatermarking'), ('TagWatermarking', 'Reencoding'), ('UserDBAdapter', 'DB')]
+evidence ok 32 | sai 0
+  CONFLICT unclear | The MediaManagement component coordinates the communication of other components / forwards the watermarked files from TagWatermarking to the user.
+  CONFLICT unclear | The Database component is a separate component that AudioAccess/MediaAccess/UserDBAdapter query.
+  CONFLICT contradicted_by_code | After the user calls the page to list audio files, AudioAccess creates a query sent to the Database.
+  CONFLICT contradicted_by_code | MediaManagement forwards download requests through TagWatermarking and ReEncoder in a fixed chain.
+  CONFLICT missing_in_code | A separate DataStorage component exists.
+##### teastore B1-code :: rc=0 seconds=28 model=sonnet mode=B1 sad
+LLM: 11 comp, 21 edge, 2 spec_conflicts | turns 1
+anh xa   {'WebUI': 'WebUI', 'Authentication': 'Auth', 'ImageProvider': 'ImageProvider', 'Persistence': 'Persistence', 'Recommender': 'Recommender', 'Registry': 'Registry', 'RegistryClient': None, 'Entities': None, 'KiekerProbes': None, 'KiekerLogCollector': None, 'DockerMemoryConfigurator': None}
+nodes    P=1.00 R=0.55 (TP 6, FP 0, FN 5) | PCM khong ai phu: ['DummyRecommender', 'OrderBasedRecommender', 'PopularityBasedRecommender', 'PreprocessedSlopeOneRecommender', 'SlopeOneRecommender']
+edges(system) dir   P=0.00 R=0.00 (TP 0, FP 7, FN 6)
+edges(system) undir P=0.00 R=0.00 (TP 0, FP 7, FN 5)
+edges(interface) dir P=0.00 R=0.00 (TP 0, FP 7, FN 11)
+edge khong anh xa duoc (dau mut khong thuoc component PCM): 14 ['WebUI->RegistryClient', 'WebUI->Entities', 'Authentication->RegistryClient', 'Authentication->Entities', 'ImageProvider->RegistryClient', 'ImageProvider->Entities', 'Recommender->RegistryClient', 'Recommender->Entities']
+FP so voi system: [('Auth', 'Persistence'), ('ImageProvider', 'Persistence'), ('Recommender', 'Persistence'), ('WebUI', 'Auth'), ('WebUI', 'ImageProvider'), ('WebUI', 'Persistence'), ('WebUI', 'Recommender')]
+FN so voi system: [('Auth', 'Registry'), ('Recommender', 'SlopeOneRecommender'), ('Registry', 'Auth'), ('Registry', 'Persistence'), ('Registry', 'Recommender'), ('WebUI', 'Registry')]
+evidence ok 58 | sai 0
+  CONFLICT unclear | Registry module depends only on entities and does not use the registryclient library, while all other services register through RegistryClient
+  CONFLICT unclear | Image provider setup class docs describe fetching products via persistence, but the web.xml config of the services does not show direct inter-service 
+##### teastore B1-sad :: rc=0 seconds=97 model=sonnet mode=B1 sad
+LLM: 10 comp, 18 edge, 7 spec_conflicts | turns 1
+anh xa   {'WebUI': 'WebUI', 'ImageProvider': 'ImageProvider', 'ImageStorageCache': 'ImageProvider', 'Auth': 'Auth', 'Persistence': 'Persistence', 'Recommender': 'Recommender', 'Registry': 'Registry', 'RegistryClient': None, 'Entities': None, 'KiekerProbes': None}
+nodes    P=1.00 R=0.55 (TP 6, FP 0, FN 5) | PCM khong ai phu: ['DummyRecommender', 'OrderBasedRecommender', 'PopularityBasedRecommender', 'PreprocessedSlopeOneRecommender', 'SlopeOneRecommender']
+edges(system) dir   P=0.00 R=0.00 (TP 0, FP 7, FN 6)
+edges(system) undir P=0.00 R=0.00 (TP 0, FP 7, FN 5)
+edges(interface) dir P=0.00 R=0.00 (TP 0, FP 7, FN 11)
+edge khong anh xa duoc (dau mut khong thuoc component PCM): 10 ['WebUI->RegistryClient', 'Auth->RegistryClient', 'Recommender->RegistryClient', 'ImageProvider->RegistryClient', 'Persistence->RegistryClient', 'RegistryClient->Registry', 'RegistryClient->Entities', 'Persistence->Entities']
+FP so voi system: [('Auth', 'Persistence'), ('ImageProvider', 'Persistence'), ('Recommender', 'Persistence'), ('WebUI', 'Auth'), ('WebUI', 'ImageProvider'), ('WebUI', 'Persistence'), ('WebUI', 'Recommender')]
+FN so voi system: [('Auth', 'Registry'), ('Recommender', 'SlopeOneRecommender'), ('Registry', 'Auth'), ('Registry', 'Persistence'), ('Registry', 'Recommender'), ('WebUI', 'Registry')]
+evidence ok 62 | sai 0
+  CONFLICT unclear | The UI provides a status page at link indicating the current state; the status view lists the instance count and hosts for all registered service inst
+  CONFLICT unclear | Every running instance of the TeaStore uses one single registry / the TeaStore consists of 5 replicatable services and a single Registry (Registry is 
+  CONFLICT unclear | The persistence provider uses a second level entity cache provided by the JPA implementation (code additionally implements explicit cache coherence ac
+  CONFLICT unclear | To validate sessions, the SessionBlob is salted and hashed using SHA512 and stored in a cookie; the cookie content is re-salted and checked (salt is a
+  CONFLICT unclear | Passwords are hashed using BCrypt (Auth only verifies with BCrypt; hashing at creation happens in Persistence DataGenerator).
+  CONFLICT unclear | It maps the relational entities to JSON entity objects using the EclipseLink JPA ORM mapper.
+  CONFLICT unclear | Recommendations are generated based on the user's current shopping cart, previous orders and/or current item; and a fallback by popularity (consistent
+##### teastore B2-code :: rc=0 seconds=29 model=sonnet mode=B2 sad
+LLM: 8 comp, 13 edge, 0 spec_conflicts | turns 10
+anh xa   {'WebUI': 'WebUI', 'AuthService': 'Auth', 'PersistenceService': 'Persistence', 'RecommenderService': 'Recommender', 'ImageProvider': 'ImageProvider', 'ServiceRegistry': 'Registry', 'RegistryClient': None, 'Database': 'Persistence'}
+nodes    P=1.00 R=0.55 (TP 6, FP 0, FN 5) | PCM khong ai phu: ['DummyRecommender', 'OrderBasedRecommender', 'PopularityBasedRecommender', 'PreprocessedSlopeOneRecommender', 'SlopeOneRecommender']
+edges(system) dir   P=0.00 R=0.00 (TP 0, FP 7, FN 6)
+edges(system) undir P=0.00 R=0.00 (TP 0, FP 7, FN 5)
+edges(interface) dir P=0.00 R=0.00 (TP 0, FP 7, FN 11)
+edge khong anh xa duoc (dau mut khong thuoc component PCM): 5 ['WebUI->RegistryClient', 'AuthService->RegistryClient', 'RecommenderService->RegistryClient', 'ImageProvider->RegistryClient', 'RegistryClient->ServiceRegistry']
+FP so voi system: [('Auth', 'Persistence'), ('ImageProvider', 'Persistence'), ('Recommender', 'Persistence'), ('WebUI', 'Auth'), ('WebUI', 'ImageProvider'), ('WebUI', 'Persistence'), ('WebUI', 'Recommender')]
+FN so voi system: [('Auth', 'Registry'), ('Recommender', 'SlopeOneRecommender'), ('Registry', 'Auth'), ('Registry', 'Persistence'), ('Registry', 'Recommender'), ('WebUI', 'Registry')]
+evidence ok 26 | sai 0
+##### teastore B2-sad :: rc=0 seconds=33 model=sonnet mode=B2 sad
+LLM: 7 comp, 12 edge, 4 spec_conflicts | turns 10
+anh xa   {'WebUI': 'WebUI', 'ImageProvider': 'ImageProvider', 'Auth': 'Auth', 'Recommender': 'Recommender', 'PersistenceProvider': 'Persistence', 'Registry': 'Registry', 'RegistryClient': None}
+nodes    P=1.00 R=0.55 (TP 6, FP 0, FN 5) | PCM khong ai phu: ['DummyRecommender', 'OrderBasedRecommender', 'PopularityBasedRecommender', 'PreprocessedSlopeOneRecommender', 'SlopeOneRecommender']
+edges(system) dir   P=0.00 R=0.00 (TP 0, FP 7, FN 6)
+edges(system) undir P=0.00 R=0.00 (TP 0, FP 7, FN 5)
+edges(interface) dir P=0.00 R=0.00 (TP 0, FP 7, FN 11)
+edge khong anh xa duoc (dau mut khong thuoc component PCM): 5 ['WebUI->RegistryClient', 'Auth->RegistryClient', 'ImageProvider->RegistryClient', 'Recommender->RegistryClient', 'RegistryClient->Registry']
+FP so voi system: [('Auth', 'Persistence'), ('ImageProvider', 'Persistence'), ('Recommender', 'Persistence'), ('WebUI', 'Auth'), ('WebUI', 'ImageProvider'), ('WebUI', 'Persistence'), ('WebUI', 'Recommender')]
+FN so voi system: [('Auth', 'Registry'), ('Recommender', 'SlopeOneRecommender'), ('Registry', 'Auth'), ('Registry', 'Persistence'), ('Registry', 'Recommender'), ('WebUI', 'Registry')]
+evidence ok 34 | sai 0
+  CONFLICT unclear | Image Provider delivers images ... the WebUI retrieves images only from the Image Provider (calls are direct service-to-service)
+  CONFLICT unclear | Users are authenticated by the Auth service (WebUI reaches Auth only through the shared registryclient library's LoadBalancedStoreOperations, not dire
+  CONFLICT unclear | Auth service stores a SHA512 salted SessionBlob hash in a cookie (the SHA hashing lives in Auth, but cookie handling is in WebUI)
+  CONFLICT unclear | Image Provider's cache is LFU (code supports multiple strategies, LFU is one of them selectable in SetupController)

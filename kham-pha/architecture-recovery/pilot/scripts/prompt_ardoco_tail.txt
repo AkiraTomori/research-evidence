@@ -1,0 +1,5 @@
+Return ONLY one JSON object, no prose, with this schema:
+{"components":[{"name":str,"evidence":[{"file":str,"line":int}]}],
+ "edges":[{"source":str,"target":str,"evidence":[{"file":str,"line":int}]}],
+ "spec_conflicts":[{"claim":str,"kind":"missing_in_code|contradicted_by_code|unclear","evidence":[{"file":str,"line":int}]}],
+ "plantuml":"@startuml ... @enduml component diagram"}

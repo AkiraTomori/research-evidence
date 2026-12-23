@@ -57,6 +57,7 @@ Mỗi ứng viên theo [mẫu thẻ ý tưởng](../../mau/the-y-tuong.md), bổ
 | Existing work | ArDoCo/TransArC/ExArch: truy vết và mâu thuẫn **ở mức thành phần**. **Đã đọc A13 (C4, 2026-12-23):** ArDoCo 2023 chỉ phát hiện UME/MME (phần tử), giữa SAD và SAM (không phải code), và tự ghi việc truy vết quan hệ là hướng tương lai. Chưa thấy bài sau nào của KIT làm mức quan hệ (C2), nhưng chưa đọc hết. |
 | Rủi ro trùng lặp | **Trung bình** (trước là Cao). Mức quan hệ + đối chiếu trực tiếp với code chưa thấy ai làm. Nhưng KIT hoạt động mạnh và liên tục, có thể đang làm; phải so với ArDoCo ở mức phần tử. |
 | Ghi chú | Nếu đi hướng này, benchmark ArDoCo (5 dự án, MIT) là điểm xuất phát tự nhiên |
+| Bằng chứng mới (2026-12-23) | Pilot trên ArDoCo: PCM của MediaStore và TeaStore **lệch code ở mức mũi tên** (kiểm chứng tất định qua `ejbconfig.xml` và lời gọi `Service.X`). Tức là mâu thuẫn mức quan hệ có thật ngay trong benchmark, và LLM baseline vẽ đúng theo code. Xem [02-ardoco](pilot/02-ardoco.md). n = 2 dự án, chưa biết có phổ biến không |
 
 ### G4. Mức trừu tượng (granularity) của sơ đồ sinh tự động
 
