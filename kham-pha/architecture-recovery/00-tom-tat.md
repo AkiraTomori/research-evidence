@@ -29,7 +29,7 @@
 
 | WP / Gate | Trạng thái | Đã làm | Còn thiếu |
 |---|---|---|---|
-| WP01 Literature Review → **Gate 1** | ✅ Xong, CONDITIONAL GO | Ma trận 26 công trình, so sánh 8 tiêu chí, gap G1–G4 (G4 `On Hold`) | Điều kiện C1–C4 (bên dưới) |
+| WP01 Literature Review → **Gate 1** | ✅ **GO** (người dùng xác nhận 2026-12-23) | Ma trận 26 công trình (+ bổ sung C2), so sánh 8 tiêu chí, gap G1–G4 (G4 `On Hold`) | — |
 | WP02 Existing System Audit → **Gate 2** | ✅ Xong, CONDITIONAL GO | Audit 12 artifact; tái lập một phần Code2DFD (Docker, 2 phiên bản); xác nhận Code2UML đã có kiểm chứng quan hệ class diagram nên G1 thu hẹp thành G1a/G1b | Chưa audit R2ABench |
 | WP03 Dataset Discovery & Audit | 🟡 Một phần | Audit ground truth microSecEnD (lỗi trace, tên không nhất quán, thiếu SHA); kiểm tra PCM của ArDoCo (5 dự án); ArchView: GT chỉ là ảnh | Chưa chốt quy ước chiều mũi tên; chưa làm sạch GT |
 | WP04 Baseline Reproduction | 🟡 Một phần | Code2DFD (static); B1/B2 qua `claude -p` trên 3 app (n=1); chạy lại thống kê ArchView (không khớp bảng đi kèm) | Chưa chạy ArDoCo (code + SAD); chưa có app lớn; chưa lặp |
@@ -57,13 +57,13 @@ Ngoài ra có hai nhánh lân cận: sinh sơ đồ từ **yêu cầu** (R2ABenc
 
 Mỗi phát hiện có nguồn trong [01](01-ma-tran-tai-lieu.md) và phân tích trong [03](03-phan-tich-gap-so-bo.md).
 
-1. **Không công trình LLM nào trong số đã đọc gắn từng phần tử sơ đồ với bằng chứng file/dòng, cũng không kiểm chứng quan hệ một cách tất định (deterministic).** Gần nhất là Code2UML, nhưng metric "Relationship Precision" của nó chỉ kiểm tra hai đầu mút **có tồn tại** trong IR, không kiểm tra quan hệ đó **có thật** trong code (Code2UML §3.7, công thức 2). *Độ tin cậy: trung bình.* Mới đọc 7 paper thuộc dòng 2, qua một vòng tìm kiếm.
+1. **Không công trình LLM nào trong số đã đọc gắn từng phần tử sơ đồ với bằng chứng file/dòng, cũng không kiểm chứng quan hệ một cách tất định (deterministic).** Gần nhất là Code2UML, nhưng metric "Relationship Precision" của nó chỉ kiểm tra hai đầu mút **có tồn tại** trong IR, không kiểm tra quan hệ đó **có thật** trong code (Code2UML §3.7, công thức 2). *Độ tin cậy: trung bình.* Mới đọc 7 paper thuộc dòng 2; vòng citation graph (C2, 2026-12-23) chưa tìm thấy phản ví dụ.
 2. **Quan hệ (edge) khó hơn thành phần (node) rất nhiều**, ở cả ba bối cảnh độc lập: R2ABench có Edge F1 không quá 0.1758 trong khi NodeCov đạt 0.67–0.85; trong ToCS, recall của cạnh `calls_api` tối đa 0.15; Code2DFD có recall 1.00 cho service nhưng 0.84 cho information flow.
 3. **Cách đánh giá là điểm yếu chung** của dòng 2: CIAO chỉ hỏi cảm nhận của developer; ArchView, Code of Theseus, CodeWiki dùng LLM-as-judge; ArchAgent dùng kỹ sư chấm F1 so với tài liệu công khai. Không ai báo cáo tỉ lệ cạnh sai theo cách kiểm chứng được.
 4. **"Đối chiếu tài liệu với code" không phải ý tưởng mới.** Nhóm KIT (ArDoCo → TransArC → ExArch → ArTEMiS) đã làm truy vết SAD↔model↔code với F1 khoảng 0.82–0.87 và phát hiện mâu thuẫn (thành phần có trong model mà tài liệu không nhắc, và ngược lại). Mọi đóng góp về "reconcile" phải so trực tiếp với dòng này.
 5. **Chưa có bằng chứng multi-agent là cần thiết.** Không paper nào trong domain so sánh multi-agent với single-agent bằng ablation sạch. Code2UML (5 agent) không có baseline nào; ArchView thắng Claude Code nhưng khác nhau ở nhiều yếu tố cùng lúc; ToCS dùng một agent. Điều này khớp với kết quả chung ở [khảo sát trước](../repository-understanding/00-tom-tat.md) (P15, P17).
 
-## Khuyến nghị Gate 1: **CONDITIONAL GO**
+## Gate 1: **GO** (ban đầu CONDITIONAL GO)
 
 > Gate 1: *Existing research is understood and compared.*
 
@@ -71,12 +71,14 @@ Mỗi phát hiện có nguồn trong [01](01-ma-tran-tai-lieu.md) và phân tíc
 
 **Điều kiện, phải xong trước hoặc trong WP02:**
 
-| # | Điều kiện | Vì sao |
-|---|---|---|
-| C1 | Đối chiếu bảng gốc (PDF) cho các số liệu đang đánh dấu `[tóm tắt]` trong [01](01-ma-tran-tai-lieu.md) | Một phần số liệu được trích qua công cụ tóm tắt, chưa so với văn bản gốc |
-| C2 | Chạy thêm một vòng tìm kiếm theo citation graph (ai trích ArchView, CIAO, Code2UML, TransArC) | Phát hiện 1 dựa trên một vòng tìm kiếm: "chưa thấy" không có nghĩa là "không có" |
-| C3 | Xác nhận UMLBot và text2uml là gì | Hiện chỉ tìm được trang tài liệu dự án và một bản ghi Zenodo, không có paper |
-| C4 | Đọc full text ArDoCo inconsistency detection (ICSA 2023) | Đây là đối thủ trực tiếp nhất của phần "phát hiện mâu thuẫn", nhưng mới biết qua tóm tắt |
+| # | Điều kiện | Vì sao | Kết quả (2026-12-23) |
+|---|---|---|---|
+| C1 | Đối chiếu bảng gốc (PDF) cho các số liệu đang đánh dấu `[tóm tắt]` trong [01](01-ma-tran-tai-lieu.md) | Một phần số liệu được trích qua công cụ tóm tắt, chưa so với văn bản gốc | ✅ Đối chiếu 7 PDF. **2 chỗ sai đã sửa:** ArchView *có* kiểm định thống kê (chỉ phần người chấm thì không); TransArC + ArTEMiS không phải 0.88 (đúng: average F1 0.85; bộ ba với ExArch weighted 0.87). 1 chỗ chính xác hóa: Code2DFD flow 0.96/0.84 (validation) và 0.92/0.84 (17 app) |
+| C2 | Chạy thêm một vòng tìm kiếm theo citation graph (ai trích ArchView, CIAO, Code2UML, TransArC) | Phát hiện 1 dựa trên một vòng tìm kiếm: "chưa thấy" không có nghĩa là "không có" | ✅ Chưa thấy công trình trùng. Gần nhất là một luận văn thạc sĩ Lund 2026 (multi-agent sinh + review sơ đồ từ code), nhưng không có evidence, không kiểm chứng cạnh, không baseline. Xem [01](01-ma-tran-tai-lieu.md#bổ-sung-từ-tìm-kiếm-citation-graph-c2-2026-12-23) |
+| C3 | Xác nhận UMLBot và text2uml là gì | Hiện chỉ tìm được trang tài liệu dự án và một bản ghi Zenodo, không có paper | ✅ Cả hai là tool/dataset NL→UML, chưa có paper xuất bản, **ngoài phạm vi** |
+| C4 | Đọc full text ArDoCo inconsistency detection (ICSA 2023) | Đây là đối thủ trực tiếp nhất của phần "phát hiện mâu thuẫn", nhưng mới biết qua tóm tắt | ✅ Chỉ mức phần tử (UME/MME), SAD↔SAM chứ không phải code; mức quan hệ là việc tương lai của tác giả. Rủi ro trùng lặp của G3 hạ từ Cao xuống Trung bình |
+
+**Trạng thái Gate 1:** **GO**. Người dùng xác nhận 2026-12-23, sau khi C1–C4 xong.
 
 **Chưa nên làm:** viết đề cương, chọn kiến trúc multi-agent, hay khẳng định research gap. Bước tiếp theo là **kiểm tra artifact có chạy được không** (WP02), xem [04](04-cau-hoi-mo-va-ke-hoach-wp02.md).
 

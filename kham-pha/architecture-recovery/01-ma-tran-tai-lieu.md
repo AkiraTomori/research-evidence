@@ -20,7 +20,7 @@ Truy cập tất cả nguồn ngày **2026-12-23**, trừ khi ghi khác.
 | Nhãn | Ý nghĩa |
 |---|---|
 | `Full text` | Đã đọc toàn văn |
-| `Một phần` | Đã đọc văn bản gốc phần đầu; phần sau qua tóm tắt của công cụ. Số liệu từ phần sau ghi `[tóm tắt]` |
+| `Một phần` | Đã đọc văn bản gốc phần đầu; phần sau qua tóm tắt của công cụ. Số liệu từ phần sau từng ghi `[tóm tắt]`; ngày 2026-12-23 đã đối chiếu hết với PDF (C1), nay ghi `[đối chiếu PDF 2026-12-23]` |
 | `Abstract` | Chỉ đọc abstract, metadata hoặc snippet tìm kiếm |
 | `Workspace` | Đã đọc trong khảo sát 2026-12-11, xem [ma trận cũ](../repository-understanding/02-ma-tran-paper.md) |
 
@@ -42,7 +42,7 @@ Truy cập tất cả nguồn ngày **2026-12-23**, trừ khi ghi khác.
 | A10 | TransArC | T | 2024, ICSE 2024 | `Peer-reviewed` | README replication package |
 | A11 | ExArch | T | 2025, ICSA 2025 | `Peer-reviewed` | Qua A12 |
 | A12 | Who's Who? (ExArch mở rộng + ArTEMiS) | T | 2026, arXiv 2511.02434v2 | `Preprint` | Một phần |
-| A13 | ArDoCo inconsistency detection (SWATTR mở rộng) | T | 2023, ICSA 2023 | `Peer-reviewed` | Abstract |
+| A13 | ArDoCo inconsistency detection (SWATTR mở rộng) | T | 2023, ICSA 2023 | `Peer-reviewed` | **Full text** (C4) |
 | A14 | LiSSA (RAG cho traceability) | T | 2025, ICSE 2025 | `Peer-reviewed` | Abstract |
 | A15 | SARIF (Architecture Recovery with Information Fusion) | R | 2023, ESEC/FSE 2023 | `Peer-reviewed` | Abstract |
 | A16 | SemRef (LLM tinh chỉnh kết quả recovery) | R | 2026, ICSE 2026 (theo arXiv comment) | `Peer-reviewed?` | Workspace (P26) |
@@ -50,8 +50,8 @@ Truy cập tất cả nguồn ngày **2026-12-23**, trừ khi ghi khác.
 | A18 | Code2DFD + dataset microSecEnD | S | 2023, JSS (theo header) | `Peer-reviewed` | Một phần |
 | A19 | So sánh công cụ static recovery cho microservice | S | 2024, MSR 2024 (registered report) | `Peer-reviewed` | Một phần |
 | A20 | R2ABench (Requirement-to-Architecture) | Q | 2026, arXiv 2604.06683v3 | `Preprint` | Một phần |
-| A21 | text2uml (Calamo, Mecella, Snoeck) | Q | 2025–2026, Zenodo 19599470 | Chưa rõ | Abstract |
-| A22 | UMLBot | Q | Không rõ | `Project docs` | Trang tài liệu |
+| A21 | text2uml (Calamo, Mecella, Snoeck) | Q | 2026, Zenodo 19599470 (dataset) | `Dataset` | Metadata (C3) |
+| A22 | UMLBot | Q | 2025–2026, GitHub (README: gửi SoftwareX) | `Tool` | README (C3) |
 | A23 | NOMAD, OODEval, MermaidSeqBench, LLM class diagram từ yêu cầu | Q | 2025–2026, arXiv | `Preprint` | Abstract |
 | A24 | Theory of Code Space (ToCS) | B | 2026, arXiv 2603.00601 | `Preprint` (WIP) | Một phần |
 | A25 | Does the Agent's Map Match the Territory? | C | 2026, arXiv 2611.29916 | `Preprint` | Workspace (P25) |
@@ -75,7 +75,7 @@ Truy cập tất cả nguồn ngày **2026-12-23**, trừ khi ghi khác.
 | Failure | **Granularity mismatch** là phát hiện trung tâm: output ở mức code thay vì mức kiến trúc (abstract). Không đếm thành phần/quan hệ bịa. |
 | Evidence/verification | Không gắn file/dòng. Kiểm tra duy nhất là PlantUML compile được (tối đa 3 lần sửa). |
 | Artifact | [Zenodo 18772573](https://zenodo.org/records/18772573) (data, script, prompt). License chưa rõ. |
-| Giới hạn (tác giả) `[tóm tắt]` | Rò rỉ dữ liệu huấn luyện; LLM judge có thể thiên vị; mẫu người chấm nhỏ, không kiểm định thống kê; một dataset ground truth |
+| Giới hạn (tác giả, §VI) `[đối chiếu PDF 2026-12-23]` | Rò rỉ dữ liệu huấn luyện (113 repo, 33.43%, tạo/cập nhật sau 2023); độ tin cậy của LLM-as-judge và self-preference bias; chỉ thử một agent (Claude Code); **phần đánh giá bằng người** có mẫu nhỏ nên không kiểm định thống kê (kết quả LLM-judge thì có kiểm định); ground truth là một dataset (Migliorini et al.). *Sửa: bản trước ghi chung là "không kiểm định thống kê", sai.* |
 
 ### A02. Code2UML
 
@@ -102,8 +102,8 @@ Truy cập tất cả nguồn ngày **2026-12-23**, trừ khi ghi khác.
 | Phương pháp | **Một LLM (GPT-5)**, mỗi mục một prompt, chạy song song, đính kèm toàn bộ repo. **Không static analysis.** Chống bịa đặt chỉ bằng câu lệnh trong prompt. |
 | Dataset | 22 repo, mỗi repo do chính developer của nó đánh giá; 4–447 file (Table I) |
 | Đánh giá | **Chỉ cảm nhận của developer** (Likert Q1–Q27 + câu hỏi mở). Không có ground truth. |
-| Kết quả | Developer thấy tài liệu "valuable, comprehensible, broadly accurate"; yếu ở sơ đồ, ngữ cảnh mức cao, deployment (abstract). Chi phí trung bình $1.19, khoảng 3 phút mỗi repo (Table IV) `[tóm tắt]`. |
-| Failure | Table III `[tóm tắt]`: lỗi sơ đồ 32, vấn đề deployment 14, thiếu thông tin 8, mâu thuẫn 6 |
+| Kết quả | Developer thấy tài liệu "valuable, comprehensible, broadly accurate"; yếu ở sơ đồ, ngữ cảnh mức cao, deployment (abstract). Chi phí $0.35–2.48, trung bình $1.19; thời gian 1m50s–4m26s, trung bình 3m01s mỗi repo (Table IV) `[đối chiếu PDF 2026-12-23]`. |
+| Failure | Table III `[đối chiếu PDF 2026-12-23]`: lỗi sơ đồ 32, vấn đề deployment 14, góp ý cải thiện 13, thiếu thông tin 8, mâu thuẫn 6, thừa 1 |
 | Artifact | [Zenodo 10.5281/zenodo.18710540](https://doi.org/10.5281/zenodo.18710540) (code, tài liệu sinh ra, prompt, khảo sát) |
 | Giới hạn | Developer tự chấm repo của mình; đo cảm nhận, không đo độ đúng khách quan; phần lớn là repo học thuật |
 
@@ -130,7 +130,7 @@ Truy cập tất cả nguồn ngày **2026-12-23**, trừ khi ghi khác.
 | Đánh giá | Chấm thủ công 9 tiêu chí, ghi số phần tử hallucinated (Table I, II) |
 | Failure | GPT-4o chọn thành phần không có trong ground truth (MachineTester, Controller); có transition bịa ở Tank |
 | Ý nghĩa | Ví dụ "static analysis trước, LLM sau", nhưng mẫu quá nhỏ để kết luận |
-| Artifact `[tóm tắt]` | github.com/ahmadhatahet/generate-software-architecture-description-using-llm |
+| Artifact `[đối chiếu PDF 2026-12-23]` (ref. [13]) | github.com/ahmadhatahet/generate-software-architecture-description-using-llm |
 
 ### A06. The Code of Theseus
 
@@ -142,7 +142,7 @@ Truy cập tất cả nguồn ngày **2026-12-23**, trừ khi ghi khác.
 | Dataset | 10,764 repo (Java, Python, C/C++, C#); rebuild trên 29 thư viện Python của Commit0 |
 | Đánh giá | LLM judge (tác giả tự gọi là "uncalibrated", "not ground truth", §V-B); test pass rate; module F1 |
 | Kết quả | Tài liệu đầy đủ không tăng đáng kể tỉ lệ test pass (33.7% so với 35.8%) nhưng làm cấu trúc module giống bản gốc hơn (F1 0.54 → 0.63) (abstract) |
-| Failure `[tóm tắt]` | **83% trong 3,666 sơ đồ lỗi tham chiếu phần tử chưa được khai báo**; correctness và abstraction bị chấm thấp nhất |
+| Failure `[đối chiếu PDF 2026-12-23]` | **83% trong 3,666 sơ đồ lỗi là quan hệ tới phần tử mà sơ đồ không khai báo** (không phải lỗi cú pháp; 69% trong số đó phần tử được khai báo ở sơ đồ khác); correctness, abstraction và usefulness bị chấm thấp nhất |
 | Artifact | [SasCezar/code-theseus](https://github.com/SasCezar/code-theseus); dataset [HuggingFace](https://huggingface.co/datasets/cezar-sas/code-theseus) |
 
 ### A07. CodeWiki
@@ -179,13 +179,24 @@ Briechle et al. (TU Clausthal). arXiv [2605.20055](https://arxiv.org/abs/2605.20
 | Nguồn | ExArch: Fuchß, Liu, Hey, Keim, Koziolek, **ICSA 2025** ([researchr](https://conf.researchr.org/details/icsa-2025/icsa-2025-papers/2/Enabling-Architecture-Traceability-by-LLM-based-Architecture-Component-Name-Extractio)). Bản mở rộng: arXiv [2511.02434v2](https://arxiv.org/abs/2511.02434), 2026-03-19, chưa có venue. |
 | Ý tưởng | ExArch: LLM trích **tên component** từ SAD và/hoặc tên package trong code để **thay SAM viết tay** cho TransArC. ArTEMiS: LLM nhận diện thực thể kiến trúc trong SAD rồi ghép với SAM. |
 | Kết quả (Table 2, văn bản gốc) | TransArC (SAM viết tay) F1 weighted 0.87; **ExArch GPT-4o 0.86**, khác biệt không có ý nghĩa thống kê (p = 0.97 và 0.09) |
-| Kết quả khác `[tóm tắt]` | ArTEMiS GPT-5 macro F1 0.81; TransArC + ArTEMiS weighted F1 0.88 |
-| Mâu thuẫn trong paper | SWATTR F1: abstract ghi 0.81, Table 8 ghi 0.80/0.77; TransArC macro F1: 0.82 (Table 2) và 0.80 (Table 9). **Cần đối chiếu trước khi trích dẫn.** |
+| Kết quả khác `[đối chiếu PDF 2026-12-23]` | ArTEMiS GPT-5 average F1 0.81 so với SWATTR 0.80 (SAD↔SAM). Tích hợp vào TransArC: average F1 0.80 → 0.85, average recall 0.77 → 0.87, nhưng weighted recall giảm 0.93 → 0.83. TransArC + ExArch + ArTEMiS: weighted F1 **0.87** (ArDoCode 0.62). *Sửa: bản trước ghi "TransArC + ArTEMiS weighted F1 0.88", sai.* |
+| Mâu thuẫn trong paper | ~~SWATTR F1: abstract ghi 0.81, Table 8 ghi 0.80/0.77~~ (đã rõ: 0.81 trong abstract là của ArTEMiS, SWATTR là 0.80, §6); TransArC macro F1: 0.82 (Table 2) và 0.80 (Table 9). **Cần đối chiếu trước khi trích dẫn.** |
 | Ý nghĩa | LLM trích xuất **phần tử** kiến trúc đã đạt mức ngang heuristic có model viết tay. Không phát hiện mâu thuẫn. |
 
 ### A13. Detecting Inconsistencies in Software Architecture Documentation Using Traceability Link Recovery
 
-Keim, Corallo, Fuchß, Koziolek, **ICSA 2023**, tr. 141–152. Mở rộng SWATTR để phát hiện hai loại mâu thuẫn giữa SAD và SAM: **Unmentioned Model Element** (model có, tài liệu không nhắc) và **Missing Model Element** (tài liệu nhắc, model không có). Chưa lấy được số liệu đánh giá. Một khóa luận cử nhân ở KIT thử LLM-only cho việc này, đạt F1 tối đa 49%, ngang hoặc kém heuristic ([trang ArDoCo](https://mcse.kastel.kit.edu/projects_ardoco.php)). `Abstract`. **Cần đọc full text (điều kiện C4).**
+Keim, Corallo, Fuchß, Koziolek, **ICSA 2023**, tr. 141–152. Full text: [KIT](https://publikationen.bibliothek.kit.edu/1000158208/150680132), đọc 2026-12-23 (điều kiện C4).
+
+| Mục | Nội dung |
+|---|---|
+| Bài toán | Mâu thuẫn giữa **SAD dạng văn bản** và **SAM** (PCM/UML). **Không đối chiếu trực tiếp với code.** |
+| Loại mâu thuẫn | Chỉ **mức phần tử**: UME (model có, văn bản không nhắc) và MME (văn bản nhắc, model không có). Phần tử là Component/Interface. |
+| Cách làm | Dùng kết quả TLR của SWATTR (đã cải tiến: lọc theo ngưỡng, blacklist từ). Mỗi câu SAD được giả định phải truy vết được tới một phần tử model. |
+| Dataset | 5 dự án: MediaStore, TeaStore, TEAMMATES, BigBlueButton, JabRef; có SAD hiện tại và SAD cũ (historical). |
+| Kết quả | TLR F1 0.81. UME: accuracy 0.93, weighted F1 0.86 (so SAD cũ với model hiện tại). MME: accuracy 0.75 (abstract); trung bình P 0.43 / R 0.56 / F1 0.34 (Table VI, có filter), baseline P 0.09 / R 0.58. |
+| Cách đánh giá MME | **Mâu thuẫn nhân tạo:** xóa từng phần tử khỏi model, giữ nguyên văn bản; tác giả thừa nhận có thể không thực tế. |
+| Giới hạn (tác giả) | Giả định tên trong văn bản và model giống nhau; tên khác hoặc mơ hồ thì thất bại. Muốn khắc phục "would require the tracing of **relations**", để lại cho tương lai. Giả định SAD và SAM cùng mức trừu tượng. |
+| Ý nghĩa với đề tài | Phần "phát hiện mâu thuẫn đặc tả↔code" của đề tài **không trùng** nếu làm ở **mức quan hệ** và đối chiếu với **code** (không qua SAM viết tay). Nhưng phải so với ArDoCo ở mức phần tử. Precision MME thấp (0.43) cho thấy bài toán chưa bão hòa. Một khóa luận cử nhân ở KIT thử LLM-only cho việc này, đạt F1 tối đa 49% ([trang ArDoCo](https://mcse.kastel.kit.edu/projects_ardoco.php), chưa đọc). |
 
 ### A14. LiSSA
 
@@ -218,9 +229,9 @@ So sánh 9 biến thể của 6 kỹ thuật recovery: **độ chính xác tổn
 | Nguồn | Schneider, Scandariato (TUHH). arXiv [2304.12769](https://arxiv.org/abs/2304.12769); header ghi *Journal of Systems and Software* |
 | Phương pháp | Static analysis dựa trên parse và tìm keyword trong code và config, 43 extractor theo công nghệ. **Không dùng LLM.** |
 | Dataset | 17 ứng dụng microservice Java (chủ yếu Spring). DFD dựng tay; **mỗi phần tử có truy vết file và dòng code**; 3 người kiểm tra độc lập khoảng 10% mẫu. |
-| Kết quả | Precision 0.93, recall 0.85 trên tập kiểm định (abstract). Theo loại `[tóm tắt]`: service 0.99/1.00; information flow 0.92/0.84. So sánh `[tóm tắt]`: MicroDepGraph P 0.99 / R 0.58; Prophet 0.61 / 0.15. |
-| Failure `[tóm tắt]` | Sai chiều luồng dữ liệu; database chỉ có căn cứ mơ hồ; một database có hai tên; extractor sai cho ZooKeeper |
-| Artifact | Tool: [tuhh-softsec/code2DFD](https://github.com/tuhh-softsec/code2DFD); dataset: [microSecEnD](https://tuhh-softsec.github.io/microSecEnD/), Zenodo 10.5281/zenodo.7714926 `[tóm tắt]` |
+| Kết quả | Precision 0.93, recall 0.85 trên tập kiểm định (abstract). Theo loại (Table 5) `[đối chiếu PDF 2026-12-23]`: service 0.99/1.00; information flow **0.96/0.84 trên validation set** (app 8–17), **0.92/0.84 trên cả 17 app**. So sánh trên 17 app (Table 7) `[đối chiếu PDF 2026-12-23]`: Code2DFD 0.94/0.88; MicroDepGraph 0.99/0.58; Prophet 0.61/0.15. |
+| Failure `[đối chiếu PDF 2026-12-23]` | Sai chiều luồng dữ liệu (GT lấy chiều theo nguồn của data asset); database chỉ có căn cứ mơ hồ; một database có hai tên; extractor sai cho ZooKeeper |
+| Artifact | Tool: [tuhh-softsec/code2DFD](https://github.com/tuhh-softsec/code2DFD); dataset: [microSecEnD](https://tuhh-softsec.github.io/microSecEnD/), Zenodo 10.5281/zenodo.7714926 (xác nhận qua Zenodo API 2026-12-23) |
 | Ý nghĩa với nhóm | **Đây là ground truth gần nhất với "evidence-traceable architecture"** đã thấy: node và edge mức kiến trúc, có file/dòng. Giới hạn: chỉ Java/Spring, 17 app, ứng dụng nhỏ–vừa. |
 
 ### A19. Comparison of Static Analysis Architecture Recovery Tools for Microservice Applications
@@ -239,17 +250,17 @@ Schneider, Bakhtin, Li, Soldani, Brogi, Cerny, Scandariato, Taibi. arXiv [2403.0
 | Input → Output | SRS chuẩn hóa theo ISO/IEC/IEEE 29148 → architecture view PlantUML |
 | Dataset | 68 dự án (17 giáo dục, 51 GitHub), mỗi dự án có sơ đồ tham chiếu được người kiểm tra |
 | Đánh giá | Ba tầng: L0 render được; L1 so với tham chiếu (NodeCov, Edge F1, GED...), ghép tên node bằng GPT-5.4-mini; L2 LLM judge, hiệu chỉnh với 3 người trên 272 view (72.77% điểm lệch ≤ 1, MAE 0.53) |
-| Kết quả | Abstract: nhận diện component tốt hơn hẳn khôi phục cạnh; **edge hallucination là lỗi cấu trúc chính**. `[tóm tắt]`: Edge F1 không quá 0.1758; edge hallucination chiếm 39.1% lỗi, node hallucination 30.2%; 27.9% cạnh bị thiếu không suy ra được từ SRS. |
+| Kết quả | Abstract: nhận diện component tốt hơn hẳn khôi phục cạnh; **edge hallucination là lỗi cấu trúc chính**. `[đối chiếu PDF 2026-12-23]`: Edge F1 không quá 0.1758 (OpenHands), NodeCov 0.6694–0.8490; edge hallucination 39.1% lỗi (23,820), node hallucination 30.2%; trong 233 cạnh thiếu được gán nhãn, 27.9% không suy ra được từ SRS. |
 | Artifact | [figshare](https://figshare.com/s/01f0a5fb6243a6a60f23) |
 | Ý nghĩa | Khung đánh giá nhiều tầng có thể tham khảo; nhưng input là yêu cầu, không phải code |
 
 ### A21. text2uml
 
-Bản ghi [Zenodo 19599470](https://zenodo.org/records/19599470) (tháng 4/2026) của Calamo, Mecella (Sapienza), Snoeck (KU Leuven): "Text2UML results with Golden UML Dataset". Một benchmark domain modeling (arXiv [2608.15255](https://arxiv.org/abs/2608.15255)) trích prompt của nhóm này (text → class diagram PlantUML). **Chưa tìm được paper gốc của tool.** Thuộc bài toán NL→class diagram (domain model), không phải kiến trúc từ code.
+Bản ghi [Zenodo 19599470](https://zenodo.org/records/19599470) (tháng 4/2026) của Calamo, Mecella (Sapienza), Snoeck (KU Leuven): "Text2UML results with Golden UML Dataset". Một benchmark domain modeling (arXiv [2608.15255](https://arxiv.org/abs/2608.15255)) trích prompt của nhóm này (text → class diagram PlantUML). **C3 (2026-12-23):** bản ghi Zenodo là **dataset + kết quả** (license CC-BY-4.0, 2 file zip), không có mô tả hay publication liên kết. Có một repo [IlKaiser/text2uml](https://github.com/IlKaiser/text2uml) tự mô tả là companion cho paper "Assessing the Suitability of LLMs in Generating UML Class Diagrams as Conceptual Models"; **chưa tìm thấy paper đó** và chưa xác nhận repo này là của cùng nhóm. Kết luận: NL→class diagram (domain model), **ngoài phạm vi** đề tài.
 
 ### A22. UMLBot
 
-Chỉ có [trang tài liệu dự án](https://uabgh-emerging-technologies.github.io/UMLBot/): chatbot sinh và sửa sơ đồ PlantUML từ mô tả, mặc định gpt-4o-mini, có bước validate và auto-repair cú pháp. **Không tìm thấy paper hay đánh giá nào.** Không coi là công trình nghiên cứu.
+Chỉ có [trang tài liệu dự án](https://uabgh-emerging-technologies.github.io/UMLBot/): chatbot sinh và sửa sơ đồ PlantUML từ mô tả, mặc định gpt-4o-mini, có bước validate và auto-repair cú pháp. **C3 (2026-12-23):** repo [GitHub](https://github.com/UABGH-Emerging-Technologies/UMLBot) (AGPL-3.0, tạo 2025-09, 2 sao); README ghi code "released in conjunction with publication submission to SoftwareX", nhưng **chưa tìm thấy bài đã xuất bản**. Input là mô tả văn bản, không phải code. Kết luận: công cụ, **ngoài phạm vi**, không dùng làm baseline.
 
 ### A23. Các công trình NL→UML khác
 
@@ -276,6 +287,20 @@ Xem [P25](../repository-understanding/02-ma-tran-paper.md#p25-does-the-agents-ma
 ### A26. LLM phát hiện vi phạm architectural decision
 
 arXiv [2602.07609](https://arxiv.org/abs/2602.07609); trang researchr ghi được nhận ở ICSA 2026 với tên "Evaluating Large Language Models for Detecting Architectural Design Rules Violations". 980 ADR trong 109 repo GitHub; một LLM sàng lọc, ba LLM khác kiểm tra lại. `Abstract`.
+
+### Bổ sung từ tìm kiếm citation graph (C2, 2026-12-23)
+
+Nguồn: Semantic Scholar API (bài trích dẫn TransArC: 24; ArchView: 4; CIAO: 2; Code2UML: 2; R2ABench: 1; Who's Who: lỗi rate-limit) và 3 lượt tìm kiếm từ khóa. Chỉ đọc abstract, trừ luận văn Lund.
+
+| Công trình | Liên quan | Khác đề tài ở đâu |
+|---|---|---|
+| **Wirtén & Dahl, "Generating High Quality Visualization of Software Architecture using Multi-Agent AI"**, luận văn thạc sĩ Lund, LU-CS-EX 2026-42 ([record](https://lup.lub.lu.se/student-papers/search/publication/9244734)). Đã đọc abstract + tìm từ khóa trong full text | **Gần nhất về hình thức:** multi-agent sinh và *review* sơ đồ kiến trúc từ code, output draw.io | Chỉ input code; đánh giá **chất lượng bố cục** bằng thang điểm phạt do chính tác giả chấm, trên chương trình có kích thước thay đổi (cấu hình persona). Không gắn evidence, không kiểm chứng cạnh, không baseline single-agent. Kết luận của tác giả: chưa đủ tin cậy để thay thế cách làm thủ công |
+| AgenticAKM (arXiv [2602.04445](https://arxiv.org/abs/2602.04445)) | Agent Extraction/Retrieval/Generation/**Validation** cho architecture recovery | Output là ADR, đánh giá bằng user study 29 repo |
+| Collaborative LLM Agents for C4 (arXiv [2510.22787](https://arxiv.org/abs/2510.22787)) | Multi-agent sinh C4; kiểm tra tất định cú pháp và luật C4 | Input là yêu cầu, không phải code; 5 bài |
+| RADIANT (arXiv [2607.16708](https://arxiv.org/abs/2607.16708)) | Multi-agent sinh model có trace link mức phần tử và kiểm chứng hình thức | Từ yêu cầu, hệ thống safety-critical |
+| AEGIS (arXiv [2611.30093](https://arxiv.org/abs/2611.30093)), BTAE (arXiv [2611.40640](https://arxiv.org/abs/2611.40640)), ARDoCo Tool Landscape (arXiv 2606.28064) | Trích TransArC; traceability requirement→code, governance cho coding agent, công cụ ArDoCo | Không sinh sơ đồ kiến trúc |
+
+**Kết luận C2:** chưa thấy công trình nào làm đủ bộ "sinh sơ đồ kiến trúc từ code + đặc tả NL, gắn evidence từng cạnh, kiểm chứng tất định, so với single-agent". Phát hiện 1 trong [00](00-tom-tat.md) được giữ nguyên, độ tin cậy tăng nhẹ. Giới hạn: Semantic Scholar chưa index đủ bài tháng 11–12/2026, và luận văn hoặc tool trong ngành có thể chưa lên arXiv.
 
 ### Ngoài phạm vi nhưng có liên quan
 

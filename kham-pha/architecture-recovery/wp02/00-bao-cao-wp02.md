@@ -12,7 +12,7 @@
 
 ## Kết luận nhanh
 
-1. **Code2DFD chạy lại được trên cả 17 app** (CPU, mỗi app 1–10 giây). Đây là baseline static đầu tiên nhóm tái lập được, mức **một phần**: precision cạnh khớp với paper, nhưng recall cạnh (0.75) thấp hơn số paper báo cáo (~0.84 `[tóm tắt]`).
+1. **Code2DFD chạy lại được trên cả 17 app** (CPU, mỗi app 1–10 giây). Đây là baseline static đầu tiên nhóm tái lập được, mức **một phần**: precision cạnh khớp với paper, nhưng recall cạnh (0.75) thấp hơn số paper báo cáo (0.84, đã đối chiếu PDF Table 5).
 2. **microSecEnD dùng được làm ground truth, nhưng phải làm sạch trước.** Tên node không nhất quán giữa các file, có cạnh thiếu, có trace trỏ sai file, và không ghi commit SHA.
 3. **Phát hiện ảnh hưởng tới novelty của G1:** replication package của Code2UML (cập nhật 2026-10-30) đã có **kiểm chứng tất định từng quan hệ trong class diagram** kèm evidence file:dòng. Vì vậy G1 phải thu hẹp lại (xem mục 6).
 4. Chưa chạy được baseline LLM nào (CIAO, ArchView, Code2UML generation) vì chưa có ngân sách API. *Cập nhật sau WP02: đã chạy baseline LLM thăm dò bằng subscription, xem [pilot](../pilot/00-ket-qua-pilot.md).*
@@ -122,7 +122,7 @@ Script: [run_code2dfd_all.sh](scripts/run_code2dfd_all.sh), [compare_code2dfd_gt
 |---|---|---|---|
 | GT = DFD JSON | 0.977 / 0.951 / 0.964 | 0.887 / 0.757 / 0.817 | 283 / 36 / 91 |
 | GT = DFD JSON ∪ cạnh trong trace | 0.977 / 0.951 / 0.964 | **0.975** / 0.753 / 0.850 | 311 / 8 / 102 |
-| Paper (validation set, chỉ information flow) `[tóm tắt]` | — | 0.92 / 0.84 | — |
+| Paper, chỉ information flow (Table 5, đã đối chiếu PDF): cả 17 app 0.92/0.84; validation set 0.96/0.84 | — | 0.92 / 0.84 | — |
 | **Tool bản 2023** (commit `fdd526b`, ngay sau paper), GT = DFD JSON | 0.973 / 0.973 / 0.973 | 0.877 / 0.778 / 0.824 | 291 / 41 / 83 |
 | **Tool bản 2023**, GT = DFD JSON ∪ trace | 0.973 / 0.973 / 0.973 | 0.973 / 0.782 / 0.867 | 323 / 9 / 90 |
 

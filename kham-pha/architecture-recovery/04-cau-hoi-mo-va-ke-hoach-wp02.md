@@ -12,8 +12,8 @@
 | Ma trận tài liệu | ✅ Xong | [01](01-ma-tran-tai-lieu.md) |
 | So sánh phương pháp | ✅ Xong | [02](02-so-sanh-phuong-phap.md) |
 | Phân tích gap sơ bộ | ✅ Xong | [03](03-phan-tich-gap-so-bo.md) |
-| Đối chiếu số liệu với bảng gốc | ❌ Chưa | Các số `[tóm tắt]` (điều kiện C1) |
-| Đọc full text ArDoCo inconsistency (ICSA 2023) | ❌ Chưa | Điều kiện C4 |
+| Đối chiếu số liệu với bảng gốc | ✅ Xong 2026-12-23 | Điều kiện C1, xem [00](00-tom-tat.md) |
+| Đọc full text ArDoCo inconsistency (ICSA 2023) | ✅ Xong 2026-12-23 | Điều kiện C4, xem [A13](01-ma-tran-tai-lieu.md) |
 
 ## 2. Câu hỏi chưa giải quyết
 

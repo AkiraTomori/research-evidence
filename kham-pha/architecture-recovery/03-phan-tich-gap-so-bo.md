@@ -12,8 +12,8 @@ Quan sát là điều tài liệu cho thấy; chưa suy ra điều cần làm.
 |---|---|---|---|---|
 | O1 | Các hệ thống LLM sinh sơ đồ từ code không gắn node/edge với file/dòng và không kiểm chứng quan hệ một cách tất định | A01, A02, A03, A04, A05, A06 (xem cột K4, K5 ở [02](02-so-sanh-phuong-phap.md)) | **Trung bình** | Mới qua một vòng tìm kiếm; chưa chạy citation graph; công cụ thương mại (DeepWiki...) chưa xét |
 | O2 | Metric "relationship precision" hiện có có thể đánh giá quá cao độ đúng của cạnh | Code2UML §3.7: cạnh được tính là đúng khi hai đầu mút tồn tại, kể cả khi không có phụ thuộc | **Cao** (đọc trực tiếp định nghĩa) | Chưa đo mức chênh thực tế: cần thí nghiệm (xem G1) |
-| O3 | Khôi phục cạnh khó hơn khôi phục node | R2ABench: Edge F1 ≤ 0.1758 so với NodeCov 0.67–0.85 `[tóm tắt]`; ToCS: recall `calls_api` ≤ 0.15; Code2DFD: flow 0.84 so với service 1.00 `[tóm tắt]`; ECSA 2025: LLM yếu ở quan hệ giữa class | **Cao**: 4 nguồn độc lập, bối cảnh khác nhau | Mức độ khi input là code thật, cỡ vừa, chưa rõ |
-| O4 | Output thường sai mức trừu tượng (quá chi tiết, ở mức code) | ArchView (phát hiện trung tâm); Code of Theseus: abstraction điểm thấp nhất `[tóm tắt]`; CIAO: sơ đồ yếu nhất | **Cao** về hiện tượng | Đo "mức trừu tượng đúng" cần chuyên gia: khó kiểm chứng (Rule E) |
+| O3 | Khôi phục cạnh khó hơn khôi phục node | R2ABench: Edge F1 ≤ 0.1758 so với NodeCov 0.67–0.85; ToCS: recall `calls_api` ≤ 0.15; Code2DFD: recall flow 0.84 so với service 1.00 (đã đối chiếu PDF); ECSA 2025: LLM yếu ở quan hệ giữa class | **Cao**: 4 nguồn độc lập, bối cảnh khác nhau | Mức độ khi input là code thật, cỡ vừa, chưa rõ |
+| O4 | Output thường sai mức trừu tượng (quá chi tiết, ở mức code) | ArchView (phát hiện trung tâm); Code of Theseus: correctness, abstraction, usefulness điểm thấp nhất (đã đối chiếu PDF); CIAO: sơ đồ yếu nhất | **Cao** về hiện tượng | Đo "mức trừu tượng đúng" cần chuyên gia: khó kiểm chứng (Rule E) |
 | O5 | Đánh giá trong dòng G chủ yếu dùng LLM judge hoặc cảm nhận người dùng; ít dùng ground truth kiểm chứng được | A01, A03, A06, A07; A04 dùng người chấm | **Cao** | — |
 | O6 | Đối chiếu tài liệu↔code để tìm thành phần bị thiếu đã có dòng nghiên cứu trưởng thành với benchmark công khai | A10–A14 | **Cao** | Chưa rõ dòng này xử lý **quan hệ** (không chỉ thành phần) tới đâu: cần đọc A13 |
 | O7 | Ground truth có truy vết file/dòng ở mức kiến trúc tồn tại nhưng hẹp | Code2DFD/microSecEnD: 17 app Java/Spring | **Cao** | Chưa kiểm tra dataset còn tải được và đúng định dạng |
@@ -54,8 +54,8 @@ Mỗi ứng viên theo [mẫu thẻ ý tưởng](../../mau/the-y-tuong.md), bổ
 |---|---|
 | Trạng thái | `Exploring` |
 | Problem | Tài liệu kiến trúc nói "A gọi B" nhưng code không có, hoặc ngược lại. Agent's Map (A25): 29% quy tắc dependency trong context file bị code vi phạm. |
-| Existing work | ArDoCo/TransArC/ExArch: truy vết và mâu thuẫn **ở mức thành phần**. Chưa rõ họ có làm mức quan hệ không (O6). |
-| Rủi ro trùng lặp | **Cao.** Nhóm KIT hoạt động mạnh và liên tục, đã có hạ tầng và benchmark. Cần đọc A13 trước khi đầu tư. |
+| Existing work | ArDoCo/TransArC/ExArch: truy vết và mâu thuẫn **ở mức thành phần**. **Đã đọc A13 (C4, 2026-12-23):** ArDoCo 2023 chỉ phát hiện UME/MME (phần tử), giữa SAD và SAM (không phải code), và tự ghi việc truy vết quan hệ là hướng tương lai. Chưa thấy bài sau nào của KIT làm mức quan hệ (C2), nhưng chưa đọc hết. |
+| Rủi ro trùng lặp | **Trung bình** (trước là Cao). Mức quan hệ + đối chiếu trực tiếp với code chưa thấy ai làm. Nhưng KIT hoạt động mạnh và liên tục, có thể đang làm; phải so với ArDoCo ở mức phần tử. |
 | Ghi chú | Nếu đi hướng này, benchmark ArDoCo (5 dự án, MIT) là điểm xuất phát tự nhiên |
 
 ### G4. Mức trừu tượng (granularity) của sơ đồ sinh tự động
