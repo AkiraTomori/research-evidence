@@ -51,7 +51,7 @@ Evidence: ghi **một** dòng mạnh nhất, ưu tiên dòng nằm trong code c�
 
 | Trường hợp | Nhãn | Tag `note` |
 |---|---|---|
-| A **chỉ** import/bắt (catch/throws) một exception do B khai báo, không dùng gì khác của B | `no` | `exception_only` |
+| A **chỉ** import/bắt (catch/throws) một exception do B khai báo, không dùng gì khác của B | `yes` | `exception_only` (bắt buộc ghi) |
 | Chỉ có tham chiếu từ B tới A (chiều ngược) | `no` | `reverse_only` |
 | A hoặc B không có code (DownloadLoadBalancer, ParallelWatermarking, FileStorage) | `no` | `no_code` |
 | A là DB (kho dữ liệu), dù code của DbManager có tham chiếu ra ngoài | `no` | `sink` |
@@ -63,12 +63,12 @@ Evidence: ghi **một** dòng mạnh nhất, ưu tiên dòng nằm trong code c�
 
 Giải thích:
 - **R2 (kho dữ liệu):** với DB chỉ tính X→DB, không bao giờ DB→X.
-- **Exception-only** bị gán `no` theo quy ước của hướng dẫn này: dùng một kiểu exception chưa được coi là phụ thuộc kiến trúc. Tag giữ lại để nhóm chấm lại được nếu sau này đổi quy ước (các quy ước R3-R8 vẫn đang chờ người dùng quyết định). Lưu ý: quy ước này **trùng** với quy ước của bộ kiểm, nên ở điểm này GT người và bộ kiểm giống nhau theo định nghĩa. Phần độc lập nằm ở việc người đọc code thật, không ở quy ước.
+- **Exception-only** (người dùng chốt 2026-12-23): gán `yes` và **bắt buộc** ghi tag `exception_only`. Điểm chặt tính cạnh này; điểm theo quy ước bỏ các cạnh có tag này. Người gán không cần tự quyết exception có phải phụ thuộc kiến trúc hay không.
 - **Component không có code:** nhãn `no` nghĩa là "không có cạnh trong code". Mô hình thiết kế (PCM, SAD) có thể vẽ cạnh đó; đó là chuyện khác, không gán ở đây.
 - MediaStore hiện **không có code test** (không tìm thấy file Java trong thư mục test), nên tag `test_only` có lẽ không dùng tới. Vẫn giữ để dùng lại cho dự án khác.
 
 ### Ví dụ "không" (lấy từ phần code không nằm trong sheet)
-- Exception-only: `mediastore.web/src/.../beans/RegisterBean.java:26` import `UserAlreadyExistsException` (file thuộc DB theo ánh xạ) và chỉ dùng nó ở `catch` dòng 91. Nếu web là component, cạnh Web→DB **chỉ dựa vào dòng này** sẽ là `no` (`exception_only`). Muốn `yes` phải có lời gọi thật tới code của DB.
+- Exception-only: `mediastore.web/src/.../beans/RegisterBean.java:26` import `UserAlreadyExistsException` (file thuộc DB theo ánh xạ) và chỉ dùng nó ở `catch` dòng 91. Nếu web là component, cạnh Web→DB **chỉ dựa vào dòng này** sẽ là `yes` kèm tag `exception_only`. Có lời gọi thật tới code của DB thì là `yes` không cần tag.
 - Sink: DB→Cache: `no` (`sink`), không cần đọc code.
 - Không có code: DownloadLoadBalancer→Cache: `no` (`no_code`).
 - File không thuộc ai: `config/Main.java` khai báo mọi EJB và wiring. Riêng việc một tên component xuất hiện trong `Main.java` không tạo cạnh; chỉ dòng `X.addRequiredInterface(RI...)` mới là wiring cho X (tag `wiring_only` nếu không có bằng chứng nào khác).

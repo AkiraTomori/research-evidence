@@ -35,6 +35,22 @@ Script: [gt/build_gt.py](gt/build_gt.py). Cấu hình: [gt/config.json](gt/confi
 
 Định nghĩa "mũi tên" ở đây là **phụ thuộc tĩnh có hướng: A dùng B**. Nó bao gồm kế thừa, gọi REST và đăng ký với Registry. Đây không phải data flow như microSecEnD. Quy ước chiều mũi tên vẫn chờ người dùng chốt.
 
+## Quy ước chấm R1–R8
+
+R1 (A → B = A gọi hoặc phụ thuộc B) và R2 (với DB chỉ tính X → DB) là quy ước chiều mũi tên, người dùng chốt 2026-12-23. R3–R8 do agent đề xuất từ các lỗi lệch khi chấm baseline. Người dùng chốt 2026-12-23: **báo cả hai điểm**, điểm chặt (chỉ R1, R2) và điểm theo quy ước (R1–R8).
+
+| Rule | Nội dung | Lấy từ ca nào |
+|---|---|---|
+| R3 | A dùng interface `IFoo` do B cài đặt thì tính A → B, không tính A → module chứa interface | MediaStore (interface nằm trong `basic`, wiring trong `ejbconfig.xml`) |
+| R4 | Thư viện dùng chung (utils, entities) không phải component. Thư viện kết nối (registry client, REST client) tính bắc cầu: X → client → Service thành X → Service | TeaStore: ArchView mất 5 cạnh vì vẽ qua registryclient |
+| R5 | Wiring qua cấu hình (DI, ejbconfig) được tính khi cấu hình đó có thật trong repo | Lỗi của ArchView và Code of Theseus |
+| R6 | Quan hệ chỉ ở mức khái niệm (ví dụ giữ `String userId`) không tính là phụ thuộc | 9 cạnh của Code2UML |
+| R7 | Sơ đồ vẽ thô hơn GT thì cạnh nằm dưới mức chi tiết đó ghi là ngoài phạm vi, không tính FN; node chi tiết hơn GT quy về component chứa nó | TeaStore: CIAO và ArchView chỉ vẽ 6 service |
+| R8 | Bỏ cạnh tự trỏ và code test; quan hệ hai chiều tính thành 2 cạnh | Bộ kiểm đã làm sẵn |
+| Exception-only | A chỉ import hoặc bắt exception do B khai báo: điểm chặt **tính** là cạnh, điểm theo quy ước **không tính** (người dùng chốt 2026-12-23). Bộ kiểm hiện gắn `weak_exception_only` và không tính, tức là đang theo điểm quy ước | MediaStore `Facade→DB`, `UserManagement→DB`; TEAMMATES `E2E→GAE Datastore`, `UI→GAE Datastore` |
+
+Bộ chấm hiện chỉ cho điểm chặt (R8 đã nằm sẵn trong bộ kiểm). Chế độ chấm theo quy ước chưa cài.
+
 ## Kết quả GT
 
 | Dự án | File Java | Ứng viên | verified | Không có bằng chứng | Khác |

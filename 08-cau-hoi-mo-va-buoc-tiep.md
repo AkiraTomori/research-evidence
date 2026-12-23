@@ -18,7 +18,7 @@ Thông tin dự án còn thiếu được liệt kê tại [01-boi-canh-va-uu-ti
 *Do agent đề xuất, người dùng chưa phê duyệt.*
 
 > **Cập nhật 2026-12-23 (sau WP03 và hai prototype):** việc trước WP04, chưa duyệt:
-> 1. Người dùng chốt: danh sách baseline chính thức; có áp dụng R3–R8 khi chấm không; trọng tâm đề tài (agent, bộ kiểm hay kết hợp).
+> 1. Người dùng chốt: ~~danh sách baseline chính thức~~ (đã chốt 2026-12-23: B1, B2, CIAO; thêm Code2DFD trên microSecEnD); ~~có áp dụng R3–R8 khi chấm không~~ (đã chốt 2026-12-23: báo cả điểm chặt và điểm theo quy ước); trọng tâm đề tài (agent, bộ kiểm hay kết hợp).
 > 2. Chốt giao thức chạy (số lần lặp, model, đóng băng prompt và script chấm bằng SHA-256) và lập bảng chi phí trước khi chạy tập test.
 > 3. Song song: người thứ hai gán nhãn phiếu mù MediaStore theo [hướng dẫn](kham-pha/architecture-recovery/proto-huong3/labeling-guide.md), duyệt các cạnh microSecEnD bị bộ kiểm Spring thấy ngược chiều.
 >
