@@ -37,4 +37,4 @@ Chỉ dùng bối cảnh này để đánh giá tính khả thi khi cần. Đây
 | Ngân sách cho model API trả phí hoặc cloud | `TBD` |
 | Giảng viên hướng dẫn, yêu cầu của khoa, tiêu chí chấm điểm | `TBD` |
 | Internship và Thesis có dùng chung một đề tài không | `TBD` |
-| Hướng nghiên cứu nhóm quan tâm nhất | `TBD` |
+| Hướng nghiên cứu nhóm quan tâm nhất | Domain ưu tiên khảo sát: **Repository Understanding** (research brief 2026-12-11). Chưa chọn hướng cụ thể trong domain. |

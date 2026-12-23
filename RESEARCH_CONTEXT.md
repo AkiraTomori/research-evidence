@@ -13,8 +13,8 @@
 | Cập nhật lần cuối | 2026-12-11 |
 | Đã chọn đề tài | **Chưa** |
 | Baseline đã tái lập | **Chưa có** |
-| Giai đoạn | Bắt đầu lại từ đầu (2026-12-11): chưa có hướng nghiên cứu, khảo sát hay quyết định nào |
-| Nguồn thông tin | Khung làm việc ở file 02–05 lấy từ [training của giảng viên trên Notion](https://app.notion.com/p/tdquang7/Training-l-c-b-t-u-n-kh-a-lu-n-4238139672a080aca969fd05a0176cab) (truy cập 2026-12-11). Chưa có source code hay kết quả thí nghiệm nào trong workspace. |
+| Giai đoạn | DISCOVER cho domain **Repository Understanding** (2026-12-11): đã khảo sát tài liệu, có 5 hướng `Exploring`, **chưa chạy baseline**, chưa chọn hướng. Xem [tóm tắt khám phá](kham-pha/repository-understanding/00-tom-tat.md). |
+| Nguồn thông tin | Khung làm việc ở file 02–05 lấy từ [training của giảng viên trên Notion](https://app.notion.com/p/tdquang7/Training-l-c-b-t-u-n-kh-a-lu-n-4238139672a080aca969fd05a0176cab) (truy cập 2026-12-11). Khảo sát domain trong `kham-pha/` dựa trên paper, README và metadata (truy cập 2026-12-11). Chưa có source code hay kết quả thí nghiệm nào trong workspace. |
 
 ## Bản đồ tài liệu
 
@@ -28,6 +28,7 @@
 | [06-huong-nghien-cuu.md](06-huong-nghien-cuu.md) | Các hướng nghiên cứu, benchmark, giả thuyết | **Thường xuyên** |
 | [07-nhat-ky-quyet-dinh.md](07-nhat-ky-quyet-dinh.md) | Nhật ký quyết định (Research Decision Log) | **Thường xuyên** |
 | [08-cau-hoi-mo-va-buoc-tiep.md](08-cau-hoi-mo-va-buoc-tiep.md) | Câu hỏi mở và các bước tiếp theo | **Thường xuyên** |
+| [kham-pha/repository-understanding/](kham-pha/repository-understanding/00-tom-tat.md) | Khảo sát DISCOVER domain Repository Understanding: bản đồ A–F, ma trận paper, danh mục benchmark, failure, gap candidate, so sánh hướng, lộ trình (file 00–07) | Khi khảo sát thêm |
 | [mau/the-y-tuong.md](mau/the-y-tuong.md) | Mẫu thẻ ý tưởng | Dùng để sao chép |
 | [mau/kiem-tra-baseline.md](mau/kiem-tra-baseline.md) | Mẫu ghi kết quả kiểm tra baseline | Dùng để sao chép |
 | [CLAUDE.md](CLAUDE.md) | Hướng dẫn ngắn, Claude Code tự nạp khi mở phiên trong thư mục này | Hiếm |

@@ -17,6 +17,8 @@ Thông tin dự án còn thiếu được liệt kê tại [01-boi-canh-va-uu-ti
 
 *Do agent đề xuất, người dùng chưa phê duyệt.*
 
+> **Cập nhật 2026-12-11:** bước 2–3 đã làm cho domain Repository Understanding ([tóm tắt khám phá](kham-pha/repository-understanding/00-tom-tat.md)). Kế hoạch chi tiết cho bước 4–7 của domain này nằm ở [lộ trình](kham-pha/repository-understanding/07-lo-trinh.md). Câu hỏi còn thiếu bằng chứng của domain cũng được liệt kê ở đó.
+
 1. **Điền các ràng buộc dự án** còn thiếu. Chưa có chúng thì chưa đánh giá được tính khả thi.
 2. **Lập bản đồ hướng nghiên cứu** (bước MAP ở [03](03-quy-trinh-chon-de-tai.md)) và ghi vào [06](06-huong-nghien-cuu.md).
 3. **Khảo sát nhẹ từng hướng:** vài paper ứng viên (từ 2025 trở đi khi phù hợp) có code công khai, ghi kèm nguồn.
