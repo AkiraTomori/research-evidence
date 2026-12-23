@@ -1,0 +1,428 @@
+== jabref: 1982 file java, 425 ứng viên | {'verified': 343, 'weak_exception_only': 82} | hit trong file không thuộc component nào: {'ParserResult': 665, 'FetcherClientException': 34, 'ImportFormatReader': 53, 'ImporterPreferences': 61, 'AbstractIsbnFetcher': 10, 'CiteSeer': 6, 'GoogleScholar': 12, 'GrobidCitationFetcher': 12, 'JstorFetcher': 9, 'EbookDeIsbnFetcher': 3, 'OpenLibraryIsbnFetcher': 3, 'IdBasedFetcher': 16, 'WebFetchers': 26, 'IdBasedParserFetcher': 3, 'EntryBasedFetcher': 24, 'EntryBasedParserFetcher': 1, 'SearchBasedFetcher': 62, 'SearchBasedParserFetcher': 3, 'PagedSearchBasedParserFetcher': 1, 'PagedSearchBasedFetcher': 19, 'FulltextFetcher': 17, 'IdFetcher': 20, 'IdParserFetcher': 1, 'BibtexParser': 151, 'BibtexImporter': 48, 'AuthorListParser': 8, 'OpenDatabase': 25, 'ImportException': 12, 'BiblioscapeImporter': 13, 'CitaviXmlImporter': 5, 'CopacImporter': 19, 'EndnoteImporter': 13, 'InspecImporter': 10, 'IsiImporter': 45, 'MedlineImporter': 12, 'MedlinePlainImporter': 27, 'ModsImporter': 10, 'MsBibImporter': 22, 'OvidImporter': 18, 'PdfContentImporter': 18, 'PdfXmpImporter': 16, 'RepecNepImporter': 10, 'RisImporter': 11, 'SilverPlatterImporter': 3, 'Importer': 93, 'TrustLevel': 10, 'FulltextFetchers': 14, 'FetcherException': 161, 'ParseException': 64, 'GrobidPreferences': 36, 'GrobidService': 13, 'ShortDOIService': 6, 'JsonReader': 9, 'GroupsParser': 11, 'PdfGrobidImporter': 11, 'PdfVerbatimBibTextImporter': 11, 'PdfMergeMetadataImporter': 16, 'CustomImporter': 24, 'PdfEmbeddedBibFileImporter': 10, 'ACMPortalParser': 11, 'AstrophysicsDataSystem': 17, 'IEEE': 24, 'INSPIREFetcher': 6, 'MathSciNet': 10, 'DoiResolution': 10, 'RfcFetcher': 10, 'ACS': 6, 'CrossRef': 21, 'DiVA': 10, 'BiodiversityLibrary': 12, 'PicaXmlParser': 5, 'ZbMATH': 8, 'MedlineFetcher': 13, 'AbstractQueryTransformer': 48, 'ResearchGate': 11, 'IacrEprintFetcher': 19, 'DOAJFetcher': 10, 'OpenAccessDoi': 6, 'BvbFetcher': 8, 'ScienceDirect': 6, 'ArXivFetcher': 50, 'DoiFetcher': 27, 'SpringerLink': 8, 'ACMPortalFetcher': 7, 'TitleFetcher': 6, 'DBLPFetcher': 8, 'CompositeIdFetcher': 7, 'CompositeSearchBasedFetcher': 12, 'GvkFetcher': 10, 'SpringerFetcher': 12, 'CollectionOfComputerScienceBibliographiesFetcher': 6, 'ApsFetcher': 6, 'CollectionOfComputerScienceBibliographiesParser': 2, 'SemanticScholar': 16, 'Medra': 5, 'IsbnFetcher': 11, 'JstorQueryTransformer': 3, 'DBLPQueryTransformer': 3, 'IEEEQueryTransformer': 14, 'YearAndYearRangeByFilteringQueryTransformer': 5, 'DefaultQueryTransformer': 5, 'ArXivQueryTransformer': 7, 'YearRangeByFilteringQueryTransformer': 6, 'ScholarQueryTransformer': 3, 'MetaDataParser': 12, 'Parser': 10, 'WebFetcher': 4, 'CustomizableKeyFetcher': 2}
+  verified           ACMPortalFetcher->ACMPortalParser            {'import': 1, 'use': 1}               chi_code_scan
+  verified           ACMPortalFetcher->DefaultQueryTransformer    {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyACMPortalFetcher->FetcherException           {'import': 1, 'use': 1}               chi_code_scan
+  verified           ACMPortalFetcher->Parser                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           ACMPortalFetcher->SearchBasedParserFetcher   {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyACMPortalParser->FetcherException            {'import': 1, 'use': 3}               chi_code_scan
+  weak_exception_onlyACMPortalParser->ParseException              {'import': 1, 'use': 4}               chi_code_scan
+  verified           ACMPortalParser->Parser                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           ACS->FulltextFetcher                         {'import': 1, 'use': 1}               chi_code_scan
+  verified           ACS->TrustLevel                              {'use': 2}                            chi_code_scan
+  verified           AbstractIsbnFetcher->BibtexParser            {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyAbstractIsbnFetcher->FetcherException        {'import': 1, 'use': 2}               chi_code_scan
+  verified           AbstractIsbnFetcher->IdBasedParserFetcher    {'import': 1, 'use': 1}               chi_code_scan
+  verified           AbstractIsbnFetcher->Parser                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           ApsFetcher->FulltextFetcher                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           ApsFetcher->TrustLevel                       {'use': 2}                            chi_code_scan
+  verified           ArXivFetcher->ArXivQueryTransformer          {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           ArXivFetcher->DoiFetcher                     {'use': 3, 'var_use': 1}              chi_code_scan
+  weak_exception_onlyArXivFetcher->FetcherException               {'import': 1, 'use': 27}              chi_code_scan
+  verified           ArXivFetcher->FulltextFetcher                {'import': 1, 'use': 2}               chi_code_scan
+  verified           ArXivFetcher->IdBasedFetcher                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           ArXivFetcher->IdFetcher                      {'import': 1, 'use': 2}               chi_code_scan
+  verified           ArXivFetcher->PagedSearchBasedFetcher        {'import': 1, 'use': 2}               chi_code_scan
+  verified           ArXivFetcher->TrustLevel                     {'use': 3}                            chi_code_scan
+  verified           ArXivQueryTransformer->YearRangeByFilteringQueryTransformer{'use': 1}                            chi_code_scan
+  verified           AstrophysicsDataSystem->BibtexParser         {'import': 1, 'use': 1}               chi_code_scan
+  verified           AstrophysicsDataSystem->CustomizableKeyFetcher{'use': 1}                            chi_code_scan
+  verified           AstrophysicsDataSystem->DefaultQueryTransformer{'import': 1, 'use': 1}               chi_code_scan
+  verified           AstrophysicsDataSystem->EntryBasedParserFetcher{'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyAstrophysicsDataSystem->FetcherException     {'import': 1, 'use': 20}              chi_code_scan
+  verified           AstrophysicsDataSystem->IdBasedParserFetcher {'import': 1, 'use': 1}               chi_code_scan
+  verified           AstrophysicsDataSystem->ImporterPreferences  {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           AstrophysicsDataSystem->PagedSearchBasedParserFetcher{'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyAstrophysicsDataSystem->ParseException       {'import': 1, 'use': 1}               chi_code_scan
+  verified           AstrophysicsDataSystem->Parser               {'import': 1, 'use': 1}               chi_code_scan
+  verified           BiblioscapeImporter->Importer                {'import': 1, 'use': 1}               chi_code_scan
+  verified           BiblioscapeImporter->ParserResult            {'import': 1, 'use': 3}               chi_code_scan
+  verified           BibsonomyScraper->BibtexParser               {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyBibsonomyScraper->ParseException             {'import': 1, 'use': 1}               chi_code_scan
+  verified           BibtexImporter->BibtexParser                 {'use': 1}                            chi_code_scan
+  verified           BibtexImporter->Importer                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           BibtexImporter->ParserResult                 {'import': 1, 'use': 3, 'var_use': 5} chi_code_scan
+  verified           BibtexParser->Importer                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           BibtexParser->MetaDataParser                 {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  weak_exception_onlyBibtexParser->ParseException                 {'import': 1, 'use': 5}               chi_code_scan
+  verified           BibtexParser->Parser                         {'import': 1, 'use': 1}               chi_code_scan
+  verified           BibtexParser->ParserResult                   {'import': 1, 'use': 4, 'var_use': 10}chi_code_scan
+  verified           BiodiversityLibrary->BiodiversityLibraryTransformer{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           BiodiversityLibrary->CustomizableKeyFetcher  {'use': 1}                            chi_code_scan
+  weak_exception_onlyBiodiversityLibrary->FetcherException        {'import': 1, 'use': 1}               chi_code_scan
+  verified           BiodiversityLibrary->ImporterPreferences     {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           BiodiversityLibrary->JsonReader              {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyBiodiversityLibrary->ParseException          {'import': 1, 'use': 1}               chi_code_scan
+  verified           BiodiversityLibrary->Parser                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           BiodiversityLibrary->SearchBasedParserFetcher{'import': 1, 'use': 1}               chi_code_scan
+  verified           BiodiversityLibraryTransformer->AbstractQueryTransformer{'use': 1}                            chi_code_scan
+  verified           BvbFetcher->DefaultQueryTransformer          {'import': 1, 'use': 1}               chi_code_scan
+  verified           BvbFetcher->MarcXmlParser                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           BvbFetcher->Parser                           {'import': 1, 'use': 1}               chi_code_scan
+  verified           BvbFetcher->SearchBasedParserFetcher         {'import': 1, 'use': 1}               chi_code_scan
+  verified           CitaviXmlImporter->Importer                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           CitaviXmlImporter->Parser                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           CitaviXmlImporter->ParserResult              {'import': 1, 'use': 5}               chi_code_scan
+  verified           CiteSeer->DefaultQueryTransformer            {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyCiteSeer->FetcherException                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           CiteSeer->Parser                             {'import': 1, 'use': 1}               chi_code_scan
+  verified           CiteSeer->SearchBasedParserFetcher           {'import': 1, 'use': 1}               chi_code_scan
+  verified           CollectionOfComputerScienceBibliographiesFetcher->CollectionOfComputerScienceBibliographiesParser{'use': 2}                            chi_code_scan
+  weak_exception_onlyCollectionOfComputerScienceBibliographiesFetcher->FetcherException{'import': 1, 'use': 1}               chi_code_scan
+  verified           CollectionOfComputerScienceBibliographiesFetcher->Parser{'import': 1, 'use': 1}               chi_code_scan
+  verified           CollectionOfComputerScienceBibliographiesFetcher->SearchBasedParserFetcher{'import': 1, 'use': 1}               chi_code_scan
+  verified           CollectionOfComputerScienceBibliographiesParser->BibtexParser{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  weak_exception_onlyCollectionOfComputerScienceBibliographiesParser->ParseException{'import': 1, 'use': 2}               chi_code_scan
+  verified           CollectionOfComputerScienceBibliographiesParser->Parser{'import': 1, 'use': 1}               chi_code_scan
+  verified           CompositeIdFetcher->ArXivFetcher             {'import': 1, 'use': 1}               chi_code_scan
+  verified           CompositeIdFetcher->DoiFetcher               {'import': 1, 'use': 1}               chi_code_scan
+  verified           CompositeIdFetcher->EbookDeIsbnFetcher       {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyCompositeIdFetcher->FetcherException         {'use': 1}                            chi_code_scan
+  verified           CompositeIdFetcher->IsbnFetcher              {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyCompositeSearchBasedFetcher->FetcherException{'import': 1, 'use': 2}               chi_code_scan
+  verified           CompositeSearchBasedFetcher->SearchBasedFetcher{'import': 1, 'use': 3}               chi_code_scan
+  verified           CopacImporter->Importer                      {'import': 1, 'use': 2}               chi_code_scan
+  verified           CopacImporter->ParserResult                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           CrossRef->DefaultQueryTransformer            {'import': 1, 'use': 1}               chi_code_scan
+  verified           CrossRef->EntryBasedParserFetcher            {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyCrossRef->FetcherException                   {'import': 1, 'use': 4}               chi_code_scan
+  verified           CrossRef->IdBasedParserFetcher               {'import': 1, 'use': 1}               chi_code_scan
+  verified           CrossRef->IdParserFetcher                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           CrossRef->JsonReader                         {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyCrossRef->ParseException                     {'import': 1, 'use': 2}               chi_code_scan
+  verified           CrossRef->Parser                             {'import': 1, 'use': 1}               chi_code_scan
+  verified           CrossRef->SearchBasedParserFetcher           {'import': 1, 'use': 1}               chi_code_scan
+  verified           CustomImporter->Importer                     {'import': 1, 'use': 4, 'var_use': 6} chi_code_scan
+  verified           CustomImporter->ParserResult                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           CustomizableKeyFetcher->WebFetcher           {'import': 1, 'use': 1}               chi_code_scan
+  verified           DBLPFetcher->BibtexParser                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           DBLPFetcher->DBLPQueryTransformer            {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyDBLPFetcher->FetcherException                {'import': 1, 'use': 1}               chi_code_scan
+  verified           DBLPFetcher->Parser                          {'import': 1, 'use': 1}               chi_code_scan
+  verified           DBLPFetcher->SearchBasedParserFetcher        {'import': 1, 'use': 1}               chi_code_scan
+  verified           DBLPQueryTransformer->YearAndYearRangeByFilteringQueryTransformer{'use': 1}                            chi_code_scan
+  weak_exception_onlyDOAJFetcher->FetcherException                {'import': 1, 'use': 1}               chi_code_scan
+  verified           DOAJFetcher->Parser                          {'import': 1, 'use': 1}               chi_code_scan
+  verified           DOAJFetcher->SearchBasedParserFetcher        {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultQueryTransformer->YearAndYearRangeByFilteringQueryTransformer{'use': 1}                            chi_code_scan
+  verified           DiVA->BibtexParser                           {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyDiVA->FetcherException                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           DiVA->IdBasedParserFetcher                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           DiVA->Parser                                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           DoiFetcher->BibtexParser                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           DoiFetcher->EntryBasedFetcher                {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyDoiFetcher->FetcherException                 {'import': 1, 'use': 8}               chi_code_scan
+  verified           DoiFetcher->IdBasedFetcher                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           DoiFetcher->Medra                            {'use': 1}                            chi_code_scan
+  weak_exception_onlyDoiFetcher->ParseException                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           DoiResolution->FulltextFetcher               {'import': 1, 'use': 1}               chi_code_scan
+  verified           DoiResolution->TrustLevel                    {'use': 2}                            chi_code_scan
+  verified           EbookDeIsbnFetcher->AbstractIsbnFetcher      {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyEbookDeIsbnFetcher->FetcherException         {'import': 1, 'use': 1}               chi_code_scan
+  verified           EndnoteImporter->Importer                    {'import': 1, 'use': 2}               chi_code_scan
+  verified           EndnoteImporter->ParserResult                {'import': 1, 'use': 2}               chi_code_scan
+  weak_exception_onlyEntryBasedFetcher->FetcherException          {'use': 1}                            chi_code_scan
+  verified           EntryBasedFetcher->WebFetcher                {'use': 1}                            chi_code_scan
+  verified           EntryBasedParserFetcher->EntryBasedFetcher   {'use': 1}                            chi_code_scan
+  weak_exception_onlyEntryBasedParserFetcher->FetcherException    {'use': 5}                            chi_code_scan
+  weak_exception_onlyEntryBasedParserFetcher->ParseException      {'use': 1}                            chi_code_scan
+  verified           EntryBasedParserFetcher->Parser              {'use': 1}                            chi_code_scan
+  weak_exception_onlyFetcherClientException->FetcherException     {'use': 1}                            chi_code_scan
+  verified           FetcherResult->TrustLevel                    {'import': 1, 'use': 3}               chi_code_scan
+  weak_exception_onlyFulltextFetcher->FetcherException            {'use': 1}                            chi_code_scan
+  verified           FulltextFetcher->TrustLevel                  {'import': 1, 'use': 2}               chi_code_scan
+  weak_exception_onlyFulltextFetchers->FetcherException           {'use': 2}                            chi_code_scan
+  verified           FulltextFetchers->FetcherResult              {'use': 7, 'var_use': 2}              chi_code_scan
+  verified           FulltextFetchers->FulltextFetcher            {'use': 4, 'var_use': 2}              chi_code_scan
+  verified           FulltextFetchers->ImporterPreferences        {'use': 1}                            chi_code_scan
+  verified           FulltextFetchers->WebFetchers                {'use': 2}                            chi_code_scan
+  verified           GoogleScholar->BibtexParser                  {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  weak_exception_onlyGoogleScholar->FetcherException              {'import': 1, 'use': 13}              chi_code_scan
+  verified           GoogleScholar->FulltextFetcher               {'import': 1, 'use': 1}               chi_code_scan
+  verified           GoogleScholar->PagedSearchBasedFetcher       {'import': 1, 'use': 1}               chi_code_scan
+  verified           GoogleScholar->ParserResult                  {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           GoogleScholar->ScholarQueryTransformer       {'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           GoogleScholar->TrustLevel                    {'use': 2}                            chi_code_scan
+  weak_exception_onlyGrobidCitationFetcher->FetcherException      {'import': 1, 'use': 3}               chi_code_scan
+  verified           GrobidCitationFetcher->GrobidPreferences     {'use': 1}                            chi_code_scan
+  verified           GrobidCitationFetcher->GrobidService         {'import': 1, 'use': 4, 'var_use': 1} chi_code_scan
+  weak_exception_onlyGrobidCitationFetcher->ParseException        {'import': 1, 'use': 1}               chi_code_scan
+  verified           GrobidCitationFetcher->SearchBasedFetcher    {'import': 1, 'use': 1}               chi_code_scan
+  verified           GrobidService->BibtexParser                  {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           GrobidService->GrobidPreferences             {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  weak_exception_onlyGrobidService->ParseException                {'import': 1, 'use': 2}               chi_code_scan
+  weak_exception_onlyGroupsParser->ParseException                 {'import': 1, 'use': 13}              chi_code_scan
+  weak_exception_onlyGvkFetcher->FetcherException                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           GvkFetcher->Parser                           {'import': 1, 'use': 1}               chi_code_scan
+  verified           GvkFetcher->PicaXmlParser                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           GvkFetcher->SearchBasedParserFetcher         {'import': 1, 'use': 1}               chi_code_scan
+  verified           IEEE->CustomizableKeyFetcher                 {'use': 1}                            chi_code_scan
+  weak_exception_onlyIEEE->FetcherException                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           IEEE->FulltextFetcher                        {'import': 1, 'use': 1}               chi_code_scan
+  verified           IEEE->IEEEQueryTransformer                   {'import': 1, 'use': 2, 'var_use': 11}chi_code_scan
+  verified           IEEE->ImporterPreferences                    {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           IEEE->PagedSearchBasedParserFetcher          {'import': 1, 'use': 1}               chi_code_scan
+  verified           IEEE->Parser                                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           IEEE->TrustLevel                             {'use': 2}                            chi_code_scan
+  verified           IEEEQueryTransformer->YearRangeByFilteringQueryTransformer{'use': 1}                            chi_code_scan
+  verified           INSPIREFetcher->BibtexParser                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           INSPIREFetcher->EntryBasedFetcher            {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyINSPIREFetcher->FetcherException             {'import': 1, 'use': 3}               chi_code_scan
+  weak_exception_onlyINSPIREFetcher->ParseException               {'import': 1, 'use': 1}               chi_code_scan
+  verified           INSPIREFetcher->Parser                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           INSPIREFetcher->SearchBasedParserFetcher     {'import': 1, 'use': 1}               chi_code_scan
+  verified           IacrEprintFetcher->BibtexParser              {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyIacrEprintFetcher->FetcherException          {'import': 1, 'use': 16}              chi_code_scan
+  verified           IacrEprintFetcher->FulltextFetcher           {'import': 1, 'use': 1}               chi_code_scan
+  verified           IacrEprintFetcher->IdBasedFetcher            {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyIacrEprintFetcher->ParseException            {'import': 1, 'use': 1}               chi_code_scan
+  verified           IacrEprintFetcher->TrustLevel                {'use': 2}                            chi_code_scan
+  weak_exception_onlyIdBasedFetcher->FetcherException             {'use': 1}                            chi_code_scan
+  verified           IdBasedFetcher->WebFetcher                   {'use': 1}                            chi_code_scan
+  weak_exception_onlyIdBasedParserFetcher->FetcherException       {'use': 6}                            chi_code_scan
+  verified           IdBasedParserFetcher->IdBasedFetcher         {'use': 1}                            chi_code_scan
+  weak_exception_onlyIdBasedParserFetcher->ParseException         {'use': 1}                            chi_code_scan
+  verified           IdBasedParserFetcher->Parser                 {'use': 1}                            chi_code_scan
+  weak_exception_onlyIdFetcher->FetcherException                  {'use': 1}                            chi_code_scan
+  verified           IdFetcher->WebFetcher                        {'use': 1}                            chi_code_scan
+  weak_exception_onlyIdParserFetcher->FetcherException            {'use': 7}                            chi_code_scan
+  verified           IdParserFetcher->IdFetcher                   {'use': 1}                            chi_code_scan
+  weak_exception_onlyIdParserFetcher->ParseException              {'use': 1}                            chi_code_scan
+  verified           IdParserFetcher->Parser                      {'use': 1}                            chi_code_scan
+  verified           ImportFormatReader->BiblioscapeImporter      {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->BibtexImporter           {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->CitaviXmlImporter        {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->CopacImporter            {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->EndnoteImporter          {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyImportFormatReader->ImportException          {'use': 10}                           chi_code_scan
+  verified           ImportFormatReader->Importer                 {'use': 8}                            chi_code_scan
+  verified           ImportFormatReader->ImporterPreferences      {'use': 1, 'var_use': 1}              chi_code_scan
+  verified           ImportFormatReader->InspecImporter           {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->IsiImporter              {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->MedlineImporter          {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->MedlinePlainImporter     {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->ModsImporter             {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->MsBibImporter            {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->OpenDatabase             {'use': 1}                            chi_code_scan
+  verified           ImportFormatReader->OvidImporter             {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->ParserResult             {'use': 7, 'var_use': 5}              chi_code_scan
+  verified           ImportFormatReader->PdfContentImporter       {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->PdfEmbeddedBibFileImporter{'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->PdfGrobidImporter        {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->PdfMergeMetadataImporter {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->PdfVerbatimBibTextImporter{'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->PdfXmpImporter           {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->RepecNepImporter         {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->RisImporter              {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportFormatReader->SilverPlatterImporter    {'import': 1, 'use': 1}               chi_code_scan
+  verified           Importer->ParserResult                       {'use': 4, 'var_use': 4}              chi_code_scan
+  verified           ImporterPreferences->CustomImporter          {'import': 1, 'use': 3}               chi_code_scan
+  verified           InspecImporter->Importer                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           InspecImporter->ParserResult                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           IsbnFetcher->AbstractIsbnFetcher             {'import': 1, 'use': 3, 'var_use': 3} chi_code_scan
+  verified           IsbnFetcher->EntryBasedFetcher               {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyIsbnFetcher->FetcherException                {'import': 1, 'use': 3}               chi_code_scan
+  verified           IsbnFetcher->IdBasedFetcher                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           IsbnFetcher->OpenLibraryIsbnFetcher          {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           IsiImporter->Importer                        {'import': 1, 'use': 2}               chi_code_scan
+  verified           IsiImporter->ParserResult                    {'import': 1, 'use': 2}               chi_code_scan
+  weak_exception_onlyJsonReader->ParseException                   {'import': 1, 'use': 4}               chi_code_scan
+  verified           JstorFetcher->BibtexParser                   {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  weak_exception_onlyJstorFetcher->FetcherException               {'import': 1, 'use': 3}               chi_code_scan
+  verified           JstorFetcher->FulltextFetcher                {'import': 1, 'use': 1}               chi_code_scan
+  verified           JstorFetcher->IdBasedParserFetcher           {'import': 1, 'use': 1}               chi_code_scan
+  verified           JstorFetcher->JstorQueryTransformer          {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyJstorFetcher->ParseException                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           JstorFetcher->Parser                         {'import': 1, 'use': 1}               chi_code_scan
+  verified           JstorFetcher->SearchBasedParserFetcher       {'import': 1, 'use': 1}               chi_code_scan
+  verified           JstorFetcher->TrustLevel                     {'use': 2}                            chi_code_scan
+  verified           JstorQueryTransformer->AbstractQueryTransformer{'use': 1}                            chi_code_scan
+  verified           MarcXmlParser->AuthorListParser              {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyMarcXmlParser->ParseException                {'import': 1, 'use': 2}               chi_code_scan
+  verified           MarcXmlParser->Parser                        {'import': 1, 'use': 1}               chi_code_scan
+  verified           MathSciNet->BibtexParser                     {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           MathSciNet->DefaultQueryTransformer          {'import': 1, 'use': 1}               chi_code_scan
+  verified           MathSciNet->EntryBasedParserFetcher          {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyMathSciNet->FetcherException                 {'import': 1, 'use': 3}               chi_code_scan
+  verified           MathSciNet->IdBasedParserFetcher             {'import': 1, 'use': 1}               chi_code_scan
+  verified           MathSciNet->Parser                           {'import': 1, 'use': 1}               chi_code_scan
+  verified           MathSciNet->SearchBasedParserFetcher         {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyMedlineFetcher->FetcherException             {'import': 1, 'use': 8}               chi_code_scan
+  verified           MedlineFetcher->IdBasedParserFetcher         {'import': 1, 'use': 1}               chi_code_scan
+  verified           MedlineFetcher->MedlineImporter              {'import': 1, 'use': 2}               chi_code_scan
+  verified           MedlineFetcher->Parser                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           MedlineFetcher->ParserResult                 {'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           MedlineFetcher->SearchBasedFetcher           {'import': 1, 'use': 1}               chi_code_scan
+  verified           MedlineImporter->Importer                    {'import': 1, 'use': 2}               chi_code_scan
+  weak_exception_onlyMedlineImporter->ParseException              {'import': 1, 'use': 1}               chi_code_scan
+  verified           MedlineImporter->Parser                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           MedlineImporter->ParserResult                {'import': 1, 'use': 3}               chi_code_scan
+  verified           MedlinePlainImporter->Importer               {'import': 1, 'use': 2}               chi_code_scan
+  verified           MedlinePlainImporter->ParserResult           {'import': 1, 'use': 2}               chi_code_scan
+  weak_exception_onlyMedra->FetcherException                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           Medra->IdBasedParserFetcher                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           Medra->JsonReader                            {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyMedra->ParseException                        {'import': 1, 'use': 2}               chi_code_scan
+  verified           Medra->Parser                                {'import': 1, 'use': 1}               chi_code_scan
+  verified           MetaDataParser->GroupsParser                 {'use': 1}                            chi_code_scan
+  weak_exception_onlyMetaDataParser->ParseException               {'import': 1, 'use': 6}               chi_code_scan
+  verified           ModsImporter->Importer                       {'import': 1, 'use': 2}               chi_code_scan
+  weak_exception_onlyModsImporter->ParseException                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           ModsImporter->Parser                         {'import': 1, 'use': 1}               chi_code_scan
+  verified           ModsImporter->ParserResult                   {'import': 1, 'use': 3}               chi_code_scan
+  verified           MsBibImporter->Importer                      {'import': 1, 'use': 2}               chi_code_scan
+  verified           MsBibImporter->ParserResult                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           OpenAccessDoi->FulltextFetcher               {'import': 1, 'use': 2}               chi_code_scan
+  verified           OpenAccessDoi->TrustLevel                    {'use': 2}                            chi_code_scan
+  verified           OpenDatabase->BibtexImporter                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenDatabase->ParserResult                   {'use': 3}                            chi_code_scan
+  verified           OpenLibraryIsbnFetcher->AbstractIsbnFetcher  {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenLibraryIsbnFetcher->AuthorListParser     {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  weak_exception_onlyOpenLibraryIsbnFetcher->FetcherException     {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenLibraryIsbnFetcher->JsonReader           {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyOpenLibraryIsbnFetcher->ParseException       {'import': 1, 'use': 3}               chi_code_scan
+  verified           OpenLibraryIsbnFetcher->Parser               {'import': 1, 'use': 1}               chi_code_scan
+  verified           OvidImporter->Importer                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           OvidImporter->ParserResult                   {'import': 1, 'use': 2}               chi_code_scan
+  weak_exception_onlyPagedSearchBasedFetcher->FetcherException    {'use': 4}                            chi_code_scan
+  verified           PagedSearchBasedFetcher->SearchBasedFetcher  {'use': 1}                            chi_code_scan
+  weak_exception_onlyPagedSearchBasedParserFetcher->FetcherException{'use': 8}                            chi_code_scan
+  verified           PagedSearchBasedParserFetcher->PagedSearchBasedFetcher{'use': 1}                            chi_code_scan
+  weak_exception_onlyPagedSearchBasedParserFetcher->ParseException{'use': 1}                            chi_code_scan
+  verified           PagedSearchBasedParserFetcher->SearchBasedParserFetcher{'use': 2}                            chi_code_scan
+  weak_exception_onlyParser->ParseException                       {'use': 2}                            chi_code_scan
+  verified           PdfContentImporter->Importer                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           PdfContentImporter->ParserResult             {'import': 1, 'use': 6}               chi_code_scan
+  verified           PdfEmbeddedBibFileImporter->BibtexParser     {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           PdfEmbeddedBibFileImporter->Importer         {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyPdfEmbeddedBibFileImporter->ParseException   {'import': 1, 'use': 4}               chi_code_scan
+  verified           PdfEmbeddedBibFileImporter->ParserResult     {'import': 1, 'use': 6}               chi_code_scan
+  verified           PdfGrobidImporter->GrobidService             {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           PdfGrobidImporter->Importer                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           PdfGrobidImporter->ParserResult              {'import': 1, 'use': 5}               chi_code_scan
+  verified           PdfMergeMetadataImporter->DoiFetcher         {'import': 1, 'use': 1}               chi_code_scan
+  verified           PdfMergeMetadataImporter->EbookDeIsbnFetcher {'import': 1, 'use': 1}               chi_code_scan
+  verified           PdfMergeMetadataImporter->EntryBasedFetcher  {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyPdfMergeMetadataImporter->FetcherException   {'import': 1, 'use': 3}               chi_code_scan
+  verified           PdfMergeMetadataImporter->Importer           {'import': 1, 'use': 3}               chi_code_scan
+  verified           PdfMergeMetadataImporter->IsbnFetcher        {'import': 1, 'use': 1}               chi_code_scan
+  verified           PdfMergeMetadataImporter->ParserResult       {'import': 1, 'use': 6, 'var_use': 3} chi_code_scan
+  verified           PdfMergeMetadataImporter->PdfContentImporter {'use': 1}                            chi_code_scan
+  verified           PdfMergeMetadataImporter->PdfEmbeddedBibFileImporter{'use': 1}                            chi_code_scan
+  verified           PdfMergeMetadataImporter->PdfGrobidImporter  {'use': 1}                            chi_code_scan
+  verified           PdfMergeMetadataImporter->PdfVerbatimBibTextImporter{'use': 1}                            chi_code_scan
+  verified           PdfMergeMetadataImporter->PdfXmpImporter     {'use': 1}                            chi_code_scan
+  verified           PdfVerbatimBibTextImporter->BibtexParser     {'use': 1, 'var_use': 1}              chi_code_scan
+  verified           PdfVerbatimBibTextImporter->Importer         {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyPdfVerbatimBibTextImporter->ParseException   {'import': 1, 'use': 1}               chi_code_scan
+  verified           PdfVerbatimBibTextImporter->ParserResult     {'import': 1, 'use': 6}               chi_code_scan
+  verified           PdfXmpImporter->Importer                     {'import': 1, 'use': 2}               chi_code_scan
+  verified           PdfXmpImporter->ParserResult                 {'import': 1, 'use': 5}               chi_code_scan
+  weak_exception_onlyPicaXmlParser->ParseException                {'import': 1, 'use': 2}               chi_code_scan
+  verified           PicaXmlParser->Parser                        {'import': 1, 'use': 1}               chi_code_scan
+  verified           RepecNepImporter->Importer                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           RepecNepImporter->ParserResult               {'import': 1, 'use': 3}               chi_code_scan
+  verified           ResearchGate->BibtexParser                   {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ResearchGate->DefaultQueryTransformer        {'import': 1, 'use': 1}               chi_code_scan
+  verified           ResearchGate->EntryBasedFetcher              {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyResearchGate->FetcherException               {'import': 1, 'use': 8}               chi_code_scan
+  verified           ResearchGate->FulltextFetcher                {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyResearchGate->ParseException                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           ResearchGate->SearchBasedFetcher             {'import': 1, 'use': 1}               chi_code_scan
+  verified           ResearchGate->TrustLevel                     {'use': 2}                            chi_code_scan
+  verified           ResearchGateQueryTransformer->AbstractQueryTransformer{'use': 1}                            chi_code_scan
+  verified           RfcFetcher->BibtexParser                     {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyRfcFetcher->FetcherException                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           RfcFetcher->IdBasedParserFetcher             {'import': 1, 'use': 1}               chi_code_scan
+  verified           RfcFetcher->Parser                           {'import': 1, 'use': 1}               chi_code_scan
+  verified           RisImporter->Importer                        {'import': 1, 'use': 1}               chi_code_scan
+  verified           RisImporter->ParserResult                    {'import': 1, 'use': 2}               chi_code_scan
+  verified           ScholarQueryTransformer->YearAndYearRangeByFilteringQueryTransformer{'use': 1}                            chi_code_scan
+  verified           ScienceDirect->CustomizableKeyFetcher        {'use': 1}                            chi_code_scan
+  verified           ScienceDirect->FulltextFetcher               {'import': 1, 'use': 1}               chi_code_scan
+  verified           ScienceDirect->ImporterPreferences           {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ScienceDirect->TrustLevel                    {'use': 2}                            chi_code_scan
+  verified           SearchBasedFetcher->AbstractQueryTransformer {'import': 1}                         chi_code_scan
+  weak_exception_onlySearchBasedFetcher->FetcherException         {'use': 3}                            chi_code_scan
+  verified           SearchBasedFetcher->WebFetcher               {'use': 1}                            chi_code_scan
+  weak_exception_onlySearchBasedParserFetcher->FetcherException   {'use': 7}                            chi_code_scan
+  weak_exception_onlySearchBasedParserFetcher->ParseException     {'use': 1}                            chi_code_scan
+  verified           SearchBasedParserFetcher->Parser             {'use': 1}                            chi_code_scan
+  verified           SearchBasedParserFetcher->SearchBasedFetcher {'use': 1}                            chi_code_scan
+  verified           SemanticScholar->ArXivFetcher                {'use': 2}                            chi_code_scan
+  verified           SemanticScholar->DefaultQueryTransformer     {'import': 1, 'use': 1}               chi_code_scan
+  verified           SemanticScholar->EntryBasedFetcher           {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlySemanticScholar->FetcherException            {'import': 1, 'use': 5}               chi_code_scan
+  verified           SemanticScholar->FulltextFetcher             {'import': 1, 'use': 1}               chi_code_scan
+  verified           SemanticScholar->JsonReader                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           SemanticScholar->PagedSearchBasedParserFetcher{'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlySemanticScholar->ParseException              {'import': 1, 'use': 2}               chi_code_scan
+  verified           SemanticScholar->Parser                      {'import': 1, 'use': 2}               chi_code_scan
+  verified           SemanticScholar->TrustLevel                  {'use': 2}                            chi_code_scan
+  verified           ShortDOIService->JsonReader                  {'use': 1}                            chi_code_scan
+  weak_exception_onlyShortDOIService->ParseException              {'import': 1, 'use': 1}               chi_code_scan
+  verified           SilverPlatterImporter->Importer              {'import': 1, 'use': 1}               chi_code_scan
+  verified           SilverPlatterImporter->ParserResult          {'import': 1, 'use': 2}               chi_code_scan
+  verified           SpringerFetcher->CustomizableKeyFetcher      {'use': 1}                            chi_code_scan
+  weak_exception_onlySpringerFetcher->FetcherException            {'import': 1, 'use': 1}               chi_code_scan
+  verified           SpringerFetcher->ImporterPreferences         {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           SpringerFetcher->PagedSearchBasedParserFetcher{'import': 1, 'use': 1}               chi_code_scan
+  verified           SpringerFetcher->Parser                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           SpringerLink->FulltextFetcher                {'import': 1, 'use': 1}               chi_code_scan
+  verified           SpringerLink->ImporterPreferences            {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           SpringerLink->TrustLevel                     {'use': 2}                            chi_code_scan
+  verified           TitleFetcher->DoiFetcher                     {'use': 1, 'var_use': 1}              chi_code_scan
+  weak_exception_onlyTitleFetcher->FetcherException               {'import': 1, 'use': 1}               chi_code_scan
+  verified           TitleFetcher->IdBasedFetcher                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           TitleFetcher->WebFetchers                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->ACMPortalFetcher                {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->ACS                             {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->ApsFetcher                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->ArXivFetcher                    {'import': 1, 'use': 5}               chi_code_scan
+  verified           WebFetchers->AstrophysicsDataSystem          {'import': 1, 'use': 4}               chi_code_scan
+  verified           WebFetchers->BiodiversityLibrary             {'import': 1, 'use': 2}               chi_code_scan
+  verified           WebFetchers->BvbFetcher                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->CollectionOfComputerScienceBibliographiesFetcher{'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->CompositeSearchBasedFetcher     {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->CrossRef                        {'import': 1, 'use': 6}               chi_code_scan
+  verified           WebFetchers->CustomizableKeyFetcher          {'import': 1, 'use': 2}               chi_code_scan
+  verified           WebFetchers->DBLPFetcher                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->DOAJFetcher                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->DiVA                            {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->DoiFetcher                      {'import': 1, 'use': 3}               chi_code_scan
+  verified           WebFetchers->DoiResolution                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->EbookDeIsbnFetcher              {'import': 1, 'use': 3}               chi_code_scan
+  verified           WebFetchers->EntryBasedFetcher               {'use': 2}                            chi_code_scan
+  verified           WebFetchers->FulltextFetcher                 {'use': 2}                            chi_code_scan
+  verified           WebFetchers->GvkFetcher                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->IEEE                            {'import': 1, 'use': 3}               chi_code_scan
+  verified           WebFetchers->INSPIREFetcher                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           WebFetchers->IacrEprintFetcher               {'import': 1, 'use': 2}               chi_code_scan
+  verified           WebFetchers->IdBasedFetcher                  {'use': 4}                            chi_code_scan
+  verified           WebFetchers->IdFetcher                       {'use': 5}                            chi_code_scan
+  verified           WebFetchers->ImporterPreferences             {'use': 5}                            chi_code_scan
+  verified           WebFetchers->IsbnFetcher                     {'import': 1, 'use': 3}               chi_code_scan
+  verified           WebFetchers->MathSciNet                      {'import': 1, 'use': 3}               chi_code_scan
+  verified           WebFetchers->MedlineFetcher                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           WebFetchers->Medra                           {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->OpenAccessDoi                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->PdfMergeMetadataImporter        {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->ResearchGate                    {'import': 1, 'use': 3}               chi_code_scan
+  verified           WebFetchers->RfcFetcher                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->ScienceDirect                   {'import': 1, 'use': 2}               chi_code_scan
+  verified           WebFetchers->SearchBasedFetcher              {'use': 2}                            chi_code_scan
+  verified           WebFetchers->SemanticScholar                 {'import': 1, 'use': 3}               chi_code_scan
+  verified           WebFetchers->SpringerFetcher                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           WebFetchers->SpringerLink                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->TitleFetcher                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           WebFetchers->WebFetcher                      {'use': 4}                            chi_code_scan
+  verified           WebFetchers->ZbMATH                          {'import': 1, 'use': 3}               chi_code_scan
+  verified           YearAndYearRangeByFilteringQueryTransformer->YearRangeByFilteringQueryTransformer{'use': 1}                            chi_code_scan
+  verified           YearRangeByFilteringQueryTransformer->AbstractQueryTransformer{'use': 1}                            chi_code_scan
+  verified           ZbMATH->BibtexParser                         {'import': 1, 'use': 1}               chi_code_scan
+  verified           ZbMATH->EntryBasedParserFetcher              {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyZbMATH->FetcherException                     {'import': 1, 'use': 3}               chi_code_scan
+  verified           ZbMATH->IdBasedParserFetcher                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           ZbMATH->Parser                               {'import': 1, 'use': 1}               chi_code_scan
+  verified           ZbMATH->SearchBasedParserFetcher             {'import': 1, 'use': 1}               chi_code_scan
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  -- P/R so với GT verified (343 mũi tên):

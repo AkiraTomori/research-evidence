@@ -1,0 +1,6834 @@
+{
+ "project": "jabref",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "ACMPortalFetcher->ACMPortalParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ACMPortalFetcher.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ACMPortalFetcher.java:65 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ACMPortalFetcher->DefaultQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ACMPortalFetcher.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ACMPortalFetcher.java:42 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ACMPortalFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ACMPortalFetcher.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ACMPortalFetcher.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ACMPortalFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ACMPortalFetcher.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ACMPortalFetcher.java:64 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ACMPortalFetcher->SearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ACMPortalFetcher.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ACMPortalFetcher.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ACMPortalParser->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/ACMPortalParser.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/ACMPortalParser.java:54 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/ACMPortalParser.java:91 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ACMPortalParser->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/ACMPortalParser.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/ACMPortalParser.java:50 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/ACMPortalParser.java:55 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ACMPortalParser->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/ACMPortalParser.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/ACMPortalParser.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ACS->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ACS.java:8 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ACS.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ACS->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ACS.java:61 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ACS.java:62 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AbstractIsbnFetcher->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/AbstractIsbnFetcher.java:10 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AbstractIsbnFetcher.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AbstractIsbnFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/AbstractIsbnFetcher.java:6 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AbstractIsbnFetcher.java:28 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AbstractIsbnFetcher.java:31 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AbstractIsbnFetcher->IdBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/AbstractIsbnFetcher.java:7 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AbstractIsbnFetcher.java:15 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AbstractIsbnFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/AbstractIsbnFetcher.java:9 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AbstractIsbnFetcher.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApsFetcher->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ApsFetcher.java:10 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ApsFetcher.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApsFetcher->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ApsFetcher.java:60 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ApsFetcher.java:61 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ArXivFetcher->ArXivQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:34 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:600 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:601 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ArXivFetcher->DoiFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 3,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:100 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:104 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:110 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ArXivFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 27
+   },
+   "n_hits": 28,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:28 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:230 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:234 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ArXivFetcher->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:29 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:72 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:393 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ArXivFetcher->IdBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:30 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:72 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:393 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ArXivFetcher->IdFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:31 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:72 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:393 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ArXivFetcher->PagedSearchBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:33 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:72 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:393 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ArXivFetcher->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:122 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:425 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java:426 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ArXivQueryTransformer->YearRangeByFilteringQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/transformers/ArXivQueryTransformer.java:5 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AstrophysicsDataSystem->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:32 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:159 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AstrophysicsDataSystem->CustomizableKeyFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AstrophysicsDataSystem->DefaultQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:31 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:105 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AstrophysicsDataSystem->EntryBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:23 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AstrophysicsDataSystem->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 20
+   },
+   "n_hits": 21,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:24 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:103 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:144 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AstrophysicsDataSystem->IdBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:25 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AstrophysicsDataSystem->ImporterPreferences",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:27 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:60 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:62 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AstrophysicsDataSystem->PagedSearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:28 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AstrophysicsDataSystem->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:29 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:285 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AstrophysicsDataSystem->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:30 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java:158 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BiblioscapeImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/BiblioscapeImporter.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/BiblioscapeImporter.java:27 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BiblioscapeImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/BiblioscapeImporter.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/BiblioscapeImporter.java:52 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/BiblioscapeImporter.java:276 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BibsonomyScraper->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/BibsonomyScraper.java:9 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BibsonomyScraper.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BibsonomyScraper->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/BibsonomyScraper.java:8 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BibsonomyScraper.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BibtexImporter->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexImporter.java:127 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BibtexImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexImporter.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexImporter.java:30 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BibtexImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 5
+   },
+   "n_hits": 9,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexImporter.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexImporter.java:56 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexImporter.java:67 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BibtexParser->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexParser.java:26 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexParser.java:111 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BibtexParser->MetaDataParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexParser.java:30 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexParser.java:81 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexParser.java:86 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BibtexParser->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexParser.java:27 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexParser.java:99 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexParser.java:108 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BibtexParser->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexParser.java:28 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexParser.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BibtexParser->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 10
+   },
+   "n_hits": 15,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexParser.java:29 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexParser.java:80 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/BibtexParser.java:131 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BiodiversityLibrary->BiodiversityLibraryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:207 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:210 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BiodiversityLibrary->CustomizableKeyFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BiodiversityLibrary->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:205 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BiodiversityLibrary->ImporterPreferences",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:50 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BiodiversityLibrary->JsonReader",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:174 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BiodiversityLibrary->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:195 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BiodiversityLibrary->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:172 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BiodiversityLibrary->SearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BiodiversityLibraryTransformer->AbstractQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/transformers/BiodiversityLibraryTransformer.java:3 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BvbFetcher->DefaultQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/BvbFetcher.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BvbFetcher.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BvbFetcher->MarcXmlParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/BvbFetcher.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BvbFetcher.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BvbFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/BvbFetcher.java:9 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BvbFetcher.java:43 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BvbFetcher->SearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/BvbFetcher.java:10 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/BvbFetcher.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CitaviXmlImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/CitaviXmlImporter.java:36 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/CitaviXmlImporter.java:61 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/CitaviXmlImporter.java:108 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CitaviXmlImporter->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/CitaviXmlImporter.java:37 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/CitaviXmlImporter.java:61 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CitaviXmlImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/CitaviXmlImporter.java:38 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/CitaviXmlImporter.java:133 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/CitaviXmlImporter.java:142 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CiteSeer->DefaultQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CiteSeer.java:23 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CiteSeer.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CiteSeer->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CiteSeer.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CiteSeer.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CiteSeer->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CiteSeer.java:21 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CiteSeer.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CiteSeer->SearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CiteSeer.java:22 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CiteSeer.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CollectionOfComputerScienceBibliographiesFetcher->CollectionOfComputerScienceBibliographiesParser",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesFetcher.java:31 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesFetcher.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CollectionOfComputerScienceBibliographiesFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesFetcher.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesFetcher.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CollectionOfComputerScienceBibliographiesFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesFetcher.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesFetcher.java:47 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CollectionOfComputerScienceBibliographiesFetcher->SearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesFetcher.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesFetcher.java:27 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CollectionOfComputerScienceBibliographiesParser->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesParser.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesParser.java:25 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesParser.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CollectionOfComputerScienceBibliographiesParser->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesParser.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesParser.java:34 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesParser.java:43 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CollectionOfComputerScienceBibliographiesParser->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesParser.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CollectionOfComputerScienceBibliographiesParser.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CompositeIdFetcher->ArXivFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/CompositeIdFetcher.java:5 (import)",
+    "src/main/java/org/jabref/logic/importer/CompositeIdFetcher.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CompositeIdFetcher->DoiFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/CompositeIdFetcher.java:6 (import)",
+    "src/main/java/org/jabref/logic/importer/CompositeIdFetcher.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CompositeIdFetcher->EbookDeIsbnFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/CompositeIdFetcher.java:7 (import)",
+    "src/main/java/org/jabref/logic/importer/CompositeIdFetcher.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CompositeIdFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/CompositeIdFetcher.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CompositeIdFetcher->IsbnFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/CompositeIdFetcher.java:8 (import)",
+    "src/main/java/org/jabref/logic/importer/CompositeIdFetcher.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CompositeSearchBasedFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CompositeSearchBasedFetcher.java:10 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CompositeSearchBasedFetcher.java:50 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CompositeSearchBasedFetcher.java:56 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CompositeSearchBasedFetcher->SearchBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CompositeSearchBasedFetcher.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CompositeSearchBasedFetcher.java:18 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CompositeSearchBasedFetcher.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CopacImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/CopacImporter.java:10 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/CopacImporter.java:25 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/CopacImporter.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CopacImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/CopacImporter.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/CopacImporter.java:69 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/CopacImporter.java:146 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CrossRef->DefaultQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:22 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:72 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CrossRef->EntryBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CrossRef->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:57 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:70 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CrossRef->IdBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CrossRef->IdParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CrossRef->JsonReader",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:23 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:85 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CrossRef->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:121 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:145 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CrossRef->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:83 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CrossRef->SearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:21 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CrossRef.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CustomImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 6
+   },
+   "n_hits": 11,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/CustomImporter.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/CustomImporter.java:21 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/CustomImporter.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CustomImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/CustomImporter.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/CustomImporter.java:78 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CustomizableKeyFetcher->WebFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/CustomizableKeyFetcher.java:3 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/CustomizableKeyFetcher.java:5 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DBLPFetcher->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DBLPFetcher.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DBLPFetcher.java:61 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DBLPFetcher->DBLPQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DBLPFetcher.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DBLPFetcher.java:50 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DBLPFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DBLPFetcher.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DBLPFetcher.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DBLPFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DBLPFetcher.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DBLPFetcher.java:60 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DBLPFetcher->SearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DBLPFetcher.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DBLPFetcher.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DBLPQueryTransformer->YearAndYearRangeByFilteringQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/transformers/DBLPQueryTransformer.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DOAJFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DOAJFetcher.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DOAJFetcher.java:193 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DOAJFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DOAJFetcher.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DOAJFetcher.java:204 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DOAJFetcher->SearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DOAJFetcher.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DOAJFetcher.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultQueryTransformer->YearAndYearRangeByFilteringQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/transformers/DefaultQueryTransformer.java:8 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DiVA->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DiVA.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DiVA.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DiVA->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DiVA.java:9 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DiVA.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DiVA->IdBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DiVA.java:10 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DiVA.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DiVA->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DiVA.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DiVA.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DoiFetcher->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiFetcher.java:23 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiFetcher.java:146 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DoiFetcher->EntryBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiFetcher.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiFetcher.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DoiFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiFetcher.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiFetcher.java:107 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiFetcher.java:114 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DoiFetcher->IdBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiFetcher.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiFetcher.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DoiFetcher->Medra",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiFetcher.java:124 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DoiFetcher->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiFetcher.java:22 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiFetcher.java:171 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DoiResolution->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiResolution.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiResolution.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DoiResolution->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiResolution.java:188 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/DoiResolution.java:189 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EbookDeIsbnFetcher->AbstractIsbnFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/EbookDeIsbnFetcher.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/EbookDeIsbnFetcher.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EbookDeIsbnFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/EbookDeIsbnFetcher.java:10 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/EbookDeIsbnFetcher.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EndnoteImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/EndnoteImporter.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/EndnoteImporter.java:32 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/EndnoteImporter.java:62 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EndnoteImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/EndnoteImporter.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/EndnoteImporter.java:78 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/EndnoteImporter.java:264 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EntryBasedFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/EntryBasedFetcher.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EntryBasedFetcher->WebFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/EntryBasedFetcher.java:12 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EntryBasedParserFetcher->EntryBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/EntryBasedParserFetcher.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EntryBasedParserFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/EntryBasedParserFetcher.java:29 (use)",
+    "src/main/java/org/jabref/logic/importer/EntryBasedParserFetcher.java:55 (use)",
+    "src/main/java/org/jabref/logic/importer/EntryBasedParserFetcher.java:64 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EntryBasedParserFetcher->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/EntryBasedParserFetcher.java:77 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EntryBasedParserFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/EntryBasedParserFetcher.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FetcherClientException->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/FetcherClientException.java:6 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FetcherResult->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/FetcherResult.java:5 (import)",
+    "src/main/java/org/jabref/logic/importer/FetcherResult.java:8 (use)",
+    "src/main/java/org/jabref/logic/importer/FetcherResult.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FulltextFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/FulltextFetcher.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FulltextFetcher->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/FulltextFetcher.java:7 (import)",
+    "src/main/java/org/jabref/logic/importer/FulltextFetcher.java:33 (use)",
+    "src/main/java/org/jabref/logic/importer/FulltextFetcher.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FulltextFetchers->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/FulltextFetchers.java:85 (use)",
+    "src/main/java/org/jabref/logic/importer/FulltextFetchers.java:107 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FulltextFetchers->FetcherResult",
+   "status": "verified",
+   "kinds": {
+    "use": 7,
+    "var_use": 2
+   },
+   "n_hits": 9,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/FulltextFetchers.java:68 (use)",
+    "src/main/java/org/jabref/logic/importer/FulltextFetchers.java:74 (var_use)",
+    "src/main/java/org/jabref/logic/importer/FulltextFetchers.java:75 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FulltextFetchers->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 4,
+    "var_use": 2
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/FulltextFetchers.java:40 (use)",
+    "src/main/java/org/jabref/logic/importer/FulltextFetchers.java:55 (use)",
+    "src/main/java/org/jabref/logic/importer/FulltextFetchers.java:101 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FulltextFetchers->ImporterPreferences",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/FulltextFetchers.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FulltextFetchers->WebFetchers",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/FulltextFetchers.java:52 (use)",
+    "src/main/java/org/jabref/logic/importer/FulltextFetchers.java:82 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GoogleScholar->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:23 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:150 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:151 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GoogleScholar->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 13
+   },
+   "n_hits": 14,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:61 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GoogleScholar->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GoogleScholar->PagedSearchBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GoogleScholar->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:21 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:151 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:152 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GoogleScholar->ScholarQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 3
+   },
+   "n_hits": 5,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:22 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:181 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:182 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GoogleScholar->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:85 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GoogleScholar.java:86 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrobidCitationFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GrobidCitationFetcher.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GrobidCitationFetcher.java:64 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GrobidCitationFetcher.java:74 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrobidCitationFetcher->GrobidPreferences",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GrobidCitationFetcher.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrobidCitationFetcher->GrobidService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 1
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GrobidCitationFetcher.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GrobidCitationFetcher.java:27 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GrobidCitationFetcher.java:30 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrobidCitationFetcher->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GrobidCitationFetcher.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GrobidCitationFetcher.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrobidCitationFetcher->SearchBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GrobidCitationFetcher.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GrobidCitationFetcher.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrobidService->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/util/GrobidService.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/util/GrobidService.java:74 (use)",
+    "src/main/java/org/jabref/logic/importer/util/GrobidService.java:92 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrobidService->GrobidPreferences",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/util/GrobidService.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/util/GrobidService.java:44 (use)",
+    "src/main/java/org/jabref/logic/importer/util/GrobidService.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrobidService->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/util/GrobidService.java:10 (import)",
+    "src/main/java/org/jabref/logic/importer/util/GrobidService.java:59 (use)",
+    "src/main/java/org/jabref/logic/importer/util/GrobidService.java:77 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GroupsParser->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 13
+   },
+   "n_hits": 14,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/util/GroupsParser.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/util/GroupsParser.java:48 (use)",
+    "src/main/java/org/jabref/logic/importer/util/GroupsParser.java:61 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GvkFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GvkFetcher.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GvkFetcher.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GvkFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GvkFetcher.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GvkFetcher.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GvkFetcher->PicaXmlParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GvkFetcher.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GvkFetcher.java:54 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GvkFetcher->SearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/GvkFetcher.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/GvkFetcher.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IEEE->CustomizableKeyFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IEEE->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:268 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IEEE->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IEEE->IEEEQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 11
+   },
+   "n_hits": 14,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:24 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:68 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:226 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IEEE->ImporterPreferences",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:21 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:66 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:70 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IEEE->PagedSearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:22 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IEEE->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:23 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:207 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IEEE->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:202 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IEEE.java:203 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IEEEQueryTransformer->YearRangeByFilteringQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/transformers/IEEEQueryTransformer.java:12 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "INSPIREFetcher->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java:22 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java:86 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "INSPIREFetcher->EntryBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "INSPIREFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java:60 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java:90 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "INSPIREFetcher->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java:110 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "INSPIREFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java:85 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "INSPIREFetcher->SearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IacrEprintFetcher->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/IacrEprintFetcher.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IacrEprintFetcher.java:66 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IacrEprintFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 16
+   },
+   "n_hits": 17,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/IacrEprintFetcher.java:10 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IacrEprintFetcher.java:42 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IacrEprintFetcher.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IacrEprintFetcher->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/IacrEprintFetcher.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IacrEprintFetcher.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IacrEprintFetcher->IdBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/IacrEprintFetcher.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IacrEprintFetcher.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IacrEprintFetcher->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/IacrEprintFetcher.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IacrEprintFetcher.java:67 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IacrEprintFetcher->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/IacrEprintFetcher.java:157 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/IacrEprintFetcher.java:158 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IdBasedFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/IdBasedFetcher.java:19 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IdBasedFetcher->WebFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/IdBasedFetcher.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IdBasedParserFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 6
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/IdBasedParserFetcher.java:33 (use)",
+    "src/main/java/org/jabref/logic/importer/IdBasedParserFetcher.java:59 (use)",
+    "src/main/java/org/jabref/logic/importer/IdBasedParserFetcher.java:82 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IdBasedParserFetcher->IdBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/IdBasedParserFetcher.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IdBasedParserFetcher->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/IdBasedParserFetcher.java:89 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IdBasedParserFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/IdBasedParserFetcher.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IdFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/IdFetcher.java:19 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IdFetcher->WebFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/IdFetcher.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IdParserFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 7
+   },
+   "n_hits": 7,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/IdParserFetcher.java:36 (use)",
+    "src/main/java/org/jabref/logic/importer/IdParserFetcher.java:68 (use)",
+    "src/main/java/org/jabref/logic/importer/IdParserFetcher.java:71 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IdParserFetcher->IdFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/IdParserFetcher.java:27 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IdParserFetcher->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/IdParserFetcher.java:96 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IdParserFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/IdParserFetcher.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->BiblioscapeImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:82 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->BibtexImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:83 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->CitaviXmlImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:84 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->CopacImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:60 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->EndnoteImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:61 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->ImportException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 10
+   },
+   "n_hits": 10,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:108 (use)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:112 (use)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:118 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->Importer",
+   "status": "verified",
+   "kinds": {
+    "use": 8
+   },
+   "n_hits": 8,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:49 (use)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:99 (use)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:100 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->ImporterPreferences",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:53 (use)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:87 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->InspecImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:63 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->IsiImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:64 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->MedlineImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:21 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:65 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->MedlinePlainImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:22 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:66 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->ModsImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:23 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:67 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->MsBibImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:24 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->OpenDatabase",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:189 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->OvidImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:25 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:69 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "use": 7,
+    "var_use": 5
+   },
+   "n_hits": 12,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:108 (use)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:163 (use)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:165 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->PdfContentImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:26 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:72 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->PdfEmbeddedBibFileImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:27 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:73 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->PdfGrobidImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:28 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:75 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->PdfMergeMetadataImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:29 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:70 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->PdfVerbatimBibTextImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:30 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:71 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->PdfXmpImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:31 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:77 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->RepecNepImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:32 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:78 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->RisImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:33 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:79 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImportFormatReader->SilverPlatterImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:34 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatReader.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Importer->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "use": 4,
+    "var_use": 4
+   },
+   "n_hits": 8,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/Importer.java:84 (use)",
+    "src/main/java/org/jabref/logic/importer/Importer.java:91 (use)",
+    "src/main/java/org/jabref/logic/importer/Importer.java:98 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ImporterPreferences->CustomImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImporterPreferences.java:10 (import)",
+    "src/main/java/org/jabref/logic/importer/ImporterPreferences.java:17 (use)",
+    "src/main/java/org/jabref/logic/importer/ImporterPreferences.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InspecImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/InspecImporter.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/InspecImporter.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InspecImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/InspecImporter.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/InspecImporter.java:57 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/InspecImporter.java:132 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IsbnFetcher->AbstractIsbnFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 3
+   },
+   "n_hits": 7,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/IsbnFetcher.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/IsbnFetcher.java:35 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/IsbnFetcher.java:73 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IsbnFetcher->EntryBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/IsbnFetcher.java:10 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/IsbnFetcher.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IsbnFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/IsbnFetcher.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/IsbnFetcher.java:54 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/IsbnFetcher.java:64 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IsbnFetcher->IdBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/IsbnFetcher.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/IsbnFetcher.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IsbnFetcher->OpenLibraryIsbnFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/IsbnFetcher.java:34 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/IsbnFetcher.java:39 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/IsbnFetcher.java:63 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IsiImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/IsiImporter.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/IsiImporter.java:44 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/IsiImporter.java:72 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "IsiImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/IsiImporter.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/IsiImporter.java:139 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/IsiImporter.java:323 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "JsonReader->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/util/JsonReader.java:7 (import)",
+    "src/main/java/org/jabref/logic/importer/util/JsonReader.java:23 (use)",
+    "src/main/java/org/jabref/logic/importer/util/JsonReader.java:32 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "JstorFetcher->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:23 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:82 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:88 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "JstorFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:52 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "JstorFetcher->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "JstorFetcher->IdBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "JstorFetcher->JstorQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:22 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:54 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "JstorFetcher->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:105 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "JstorFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "JstorFetcher->SearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:21 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "JstorFetcher->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:136 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java:137 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "JstorQueryTransformer->AbstractQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/transformers/JstorQueryTransformer.java:3 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MarcXmlParser->AuthorListParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/MarcXmlParser.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MarcXmlParser.java:171 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MarcXmlParser->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/MarcXmlParser.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MarcXmlParser.java:58 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MarcXmlParser.java:64 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MarcXmlParser->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/MarcXmlParser.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MarcXmlParser.java:54 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MathSciNet->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:27 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:105 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:110 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MathSciNet->DefaultQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:26 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:81 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MathSciNet->EntryBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MathSciNet->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:21 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:59 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:78 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MathSciNet->IdBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:22 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MathSciNet->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:24 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:98 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MathSciNet->SearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:25 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MedlineFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:26 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:64 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:111 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MedlineFetcher->IdBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:27 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MedlineFetcher->MedlineImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:32 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:139 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:173 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MedlineFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:28 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:138 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MedlineFetcher->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 3
+   },
+   "n_hits": 5,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:29 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:173 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:175 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MedlineFetcher->SearchBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:30 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/MedlineFetcher.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MedlineImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlineImporter.java:23 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlineImporter.java:52 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlineImporter.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MedlineImporter->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlineImporter.java:24 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlineImporter.java:1253 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MedlineImporter->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlineImporter.java:25 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlineImporter.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MedlineImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlineImporter.java:26 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlineImporter.java:99 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlineImporter.java:130 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MedlinePlainImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlinePlainImporter.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlinePlainImporter.java:29 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlinePlainImporter.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MedlinePlainImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlinePlainImporter.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlinePlainImporter.java:73 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MedlinePlainImporter.java:217 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Medra->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/Medra.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/Medra.java:106 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Medra->IdBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/Medra.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/Medra.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Medra->JsonReader",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/Medra.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/Medra.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Medra->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/Medra.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/Medra.java:56 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/Medra.java:76 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Medra->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/Medra.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/Medra.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MetaDataParser->GroupsParser",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/util/MetaDataParser.java:118 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MetaDataParser->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/util/MetaDataParser.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/util/MetaDataParser.java:68 (use)",
+    "src/main/java/org/jabref/logic/importer/util/MetaDataParser.java:75 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModsImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/ModsImporter.java:27 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/ModsImporter.java:52 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/ModsImporter.java:630 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModsImporter->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/ModsImporter.java:28 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/ModsImporter.java:634 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModsImporter->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/ModsImporter.java:29 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/ModsImporter.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModsImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/ModsImporter.java:30 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/ModsImporter.java:69 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/ModsImporter.java:86 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MsBibImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/MsBibImporter.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MsBibImporter.java:27 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MsBibImporter.java:89 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MsBibImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/MsBibImporter.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MsBibImporter.java:70 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/MsBibImporter.java:74 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenAccessDoi->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/OpenAccessDoi.java:9 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/OpenAccessDoi.java:26 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/OpenAccessDoi.java:27 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenAccessDoi->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/OpenAccessDoi.java:50 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/OpenAccessDoi.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenDatabase->BibtexImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/OpenDatabase.java:8 (import)",
+    "src/main/java/org/jabref/logic/importer/OpenDatabase.java:28 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenDatabase->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/OpenDatabase.java:26 (use)",
+    "src/main/java/org/jabref/logic/importer/OpenDatabase.java:28 (use)",
+    "src/main/java/org/jabref/logic/importer/OpenDatabase.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenLibraryIsbnFetcher->AbstractIsbnFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/OpenLibraryIsbnFetcher.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/OpenLibraryIsbnFetcher.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenLibraryIsbnFetcher->AuthorListParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/OpenLibraryIsbnFetcher.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/OpenLibraryIsbnFetcher.java:140 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/OpenLibraryIsbnFetcher.java:141 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenLibraryIsbnFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/OpenLibraryIsbnFetcher.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/OpenLibraryIsbnFetcher.java:56 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenLibraryIsbnFetcher->JsonReader",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/OpenLibraryIsbnFetcher.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/OpenLibraryIsbnFetcher.java:67 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenLibraryIsbnFetcher->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/OpenLibraryIsbnFetcher.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/OpenLibraryIsbnFetcher.java:74 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/OpenLibraryIsbnFetcher.java:86 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenLibraryIsbnFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/OpenLibraryIsbnFetcher.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/isbntobibtex/OpenLibraryIsbnFetcher.java:65 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OvidImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/OvidImporter.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/OvidImporter.java:28 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OvidImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/OvidImporter.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/OvidImporter.java:79 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/OvidImporter.java:213 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PagedSearchBasedFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/PagedSearchBasedFetcher.java:22 (use)",
+    "src/main/java/org/jabref/logic/importer/PagedSearchBasedFetcher.java:29 (use)",
+    "src/main/java/org/jabref/logic/importer/PagedSearchBasedFetcher.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PagedSearchBasedFetcher->SearchBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/PagedSearchBasedFetcher.java:15 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PagedSearchBasedParserFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 8
+   },
+   "n_hits": 8,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/PagedSearchBasedParserFetcher.java:18 (use)",
+    "src/main/java/org/jabref/logic/importer/PagedSearchBasedParserFetcher.java:24 (use)",
+    "src/main/java/org/jabref/logic/importer/PagedSearchBasedParserFetcher.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PagedSearchBasedParserFetcher->PagedSearchBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/PagedSearchBasedParserFetcher.java:15 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PagedSearchBasedParserFetcher->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/PagedSearchBasedParserFetcher.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PagedSearchBasedParserFetcher->SearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/PagedSearchBasedParserFetcher.java:15 (use)",
+    "src/main/java/org/jabref/logic/importer/PagedSearchBasedParserFetcher.java:56 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Parser->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/Parser.java:15 (use)",
+    "src/main/java/org/jabref/logic/importer/Parser.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfContentImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfContentImporter.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfContentImporter.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfContentImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfContentImporter.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfContentImporter.java:187 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfContentImporter.java:194 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfEmbeddedBibFileImporter->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfEmbeddedBibFileImporter.java:39 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfEmbeddedBibFileImporter.java:43 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfEmbeddedBibFileImporter.java:128 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfEmbeddedBibFileImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfEmbeddedBibFileImporter.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfEmbeddedBibFileImporter.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfEmbeddedBibFileImporter->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfEmbeddedBibFileImporter.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfEmbeddedBibFileImporter.java:71 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfEmbeddedBibFileImporter.java:81 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfEmbeddedBibFileImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfEmbeddedBibFileImporter.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfEmbeddedBibFileImporter.java:52 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfEmbeddedBibFileImporter.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfGrobidImporter->GrobidService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfGrobidImporter.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfGrobidImporter.java:24 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfGrobidImporter.java:28 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfGrobidImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfGrobidImporter.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfGrobidImporter.java:22 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfGrobidImporter.java:97 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfGrobidImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfGrobidImporter.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfGrobidImporter.java:43 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfGrobidImporter.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfMergeMetadataImporter->DoiFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:92 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfMergeMetadataImporter->EbookDeIsbnFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:100 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfMergeMetadataImporter->EntryBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:148 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfMergeMetadataImporter->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:93 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:103 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfMergeMetadataImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:36 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfMergeMetadataImporter->IsbnFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:99 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfMergeMetadataImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6,
+    "var_use": 3
+   },
+   "n_hits": 10,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:61 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfMergeMetadataImporter->PdfContentImporter",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfMergeMetadataImporter->PdfEmbeddedBibFileImporter",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:47 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfMergeMetadataImporter->PdfGrobidImporter",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfMergeMetadataImporter->PdfVerbatimBibTextImporter",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfMergeMetadataImporter->PdfXmpImporter",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfMergeMetadataImporter.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfVerbatimBibTextImporter->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfVerbatimBibTextImporter.java:61 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfVerbatimBibTextImporter.java:62 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfVerbatimBibTextImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfVerbatimBibTextImporter.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfVerbatimBibTextImporter.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfVerbatimBibTextImporter->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfVerbatimBibTextImporter.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfVerbatimBibTextImporter.java:65 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfVerbatimBibTextImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfVerbatimBibTextImporter.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfVerbatimBibTextImporter.java:43 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfVerbatimBibTextImporter.java:50 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfXmpImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfXmpImporter.java:8 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfXmpImporter.java:19 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfXmpImporter.java:86 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PdfXmpImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfXmpImporter.java:9 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfXmpImporter.java:38 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PdfXmpImporter.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PicaXmlParser->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PicaXmlParser.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PicaXmlParser.java:33 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PicaXmlParser.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PicaXmlParser->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/PicaXmlParser.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/PicaXmlParser.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RepecNepImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/RepecNepImporter.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/RepecNepImporter.java:141 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RepecNepImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/RepecNepImporter.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/RepecNepImporter.java:371 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/RepecNepImporter.java:413 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ResearchGate->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:21 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:232 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:235 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ResearchGate->DefaultQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:184 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ResearchGate->EntryBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ResearchGate->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:64 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:70 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ResearchGate->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ResearchGate->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:237 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ResearchGate->SearchBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ResearchGate->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:196 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ResearchGate.java:197 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ResearchGateQueryTransformer->AbstractQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/transformers/ResearchGateQueryTransformer.java:5 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RfcFetcher->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/RfcFetcher.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/RfcFetcher.java:65 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RfcFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/RfcFetcher.java:9 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/RfcFetcher.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RfcFetcher->IdBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/RfcFetcher.java:10 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/RfcFetcher.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RfcFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/RfcFetcher.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/RfcFetcher.java:64 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RisImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/RisImporter.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/RisImporter.java:31 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RisImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/RisImporter.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/RisImporter.java:58 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/RisImporter.java:309 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ScholarQueryTransformer->YearAndYearRangeByFilteringQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/transformers/ScholarQueryTransformer.java:3 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ScienceDirect->CustomizableKeyFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ScienceDirect.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ScienceDirect->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ScienceDirect.java:10 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ScienceDirect.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ScienceDirect->ImporterPreferences",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ScienceDirect.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ScienceDirect.java:44 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ScienceDirect.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ScienceDirect->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ScienceDirect.java:134 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ScienceDirect.java:135 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SearchBasedFetcher->AbstractQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/SearchBasedFetcher.java:13 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SearchBasedFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/SearchBasedFetcher.java:30 (use)",
+    "src/main/java/org/jabref/logic/importer/SearchBasedFetcher.java:38 (use)",
+    "src/main/java/org/jabref/logic/importer/SearchBasedFetcher.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SearchBasedFetcher->WebFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/SearchBasedFetcher.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SearchBasedParserFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 7
+   },
+   "n_hits": 7,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/SearchBasedParserFetcher.java:46 (use)",
+    "src/main/java/org/jabref/logic/importer/SearchBasedParserFetcher.java:51 (use)",
+    "src/main/java/org/jabref/logic/importer/SearchBasedParserFetcher.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SearchBasedParserFetcher->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/SearchBasedParserFetcher.java:64 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SearchBasedParserFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/SearchBasedParserFetcher.java:72 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SearchBasedParserFetcher->SearchBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/SearchBasedParserFetcher.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SemanticScholar->ArXivFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:196 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:197 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SemanticScholar->DefaultQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:21 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:130 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SemanticScholar->EntryBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SemanticScholar->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:59 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:117 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SemanticScholar->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SemanticScholar->JsonReader",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:22 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:146 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SemanticScholar->PagedSearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SemanticScholar->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:179 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:203 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SemanticScholar->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:143 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:147 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SemanticScholar->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:113 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SemanticScholar.java:114 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ShortDOIService->JsonReader",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/util/ShortDOIService.java:56 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ShortDOIService->ParseException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/util/ShortDOIService.java:9 (import)",
+    "src/main/java/org/jabref/logic/importer/util/ShortDOIService.java:61 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SilverPlatterImporter->Importer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/SilverPlatterImporter.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/SilverPlatterImporter.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SilverPlatterImporter->ParserResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fileformat/SilverPlatterImporter.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fileformat/SilverPlatterImporter.java:65 (use)",
+    "src/main/java/org/jabref/logic/importer/fileformat/SilverPlatterImporter.java:188 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringerFetcher->CustomizableKeyFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerFetcher.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringerFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerFetcher.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerFetcher.java:198 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringerFetcher->ImporterPreferences",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerFetcher.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerFetcher.java:52 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerFetcher.java:54 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringerFetcher->PagedSearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerFetcher.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerFetcher.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringerFetcher->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerFetcher.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerFetcher.java:220 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringerLink->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerLink.java:8 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerLink.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringerLink->ImporterPreferences",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerLink.java:9 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerLink.java:38 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerLink.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringerLink->TrustLevel",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerLink.java:86 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/SpringerLink.java:87 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "TitleFetcher->DoiFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/TitleFetcher.java:47 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/TitleFetcher.java:48 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "TitleFetcher->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/TitleFetcher.java:6 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/TitleFetcher.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "TitleFetcher->IdBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/TitleFetcher.java:7 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/TitleFetcher.java:15 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "TitleFetcher->WebFetchers",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/TitleFetcher.java:9 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/TitleFetcher.java:42 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->ACMPortalFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:10 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:108 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->ACS",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:11 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:197 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->ApsFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:12 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:200 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->ArXivFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:72 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:100 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->AstrophysicsDataSystem",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:105 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:133 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->BiodiversityLibrary",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:122 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:221 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->BvbFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:16 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:103 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->CollectionOfComputerScienceBibliographiesFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:117 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->CompositeSearchBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:116 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->CrossRef",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:19 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:82 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:90 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->CustomizableKeyFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:215 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:216 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->DBLPFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:21 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:110 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->DOAJFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:23 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:114 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->DiVA",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:24 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:137 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->DoiFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:25 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:66 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:138 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->DoiResolution",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:26 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:192 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->EbookDeIsbnFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:44 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:69 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:135 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->EntryBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:155 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:159 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->FulltextFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:188 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:189 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->GvkFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:27 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:102 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->IEEE",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:28 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:115 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:199 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->INSPIREFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:29 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:101 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:160 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->IacrEprintFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:30 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:145 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:201 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->IdBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:62 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:63 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:129 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->IdFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:80 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:82 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:88 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->ImporterPreferences",
+   "status": "verified",
+   "kinds": {
+    "use": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:98 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:130 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:155 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->IsbnFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:45 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:68 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:134 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->MathSciNet",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:32 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:106 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:141 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->MedlineFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:33 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:104 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:139 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->Medra",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:34 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:147 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->OpenAccessDoi",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:35 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:206 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->PdfMergeMetadataImporter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:46 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:169 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->ResearchGate",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:36 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:121 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:171 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->RfcFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:37 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:146 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->ScienceDirect",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:38 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:195 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:219 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->SearchBasedFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:98 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:99 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->SemanticScholar",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:39 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:120 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:170 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->SpringerFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:40 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:111 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:218 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->SpringerLink",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:41 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:196 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->TitleFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:42 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:140 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->WebFetcher",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:99 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:131 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:159 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WebFetchers->ZbMATH",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:43 (import)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:107 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:142 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "YearAndYearRangeByFilteringQueryTransformer->YearRangeByFilteringQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/transformers/YearAndYearRangeByFilteringQueryTransformer.java:7 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "YearRangeByFilteringQueryTransformer->AbstractQueryTransformer",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/transformers/YearRangeByFilteringQueryTransformer.java:9 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ZbMATH->BibtexParser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ZbMATH.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ZbMATH.java:128 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ZbMATH->EntryBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ZbMATH.java:13 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ZbMATH.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ZbMATH->FetcherException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ZbMATH.java:14 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ZbMATH.java:52 (use)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ZbMATH.java:108 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ZbMATH->IdBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ZbMATH.java:15 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ZbMATH.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ZbMATH->Parser",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ZbMATH.java:17 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ZbMATH.java:127 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ZbMATH->SearchBasedParserFetcher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/fetcher/ZbMATH.java:18 (import)",
+    "src/main/java/org/jabref/logic/importer/fetcher/ZbMATH.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  }
+ ]
+}

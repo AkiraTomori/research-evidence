@@ -1,0 +1,321 @@
+== apollo: 797 file java, 318 ứng viên | {'verified': 318} | hit trong file không thuộc component nào: {'UserPermissionValidator': 194, 'RolePermissionService': 228, 'UserInfoHolder': 294, 'UserInfo': 423, 'AdminServiceAddressLocator': 26, 'RestTemplateFactory': 27, 'RetryableRestTemplate': 22, 'PortalConfig': 252, 'Env': 1072, 'PortalMetaDomainService': 37, 'OpenAppDtoUserInfoEnrichedAdapter': 3, 'UserInfoEnrichedAdapter': 15, 'ConfigFileUtils': 22, 'RoleUtils': 147, 'UserToken': 142, 'UserTokenService': 112, 'UserTokenAuditUtil': 16, 'PortalDBPropertySource': 6, 'AuthUserPasswordChecker': 26, 'CheckResult': 28, 'NamespaceTextModel': 93, 'NamespaceTextSyntaxChecker': 18, 'UserTokenScope': 217, 'Permission': 124, 'Role': 93, 'SystemRoleManagerService': 56, 'AbstractPermissionValidator': 29, 'UserIdentityContextHolder': 379, 'UserTokenAuthUtil': 41, 'UserTokenPermissionValidator': 124, 'UnifiedPermissionValidator': 666, 'PropertyResolver': 22, 'Email': 9, 'KVEntity': 33, 'ReleaseHistoryBO': 39, 'ReleaseCompareResult': 36, 'ChangeType': 13, 'UserService': 129, 'GrayPublishEmailBuilder': 3, 'PortalSettings': 95, 'GlobalSearchService': 20, 'GlobalSearchController': 2, 'ConfigsImportService': 24, 'ConfigsImportController': 5, 'NamespaceReleaseModel': 77, 'ConsumerController': 12, 'RoleInitializationService': 75, 'SpringSecurityUserService': 14, 'UserInfoController': 9, 'NamespaceBO': 196, 'ConfigsExportService': 17, 'ConfigsExportController': 7, 'AppNamespaceDeletionService': 56, 'FavoriteController': 1, 'SystemInfoController': 6, 'EnvironmentInfo': 21, 'SystemInfo': 10, 'UserRepository': 4, 'AuthConfiguration': 6, 'AuthFilterConfiguration': 10, 'FavoriteService': 36, 'UserTokenAuthenticationToken': 7, 'UserTokenAuthenticationFilter': 16, 'DefaultUserInfoHolder': 3, 'OidcLocalUserService': 7, 'OidcUserInfoHolder': 2, 'SpringSecurityUserInfoHolder': 2, 'PortalUserSessionFilter': 5, 'UserTypeResolverFilter': 5, 'OidcExtendProperties': 17, 'OidcUserInfoUtil': 10, 'PermissionRepository': 16, 'DefaultRoleInitializationService': 12, 'RolePermission': 6, 'RolePermissionRepository': 11, 'RoleRepository': 20, 'UserRoleRepository': 6, 'DatabasePortalMetaServerProvider': 8, 'DefaultPortalMetaServerProvider': 12, 'ConfigTextResolver': 11, 'AppNamespaceDeletionEvent': 4, 'ItemDiffs': 35, 'NamespaceIdentifier': 74, 'Favorite': 72, 'FavoriteRepository': 8, 'UserTokenCreateRequest': 25, 'UserTokenAuditRepository': 2, 'UserTokenRepository': 11, 'NamespaceGrayDelReleaseModel': 21, 'ConsumerInfo': 73, 'UserDisplayNameEnricher': 2, 'AdditionalUserInfoEnrichServiceImpl': 2, 'Authority': 2, 'ConfigPublishEmailBuilder': 1, 'AppDtoUserInfoEnrichedAdapter': 2, 'AppDeletionEvent': 4, 'AppInfoChangedEvent': 4, 'NamespaceSyncModel': 3, 'NamespaceEnvRolesAssignedUsers': 23, 'NamespaceRolesAssignedUsers': 37, 'AppNamespaceCreationEvent': 4, 'DefaultMQService': 3, 'LogoutHandler': 2, 'NamespaceBOUtils': 2, 'Change': 5, 'PermissionValidator': 2}
+  verified           AbstractPermissionValidator->Env             {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           AbstractPermissionValidator->Permission      {'import': 1, 'use': 18}              chi_code_scan
+  verified           AbstractPermissionValidator->PermissionValidator{'use': 1}                            chi_code_scan
+  verified           AbstractPermissionValidator->RoleUtils       {'import': 1, 'use': 7}               chi_code_scan
+  verified           AdditionalUserInfoEnrichServiceImpl->AdditionalUserInfoEnricher{'import': 1, 'use': 3}               chi_code_scan
+  verified           AdditionalUserInfoEnrichServiceImpl->UserInfo{'import': 1, 'use': 3}               chi_code_scan
+  verified           AdditionalUserInfoEnrichServiceImpl->UserInfoEnrichedAdapter{'import': 1, 'use': 9}               chi_code_scan
+  verified           AdditionalUserInfoEnrichServiceImpl->UserService{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           AdditionalUserInfoEnricher->UserInfo         {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdditionalUserInfoEnricher->UserInfoEnrichedAdapter{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServiceAddressLocator->Env              {'import': 1, 'use': 6}               chi_code_scan
+  verified           AdminServiceAddressLocator->PortalConfig     {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           AdminServiceAddressLocator->PortalMetaDomainService{'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           AdminServiceAddressLocator->PortalSettings   {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           AdminServiceAddressLocator->RestTemplateFactory{'use': 2, 'var_use': 1}              chi_code_scan
+  verified           ApolloAuditOperatorPortalSupplier->UserInfoHolder{'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           ApolloPasswordEncoderFactory->PasswordEncoderAdapter{'use': 1}                            chi_code_scan
+  verified           ApolloPasswordEncoderFactory->PlaceholderPasswordEncoder{'import': 1, 'use': 1}               chi_code_scan
+  verified           AppDtoUserInfoEnrichedAdapter->UserInfoEnrichedAdapter{'use': 1}                            chi_code_scan
+  verified           AppInfoChangedListener->AppInfoChangedEvent  {'use': 1, 'var_use': 1}              chi_code_scan
+  verified           AppInfoChangedListener->Env                  {'import': 1, 'use': 4}               chi_code_scan
+  verified           AppInfoChangedListener->PortalSettings       {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           AppNamespaceDeletionService->AppNamespaceDeletionEvent{'import': 1, 'use': 1}               chi_code_scan
+  verified           AppNamespaceDeletionService->Env             {'import': 1, 'use': 12}              chi_code_scan
+  verified           AppNamespaceDeletionService->PortalSettings  {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           AuthConfiguration->ApolloPasswordEncoderFactory{'import': 1, 'use': 1}               chi_code_scan
+  verified           AuthConfiguration->DefaultUserInfoHolder     {'import': 1, 'use': 3}               chi_code_scan
+  verified           AuthConfiguration->DefaultUserService        {'import': 1, 'use': 1}               chi_code_scan
+  verified           AuthConfiguration->LogoutHandler             {'import': 1, 'use': 7}               chi_code_scan
+  verified           AuthConfiguration->OidcAuthenticationSuccessEventListener{'import': 1, 'use': 2}               chi_code_scan
+  verified           AuthConfiguration->OidcExtendProperties      {'use': 3}                            chi_code_scan
+  verified           AuthConfiguration->OidcLocalUserService      {'import': 1, 'use': 2}               chi_code_scan
+  verified           AuthConfiguration->OidcLocalUserServiceImpl  {'import': 1, 'use': 1}               chi_code_scan
+  verified           AuthConfiguration->OidcLogoutHandler         {'import': 1, 'use': 1}               chi_code_scan
+  verified           AuthConfiguration->OidcUserInfoHolder        {'import': 1, 'use': 1}               chi_code_scan
+  verified           AuthConfiguration->SpringSecurityUserInfoHolder{'import': 1, 'use': 2}               chi_code_scan
+  verified           AuthConfiguration->SpringSecurityUserService {'import': 1, 'use': 1}               chi_code_scan
+  verified           AuthConfiguration->UserInfoHolder            {'import': 1, 'use': 9}               chi_code_scan
+  verified           AuthConfiguration->UserRepository            {'import': 1, 'use': 2}               chi_code_scan
+  verified           AuthConfiguration->UserService               {'import': 1, 'use': 10}              chi_code_scan
+  verified           AuthConfiguration->UserTokenAuthenticationFilter{'import': 1, 'use': 5}               chi_code_scan
+  verified           AuthFilterConfiguration->PortalUserSessionFilter{'import': 1, 'use': 3}               chi_code_scan
+  verified           AuthFilterConfiguration->UserTokenAuditUtil  {'import': 1, 'use': 1}               chi_code_scan
+  verified           AuthFilterConfiguration->UserTokenAuthUtil   {'import': 1, 'use': 1}               chi_code_scan
+  verified           AuthFilterConfiguration->UserTokenAuthenticationFilter{'import': 1, 'use': 5}               chi_code_scan
+  verified           AuthFilterConfiguration->UserTokenService    {'import': 1, 'use': 1}               chi_code_scan
+  verified           AuthFilterConfiguration->UserTypeResolverFilter{'import': 1, 'use': 3}               chi_code_scan
+  verified           AuthUserPasswordChecker->CheckResult         {'use': 4}                            chi_code_scan
+  verified           AuthUserPasswordChecker->PortalConfig        {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           AuthUserPasswordChecker->UserPasswordChecker {'use': 1}                            chi_code_scan
+  verified           Change->ChangeType                           {'import': 1, 'use': 4}               chi_code_scan
+  verified           Change->KVEntity                             {'import': 1, 'use': 4}               chi_code_scan
+  verified           ConfigBO->Env                                {'import': 1, 'use': 4}               chi_code_scan
+  verified           ConfigBO->NamespaceBO                        {'use': 1, 'var_use': 3}              chi_code_scan
+  verified           ConfigBO->NamespaceBOUtils                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigFileUtils->ConfigsImportController     {'import': 1}                         chi_code_scan
+  verified           ConfigFileUtils->Env                         {'import': 1, 'use': 3, 'var_use': 3} chi_code_scan
+  verified           ConfigPublishEmailBuilder->Change            {'import': 1, 'use': 2}               chi_code_scan
+  verified           ConfigPublishEmailBuilder->Email             {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           ConfigPublishEmailBuilder->Env               {'import': 1, 'use': 6, 'var_use': 2} chi_code_scan
+  verified           ConfigPublishEmailBuilder->PortalConfig      {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           ConfigPublishEmailBuilder->ReleaseCompareResult{'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ConfigPublishEmailBuilder->ReleaseHistoryBO  {'import': 1, 'use': 6, 'var_use': 20}chi_code_scan
+  verified           ConfigPublishEmailBuilder->RolePermissionService{'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           ConfigPublishEmailBuilder->RoleUtils         {'import': 1, 'use': 5}               chi_code_scan
+  verified           ConfigPublishEmailBuilder->UserInfo          {'import': 1, 'use': 12}              chi_code_scan
+  verified           ConfigPublishEmailBuilder->UserService       {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ConfigPublishListener->ConfigReleaseWebhookNotifier{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConfigPublishListener->Email                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           ConfigPublishListener->EmailService          {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConfigPublishListener->Env                   {'import': 1, 'use': 4}               chi_code_scan
+  verified           ConfigPublishListener->GrayPublishEmailBuilder{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConfigPublishListener->MQService             {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConfigPublishListener->MergeEmailBuilder     {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConfigPublishListener->PortalConfig          {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           ConfigPublishListener->ReleaseHistoryBO      {'import': 1, 'use': 6, 'var_use': 1} chi_code_scan
+  verified           ConfigPublishListener->RollbackEmailBuilder  {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConfigReleaseWebhookNotifier->Env            {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigReleaseWebhookNotifier->ReleaseHistoryBO{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigReleaseWebhookNotifier->RestTemplateFactory{'use': 2, 'var_use': 1}              chi_code_scan
+  verified           ConfigsExportController->ConfigsExportService{'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ConfigsExportController->Env                 {'import': 1, 'use': 3}               chi_code_scan
+  verified           ConfigsExportController->NamespaceBO         {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigsExportController->NamespaceBOUtils    {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigsExportService->ConfigBO               {'import': 1, 'use': 3}               chi_code_scan
+  verified           ConfigsExportService->ConfigFileUtils        {'import': 1, 'use': 6}               chi_code_scan
+  verified           ConfigsExportService->Env                    {'import': 1, 'use': 7, 'var_use': 1} chi_code_scan
+  verified           ConfigsExportService->NamespaceBO            {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigsExportService->PortalSettings         {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConfigsExportService->UnifiedPermissionValidator{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConfigsImportController->ConfigFileUtils     {'import': 1, 'use': 3}               chi_code_scan
+  verified           ConfigsImportController->ConfigsImportService{'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           ConfigsImportController->Env                 {'import': 1, 'use': 3}               chi_code_scan
+  verified           ConfigsImportController->UserInfoHolder      {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           ConfigsImportService->AppNamespaceCreationEvent{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigsImportService->ConfigFileUtils        {'import': 1, 'use': 8}               chi_code_scan
+  verified           ConfigsImportService->Env                    {'import': 1, 'use': 21, 'var_use': 1}chi_code_scan
+  verified           ConfigsImportService->RoleInitializationService{'use': 2, 'var_use': 2}              chi_code_scan
+  verified           ConsumerController->ConsumerInfo             {'import': 1, 'use': 3}               chi_code_scan
+  verified           ConsumerController->Env                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConsumerController->UserInfoHolder           {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           CreationListener->AppNamespaceCreationEvent  {'var_use': 2, 'use': 1}              chi_code_scan
+  verified           CreationListener->Env                        {'import': 1, 'use': 4}               chi_code_scan
+  verified           CreationListener->PortalSettings             {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           DatabasePortalMetaServerProvider->Env        {'use': 4}                            chi_code_scan
+  verified           DatabasePortalMetaServerProvider->PortalConfig{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           DefaultEmailService->Email                   {'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  verified           DefaultEmailService->EmailService            {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultEmailService->PortalConfig            {'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  verified           DefaultMQService->Env                        {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultMQService->MQService                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultMQService->ReleaseHistoryBO           {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultPortalMetaServerProvider->Env         {'import': 1, 'use': 8}               chi_code_scan
+  verified           DefaultRoleInitializationService->Env        {'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultRoleInitializationService->Permission {'import': 1, 'use': 12, 'var_use': 9}chi_code_scan
+  verified           DefaultRoleInitializationService->PermissionRepository{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           DefaultRoleInitializationService->PortalConfig{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           DefaultRoleInitializationService->Role       {'import': 1, 'use': 8, 'var_use': 3} chi_code_scan
+  verified           DefaultRoleInitializationService->RoleInitializationService{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultRoleInitializationService->RolePermissionService{'import': 1, 'use': 2, 'var_use': 24}chi_code_scan
+  verified           DefaultRoleInitializationService->RoleUtils  {'import': 1, 'use': 16}              chi_code_scan
+  verified           DefaultRoleInitializationService->SystemRoleManagerService{'import': 1, 'use': 4}               chi_code_scan
+  verified           DefaultRolePermissionService->Permission     {'import': 1, 'use': 12, 'var_use': 4}chi_code_scan
+  verified           DefaultRolePermissionService->PermissionRepository{'import': 1, 'use': 2, 'var_use': 12}chi_code_scan
+  verified           DefaultRolePermissionService->PortalConfig   {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           DefaultRolePermissionService->Role           {'import': 1, 'use': 11, 'var_use': 9}chi_code_scan
+  verified           DefaultRolePermissionService->RolePermission {'import': 1, 'use': 4, 'var_use': 5} chi_code_scan
+  verified           DefaultRolePermissionService->RolePermissionRepository{'import': 1, 'use': 2, 'var_use': 5} chi_code_scan
+  verified           DefaultRolePermissionService->RolePermissionService{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultRolePermissionService->RoleRepository {'import': 1, 'use': 2, 'var_use': 9} chi_code_scan
+  verified           DefaultRolePermissionService->UserInfo       {'import': 1, 'use': 3}               chi_code_scan
+  verified           DefaultRolePermissionService->UserRoleRepository{'import': 1, 'use': 2, 'var_use': 10}chi_code_scan
+  verified           DefaultRolePermissionService->UserService    {'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultUserInfoHolder->UserInfo              {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           DefaultUserInfoHolder->UserInfoHolder        {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultUserService->UserInfo                 {'import': 1, 'use': 5, 'var_use': 3} chi_code_scan
+  verified           DefaultUserService->UserService              {'import': 1, 'use': 1}               chi_code_scan
+  verified           DeletionListener->AppDeletionEvent           {'use': 1, 'var_use': 1}              chi_code_scan
+  verified           DeletionListener->Env                        {'import': 1, 'use': 4}               chi_code_scan
+  verified           DeletionListener->PortalSettings             {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           EmailConfiguration->DefaultEmailService      {'import': 1, 'use': 1}               chi_code_scan
+  verified           EmailConfiguration->EmailService             {'import': 1, 'use': 2}               chi_code_scan
+  verified           EmailService->Email                          {'import': 1, 'use': 1}               chi_code_scan
+  verified           EnvironmentInfo->Env                         {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           FavoriteController->Favorite                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           FavoriteController->FavoriteService          {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           FavoriteController->UserInfoHolder           {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           FavoriteRepository->Favorite                 {'import': 1, 'use': 6}               chi_code_scan
+  verified           FavoriteService->Favorite                    {'import': 1, 'use': 8, 'var_use': 12}chi_code_scan
+  verified           FavoriteService->FavoriteRepository          {'import': 1, 'use': 2, 'var_use': 11}chi_code_scan
+  verified           FavoriteService->UserInfo                    {'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           FavoriteService->UserService                 {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           GlobalSearchController->GlobalSearchService  {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           GlobalSearchController->PortalConfig         {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           GlobalSearchService->Env                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           GlobalSearchService->PortalSettings          {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           GrayPublishEmailBuilder->ConfigPublishEmailBuilder{'use': 1}                            chi_code_scan
+  verified           GrayPublishEmailBuilder->Env                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           GrayPublishEmailBuilder->ReleaseHistoryBO    {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ItemDiffs->NamespaceIdentifier               {'use': 4}                            chi_code_scan
+  verified           MQService->Env                               {'import': 1, 'use': 1}               chi_code_scan
+  verified           MQService->ReleaseHistoryBO                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           MergeEmailBuilder->ConfigPublishEmailBuilder {'use': 1}                            chi_code_scan
+  verified           MergeEmailBuilder->Env                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           MergeEmailBuilder->ReleaseHistoryBO          {'import': 1, 'use': 1}               chi_code_scan
+  verified           NamespaceBOUtils->ConfigsExportController    {'import': 1}                         chi_code_scan
+  verified           NamespaceBOUtils->NamespaceBO                {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           NamespaceEnvRolesAssignedUsers->Env          {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           NamespaceEnvRolesAssignedUsers->NamespaceRolesAssignedUsers{'use': 1}                            chi_code_scan
+  verified           NamespaceGrayDelReleaseModel->NamespaceReleaseModel{'use': 1}                            chi_code_scan
+  verified           NamespaceGrayDelReleaseModel->Verifiable     {'use': 1}                            chi_code_scan
+  verified           NamespaceIdentifier->Env                     {'import': 1, 'use': 2}               chi_code_scan
+  verified           NamespaceIdentifier->Verifiable              {'import': 1, 'use': 1}               chi_code_scan
+  verified           NamespaceReleaseModel->Env                   {'import': 1, 'use': 2}               chi_code_scan
+  verified           NamespaceReleaseModel->Verifiable            {'use': 1}                            chi_code_scan
+  verified           NamespaceRolesAssignedUsers->UserInfo        {'import': 1, 'use': 6}               chi_code_scan
+  verified           NamespaceSyncModel->NamespaceIdentifier      {'import': 1, 'use': 5}               chi_code_scan
+  verified           NamespaceSyncModel->Verifiable               {'use': 1}                            chi_code_scan
+  verified           NamespaceTextModel->Env                      {'import': 1, 'use': 2}               chi_code_scan
+  verified           NamespaceTextModel->Verifiable               {'use': 1}                            chi_code_scan
+  verified           NamespaceTextSyntaxChecker->NamespaceTextModel{'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           OidcAuthenticationSuccessEventListener->OidcExtendProperties{'import': 1, 'use': 2}               chi_code_scan
+  verified           OidcAuthenticationSuccessEventListener->OidcLocalUserService{'use': 2, 'var_use': 4}              chi_code_scan
+  verified           OidcAuthenticationSuccessEventListener->OidcUserInfoUtil{'use': 4}                            chi_code_scan
+  verified           OidcAuthenticationSuccessEventListener->UserInfo{'import': 1, 'use': 3, 'var_use': 5} chi_code_scan
+  verified           OidcLocalUserService->UserInfo               {'import': 1, 'use': 2}               chi_code_scan
+  verified           OidcLocalUserService->UserService            {'import': 1, 'use': 1}               chi_code_scan
+  verified           OidcLocalUserServiceImpl->OidcLocalUserService{'use': 1}                            chi_code_scan
+  verified           OidcLocalUserServiceImpl->PlaceholderPasswordEncoder{'use': 2}                            chi_code_scan
+  verified           OidcLocalUserServiceImpl->UserInfo           {'import': 1, 'use': 6, 'var_use': 6} chi_code_scan
+  verified           OidcLocalUserServiceImpl->UserRepository     {'import': 1, 'use': 2, 'var_use': 10}chi_code_scan
+  verified           OidcLogoutHandler->LogoutHandler             {'import': 1, 'use': 1}               chi_code_scan
+  verified           OidcUserInfoHolder->OidcExtendProperties     {'import': 1, 'use': 2}               chi_code_scan
+  verified           OidcUserInfoHolder->OidcUserInfoUtil         {'use': 4}                            chi_code_scan
+  verified           OidcUserInfoHolder->UserInfo                 {'import': 1, 'use': 9, 'var_use': 11}chi_code_scan
+  verified           OidcUserInfoHolder->UserInfoHolder           {'import': 1, 'use': 1}               chi_code_scan
+  verified           OidcUserInfoHolder->UserService              {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           OidcUserInfoUtil->OidcExtendProperties       {'import': 1, 'use': 4, 'var_use': 4} chi_code_scan
+  verified           OpenAppDtoUserInfoEnrichedAdapter->UserInfoEnrichedAdapter{'use': 1}                            chi_code_scan
+  verified           PermissionRepository->Permission             {'import': 1, 'use': 11}              chi_code_scan
+  verified           PortalConfig->Env                            {'import': 1, 'use': 18, 'var_use': 5}chi_code_scan
+  verified           PortalConfig->PortalDBPropertySource         {'import': 1, 'use': 2}               chi_code_scan
+  verified           PortalConfig->SystemRoleManagerService       {'import': 1, 'use': 2}               chi_code_scan
+  verified           PortalMetaDomainService->DatabasePortalMetaServerProvider{'use': 1}                            chi_code_scan
+  verified           PortalMetaDomainService->DefaultPortalMetaServerProvider{'use': 1}                            chi_code_scan
+  verified           PortalMetaDomainService->Env                 {'use': 4}                            chi_code_scan
+  verified           PortalMetaDomainService->PortalConfig        {'import': 1, 'use': 1}               chi_code_scan
+  verified           PortalSettings->Env                          {'import': 1, 'use': 19}              chi_code_scan
+  verified           PortalSettings->PortalConfig                 {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           PortalSettings->PortalMetaDomainService      {'import': 1, 'use': 2, 'var_use': 5} chi_code_scan
+  verified           PropertyResolver->ConfigTextResolver         {'use': 1}                            chi_code_scan
+  verified           ReleaseCompareResult->Change                 {'use': 4}                            chi_code_scan
+  verified           ReleaseCompareResult->ChangeType             {'import': 1, 'use': 1}               chi_code_scan
+  verified           ReleaseCompareResult->KVEntity               {'import': 1, 'use': 1}               chi_code_scan
+  verified           RestTemplateFactory->PortalConfig            {'import': 1, 'use': 2, 'var_use': 6} chi_code_scan
+  verified           RetryableRestTemplate->AdminServiceAddressLocator{'use': 2, 'var_use': 1}              chi_code_scan
+  verified           RetryableRestTemplate->Env                   {'import': 1, 'use': 17}              chi_code_scan
+  verified           RetryableRestTemplate->PortalConfig          {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           RetryableRestTemplate->PortalMetaDomainService{'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           RetryableRestTemplate->RestTemplateFactory   {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           RoleConfiguration->DefaultRoleInitializationService{'import': 1, 'use': 1}               chi_code_scan
+  verified           RoleConfiguration->DefaultRolePermissionService{'import': 1, 'use': 1}               chi_code_scan
+  verified           RoleConfiguration->PermissionRepository      {'import': 1, 'use': 2}               chi_code_scan
+  verified           RoleConfiguration->PortalConfig              {'import': 1, 'use': 2}               chi_code_scan
+  verified           RoleConfiguration->RoleInitializationService {'import': 1, 'use': 1}               chi_code_scan
+  verified           RoleConfiguration->RolePermissionRepository  {'import': 1, 'use': 2}               chi_code_scan
+  verified           RoleConfiguration->RolePermissionService     {'import': 1, 'use': 1}               chi_code_scan
+  verified           RoleConfiguration->RoleRepository            {'import': 1, 'use': 2}               chi_code_scan
+  verified           RoleConfiguration->UserRoleRepository        {'import': 1, 'use': 2}               chi_code_scan
+  verified           RoleConfiguration->UserService               {'import': 1, 'use': 2}               chi_code_scan
+  verified           RolePermissionRepository->RolePermission     {'import': 1, 'use': 3}               chi_code_scan
+  verified           RolePermissionService->Permission            {'import': 1, 'use': 3}               chi_code_scan
+  verified           RolePermissionService->Role                  {'import': 1, 'use': 3}               chi_code_scan
+  verified           RolePermissionService->UserInfo              {'import': 1, 'use': 1}               chi_code_scan
+  verified           RoleRepository->Role                         {'import': 1, 'use': 6}               chi_code_scan
+  verified           RollbackEmailBuilder->ConfigPublishEmailBuilder{'use': 1}                            chi_code_scan
+  verified           RollbackEmailBuilder->Env                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           RollbackEmailBuilder->ReleaseHistoryBO       {'import': 1, 'use': 1}               chi_code_scan
+  verified           SpringSecurityUserInfoHolder->UserInfo       {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           SpringSecurityUserInfoHolder->UserInfoHolder {'import': 1, 'use': 1}               chi_code_scan
+  verified           SpringSecurityUserInfoHolder->UserService    {'import': 1, 'use': 4}               chi_code_scan
+  verified           SpringSecurityUserService->Authority         {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           SpringSecurityUserService->UserInfo          {'import': 1, 'use': 3}               chi_code_scan
+  verified           SpringSecurityUserService->UserRepository    {'import': 1, 'use': 2, 'var_use': 14}chi_code_scan
+  verified           SpringSecurityUserService->UserService       {'import': 1, 'use': 1}               chi_code_scan
+  verified           SystemInfo->EnvironmentInfo                  {'use': 3}                            chi_code_scan
+  verified           SystemInfoController->Env                    {'import': 1, 'use': 5}               chi_code_scan
+  verified           SystemInfoController->EnvironmentInfo        {'import': 1, 'use': 4, 'var_use': 8} chi_code_scan
+  verified           SystemInfoController->PortalMetaDomainService{'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           SystemInfoController->PortalSettings         {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           SystemInfoController->RestTemplateFactory    {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           SystemInfoController->SystemInfo             {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           SystemRoleManagerService->PortalConfig       {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           SystemRoleManagerService->RoleInitializationService{'use': 2, 'var_use': 2}              chi_code_scan
+  verified           SystemRoleManagerService->RolePermissionService{'use': 2, 'var_use': 3}              chi_code_scan
+  verified           SystemRoleManagerService->RoleUtils          {'import': 1, 'use': 2}               chi_code_scan
+  verified           UnifiedPermissionValidator->PermissionValidator{'use': 2}                            chi_code_scan
+  verified           UnifiedPermissionValidator->UserIdentityContextHolder{'use': 14}                           chi_code_scan
+  verified           UnifiedPermissionValidator->UserPermissionValidator{'use': 2, 'var_use': 5}              chi_code_scan
+  verified           UnifiedPermissionValidator->UserTokenPermissionValidator{'use': 2, 'var_use': 12}             chi_code_scan
+  verified           UserDisplayNameEnricher->AdditionalUserInfoEnricher{'import': 1, 'use': 1}               chi_code_scan
+  verified           UserDisplayNameEnricher->UserInfo            {'import': 1, 'use': 4, 'var_use': 6} chi_code_scan
+  verified           UserDisplayNameEnricher->UserInfoEnrichedAdapter{'import': 1, 'use': 1, 'var_use': 9} chi_code_scan
+  verified           UserInfoController->AuthUserPasswordChecker  {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           UserInfoController->CheckResult              {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           UserInfoController->LogoutHandler            {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           UserInfoController->SpringSecurityUserService{'import': 1, 'use': 5}               chi_code_scan
+  verified           UserInfoController->UnifiedPermissionValidator{'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           UserInfoController->UserInfo                 {'import': 1, 'use': 3}               chi_code_scan
+  verified           UserInfoController->UserInfoHolder           {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           UserInfoController->UserService              {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           UserInfoHolder->UserInfo                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           UserPasswordChecker->CheckResult             {'use': 1}                            chi_code_scan
+  verified           UserPermissionValidator->AbstractPermissionValidator{'use': 1}                            chi_code_scan
+  verified           UserPermissionValidator->Env                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           UserPermissionValidator->Permission          {'import': 1, 'use': 11}              chi_code_scan
+  verified           UserPermissionValidator->PermissionValidator {'use': 1}                            chi_code_scan
+  verified           UserPermissionValidator->PortalConfig        {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           UserPermissionValidator->Role                {'import': 1, 'use': 2}               chi_code_scan
+  verified           UserPermissionValidator->RolePermissionService{'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           UserPermissionValidator->RoleUtils           {'import': 1, 'use': 7}               chi_code_scan
+  verified           UserPermissionValidator->SystemRoleManagerService{'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           UserPermissionValidator->UserInfo            {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           UserPermissionValidator->UserInfoHolder      {'import': 1, 'use': 2, 'var_use': 6} chi_code_scan
+  verified           UserService->UserInfo                        {'import': 1, 'use': 3}               chi_code_scan
+  verified           UserTokenAuditUtil->UserToken                {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           UserTokenAuditUtil->UserTokenService         {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           UserTokenAuthUtil->UserToken                 {'import': 1, 'use': 5}               chi_code_scan
+  verified           UserTokenAuthenticationFilter->UserToken     {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           UserTokenAuthenticationFilter->UserTokenAuditUtil{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           UserTokenAuthenticationFilter->UserTokenAuthUtil{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           UserTokenAuthenticationFilter->UserTokenAuthenticationToken{'import': 1, 'use': 1}               chi_code_scan
+  verified           UserTokenAuthenticationFilter->UserTokenService{'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           UserTokenAuthenticationToken->UserToken      {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           UserTokenPermissionValidator->PermissionValidator{'use': 1}                            chi_code_scan
+  verified           UserTokenPermissionValidator->Role           {'import': 1, 'use': 2}               chi_code_scan
+  verified           UserTokenPermissionValidator->RolePermissionService{'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           UserTokenPermissionValidator->RoleUtils      {'import': 1, 'use': 1}               chi_code_scan
+  verified           UserTokenPermissionValidator->UserInfo       {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           UserTokenPermissionValidator->UserInfoHolder {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           UserTokenPermissionValidator->UserPermissionValidator{'use': 2, 'var_use': 21}             chi_code_scan
+  verified           UserTokenPermissionValidator->UserToken      {'import': 1, 'use': 1}               chi_code_scan
+  verified           UserTokenPermissionValidator->UserTokenAuthUtil{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           UserTokenPermissionValidator->UserTokenScope {'import': 1, 'use': 21, 'var_use': 39}chi_code_scan
+  verified           UserTokenPermissionValidator->UserTokenService{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           UserTokenRepository->UserToken               {'import': 1, 'use': 6}               chi_code_scan
+  verified           UserTokenScope->Env                          {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           UserTokenService->PortalConfig               {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           UserTokenService->UserInfo                   {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           UserTokenService->UserPermissionValidator    {'import': 1, 'use': 2, 'var_use': 6} chi_code_scan
+  verified           UserTokenService->UserService                {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           UserTokenService->UserToken                  {'import': 1, 'use': 20, 'var_use': 49}chi_code_scan
+  verified           UserTokenService->UserTokenAuditRepository   {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           UserTokenService->UserTokenCreateRequest     {'import': 1, 'use': 4, 'var_use': 19}chi_code_scan
+  verified           UserTokenService->UserTokenRepository        {'import': 1, 'use': 2, 'var_use': 9} chi_code_scan
+  verified           UserTokenService->UserTokenScope             {'import': 1, 'use': 10, 'var_use': 12}chi_code_scan
+  verified           UserTypeResolverFilter->UserIdentityContextHolder{'import': 1, 'use': 2}               chi_code_scan
+  verified           UserTypeResolverFilter->UserTokenAuthUtil    {'import': 1}                         chi_code_scan
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  -- P/R so với GT verified (318 mũi tên):

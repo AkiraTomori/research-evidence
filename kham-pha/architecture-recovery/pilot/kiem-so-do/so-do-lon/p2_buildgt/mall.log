@@ -1,0 +1,376 @@
+== mall: 524 file java, 373 ứng viên | {'verified': 373} | hit trong file không thuộc component nào: {'PmsMemberPriceDao': 3, 'PmsProductResult': 6, 'PmsProductCategory': 15, 'PmsProductAttribute': 16, 'PmsProductAttributeCategory': 19, 'OmsOrderReturnApply': 11, 'UmsMenu': 2, 'OmsOrder': 6, 'OmsOrderItem': 7, 'OmsOrderOperateHistory': 13, 'UmsAdminService': 3, 'PmsProductCategoryAttributeRelation': 11, 'SmsCouponProductCategoryRelation': 2, 'SmsCouponProductRelation': 11, 'SmsFlashPromotionProduct': 2, 'PmsSkuStock': 7, 'UmsRole': 2, 'OmsReturnApplyQueryParam': 4, 'CommonPage': 39, 'CommonResult': 237, 'OmsOrderReturnApplyService': 6, 'UmsRoleService': 12, 'UmsResourceCategory': 5, 'UmsResourceCategoryService': 6, 'PmsProductCategoryService': 10, 'SmsCouponHistory': 8, 'SmsHomeNewProductService': 7, 'SmsCouponParam': 5, 'SmsCoupon': 10, 'SmsCouponService': 7, 'OssCallbackResult': 5, 'UmsAdmin': 16, 'PmsProductAttributeParam': 3, 'SmsHomeRecommendProduct': 3, 'SmsHomeAdvertise': 16, 'PmsBrand': 19, 'PmsProductParam': 3, 'PmsProductQueryParam': 2, 'PmsProduct': 28, 'SmsHomeAdvertiseMapper': 8, 'SmsFlashPromotionMapper': 8, 'SmsFlashPromotion': 10, 'SmsFlashPromotionService': 2, 'PmsProductAttributeCategoryService': 2, 'OmsCompanyAddressService': 2, 'SmsHomeBrand': 9, 'UmsMemberReceiveAddress': 34, 'OmsCartItem': 11, 'OmsOrderSettingExample': 6, 'MemberReadHistory': 7, 'MemberProductCollection': 8, 'UmsMemberService': 13, 'AlipayConfig': 2, 'OmsPortalOrderService': 6, 'CartPromotionItem': 4, 'SmsCouponHistoryDetail': 3, 'OmsCartItemService': 3, 'UmsMemberCouponService': 7, 'MemberReadHistoryService': 6, 'MemberAttentionService': 7, 'CmsSubject': 5, 'HomeContentResult': 5, 'UmsMember': 22, 'AliPayParam': 3, 'OmsOrderReturnApplyMapper': 3, 'UmsAdminMapper': 3, 'UmsAdminExample': 3, 'DemoService': 2, 'PmsBrandMapper': 8, 'EsProduct': 45, 'EsProductRepository': 7, 'RedisService': 2, 'DynamicAuthorizationManager': 2, 'RestAuthenticationEntryPoint': 2, 'BaseRedisConfig': 2}
+  verified           AlipayController->AliPayParam                {'import': 1, 'use': 2}               chi_code_scan
+  verified           AlipayController->AlipayConfig               {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           AlipayController->CommonResult               {'import': 1, 'use': 2}               chi_code_scan
+  verified           AlipayServiceImpl->AliPayParam               {'import': 1, 'use': 2, 'var_use': 6} chi_code_scan
+  verified           AlipayServiceImpl->AlipayConfig              {'import': 1, 'use': 1, 'var_use': 9} chi_code_scan
+  verified           AlipayServiceImpl->Asserts                   {'import': 1, 'use': 2}               chi_code_scan
+  verified           AlipayServiceImpl->OmsOrder                  {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           AlipayServiceImpl->OmsOrderMapper            {'import': 1, 'use': 1}               chi_code_scan
+  verified           AlipayServiceImpl->OmsPortalOrderService     {'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  verified           BaseRedisConfig->RedisService                {'import': 1, 'use': 1}               chi_code_scan
+  verified           CartPromotionItem->OmsCartItem               {'import': 1, 'use': 1}               chi_code_scan
+  verified           CmsHelpCategoryMapper->CmsHelpCategoryExample{'import': 1, 'use': 5}               chi_code_scan
+  verified           CmsHelpMapper->CmsHelpExample                {'import': 1, 'use': 7}               chi_code_scan
+  verified           CmsSubjectController->CmsSubject             {'import': 1, 'use': 4}               chi_code_scan
+  verified           CmsSubjectController->CmsSubjectService      {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           CmsSubjectController->CommonPage             {'import': 1, 'use': 2}               chi_code_scan
+  verified           CmsSubjectController->CommonResult           {'import': 1, 'use': 4}               chi_code_scan
+  verified           CmsSubjectMapper->CmsSubject                 {'import': 1, 'use': 11}              chi_code_scan
+  verified           CmsSubjectMapper->CmsSubjectExample          {'import': 1, 'use': 7}               chi_code_scan
+  verified           CmsSubjectService->CmsSubject                {'import': 1, 'use': 2}               chi_code_scan
+  verified           CmsSubjectServiceImpl->CmsSubject            {'import': 1, 'use': 2}               chi_code_scan
+  verified           CmsSubjectServiceImpl->CmsSubjectExample     {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           CmsSubjectServiceImpl->CmsSubjectMapper      {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           CmsSubjectServiceImpl->CmsSubjectService     {'import': 1, 'use': 1}               chi_code_scan
+  verified           CmsTopicCategoryMapper->CmsTopicCategoryExample{'import': 1, 'use': 5}               chi_code_scan
+  verified           CmsTopicMapper->CmsTopic                     {'import': 1, 'use': 11}              chi_code_scan
+  verified           CmsTopicMapper->CmsTopicExample              {'import': 1, 'use': 7}               chi_code_scan
+  verified           ConfirmOrderResult->CartPromotionItem        {'use': 1}                            chi_code_scan
+  verified           ConfirmOrderResult->SmsCouponHistoryDetail   {'use': 1}                            chi_code_scan
+  verified           ConfirmOrderResult->UmsMemberReceiveAddress  {'import': 1, 'use': 1}               chi_code_scan
+  verified           DemoController->CommonPage                   {'import': 1, 'use': 2}               chi_code_scan
+  verified           DemoController->CommonResult                 {'import': 1, 'use': 17}              chi_code_scan
+  verified           DemoController->DemoService                  {'import': 1, 'use': 1, 'var_use': 6} chi_code_scan
+  verified           DemoController->PmsBrand                     {'import': 1, 'use': 4}               chi_code_scan
+  verified           DemoService->PmsBrand                        {'import': 1, 'use': 3}               chi_code_scan
+  verified           DynamicAuthorizationManager->DynamicSecurityMetadataSource{'use': 1, 'var_use': 1}              chi_code_scan
+  verified           EsProductRepository->EsProduct               {'import': 1, 'use': 2}               chi_code_scan
+  verified           FlashPromotionProduct->PmsProduct            {'import': 1, 'use': 1}               chi_code_scan
+  verified           HomeContentResult->CmsSubject                {'import': 1, 'use': 1}               chi_code_scan
+  verified           HomeContentResult->HomeFlashPromotion        {'use': 1}                            chi_code_scan
+  verified           HomeContentResult->PmsBrand                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           HomeContentResult->PmsProduct                {'import': 1, 'use': 2}               chi_code_scan
+  verified           HomeContentResult->SmsHomeAdvertise          {'import': 1, 'use': 1}               chi_code_scan
+  verified           HomeDao->CmsSubject                          {'import': 1, 'use': 1}               chi_code_scan
+  verified           HomeDao->FlashPromotionProduct               {'import': 1, 'use': 1}               chi_code_scan
+  verified           HomeDao->PmsBrand                            {'import': 1, 'use': 1}               chi_code_scan
+  verified           HomeDao->PmsProduct                          {'import': 1, 'use': 2}               chi_code_scan
+  verified           HomeFlashPromotion->FlashPromotionProduct    {'use': 1}                            chi_code_scan
+  verified           HomeServiceImpl->FlashPromotionProduct       {'import': 1, 'use': 1}               chi_code_scan
+  verified           HomeServiceImpl->HomeContentResult           {'import': 1, 'use': 2, 'var_use': 6} chi_code_scan
+  verified           HomeServiceImpl->HomeDao                     {'import': 1, 'use': 1, 'var_use': 7} chi_code_scan
+  verified           HomeServiceImpl->HomeFlashPromotion          {'import': 1, 'use': 2, 'var_use': 6} chi_code_scan
+  verified           MemberAttentionServiceImpl->MemberAttentionService{'import': 1, 'use': 1}               chi_code_scan
+  verified           MemberAttentionServiceImpl->PmsBrand         {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           MemberAttentionServiceImpl->PmsBrandMapper   {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           MemberAttentionServiceImpl->UmsMember        {'import': 1, 'use': 5, 'var_use': 7} chi_code_scan
+  verified           MemberAttentionServiceImpl->UmsMemberService {'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           MemberCollectionServiceImpl->MemberProductCollection{'import': 1, 'use': 4, 'var_use': 10}chi_code_scan
+  verified           MemberCollectionServiceImpl->PmsProduct      {'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           MemberCollectionServiceImpl->PmsProductMapper{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           MemberCollectionServiceImpl->UmsMember       {'import': 1, 'use': 5, 'var_use': 7} chi_code_scan
+  verified           MemberCollectionServiceImpl->UmsMemberService{'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           MemberProductCollectionController->CommonPage{'import': 1, 'use': 2}               chi_code_scan
+  verified           MemberProductCollectionController->CommonResult{'import': 1, 'use': 12}              chi_code_scan
+  verified           MemberProductCollectionController->MemberProductCollection{'import': 1, 'use': 5}               chi_code_scan
+  verified           MemberReadHistoryService->MemberReadHistory  {'import': 1, 'use': 2}               chi_code_scan
+  verified           MemberReadHistoryServiceImpl->MemberReadHistory{'import': 1, 'use': 4, 'var_use': 12}chi_code_scan
+  verified           MemberReadHistoryServiceImpl->MemberReadHistoryService{'import': 1, 'use': 1}               chi_code_scan
+  verified           MemberReadHistoryServiceImpl->PmsProduct     {'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           MemberReadHistoryServiceImpl->PmsProductMapper{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           MemberReadHistoryServiceImpl->UmsMember      {'import': 1, 'use': 3, 'var_use': 5} chi_code_scan
+  verified           MemberReadHistoryServiceImpl->UmsMemberService{'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           OmsCartItemController->CartPromotionItem     {'import': 1, 'use': 2}               chi_code_scan
+  verified           OmsCartItemController->CommonResult          {'import': 1, 'use': 21}              chi_code_scan
+  verified           OmsCartItemController->OmsCartItem           {'import': 1, 'use': 4}               chi_code_scan
+  verified           OmsCartItemController->OmsCartItemService    {'import': 1, 'use': 1, 'var_use': 8} chi_code_scan
+  verified           OmsCartItemController->UmsMemberService      {'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           OmsCartItemService->CartPromotionItem        {'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsCartItemService->OmsCartItem              {'import': 1, 'use': 3}               chi_code_scan
+  verified           OmsCartItemServiceImpl->CartPromotionItem    {'import': 1, 'use': 2}               chi_code_scan
+  verified           OmsCartItemServiceImpl->OmsCartItem          {'import': 1, 'use': 11, 'var_use': 17}chi_code_scan
+  verified           OmsCartItemServiceImpl->OmsCartItemService   {'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsCartItemServiceImpl->UmsMember            {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           OmsCartItemServiceImpl->UmsMemberService     {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           OmsCompanyAddressController->CommonResult    {'import': 1, 'use': 2}               chi_code_scan
+  verified           OmsCompanyAddressController->OmsCompanyAddressService{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           OmsOrderController->CommonPage               {'import': 1, 'use': 2}               chi_code_scan
+  verified           OmsOrderController->CommonResult             {'import': 1, 'use': 22}              chi_code_scan
+  verified           OmsOrderController->OmsOrder                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           OmsOrderController->OmsOrderService          {'import': 1, 'use': 1, 'var_use': 8} chi_code_scan
+  verified           OmsOrderItemMapper->OmsOrderItem             {'import': 1, 'use': 8}               chi_code_scan
+  verified           OmsOrderMapper->OmsOrder                     {'import': 1, 'use': 8}               chi_code_scan
+  verified           OmsOrderReturnApplyMapper->OmsOrderReturnApply{'import': 1, 'use': 8}               chi_code_scan
+  verified           OmsOrderReturnApplyService->OmsOrderReturnApply{'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsOrderReturnApplyService->OmsReturnApplyQueryParam{'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsOrderReturnApplyServiceImpl->OmsOrderReturnApply{'import': 1, 'use': 2, 'var_use': 17}chi_code_scan
+  verified           OmsOrderReturnApplyServiceImpl->OmsOrderReturnApplyMapper{'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           OmsOrderReturnApplyServiceImpl->OmsOrderReturnApplyService{'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsOrderReturnApplyServiceImpl->OmsReturnApplyQueryParam{'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsOrderService->OmsOrder                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsOrderServiceImpl->OmsOrder                {'import': 1, 'use': 6, 'var_use': 18}chi_code_scan
+  verified           OmsOrderServiceImpl->OmsOrderMapper          {'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           OmsOrderServiceImpl->OmsOrderOperateHistory  {'import': 1, 'use': 7, 'var_use': 25}chi_code_scan
+  verified           OmsOrderServiceImpl->OmsOrderService         {'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsOrderSettingController->CommonResult      {'import': 1, 'use': 5}               chi_code_scan
+  verified           OmsOrderSettingController->OmsOrderSettingService{'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           OmsOrderSettingServiceImpl->OmsOrderSettingService{'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsPortalOrderController->CommonPage         {'import': 1, 'use': 2}               chi_code_scan
+  verified           OmsPortalOrderController->CommonResult       {'import': 1, 'use': 20}              chi_code_scan
+  verified           OmsPortalOrderController->ConfirmOrderResult {'import': 1, 'use': 2}               chi_code_scan
+  verified           OmsPortalOrderController->OmsPortalOrderService{'import': 1, 'use': 1, 'var_use': 10}chi_code_scan
+  verified           OmsPortalOrderController->OrderParam         {'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsPortalOrderService->CommonPage            {'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsPortalOrderService->ConfirmOrderResult    {'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsPortalOrderService->OmsOrder              {'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsPortalOrderService->OrderParam            {'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsPortalOrderServiceImpl->Asserts           {'import': 1, 'use': 8}               chi_code_scan
+  verified           OmsPortalOrderServiceImpl->CommonPage        {'import': 1, 'use': 3, 'var_use': 5} chi_code_scan
+  verified           OmsPortalOrderServiceImpl->PortalOrderItemDao{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           OmsPortalOrderServiceImpl->RedisService      {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           OmsPortalOrderServiceImpl->SmsCouponHistoryDao{'import': 1, 'use': 1}               chi_code_scan
+  verified           OmsPromotionServiceImpl->CartPromotionItem   {'import': 1, 'use': 7, 'var_use': 21}chi_code_scan
+  verified           OmsPromotionServiceImpl->OmsCartItem         {'import': 1, 'use': 19}              chi_code_scan
+  verified           OmsPromotionServiceImpl->PmsSkuStock         {'import': 1, 'use': 7, 'var_use': 10}chi_code_scan
+  verified           OssServiceImpl->OssCallbackResult            {'import': 1, 'var_use': 11, 'use': 2}chi_code_scan
+  verified           PmsBrandController->CommonPage               {'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsBrandController->CommonResult             {'import': 1, 'use': 26}              chi_code_scan
+  verified           PmsBrandController->PmsBrand                 {'import': 1, 'use': 4}               chi_code_scan
+  verified           PmsBrandMapper->PmsBrand                     {'import': 1, 'use': 11}              chi_code_scan
+  verified           PmsBrandServiceImpl->PmsBrand                {'import': 1, 'use': 7, 'var_use': 8} chi_code_scan
+  verified           PmsBrandServiceImpl->PmsBrandMapper          {'import': 1, 'use': 1, 'var_use': 9} chi_code_scan
+  verified           PmsBrandServiceImpl->PmsProduct              {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           PmsBrandServiceImpl->PmsProductExample       {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           PmsBrandServiceImpl->PmsProductMapper        {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           PmsCommentMapper->PmsCommentExample          {'import': 1, 'use': 7}               chi_code_scan
+  verified           PmsCommentReplayMapper->PmsCommentReplay     {'import': 1, 'use': 8}               chi_code_scan
+  verified           PmsFeightTemplateMapper->PmsFeightTemplate   {'import': 1, 'use': 8}               chi_code_scan
+  verified           PmsPortalBrandServiceImpl->CommonPage        {'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsPortalBrandServiceImpl->HomeDao           {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           PmsPortalBrandServiceImpl->PmsBrand          {'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsPortalBrandServiceImpl->PmsBrandMapper    {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           PmsPortalBrandServiceImpl->PmsProduct        {'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsPortalBrandServiceImpl->PmsProductExample {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           PmsPortalBrandServiceImpl->PmsProductMapper  {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           PmsPortalProductController->CommonPage       {'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsPortalProductController->CommonResult     {'import': 1, 'use': 6}               chi_code_scan
+  verified           PmsPortalProductController->PmsPortalProductDetail{'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsPortalProductController->PmsPortalProductService{'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           PmsPortalProductController->PmsProduct       {'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsPortalProductService->PmsPortalProductDetail{'import': 1, 'use': 1}               chi_code_scan
+  verified           PmsPortalProductService->PmsProduct          {'import': 1, 'use': 1}               chi_code_scan
+  verified           PmsPortalProductServiceImpl->PmsPortalProductDetail{'import': 1, 'use': 2, 'var_use': 8} chi_code_scan
+  verified           PmsPortalProductServiceImpl->PmsPortalProductService{'import': 1, 'use': 1}               chi_code_scan
+  verified           PmsProductAttributeCategoryController->CommonPage{'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsProductAttributeCategoryController->CommonResult{'import': 1, 'use': 15}              chi_code_scan
+  verified           PmsProductAttributeCategoryController->PmsProductAttributeCategory{'import': 1, 'use': 4}               chi_code_scan
+  verified           PmsProductAttributeCategoryController->PmsProductAttributeCategoryService{'import': 1, 'use': 1, 'var_use': 6} chi_code_scan
+  verified           PmsProductAttributeCategoryService->PmsProductAttributeCategory{'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsProductAttributeController->CommonPage    {'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsProductAttributeController->CommonResult  {'import': 1, 'use': 15}              chi_code_scan
+  verified           PmsProductAttributeController->PmsProductAttribute{'import': 1, 'use': 4}               chi_code_scan
+  verified           PmsProductAttributeController->PmsProductAttributeParam{'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsProductAttributeServiceImpl->PmsProductAttribute{'import': 1, 'use': 5, 'var_use': 6} chi_code_scan
+  verified           PmsProductAttributeServiceImpl->PmsProductAttributeCategory{'import': 1, 'use': 2, 'var_use': 8} chi_code_scan
+  verified           PmsProductAttributeServiceImpl->PmsProductAttributeParam{'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsProductAttributeValueMapper->PmsProductAttributeValueExample{'import': 1, 'use': 5}               chi_code_scan
+  verified           PmsProductCategoryMapper->PmsProductCategory {'import': 1, 'use': 11}              chi_code_scan
+  verified           PmsProductCategoryMapper->PmsProductCategoryExample{'import': 1, 'use': 7}               chi_code_scan
+  verified           PmsProductCategoryService->PmsProductCategory{'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsProductCategoryServiceImpl->PmsProductCategoryMapper{'import': 1, 'use': 1, 'var_use': 8} chi_code_scan
+  verified           PmsProductCategoryServiceImpl->PmsProductCategoryService{'import': 1, 'use': 1}               chi_code_scan
+  verified           PmsProductCategoryServiceImpl->PmsProductMapper{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           PmsProductController->CommonPage             {'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsProductController->CommonResult           {'import': 1, 'use': 27}              chi_code_scan
+  verified           PmsProductController->PmsProduct             {'import': 1, 'use': 4}               chi_code_scan
+  verified           PmsProductController->PmsProductParam        {'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsProductController->PmsProductQueryParam   {'import': 1, 'use': 1}               chi_code_scan
+  verified           PmsProductController->PmsProductResult       {'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsProductLadderMapper->PmsProductLadderExample{'import': 1, 'use': 5}               chi_code_scan
+  verified           PmsProductMapper->PmsProduct                 {'import': 1, 'use': 11}              chi_code_scan
+  verified           PmsProductMapper->PmsProductExample          {'import': 1, 'use': 7}               chi_code_scan
+  verified           PmsProductResult->PmsProductParam            {'use': 1}                            chi_code_scan
+  verified           PmsProductServiceImpl->PmsProductParam       {'import': 1, 'use': 3, 'var_use': 15}chi_code_scan
+  verified           PmsProductServiceImpl->PmsProductQueryParam  {'import': 1, 'use': 1, 'var_use': 12}chi_code_scan
+  verified           PmsProductServiceImpl->PmsProductResult      {'import': 1, 'use': 1}               chi_code_scan
+  verified           PmsSkuStockController->CommonResult          {'import': 1, 'use': 5}               chi_code_scan
+  verified           PmsSkuStockController->PmsSkuStock           {'import': 1, 'use': 3}               chi_code_scan
+  verified           PmsSkuStockController->PmsSkuStockService    {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           PmsSkuStockMapper->PmsSkuStock               {'import': 1, 'use': 8}               chi_code_scan
+  verified           PmsSkuStockMapper->PmsSkuStockExample        {'import': 1, 'use': 5}               chi_code_scan
+  verified           PmsSkuStockService->PmsSkuStock              {'import': 1, 'use': 2}               chi_code_scan
+  verified           PmsSkuStockServiceImpl->PmsSkuStock          {'import': 1, 'use': 3}               chi_code_scan
+  verified           PmsSkuStockServiceImpl->PmsSkuStockExample   {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           PmsSkuStockServiceImpl->PmsSkuStockMapper    {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           PmsSkuStockServiceImpl->PmsSkuStockService   {'import': 1, 'use': 1}               chi_code_scan
+  verified           PortalOrderItemDao->OmsOrderItem             {'import': 1, 'use': 1}               chi_code_scan
+  verified           RestAuthenticationEntryPoint->CommonResult   {'import': 1, 'use': 1}               chi_code_scan
+  verified           RestTemplateDemoController->CommonResult     {'import': 1, 'use': 7}               chi_code_scan
+  verified           RestTemplateDemoController->PmsBrand         {'import': 1, 'use': 2}               chi_code_scan
+  verified           SmsCouponDao->SmsCouponParam                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsCouponHistoryDao->SmsCoupon               {'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsCouponHistoryDao->SmsCouponHistoryDetail  {'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsCouponHistoryDetail->SmsCoupon            {'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsCouponHistoryDetail->SmsCouponHistory     {'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsCouponHistoryDetail->SmsCouponProductCategoryRelation{'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsCouponHistoryDetail->SmsCouponProductRelation{'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsCouponHistoryMapper->SmsCouponHistory     {'import': 1, 'use': 8}               chi_code_scan
+  verified           SmsCouponHistoryMapper->SmsCouponHistoryExample{'import': 1, 'use': 5}               chi_code_scan
+  verified           SmsCouponHistoryServiceImpl->SmsCouponHistory{'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsCouponHistoryServiceImpl->SmsCouponHistoryExample{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           SmsCouponHistoryServiceImpl->SmsCouponHistoryMapper{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           SmsCouponMapper->SmsCoupon                   {'import': 1, 'use': 8}               chi_code_scan
+  verified           SmsCouponParam->SmsCoupon                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsCouponParam->SmsCouponProductCategoryRelation{'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsCouponParam->SmsCouponProductRelation     {'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsCouponProductCategoryRelationMapper->SmsCouponProductCategoryRelation{'import': 1, 'use': 8}               chi_code_scan
+  verified           SmsCouponProductCategoryRelationMapper->SmsCouponProductCategoryRelationExample{'import': 1, 'use': 5}               chi_code_scan
+  verified           SmsCouponService->SmsCoupon                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsCouponService->SmsCouponParam             {'import': 1, 'use': 3}               chi_code_scan
+  verified           SmsCouponServiceImpl->SmsCouponDao           {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           SmsCouponServiceImpl->SmsCouponMapper        {'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  verified           SmsCouponServiceImpl->SmsCouponParam         {'import': 1, 'use': 3, 'var_use': 20}chi_code_scan
+  verified           SmsCouponServiceImpl->SmsCouponProductCategoryRelationMapper{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           SmsCouponServiceImpl->SmsCouponService       {'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsFlashPromotionController->CommonPage      {'import': 1, 'use': 2}               chi_code_scan
+  verified           SmsFlashPromotionController->CommonResult    {'import': 1, 'use': 16}              chi_code_scan
+  verified           SmsFlashPromotionController->SmsFlashPromotion{'import': 1, 'use': 6}               chi_code_scan
+  verified           SmsFlashPromotionController->SmsFlashPromotionService{'import': 1, 'use': 1, 'var_use': 6} chi_code_scan
+  verified           SmsFlashPromotionLogMapper->SmsFlashPromotionLog{'import': 1, 'use': 8}               chi_code_scan
+  verified           SmsFlashPromotionMapper->SmsFlashPromotion   {'import': 1, 'use': 8}               chi_code_scan
+  verified           SmsFlashPromotionProduct->PmsProduct         {'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsFlashPromotionProduct->SmsFlashPromotionProductRelation{'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsFlashPromotionProductRelationController->CommonPage{'import': 1, 'use': 2}               chi_code_scan
+  verified           SmsFlashPromotionProductRelationController->CommonResult{'import': 1, 'use': 13}              chi_code_scan
+  verified           SmsFlashPromotionProductRelationController->SmsFlashPromotionProduct{'import': 1, 'use': 2}               chi_code_scan
+  verified           SmsFlashPromotionProductRelationController->SmsFlashPromotionProductRelation{'import': 1, 'use': 4}               chi_code_scan
+  verified           SmsFlashPromotionProductRelationController->SmsFlashPromotionProductRelationService{'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           SmsFlashPromotionProductRelationMapper->SmsFlashPromotionProductRelation{'import': 1, 'use': 8}               chi_code_scan
+  verified           SmsFlashPromotionProductRelationService->SmsFlashPromotionProduct{'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsFlashPromotionProductRelationService->SmsFlashPromotionProductRelation{'import': 1, 'use': 3}               chi_code_scan
+  verified           SmsFlashPromotionProductRelationServiceImpl->SmsFlashPromotionProduct{'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsFlashPromotionProductRelationServiceImpl->SmsFlashPromotionProductRelation{'import': 1, 'use': 4, 'var_use': 1} chi_code_scan
+  verified           SmsFlashPromotionProductRelationServiceImpl->SmsFlashPromotionProductRelationMapper{'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           SmsFlashPromotionProductRelationServiceImpl->SmsFlashPromotionProductRelationService{'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsFlashPromotionService->SmsFlashPromotion  {'import': 1, 'use': 4}               chi_code_scan
+  verified           SmsFlashPromotionSessionController->CommonResult{'import': 1, 'use': 18}              chi_code_scan
+  verified           SmsFlashPromotionSessionController->SmsFlashPromotionSession{'import': 1, 'use': 6}               chi_code_scan
+  verified           SmsFlashPromotionSessionController->SmsFlashPromotionSessionDetail{'import': 1, 'use': 2}               chi_code_scan
+  verified           SmsFlashPromotionSessionController->SmsFlashPromotionSessionService{'import': 1, 'use': 1, 'var_use': 7} chi_code_scan
+  verified           SmsFlashPromotionSessionDetail->SmsFlashPromotionSession{'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsFlashPromotionSessionMapper->SmsFlashPromotionSession{'import': 1, 'use': 8}               chi_code_scan
+  verified           SmsFlashPromotionSessionMapper->SmsFlashPromotionSessionExample{'import': 1, 'use': 5}               chi_code_scan
+  verified           SmsFlashPromotionSessionService->SmsFlashPromotionSession{'import': 1, 'use': 4}               chi_code_scan
+  verified           SmsFlashPromotionSessionService->SmsFlashPromotionSessionDetail{'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsFlashPromotionSessionServiceImpl->SmsFlashPromotionProductRelationService{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           SmsFlashPromotionSessionServiceImpl->SmsFlashPromotionSession{'import': 1, 'use': 7, 'var_use': 5} chi_code_scan
+  verified           SmsFlashPromotionSessionServiceImpl->SmsFlashPromotionSessionDetail{'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           SmsFlashPromotionSessionServiceImpl->SmsFlashPromotionSessionExample{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           SmsFlashPromotionSessionServiceImpl->SmsFlashPromotionSessionMapper{'import': 1, 'use': 1, 'var_use': 7} chi_code_scan
+  verified           SmsFlashPromotionSessionServiceImpl->SmsFlashPromotionSessionService{'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsHomeAdvertiseController->CommonPage       {'import': 1, 'use': 2}               chi_code_scan
+  verified           SmsHomeAdvertiseController->CommonResult     {'import': 1, 'use': 16}              chi_code_scan
+  verified           SmsHomeAdvertiseController->SmsHomeAdvertise {'import': 1, 'use': 6}               chi_code_scan
+  verified           SmsHomeAdvertiseMapper->SmsHomeAdvertise     {'import': 1, 'use': 8}               chi_code_scan
+  verified           SmsHomeBrandController->CommonPage           {'import': 1, 'use': 2}               chi_code_scan
+  verified           SmsHomeBrandController->CommonResult         {'import': 1, 'use': 14}              chi_code_scan
+  verified           SmsHomeBrandController->SmsHomeBrand         {'import': 1, 'use': 3}               chi_code_scan
+  verified           SmsHomeBrandController->SmsHomeBrandService  {'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           SmsHomeBrandService->SmsHomeBrand            {'import': 1, 'use': 2}               chi_code_scan
+  verified           SmsHomeBrandServiceImpl->SmsHomeBrand        {'import': 1, 'use': 5, 'var_use': 3} chi_code_scan
+  verified           SmsHomeBrandServiceImpl->SmsHomeBrandService {'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsHomeNewProductMapper->SmsHomeNewProductExample{'import': 1, 'use': 5}               chi_code_scan
+  verified           SmsHomeNewProductServiceImpl->SmsHomeNewProductExample{'import': 1, 'use': 4, 'var_use': 4} chi_code_scan
+  verified           SmsHomeNewProductServiceImpl->SmsHomeNewProductMapper{'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           SmsHomeNewProductServiceImpl->SmsHomeNewProductService{'import': 1, 'use': 1}               chi_code_scan
+  verified           SmsHomeRecommendProductController->CommonPage{'import': 1, 'use': 2}               chi_code_scan
+  verified           SmsHomeRecommendProductController->CommonResult{'import': 1, 'use': 14}              chi_code_scan
+  verified           SmsHomeRecommendProductController->SmsHomeRecommendProduct{'import': 1, 'use': 3}               chi_code_scan
+  verified           SmsHomeRecommendProductMapper->SmsHomeRecommendProduct{'import': 1, 'use': 8}               chi_code_scan
+  verified           SmsHomeRecommendProductServiceImpl->SmsHomeRecommendProduct{'import': 1, 'use': 5, 'var_use': 5} chi_code_scan
+  verified           SmsHomeRecommendProductServiceImpl->SmsHomeRecommendProductMapper{'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           SmsHomeRecommendSubjectController->CommonPage{'import': 1, 'use': 2}               chi_code_scan
+  verified           SmsHomeRecommendSubjectController->CommonResult{'import': 1, 'use': 14}              chi_code_scan
+  verified           SmsHomeRecommendSubjectController->SmsHomeRecommendSubject{'import': 1, 'use': 3}               chi_code_scan
+  verified           SmsHomeRecommendSubjectController->SmsHomeRecommendSubjectService{'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           SmsHomeRecommendSubjectMapper->SmsHomeRecommendSubject{'import': 1, 'use': 8}               chi_code_scan
+  verified           SmsHomeRecommendSubjectMapper->SmsHomeRecommendSubjectExample{'import': 1, 'use': 5}               chi_code_scan
+  verified           SmsHomeRecommendSubjectService->SmsHomeRecommendSubject{'import': 1, 'use': 2}               chi_code_scan
+  verified           SmsHomeRecommendSubjectServiceImpl->SmsHomeRecommendSubject{'import': 1, 'use': 5, 'var_use': 5} chi_code_scan
+  verified           SmsHomeRecommendSubjectServiceImpl->SmsHomeRecommendSubjectExample{'import': 1, 'use': 4, 'var_use': 4} chi_code_scan
+  verified           SmsHomeRecommendSubjectServiceImpl->SmsHomeRecommendSubjectMapper{'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           SmsHomeRecommendSubjectServiceImpl->SmsHomeRecommendSubjectService{'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsAdminCacheServiceImpl->RedisService       {'import': 1, 'use': 1, 'var_use': 9} chi_code_scan
+  verified           UmsAdminCacheServiceImpl->UmsAdmin           {'import': 1, 'use': 4, 'var_use': 2} chi_code_scan
+  verified           UmsAdminCacheServiceImpl->UmsAdminService    {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           UmsAdminController->CommonPage               {'import': 1, 'use': 2}               chi_code_scan
+  verified           UmsAdminController->CommonResult             {'import': 1, 'use': 38}              chi_code_scan
+  verified           UmsAdminController->UmsAdmin                 {'import': 1, 'use': 9, 'var_use': 5} chi_code_scan
+  verified           UmsAdminController->UmsAdminParam            {'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsAdminController->UmsAdminService          {'import': 1, 'use': 1, 'var_use': 14}chi_code_scan
+  verified           UmsAdminController->UmsRole                  {'import': 1, 'use': 4}               chi_code_scan
+  verified           UmsAdminController->UmsRoleService           {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           UmsAdminMapper->UmsAdmin                     {'import': 1, 'use': 8}               chi_code_scan
+  verified           UmsAdminMapper->UmsAdminExample              {'import': 1, 'use': 5}               chi_code_scan
+  verified           UmsAdminPermissionRelationMapper->UmsAdminPermissionRelation{'import': 1, 'use': 8}               chi_code_scan
+  verified           UmsAdminService->UmsAdmin                    {'import': 1, 'use': 5}               chi_code_scan
+  verified           UmsAdminService->UmsAdminParam               {'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsAdminService->UmsRole                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsAdminServiceImpl->Asserts                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           UmsAdminServiceImpl->UmsAdminMapper          {'import': 1, 'use': 1, 'var_use': 11}chi_code_scan
+  verified           UmsAdminServiceImpl->UmsAdminParam           {'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsAdminServiceImpl->UmsAdminService         {'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsMemberCacheServiceImpl->RedisService      {'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           UmsMemberCacheServiceImpl->UmsMember         {'import': 1, 'use': 4, 'var_use': 2} chi_code_scan
+  verified           UmsMemberCacheServiceImpl->UmsMemberMapper   {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           UmsMemberController->CommonResult            {'import': 1, 'use': 15}              chi_code_scan
+  verified           UmsMemberController->UmsMember               {'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsMemberController->UmsMemberService        {'import': 1, 'use': 1, 'var_use': 6} chi_code_scan
+  verified           UmsMemberCouponService->CartPromotionItem    {'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsMemberCouponService->SmsCoupon            {'import': 1, 'use': 2}               chi_code_scan
+  verified           UmsMemberCouponService->SmsCouponHistory     {'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsMemberCouponService->SmsCouponHistoryDetail{'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsMemberCouponServiceImpl->Asserts          {'import': 1, 'use': 4}               chi_code_scan
+  verified           UmsMemberCouponServiceImpl->CartPromotionItem{'import': 1, 'use': 7}               chi_code_scan
+  verified           UmsMemberCouponServiceImpl->SmsCouponHistoryDao{'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           UmsMemberCouponServiceImpl->SmsCouponHistoryDetail{'import': 1, 'use': 5}               chi_code_scan
+  verified           UmsMemberCouponServiceImpl->UmsMemberCouponService{'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsMemberCouponServiceImpl->UmsMemberService {'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  verified           UmsMemberLevelController->CommonResult       {'import': 1, 'use': 2}               chi_code_scan
+  verified           UmsMemberLevelController->UmsMemberLevelService{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           UmsMemberLevelServiceImpl->UmsMemberLevelMapper{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           UmsMemberLevelServiceImpl->UmsMemberLevelService{'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsMemberLoginLogMapper->UmsMemberLoginLogExample{'import': 1, 'use': 5}               chi_code_scan
+  verified           UmsMemberMapper->UmsMember                   {'import': 1, 'use': 8}               chi_code_scan
+  verified           UmsMemberMapper->UmsMemberExample            {'import': 1, 'use': 5}               chi_code_scan
+  verified           UmsMemberRuleSettingMapper->UmsMemberRuleSetting{'import': 1, 'use': 8}               chi_code_scan
+  verified           UmsMemberService->UmsMember                  {'import': 1, 'use': 3}               chi_code_scan
+  verified           UmsMemberServiceImpl->Asserts                {'import': 1, 'use': 4}               chi_code_scan
+  verified           UmsMemberServiceImpl->UmsMember              {'import': 1, 'use': 11, 'var_use': 11}chi_code_scan
+  verified           UmsMemberServiceImpl->UmsMemberExample       {'import': 1, 'use': 3, 'var_use': 4} chi_code_scan
+  verified           UmsMemberServiceImpl->UmsMemberLevelMapper   {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           UmsMemberServiceImpl->UmsMemberMapper        {'import': 1, 'use': 1, 'var_use': 7} chi_code_scan
+  verified           UmsMemberServiceImpl->UmsMemberService       {'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsMenuController->CommonPage                {'import': 1, 'use': 2}               chi_code_scan
+  verified           UmsMenuController->CommonResult              {'import': 1, 'use': 18}              chi_code_scan
+  verified           UmsMenuController->UmsMenu                   {'import': 1, 'use': 6}               chi_code_scan
+  verified           UmsMenuController->UmsMenuService            {'import': 1, 'use': 1, 'var_use': 7} chi_code_scan
+  verified           UmsMenuMapper->UmsMenu                       {'import': 1, 'use': 8}               chi_code_scan
+  verified           UmsMenuMapper->UmsMenuExample                {'import': 1, 'use': 5}               chi_code_scan
+  verified           UmsMenuService->UmsMenu                      {'import': 1, 'use': 4}               chi_code_scan
+  verified           UmsMenuServiceImpl->UmsMenuMapper            {'import': 1, 'use': 1, 'var_use': 8} chi_code_scan
+  verified           UmsMenuServiceImpl->UmsMenuService           {'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsPermissionMapper->UmsPermission           {'import': 1, 'use': 8}               chi_code_scan
+  verified           UmsResourceCategoryMapper->UmsResourceCategory{'import': 1, 'use': 8}               chi_code_scan
+  verified           UmsResourceCategoryMapper->UmsResourceCategoryExample{'import': 1, 'use': 5}               chi_code_scan
+  verified           UmsResourceCategoryService->UmsResourceCategory{'import': 1, 'use': 3}               chi_code_scan
+  verified           UmsResourceCategoryServiceImpl->UmsResourceCategory{'import': 1, 'use': 3, 'var_use': 2} chi_code_scan
+  verified           UmsResourceCategoryServiceImpl->UmsResourceCategoryExample{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           UmsResourceCategoryServiceImpl->UmsResourceCategoryMapper{'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  verified           UmsResourceCategoryServiceImpl->UmsResourceCategoryService{'import': 1, 'use': 1}               chi_code_scan
+  verified           UmsResourceController->CommonPage            {'import': 1, 'use': 2}               chi_code_scan
+  verified           UmsResourceController->CommonResult          {'import': 1, 'use': 15}              chi_code_scan
+  verified           UmsResourceController->DynamicSecurityMetadataSource{'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           UmsRoleDao->UmsMenu                          {'import': 1, 'use': 2}               chi_code_scan
+  verified           UmsRoleMapper->UmsRole                       {'import': 1, 'use': 8}               chi_code_scan
+  verified           UmsRoleResourceRelationMapper->UmsRoleResourceRelation{'import': 1, 'use': 8}               chi_code_scan
+  verified           UmsRoleService->UmsMenu                      {'import': 1, 'use': 2}               chi_code_scan
+  verified           UmsRoleService->UmsRole                      {'import': 1, 'use': 4}               chi_code_scan
+  verified           UmsRoleServiceImpl->UmsRoleDao               {'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           UmsRoleServiceImpl->UmsRoleMapper            {'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           UmsRoleServiceImpl->UmsRoleMenuRelationMapper{'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           UmsRoleServiceImpl->UmsRoleResourceRelationMapper{'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           UmsRoleServiceImpl->UmsRoleService           {'import': 1, 'use': 1}               chi_code_scan
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  -- P/R so với GT verified (373 mũi tên):

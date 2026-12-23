@@ -1,0 +1,5386 @@
+{
+ "project": "apollo",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "AbstractPermissionValidator->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AbstractPermissionValidator.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AbstractPermissionValidator.java:132 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AbstractPermissionValidator.java:133 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AbstractPermissionValidator->Permission",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 18
+   },
+   "n_hits": 19,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AbstractPermissionValidator.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AbstractPermissionValidator.java:37 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AbstractPermissionValidator.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AbstractPermissionValidator->PermissionValidator",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AbstractPermissionValidator.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AbstractPermissionValidator->RoleUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AbstractPermissionValidator.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AbstractPermissionValidator.java:39 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AbstractPermissionValidator.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AdditionalUserInfoEnrichServiceImpl->AdditionalUserInfoEnricher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java:42 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AdditionalUserInfoEnrichServiceImpl->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java:67 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java:71 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AdditionalUserInfoEnrichServiceImpl->UserInfoEnrichedAdapter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 9
+   },
+   "n_hits": 10,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java:52 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AdditionalUserInfoEnrichServiceImpl->UserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java:40 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AdditionalUserInfoEnricher->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/AdditionalUserInfoEnricher.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/AdditionalUserInfoEnricher.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AdditionalUserInfoEnricher->UserInfoEnrichedAdapter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/AdditionalUserInfoEnricher.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/AdditionalUserInfoEnricher.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AdminServiceAddressLocator->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:52 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AdminServiceAddressLocator->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:58 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:62 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AdminServiceAddressLocator->PortalMetaDomainService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:57 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:62 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AdminServiceAddressLocator->PortalSettings",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:55 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:61 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:71 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AdminServiceAddressLocator->RestTemplateFactory",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:56 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:61 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:74 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditOperatorPortalSupplier->UserInfoHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/audit/ApolloAuditOperatorPortalSupplier.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/audit/ApolloAuditOperatorPortalSupplier.java:29 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/audit/ApolloAuditOperatorPortalSupplier.java:31 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloPasswordEncoderFactory->PasswordEncoderAdapter",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/ApolloPasswordEncoderFactory.java:75 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloPasswordEncoderFactory->PlaceholderPasswordEncoder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/ApolloPasswordEncoderFactory.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/ApolloPasswordEncoderFactory.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppDtoUserInfoEnrichedAdapter->UserInfoEnrichedAdapter",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/adapter/AppDtoUserInfoEnrichedAdapter.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppInfoChangedListener->AppInfoChangedEvent",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/AppInfoChangedListener.java:46 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/AppInfoChangedListener.java:47 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppInfoChangedListener->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/AppInfoChangedListener.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/AppInfoChangedListener.java:50 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/AppInfoChangedListener.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppInfoChangedListener->PortalSettings",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/AppInfoChangedListener.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/AppInfoChangedListener.java:37 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/AppInfoChangedListener.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppNamespaceDeletionService->AppNamespaceDeletionEvent",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java:30 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java:90 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppNamespaceDeletionService->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 12
+   },
+   "n_hits": 13,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java:149 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java:159 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppNamespaceDeletionService->PortalSettings",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java:58 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java:63 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->ApolloPasswordEncoderFactory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:41 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:207 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->DefaultUserInfoHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:183 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:601 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->DefaultUserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:30 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:614 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->LogoutHandler",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:218 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:219 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->OidcAuthenticationSuccessEventListener",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:36 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:489 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:491 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->OidcExtendProperties",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:444 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:457 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:490 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->OidcLocalUserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:37 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:483 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:490 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->OidcLocalUserServiceImpl",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:38 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:485 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->OidcLogoutHandler",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:39 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:464 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->OidcUserInfoHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:40 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:458 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->SpringSecurityUserInfoHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:42 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:214 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:330 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->SpringSecurityUserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:43 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:275 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->UserInfoHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 9
+   },
+   "n_hits": 10,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:181 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:186 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->UserRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:274 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:484 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->UserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 10
+   },
+   "n_hits": 11,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:213 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:272 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthConfiguration->UserTokenAuthenticationFilter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:31 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:291 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:430 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthFilterConfiguration->PortalUserSessionFilter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:93 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:95 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthFilterConfiguration->UserTokenAuditUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthFilterConfiguration->UserTokenAuthUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:27 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthFilterConfiguration->UserTokenAuthenticationFilter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:39 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:42 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthFilterConfiguration->UserTokenService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthFilterConfiguration->UserTypeResolverFilter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:76 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java:77 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthUserPasswordChecker->CheckResult",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/checker/AuthUserPasswordChecker.java:38 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/checker/AuthUserPasswordChecker.java:40 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/checker/AuthUserPasswordChecker.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthUserPasswordChecker->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/checker/AuthUserPasswordChecker.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/checker/AuthUserPasswordChecker.java:31 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/checker/AuthUserPasswordChecker.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AuthUserPasswordChecker->UserPasswordChecker",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/checker/AuthUserPasswordChecker.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Change->ChangeType",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/Change.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/Change.java:25 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/Change.java:28 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Change->KVEntity",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/Change.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/Change.java:26 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/Change.java:28 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigBO->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/ConfigBO.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/ConfigBO.java:29 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/ConfigBO.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigBO->NamespaceBO",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/ConfigBO.java:58 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/ConfigBO.java:59 (var_use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/ConfigBO.java:60 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigBO->NamespaceBOUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/ConfigBO.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/ConfigBO.java:60 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigFileUtils->ConfigsImportController",
+   "status": "verified",
+   "kinds": {
+    "import": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/ConfigFileUtils.java:25 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigFileUtils->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 3
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/ConfigFileUtils.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/ConfigFileUtils.java:177 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/ConfigFileUtils.java:179 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishEmailBuilder->Change",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:32 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:201 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:203 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishEmailBuilder->Email",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:116 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:118 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishEmailBuilder->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6,
+    "var_use": 2
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:103 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:116 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishEmailBuilder->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:27 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:93 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:121 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishEmailBuilder->ReleaseCompareResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:33 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:195 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:197 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishEmailBuilder->ReleaseHistoryBO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6,
+    "var_use": 20
+   },
+   "n_hits": 27,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:30 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:103 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:116 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishEmailBuilder->RolePermissionService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:36 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:85 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:247 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishEmailBuilder->RoleUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:38 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:248 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:250 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishEmailBuilder->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 12
+   },
+   "n_hits": 13,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:31 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:247 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:249 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishEmailBuilder->UserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:37 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:91 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java:281 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishListener->ConfigReleaseWebhookNotifier",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:52 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:61 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishListener->Email",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:28 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:154 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:170 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishListener->EmailService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:31 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:45 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:57 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishListener->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:109 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:135 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishListener->GrayPublishEmailBuilder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:47 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishListener->MQService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:32 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:51 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:60 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishListener->MergeEmailBuilder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:49 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishListener->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:50 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:60 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishListener->ReleaseHistoryBO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6,
+    "var_use": 1
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:95 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:108 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigPublishListener->RollbackEmailBuilder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:27 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:48 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigReleaseWebhookNotifier->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/ConfigReleaseWebhookNotifier.java:30 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/ConfigReleaseWebhookNotifier.java:56 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigReleaseWebhookNotifier->ReleaseHistoryBO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/ConfigReleaseWebhookNotifier.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/ConfigReleaseWebhookNotifier.java:56 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigReleaseWebhookNotifier->RestTemplateFactory",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/ConfigReleaseWebhookNotifier.java:42 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/ConfigReleaseWebhookNotifier.java:46 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/ConfigReleaseWebhookNotifier.java:53 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsExportController->ConfigsExportService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsExportController.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsExportController.java:64 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsExportController.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsExportController->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsExportController.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsExportController.java:100 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsExportController.java:132 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsExportController->NamespaceBO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsExportController.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsExportController.java:100 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsExportController->NamespaceBOUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsExportController.java:28 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsExportController.java:106 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsExportService->ConfigBO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:278 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:284 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsExportService->ConfigFileUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:32 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:196 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:218 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsExportService->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7,
+    "var_use": 1
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:31 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:95 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:113 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsExportService->NamespaceBO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:30 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:271 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsExportService->PortalSettings",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:28 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:67 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:73 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsExportService->UnifiedPermissionValidator",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:69 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:73 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsImportController->ConfigFileUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:79 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsImportController->ConfigsImportService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:56 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsImportController->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:84 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:96 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsImportController->UserInfoHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:57 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:60 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsImportService->AppNamespaceCreationEvent",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:32 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:362 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsImportService->ConfigFileUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:33 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:130 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:135 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsImportService->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 21,
+    "var_use": 1
+   },
+   "n_hits": 23,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:31 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:93 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:108 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigsImportService->RoleInitializationService",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:75 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:80 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:430 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerController->ConsumerInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java:27 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java:76 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java:127 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerController->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java:28 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java:159 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerController->UserInfoHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java:55 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CreationListener->AppNamespaceCreationEvent",
+   "status": "verified",
+   "kinds": {
+    "var_use": 2,
+    "use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/CreationListener.java:51 (var_use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/CreationListener.java:65 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/CreationListener.java:67 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CreationListener->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/CreationListener.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/CreationListener.java:52 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/CreationListener.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CreationListener->PortalSettings",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/CreationListener.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/CreationListener.java:38 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/CreationListener.java:42 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabasePortalMetaServerProvider->Env",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DatabasePortalMetaServerProvider.java:37 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DatabasePortalMetaServerProvider.java:45 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DatabasePortalMetaServerProvider.java:50 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabasePortalMetaServerProvider->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DatabasePortalMetaServerProvider.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DatabasePortalMetaServerProvider.java:35 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DatabasePortalMetaServerProvider.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultEmailService->Email",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultEmailService.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultEmailService.java:47 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultEmailService.java:58 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultEmailService->EmailService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultEmailService.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultEmailService.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultEmailService->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultEmailService.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultEmailService.java:44 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultEmailService.java:48 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultMQService->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultMQService.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultMQService.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultMQService->MQService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultMQService.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultMQService.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultMQService->ReleaseHistoryBO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultMQService.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultMQService.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultPortalMetaServerProvider->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DefaultPortalMetaServerProvider.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DefaultPortalMetaServerProvider.java:51 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DefaultPortalMetaServerProvider.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRoleInitializationService->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:112 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:114 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRoleInitializationService->Permission",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 12,
+    "var_use": 9
+   },
+   "n_hits": 22,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:155 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:163 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRoleInitializationService->PermissionRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:28 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:49 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRoleInitializationService->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:48 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRoleInitializationService->Role",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8,
+    "var_use": 3
+   },
+   "n_hits": 12,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:27 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:162 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:170 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRoleInitializationService->RoleInitializationService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRoleInitializationService->RolePermissionService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 24
+   },
+   "n_hits": 27,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:30 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:47 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRoleInitializationService->RoleUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 16
+   },
+   "n_hits": 17,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:32 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:63 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:76 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRoleInitializationService->SystemRoleManagerService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:31 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:141 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRoleInitializationService.java:148 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRolePermissionService->Permission",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 12,
+    "var_use": 4
+   },
+   "n_hits": 17,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:27 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:205 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:227 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRolePermissionService->PermissionRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 12
+   },
+   "n_hits": 15,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:31 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:64 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:71 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRolePermissionService->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:65 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:72 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRolePermissionService->Role",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 11,
+    "var_use": 9
+   },
+   "n_hits": 21,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:28 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:88 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:89 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRolePermissionService->RolePermission",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 5
+   },
+   "n_hits": 10,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:95 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:96 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRolePermissionService->RolePermissionRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 5
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:32 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:62 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:70 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRolePermissionService->RolePermissionService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:35 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRolePermissionService->RoleRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 9
+   },
+   "n_hits": 12,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:33 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:61 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:69 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRolePermissionService->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:173 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:181 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRolePermissionService->UserRoleRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 10
+   },
+   "n_hits": 13,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:34 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:63 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:71 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultRolePermissionService->UserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:36 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:67 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java:73 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultUserInfoHolder->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultUserInfoHolder.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultUserInfoHolder.java:33 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultUserInfoHolder.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultUserInfoHolder->UserInfoHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultUserInfoHolder.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultUserInfoHolder.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultUserService->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5,
+    "var_use": 3
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultUserService.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultUserService.java:37 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultUserService.java:43 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultUserService->UserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultUserService.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultUserService.java:32 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DeletionListener->AppDeletionEvent",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/DeletionListener.java:47 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/DeletionListener.java:48 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DeletionListener->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/DeletionListener.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/DeletionListener.java:52 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/DeletionListener.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DeletionListener->PortalSettings",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/DeletionListener.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/DeletionListener.java:37 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/DeletionListener.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EmailConfiguration->DefaultEmailService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/EmailConfiguration.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/EmailConfiguration.java:31 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EmailConfiguration->EmailService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/EmailConfiguration.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/EmailConfiguration.java:29 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/EmailConfiguration.java:30 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EmailService->Email",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/EmailService.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/EmailService.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EnvironmentInfo->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/EnvironmentInfo.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/EnvironmentInfo.java:33 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/EnvironmentInfo.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FavoriteController->Favorite",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/FavoriteController.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/FavoriteController.java:53 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/FavoriteController.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FavoriteController->FavoriteService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/FavoriteController.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/FavoriteController.java:42 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/FavoriteController.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FavoriteController->UserInfoHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/FavoriteController.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/FavoriteController.java:43 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/FavoriteController.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FavoriteRepository->Favorite",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/FavoriteRepository.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/FavoriteRepository.java:29 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/FavoriteRepository.java:31 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FavoriteService->Favorite",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8,
+    "var_use": 12
+   },
+   "n_hits": 21,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java:47 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java:48 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FavoriteService->FavoriteRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 11
+   },
+   "n_hits": 14,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java:37 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FavoriteService->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java:48 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java:54 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FavoriteService->UserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java:38 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GlobalSearchController->GlobalSearchService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/GlobalSearchController.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/GlobalSearchController.java:39 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/GlobalSearchController.java:42 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GlobalSearchController->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/GlobalSearchController.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/GlobalSearchController.java:40 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/GlobalSearchController.java:43 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GlobalSearchService->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/GlobalSearchService.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/GlobalSearchService.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GlobalSearchService->PortalSettings",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/GlobalSearchService.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/GlobalSearchService.java:39 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/GlobalSearchService.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrayPublishEmailBuilder->ConfigPublishEmailBuilder",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/GrayPublishEmailBuilder.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrayPublishEmailBuilder->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/GrayPublishEmailBuilder.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/GrayPublishEmailBuilder.java:47 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrayPublishEmailBuilder->ReleaseHistoryBO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/GrayPublishEmailBuilder.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/GrayPublishEmailBuilder.java:47 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/GrayPublishEmailBuilder.java:63 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ItemDiffs->NamespaceIdentifier",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/ItemDiffs.java:22 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/ItemDiffs.java:26 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/ItemDiffs.java:30 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MQService->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/MQService.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/MQService.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MQService->ReleaseHistoryBO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/MQService.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/MQService.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MergeEmailBuilder->ConfigPublishEmailBuilder",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/MergeEmailBuilder.java:27 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MergeEmailBuilder->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/MergeEmailBuilder.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/MergeEmailBuilder.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MergeEmailBuilder->ReleaseHistoryBO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/MergeEmailBuilder.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/MergeEmailBuilder.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceBOUtils->ConfigsExportController",
+   "status": "verified",
+   "kinds": {
+    "import": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/NamespaceBOUtils.java:25 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceBOUtils->NamespaceBO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/NamespaceBOUtils.java:27 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/NamespaceBOUtils.java:49 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/NamespaceBOUtils.java:50 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceEnvRolesAssignedUsers->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceEnvRolesAssignedUsers.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceEnvRolesAssignedUsers.java:24 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceEnvRolesAssignedUsers.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceEnvRolesAssignedUsers->NamespaceRolesAssignedUsers",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceEnvRolesAssignedUsers.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceGrayDelReleaseModel->NamespaceReleaseModel",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceGrayDelReleaseModel.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceGrayDelReleaseModel->Verifiable",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceGrayDelReleaseModel.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceIdentifier->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceIdentifier.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceIdentifier.java:37 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceIdentifier.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceIdentifier->Verifiable",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceIdentifier.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceIdentifier.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceReleaseModel->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceReleaseModel.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceReleaseModel.java:47 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceReleaseModel.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceReleaseModel->Verifiable",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceReleaseModel.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceRolesAssignedUsers->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceRolesAssignedUsers.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceRolesAssignedUsers.java:28 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceRolesAssignedUsers.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceSyncModel->NamespaceIdentifier",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceSyncModel.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceSyncModel.java:28 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceSyncModel.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceSyncModel->Verifiable",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceSyncModel.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceTextModel->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceTextModel.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceTextModel.java:49 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceTextModel.java:50 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceTextModel->Verifiable",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceTextModel.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceTextSyntaxChecker->NamespaceTextModel",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 3
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/NamespaceTextSyntaxChecker.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/NamespaceTextSyntaxChecker.java:37 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/NamespaceTextSyntaxChecker.java:38 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcAuthenticationSuccessEventListener->OidcExtendProperties",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcAuthenticationSuccessEventListener.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcAuthenticationSuccessEventListener.java:49 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcAuthenticationSuccessEventListener.java:54 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcAuthenticationSuccessEventListener->OidcLocalUserService",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcAuthenticationSuccessEventListener.java:47 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcAuthenticationSuccessEventListener.java:53 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcAuthenticationSuccessEventListener.java:86 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcAuthenticationSuccessEventListener->OidcUserInfoUtil",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcAuthenticationSuccessEventListener.java:74 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcAuthenticationSuccessEventListener.java:76 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcAuthenticationSuccessEventListener.java:116 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcAuthenticationSuccessEventListener->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 5
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcAuthenticationSuccessEventListener.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcAuthenticationSuccessEventListener.java:81 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcAuthenticationSuccessEventListener.java:82 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcLocalUserService->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserService.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserService.java:32 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserService.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcLocalUserService->UserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserService.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserService.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcLocalUserServiceImpl->OidcLocalUserService",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserServiceImpl.java:43 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcLocalUserServiceImpl->PlaceholderPasswordEncoder",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserServiceImpl.java:49 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserServiceImpl.java:50 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcLocalUserServiceImpl->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6,
+    "var_use": 6
+   },
+   "n_hits": 13,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserServiceImpl.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserServiceImpl.java:64 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserServiceImpl.java:65 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcLocalUserServiceImpl->UserRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 10
+   },
+   "n_hits": 13,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserServiceImpl.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserServiceImpl.java:54 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserServiceImpl.java:57 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcLogoutHandler->LogoutHandler",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLogoutHandler.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLogoutHandler.java:27 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcUserInfoHolder->OidcExtendProperties",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java:42 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcUserInfoHolder->OidcUserInfoUtil",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java:67 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java:69 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java:76 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcUserInfoHolder->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 9,
+    "var_use": 11
+   },
+   "n_hits": 21,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java:50 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcUserInfoHolder->UserInfoHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcUserInfoHolder->UserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java:40 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OidcUserInfoUtil->OidcExtendProperties",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 4
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoUtil.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoUtil.java:44 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoUtil.java:45 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenAppDtoUserInfoEnrichedAdapter->UserInfoEnrichedAdapter",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/adapter/OpenAppDtoUserInfoEnrichedAdapter.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PermissionRepository->Permission",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 11
+   },
+   "n_hits": 12,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/PermissionRepository.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/PermissionRepository.java:30 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/PermissionRepository.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalConfig->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 18,
+    "var_use": 5
+   },
+   "n_hits": 24,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/PortalConfig.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/PortalConfig.java:88 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/PortalConfig.java:91 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalConfig->PortalDBPropertySource",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/PortalConfig.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/PortalConfig.java:74 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/PortalConfig.java:76 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalConfig->SystemRoleManagerService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/PortalConfig.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/PortalConfig.java:329 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/PortalConfig.java:333 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalMetaDomainService->DatabasePortalMetaServerProvider",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/PortalMetaDomainService.java:69 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalMetaDomainService->DefaultPortalMetaServerProvider",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/PortalMetaDomainService.java:72 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalMetaDomainService->Env",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/PortalMetaDomainService.java:55 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/PortalMetaDomainService.java:78 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/PortalMetaDomainService.java:90 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalMetaDomainService->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/PortalMetaDomainService.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/PortalMetaDomainService.java:67 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalSettings->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 19
+   },
+   "n_hits": 20,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/PortalSettings.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/PortalSettings.java:52 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/PortalSettings.java:55 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalSettings->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/PortalSettings.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/PortalSettings.java:49 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/PortalSettings.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalSettings->PortalMetaDomainService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 5
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/PortalSettings.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/PortalSettings.java:50 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/PortalSettings.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PropertyResolver->ConfigTextResolver",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/txtresolver/PropertyResolver.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseCompareResult->Change",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/ReleaseCompareResult.java:28 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/ReleaseCompareResult.java:31 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/ReleaseCompareResult.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseCompareResult->ChangeType",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/ReleaseCompareResult.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/ReleaseCompareResult.java:30 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseCompareResult->KVEntity",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/ReleaseCompareResult.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/ReleaseCompareResult.java:30 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RestTemplateFactory->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 6
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RestTemplateFactory.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RestTemplateFactory.java:41 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RestTemplateFactory.java:47 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RetryableRestTemplate->AdminServiceAddressLocator",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:73 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:80 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:224 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RetryableRestTemplate->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 17
+   },
+   "n_hits": 18,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:77 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:94 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RetryableRestTemplate->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:75 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:81 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RetryableRestTemplate->PortalMetaDomainService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:74 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:81 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RetryableRestTemplate->RestTemplateFactory",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:72 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:79 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:91 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RoleConfiguration->DefaultRoleInitializationService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:28 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:63 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RoleConfiguration->DefaultRolePermissionService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:69 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RoleConfiguration->PermissionRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:42 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RoleConfiguration->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:43 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:50 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RoleConfiguration->RoleInitializationService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:62 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RoleConfiguration->RolePermissionRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:40 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RoleConfiguration->RolePermissionService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RoleConfiguration->RoleRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:39 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:47 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RoleConfiguration->UserRoleRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:41 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RoleConfiguration->UserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:27 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:45 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RolePermissionRepository->RolePermission",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/RolePermissionRepository.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/RolePermissionRepository.java:32 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/RolePermissionRepository.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RolePermissionService->Permission",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java:73 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java:78 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RolePermissionService->Role",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java:34 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java:56 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RolePermissionService->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RoleRepository->Role",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/RoleRepository.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/RoleRepository.java:29 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/RoleRepository.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RollbackEmailBuilder->ConfigPublishEmailBuilder",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/RollbackEmailBuilder.java:27 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RollbackEmailBuilder->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/RollbackEmailBuilder.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/RollbackEmailBuilder.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RollbackEmailBuilder->ReleaseHistoryBO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/RollbackEmailBuilder.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/RollbackEmailBuilder.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringSecurityUserInfoHolder->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserInfoHolder.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserInfoHolder.java:46 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserInfoHolder.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringSecurityUserInfoHolder->UserInfoHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserInfoHolder.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserInfoHolder.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringSecurityUserInfoHolder->UserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserInfoHolder.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserInfoHolder.java:31 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserInfoHolder.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringSecurityUserService->Authority",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java:71 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java:72 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringSecurityUserService->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java:101 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java:142 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringSecurityUserService->UserRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 14
+   },
+   "n_hits": 17,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java:46 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java:50 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringSecurityUserService->UserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java:42 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SystemInfo->EnvironmentInfo",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/SystemInfo.java:26 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/SystemInfo.java:36 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/SystemInfo.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SystemInfoController->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:81 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:83 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SystemInfoController->EnvironmentInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 8
+   },
+   "n_hits": 13,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:84 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:99 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SystemInfoController->PortalMetaDomainService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:56 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:60 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SystemInfoController->PortalSettings",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:54 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SystemInfoController->RestTemplateFactory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:55 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SystemInfoController->SystemInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:73 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java:74 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SystemRoleManagerService->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:46 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SystemRoleManagerService->RoleInitializationService",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:48 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:51 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:59 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SystemRoleManagerService->RolePermissionService",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:44 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:50 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:76 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SystemRoleManagerService->RoleUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:34 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UnifiedPermissionValidator->PermissionValidator",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java:26 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UnifiedPermissionValidator->UserIdentityContextHolder",
+   "status": "verified",
+   "kinds": {
+    "use": 14
+   },
+   "n_hits": 14,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java:41 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java:80 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java:88 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UnifiedPermissionValidator->UserPermissionValidator",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java:28 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java:32 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java:112 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UnifiedPermissionValidator->UserTokenPermissionValidator",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 12
+   },
+   "n_hits": 14,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java:29 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java:33 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java:81 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserDisplayNameEnricher->AdditionalUserInfoEnricher",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/impl/UserDisplayNameEnricher.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/impl/UserDisplayNameEnricher.java:30 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserDisplayNameEnricher->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 6
+   },
+   "n_hits": 11,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/impl/UserDisplayNameEnricher.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/impl/UserDisplayNameEnricher.java:34 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/impl/UserDisplayNameEnricher.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserDisplayNameEnricher->UserInfoEnrichedAdapter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 9
+   },
+   "n_hits": 11,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/impl/UserDisplayNameEnricher.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/impl/UserDisplayNameEnricher.java:33 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/impl/UserDisplayNameEnricher.java:35 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserInfoController->AuthUserPasswordChecker",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:28 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:54 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserInfoController->CheckResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:81 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:82 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserInfoController->LogoutHandler",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:52 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:57 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserInfoController->SpringSecurityUserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:27 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:86 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:88 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserInfoController->UnifiedPermissionValidator",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:55 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserInfoController->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:108 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:118 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserInfoController->UserInfoHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:51 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:57 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserInfoController->UserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:53 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserInfoHolder->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/UserInfoHolder.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/UserInfoHolder.java:27 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserPasswordChecker->CheckResult",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/checker/UserPasswordChecker.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserPermissionValidator->AbstractPermissionValidator",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserPermissionValidator->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:157 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:159 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserPermissionValidator->Permission",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 11
+   },
+   "n_hits": 12,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:153 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:155 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserPermissionValidator->PermissionValidator",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserPermissionValidator->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:42 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:47 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserPermissionValidator->Role",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:133 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:137 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserPermissionValidator->RolePermissionService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:27 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:41 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:47 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserPermissionValidator->RoleUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:30 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:139 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:154 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserPermissionValidator->SystemRoleManagerService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:28 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:44 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserPermissionValidator->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:129 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:130 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserPermissionValidator->UserInfoHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 6
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:40 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserService->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/UserService.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/UserService.java:27 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/UserService.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenAuditUtil->UserToken",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/UserTokenAuditUtil.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/UserTokenAuditUtil.java:63 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/UserTokenAuditUtil.java:75 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenAuditUtil->UserTokenService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/UserTokenAuditUtil.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/UserTokenAuditUtil.java:54 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/UserTokenAuditUtil.java:56 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenAuthUtil->UserToken",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/UserTokenAuthUtil.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/UserTokenAuthUtil.java:30 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/UserTokenAuthUtil.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenAuthenticationFilter->UserToken",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java:106 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java:112 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenAuthenticationFilter->UserTokenAuditUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java:68 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java:71 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenAuthenticationFilter->UserTokenAuthUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java:67 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java:71 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenAuthenticationFilter->UserTokenAuthenticationToken",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java:132 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenAuthenticationFilter->UserTokenService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java:66 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java:70 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenAuthenticationToken->UserToken",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/auth/UserTokenAuthenticationToken.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/auth/UserTokenAuthenticationToken.java:33 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/auth/UserTokenAuthenticationToken.java:36 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenPermissionValidator->PermissionValidator",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:42 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenPermissionValidator->Role",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:308 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:312 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenPermissionValidator->RolePermissionService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:53 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenPermissionValidator->RoleUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:30 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:313 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenPermissionValidator->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:300 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:301 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenPermissionValidator->UserInfoHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:28 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:54 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenPermissionValidator->UserPermissionValidator",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 21
+   },
+   "n_hits": 23,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:50 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:56 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:69 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenPermissionValidator->UserToken",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:295 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenPermissionValidator->UserTokenAuthUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:52 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:57 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenPermissionValidator->UserTokenScope",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 21,
+    "var_use": 39
+   },
+   "n_hits": 61,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:84 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:86 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenPermissionValidator->UserTokenService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:27 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:51 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:57 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenRepository->UserToken",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/UserTokenRepository.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/UserTokenRepository.java:27 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/UserTokenRepository.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenScope->Env",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/usertoken/UserTokenScope.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/usertoken/UserTokenScope.java:154 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/usertoken/UserTokenScope.java:155 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenService->PortalConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:76 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:81 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenService->UserInfo",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:222 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:223 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenService->UserPermissionValidator",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 6
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:77 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:81 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenService->UserService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:35 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:75 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenService->UserToken",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 20,
+    "var_use": 49
+   },
+   "n_hits": 70,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:100 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:101 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenService->UserTokenAuditRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:33 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:74 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenService->UserTokenCreateRequest",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 19
+   },
+   "n_hits": 24,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:28 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:90 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:96 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenService->UserTokenRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 9
+   },
+   "n_hits": 12,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:34 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:73 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:79 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTokenService->UserTokenScope",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 10,
+    "var_use": 12
+   },
+   "n_hits": 23,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:32 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:97 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java:199 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTypeResolverFilter->UserIdentityContextHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTypeResolverFilter.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTypeResolverFilter.java:42 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTypeResolverFilter.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserTypeResolverFilter->UserTokenAuthUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTypeResolverFilter.java:34 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  }
+ ]
+}

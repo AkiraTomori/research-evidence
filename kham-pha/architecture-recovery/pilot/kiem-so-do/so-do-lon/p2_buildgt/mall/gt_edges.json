@@ -1,0 +1,6375 @@
+{
+ "project": "mall",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "AlipayController->AliPayParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/AlipayController.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/AlipayController.java:39 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/AlipayController.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AlipayController->AlipayConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/AlipayController.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/AlipayController.java:33 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/AlipayController.java:40 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AlipayController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/AlipayController.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/AlipayController.java:69 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/AlipayController.java:70 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AlipayServiceImpl->AliPayParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 6
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:16 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:44 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:57 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AlipayServiceImpl->AlipayConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 9
+   },
+   "n_hits": 11,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:15 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:36 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:46 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AlipayServiceImpl->Asserts",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:12 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:61 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:159 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AlipayServiceImpl->OmsOrder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:14 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:59 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:60 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AlipayServiceImpl->OmsOrderMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:13 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AlipayServiceImpl->OmsPortalOrderService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:18 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:42 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:59 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BaseRedisConfig->RedisService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-common/src/main/java/com/macro/mall/common/config/BaseRedisConfig.java:7 (import)",
+    "mall-common/src/main/java/com/macro/mall/common/config/BaseRedisConfig.java:61 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CartPromotionItem->OmsCartItem",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/CartPromotionItem.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/CartPromotionItem.java:16 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsHelpCategoryMapper->CmsHelpCategoryExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsHelpCategoryMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsHelpCategoryMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsHelpCategoryMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsHelpMapper->CmsHelpExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7
+   },
+   "n_hits": 8,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsHelpMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsHelpMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsHelpMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsSubjectController->CmsSubject",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java:32 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsSubjectController->CmsSubjectService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java:27 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java:33 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsSubjectController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java:40 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsSubjectController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java:32 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsSubjectMapper->CmsSubject",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 11
+   },
+   "n_hits": 12,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsSubjectMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsSubjectMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsSubjectMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsSubjectMapper->CmsSubjectExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7
+   },
+   "n_hits": 8,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsSubjectMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsSubjectMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsSubjectMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsSubjectService->CmsSubject",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/CmsSubjectService.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/CmsSubjectService.java:15 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/CmsSubjectService.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsSubjectServiceImpl->CmsSubject",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/CmsSubjectServiceImpl.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/CmsSubjectServiceImpl.java:24 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/CmsSubjectServiceImpl.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsSubjectServiceImpl->CmsSubjectExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/CmsSubjectServiceImpl.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/CmsSubjectServiceImpl.java:25 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/CmsSubjectServiceImpl.java:31 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsSubjectServiceImpl->CmsSubjectMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/CmsSubjectServiceImpl.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/CmsSubjectServiceImpl.java:21 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/CmsSubjectServiceImpl.java:25 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsSubjectServiceImpl->CmsSubjectService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/CmsSubjectServiceImpl.java:8 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/CmsSubjectServiceImpl.java:19 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsTopicCategoryMapper->CmsTopicCategoryExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsTopicCategoryMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsTopicCategoryMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsTopicCategoryMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsTopicMapper->CmsTopic",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 11
+   },
+   "n_hits": 12,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsTopicMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsTopicMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsTopicMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CmsTopicMapper->CmsTopicExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7
+   },
+   "n_hits": 8,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsTopicMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsTopicMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/CmsTopicMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfirmOrderResult->CartPromotionItem",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/ConfirmOrderResult.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfirmOrderResult->SmsCouponHistoryDetail",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/ConfirmOrderResult.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfirmOrderResult->UmsMemberReceiveAddress",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/ConfirmOrderResult.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/ConfirmOrderResult.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DemoController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/DemoController.java:3 (import)",
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/DemoController.java:87 (use)",
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/DemoController.java:90 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DemoController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 17
+   },
+   "n_hits": 18,
+   "examples": [
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/DemoController.java:4 (import)",
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/DemoController.java:34 (use)",
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/DemoController.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DemoController->DemoService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 6
+   },
+   "n_hits": 8,
+   "examples": [
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/DemoController.java:6 (import)",
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/DemoController.java:27 (use)",
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/DemoController.java:35 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DemoController->PmsBrand",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/DemoController.java:7 (import)",
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/DemoController.java:34 (use)",
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/DemoController.java:87 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DemoService->PmsBrand",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-demo/src/main/java/com/macro/mall/demo/service/DemoService.java:4 (import)",
+    "mall-demo/src/main/java/com/macro/mall/demo/service/DemoService.java:13 (use)",
+    "mall-demo/src/main/java/com/macro/mall/demo/service/DemoService.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DynamicAuthorizationManager->DynamicSecurityMetadataSource",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-security/src/main/java/com/macro/mall/security/component/DynamicAuthorizationManager.java:29 (use)",
+    "mall-security/src/main/java/com/macro/mall/security/component/DynamicAuthorizationManager.java:55 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EsProductRepository->EsProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-search/src/main/java/com/macro/mall/search/repository/EsProductRepository.java:3 (import)",
+    "mall-search/src/main/java/com/macro/mall/search/repository/EsProductRepository.java:12 (use)",
+    "mall-search/src/main/java/com/macro/mall/search/repository/EsProductRepository.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FlashPromotionProduct->PmsProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/FlashPromotionProduct.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/FlashPromotionProduct.java:16 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomeContentResult->CmsSubject",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/HomeContentResult.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/HomeContentResult.java:31 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomeContentResult->HomeFlashPromotion",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/HomeContentResult.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomeContentResult->PmsBrand",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/HomeContentResult.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/HomeContentResult.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomeContentResult->PmsProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/HomeContentResult.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/HomeContentResult.java:27 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/HomeContentResult.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomeContentResult->SmsHomeAdvertise",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/HomeContentResult.java:6 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/HomeContentResult.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomeDao->CmsSubject",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/HomeDao.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/HomeDao.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomeDao->FlashPromotionProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/HomeDao.java:6 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/HomeDao.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomeDao->PmsBrand",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/HomeDao.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/HomeDao.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomeDao->PmsProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/HomeDao.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/HomeDao.java:30 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/HomeDao.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomeFlashPromotion->FlashPromotionProduct",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/HomeFlashPromotion.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomeServiceImpl->FlashPromotionProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/HomeServiceImpl.java:7 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/HomeServiceImpl.java:121 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomeServiceImpl->HomeContentResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 6
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/HomeServiceImpl.java:8 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/HomeServiceImpl.java:41 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/HomeServiceImpl.java:42 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomeServiceImpl->HomeDao",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 7
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/HomeServiceImpl.java:6 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/HomeServiceImpl.java:28 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/HomeServiceImpl.java:46 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomeServiceImpl->HomeFlashPromotion",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 6
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/HomeServiceImpl.java:9 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/HomeServiceImpl.java:103 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/HomeServiceImpl.java:104 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberAttentionServiceImpl->MemberAttentionService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:8 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberAttentionServiceImpl->PmsBrand",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:48 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:53 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberAttentionServiceImpl->PmsBrandMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:28 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:48 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberAttentionServiceImpl->UmsMember",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5,
+    "var_use": 7
+   },
+   "n_hits": 13,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:40 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:41 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberAttentionServiceImpl->UmsMemberService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:9 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:32 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:40 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberCollectionServiceImpl->MemberProductCollection",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 10
+   },
+   "n_hits": 15,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:6 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:33 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:35 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberCollectionServiceImpl->PmsProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:45 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:46 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberCollectionServiceImpl->PmsProductMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:26 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:45 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberCollectionServiceImpl->UmsMember",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5,
+    "var_use": 7
+   },
+   "n_hits": 13,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:38 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:39 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberCollectionServiceImpl->UmsMemberService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:9 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:30 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:38 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberProductCollectionController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/MemberProductCollectionController.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/MemberProductCollectionController.java:52 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/MemberProductCollectionController.java:55 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberProductCollectionController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 12
+   },
+   "n_hits": 13,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/MemberProductCollectionController.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/MemberProductCollectionController.java:28 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/MemberProductCollectionController.java:31 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberProductCollectionController->MemberProductCollection",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/MemberProductCollectionController.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/MemberProductCollectionController.java:28 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/MemberProductCollectionController.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberReadHistoryService->MemberReadHistory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/MemberReadHistoryService.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/MemberReadHistoryService.java:16 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/MemberReadHistoryService.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberReadHistoryServiceImpl->MemberReadHistory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 12
+   },
+   "n_hits": 17,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:6 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:37 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:38 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberReadHistoryServiceImpl->MemberReadHistoryService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:8 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberReadHistoryServiceImpl->PmsProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:48 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:49 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberReadHistoryServiceImpl->PmsProductMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:31 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:48 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberReadHistoryServiceImpl->UmsMember",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 5
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:41 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:42 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MemberReadHistoryServiceImpl->UmsMemberService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 3
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:9 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:35 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:41 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsCartItemController->CartPromotionItem",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:6 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:52 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsCartItemController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 21
+   },
+   "n_hits": 22,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:33 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsCartItemController->OmsCartItem",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:33 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsCartItemController->OmsCartItemService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 8
+   },
+   "n_hits": 10,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:7 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:26 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:34 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsCartItemController->UmsMemberService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:8 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:28 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:45 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsCartItemService->CartPromotionItem",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/OmsCartItemService.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/OmsCartItemService.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsCartItemService->OmsCartItem",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/OmsCartItemService.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/OmsCartItemService.java:19 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/OmsCartItemService.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsCartItemServiceImpl->CartPromotionItem",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:10 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:82 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:87 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsCartItemServiceImpl->OmsCartItem",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 11,
+    "var_use": 17
+   },
+   "n_hits": 29,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:39 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:42 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsCartItemServiceImpl->OmsCartItemService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:11 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:28 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsCartItemServiceImpl->UmsMember",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:7 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:41 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:42 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsCartItemServiceImpl->UmsMemberService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:13 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:36 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:41 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsCompanyAddressController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsCompanyAddressController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsCompanyAddressController.java:30 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsCompanyAddressController.java:32 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsCompanyAddressController->OmsCompanyAddressService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsCompanyAddressController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsCompanyAddressController.java:25 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsCompanyAddressController.java:31 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java:30 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 22
+   },
+   "n_hits": 23,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java:30 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderController->OmsOrder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java:30 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderController->OmsOrderService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 8
+   },
+   "n_hits": 10,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java:25 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java:33 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderItemMapper->OmsOrderItem",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/OmsOrderItemMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/OmsOrderItemMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/OmsOrderItemMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderMapper->OmsOrder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/OmsOrderMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/OmsOrderMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/OmsOrderMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderReturnApplyMapper->OmsOrderReturnApply",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/OmsOrderReturnApplyMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/OmsOrderReturnApplyMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/OmsOrderReturnApplyMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderReturnApplyService->OmsOrderReturnApply",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/OmsOrderReturnApplyService.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/OmsOrderReturnApplyService.java:18 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderReturnApplyService->OmsReturnApplyQueryParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/OmsOrderReturnApplyService.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/OmsOrderReturnApplyService.java:18 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderReturnApplyServiceImpl->OmsOrderReturnApply",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 17
+   },
+   "n_hits": 20,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderReturnApplyServiceImpl.java:9 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderReturnApplyServiceImpl.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderReturnApplyServiceImpl.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderReturnApplyServiceImpl->OmsOrderReturnApplyMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderReturnApplyServiceImpl.java:8 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderReturnApplyServiceImpl.java:27 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderReturnApplyServiceImpl.java:38 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderReturnApplyServiceImpl->OmsOrderReturnApplyService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderReturnApplyServiceImpl.java:11 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderReturnApplyServiceImpl.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderReturnApplyServiceImpl->OmsReturnApplyQueryParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderReturnApplyServiceImpl.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderReturnApplyServiceImpl.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderService->OmsOrder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/OmsOrderService.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/OmsOrderService.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderServiceImpl->OmsOrder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6,
+    "var_use": 18
+   },
+   "n_hits": 25,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java:9 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java:36 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java:62 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderServiceImpl->OmsOrderMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java:27 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java:66 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderServiceImpl->OmsOrderOperateHistory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7,
+    "var_use": 25
+   },
+   "n_hits": 33,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java:11 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java:46 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderServiceImpl->OmsOrderService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java:12 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderSettingController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderSettingController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderSettingController.java:26 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderSettingController.java:28 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderSettingController->OmsOrderSettingService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderSettingController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderSettingController.java:21 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderSettingController.java:27 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsOrderSettingServiceImpl->OmsOrderSettingService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderSettingServiceImpl.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderSettingServiceImpl.java:14 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPortalOrderController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:77 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPortalOrderController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 20
+   },
+   "n_hits": 21,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:35 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPortalOrderController->ConfirmOrderResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:35 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPortalOrderController->OmsPortalOrderService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 10
+   },
+   "n_hits": 12,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:8 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:30 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:36 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPortalOrderController->OrderParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:7 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:43 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPortalOrderService->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/OmsPortalOrderService.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/OmsPortalOrderService.java:60 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPortalOrderService->ConfirmOrderResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/OmsPortalOrderService.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/OmsPortalOrderService.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPortalOrderService->OmsOrder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/OmsPortalOrderService.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/OmsPortalOrderService.java:81 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPortalOrderService->OrderParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/OmsPortalOrderService.java:7 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/OmsPortalOrderService.java:27 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPortalOrderServiceImpl->Asserts",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:7 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:98 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:125 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPortalOrderServiceImpl->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 5
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:6 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:353 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:368 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPortalOrderServiceImpl->PortalOrderItemDao",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:13 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:51 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:229 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPortalOrderServiceImpl->RedisService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:8 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:55 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:450 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPortalOrderServiceImpl->SmsCouponHistoryDao",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:14 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:47 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPromotionServiceImpl->CartPromotionItem",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7,
+    "var_use": 21
+   },
+   "n_hits": 29,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java:8 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java:29 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPromotionServiceImpl->OmsCartItem",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 19
+   },
+   "n_hits": 20,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java:29 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java:31 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OmsPromotionServiceImpl->PmsSkuStock",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7,
+    "var_use": 10
+   },
+   "n_hits": 18,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java:6 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java:48 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java:49 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OssServiceImpl->OssCallbackResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "var_use": 11,
+    "use": 2
+   },
+   "n_hits": 14,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OssServiceImpl.java:9 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OssServiceImpl.java:77 (var_use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OssServiceImpl.java:78 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsBrandController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsBrandController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsBrandController.java:79 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsBrandController.java:84 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsBrandController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 26
+   },
+   "n_hits": 27,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsBrandController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsBrandController.java:31 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsBrandController.java:32 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsBrandController->PmsBrand",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsBrandController.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsBrandController.java:31 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsBrandController.java:79 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsBrandMapper->PmsBrand",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 11
+   },
+   "n_hits": 12,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsBrandMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsBrandMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsBrandMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsBrandServiceImpl->PmsBrand",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7,
+    "var_use": 8
+   },
+   "n_hits": 16,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:8 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:31 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsBrandServiceImpl->PmsBrandMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 9
+   },
+   "n_hits": 11,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:26 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:32 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsBrandServiceImpl->PmsProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:10 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:56 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:57 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsBrandServiceImpl->PmsProductExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:11 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:58 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:59 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsBrandServiceImpl->PmsProductMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:28 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:60 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsCommentMapper->PmsCommentExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7
+   },
+   "n_hits": 8,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsCommentMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsCommentMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsCommentMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsCommentReplayMapper->PmsCommentReplay",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsCommentReplayMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsCommentReplayMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsCommentReplayMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsFeightTemplateMapper->PmsFeightTemplate",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsFeightTemplateMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsFeightTemplateMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsFeightTemplateMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalBrandServiceImpl->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:42 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalBrandServiceImpl->HomeDao",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:10 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:24 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:33 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalBrandServiceImpl->PmsBrand",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:7 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:31 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalBrandServiceImpl->PmsBrandMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:26 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:38 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalBrandServiceImpl->PmsProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:8 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:42 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalBrandServiceImpl->PmsProductExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:9 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:44 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:45 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalBrandServiceImpl->PmsProductMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:6 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:28 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java:48 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalProductController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:37 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalProductController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:37 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalProductController->PmsPortalProductDetail",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:6 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:58 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalProductController->PmsPortalProductService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 3
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:8 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:30 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:43 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalProductController->PmsProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:37 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java:43 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalProductService->PmsPortalProductDetail",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/PmsPortalProductService.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/PmsPortalProductService.java:27 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalProductService->PmsProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/PmsPortalProductService.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/PmsPortalProductService.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalProductServiceImpl->PmsPortalProductDetail",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 8
+   },
+   "n_hits": 11,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalProductServiceImpl.java:9 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalProductServiceImpl.java:85 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalProductServiceImpl.java:86 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsPortalProductServiceImpl->PmsPortalProductService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalProductServiceImpl.java:11 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalProductServiceImpl.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductAttributeCategoryController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java:74 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java:76 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductAttributeCategoryController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 15
+   },
+   "n_hits": 16,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java:30 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductAttributeCategoryController->PmsProductAttributeCategory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java:66 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java:67 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductAttributeCategoryController->PmsProductAttributeCategoryService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 6
+   },
+   "n_hits": 8,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java:25 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java:31 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductAttributeCategoryService->PmsProductAttributeCategory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/PmsProductAttributeCategoryService.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/PmsProductAttributeCategoryService.java:31 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/PmsProductAttributeCategoryService.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductAttributeController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeController.java:36 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeController.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductAttributeController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 15
+   },
+   "n_hits": 16,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeController.java:36 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeController.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductAttributeController->PmsProductAttribute",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeController.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeController.java:36 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeController.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductAttributeController->PmsProductAttributeParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeController.java:47 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeController.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductAttributeServiceImpl->PmsProductAttribute",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5,
+    "var_use": 6
+   },
+   "n_hits": 12,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeServiceImpl.java:9 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeServiceImpl.java:33 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeServiceImpl.java:43 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductAttributeServiceImpl->PmsProductAttributeCategory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 8
+   },
+   "n_hits": 11,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeServiceImpl.java:10 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeServiceImpl.java:47 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeServiceImpl.java:49 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductAttributeServiceImpl->PmsProductAttributeParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeServiceImpl.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeServiceImpl.java:42 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeServiceImpl.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductAttributeValueMapper->PmsProductAttributeValueExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductAttributeValueMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductAttributeValueMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductAttributeValueMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductCategoryMapper->PmsProductCategory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 11
+   },
+   "n_hits": 12,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductCategoryMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductCategoryMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductCategoryMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductCategoryMapper->PmsProductCategoryExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7
+   },
+   "n_hits": 8,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductCategoryMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductCategoryMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductCategoryMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductCategoryService->PmsProductCategory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/PmsProductCategoryService.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/PmsProductCategoryService.java:30 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/PmsProductCategoryService.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductCategoryServiceImpl->PmsProductCategoryMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 8
+   },
+   "n_hits": 10,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductCategoryServiceImpl.java:9 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductCategoryServiceImpl.java:28 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductCategoryServiceImpl.java:44 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductCategoryServiceImpl->PmsProductCategoryService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductCategoryServiceImpl.java:12 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductCategoryServiceImpl.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductCategoryServiceImpl->PmsProductMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductCategoryServiceImpl.java:10 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductCategoryServiceImpl.java:30 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductCategoryServiceImpl.java:80 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:64 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 27
+   },
+   "n_hits": 28,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:32 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductController->PmsProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:8 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:64 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:67 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductController->PmsProductParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:32 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductController->PmsProductQueryParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:64 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductController->PmsProductResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:44 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductLadderMapper->PmsProductLadderExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductLadderMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductLadderMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductLadderMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductMapper->PmsProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 11
+   },
+   "n_hits": 12,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductMapper->PmsProductExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7
+   },
+   "n_hits": 8,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductResult->PmsProductParam",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/dto/PmsProductResult.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductServiceImpl->PmsProductParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 15
+   },
+   "n_hits": 19,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductServiceImpl.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductServiceImpl.java:69 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductServiceImpl.java:78 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductServiceImpl->PmsProductQueryParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 12
+   },
+   "n_hits": 14,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductServiceImpl.java:8 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductServiceImpl.java:207 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductServiceImpl.java:212 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsProductServiceImpl->PmsProductResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductServiceImpl.java:9 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductServiceImpl.java:116 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsSkuStockController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsSkuStockController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsSkuStockController.java:28 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsSkuStockController.java:30 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsSkuStockController->PmsSkuStock",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsSkuStockController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsSkuStockController.java:28 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsSkuStockController.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsSkuStockController->PmsSkuStockService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsSkuStockController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsSkuStockController.java:23 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsSkuStockController.java:29 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsSkuStockMapper->PmsSkuStock",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsSkuStockMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsSkuStockMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsSkuStockMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsSkuStockMapper->PmsSkuStockExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsSkuStockMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsSkuStockMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/PmsSkuStockMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsSkuStockService->PmsSkuStock",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/PmsSkuStockService.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/PmsSkuStockService.java:15 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/PmsSkuStockService.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsSkuStockServiceImpl->PmsSkuStock",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsSkuStockServiceImpl.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsSkuStockServiceImpl.java:27 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsSkuStockServiceImpl.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsSkuStockServiceImpl->PmsSkuStockExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsSkuStockServiceImpl.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsSkuStockServiceImpl.java:28 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsSkuStockServiceImpl.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsSkuStockServiceImpl->PmsSkuStockMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsSkuStockServiceImpl.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsSkuStockServiceImpl.java:22 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsSkuStockServiceImpl.java:33 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PmsSkuStockServiceImpl->PmsSkuStockService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsSkuStockServiceImpl.java:8 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsSkuStockServiceImpl.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalOrderItemDao->OmsOrderItem",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/PortalOrderItemDao.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/PortalOrderItemDao.java:16 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RestAuthenticationEntryPoint->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-security/src/main/java/com/macro/mall/security/component/RestAuthenticationEntryPoint.java:4 (import)",
+    "mall-security/src/main/java/com/macro/mall/security/component/RestAuthenticationEntryPoint.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RestTemplateDemoController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7
+   },
+   "n_hits": 8,
+   "examples": [
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/RestTemplateDemoController.java:3 (import)",
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/RestTemplateDemoController.java:42 (use)",
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/RestTemplateDemoController.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RestTemplateDemoController->PmsBrand",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/RestTemplateDemoController.java:4 (import)",
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/RestTemplateDemoController.java:79 (use)",
+    "mall-demo/src/main/java/com/macro/mall/demo/controller/RestTemplateDemoController.java:88 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponDao->SmsCouponParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/dao/SmsCouponDao.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/dao/SmsCouponDao.java:14 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponHistoryDao->SmsCoupon",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/SmsCouponHistoryDao.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/SmsCouponHistoryDao.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponHistoryDao->SmsCouponHistoryDetail",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/SmsCouponHistoryDao.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/dao/SmsCouponHistoryDao.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponHistoryDetail->SmsCoupon",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/SmsCouponHistoryDetail.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/SmsCouponHistoryDetail.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponHistoryDetail->SmsCouponHistory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/SmsCouponHistoryDetail.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/SmsCouponHistoryDetail.java:19 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponHistoryDetail->SmsCouponProductCategoryRelation",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/SmsCouponHistoryDetail.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/SmsCouponHistoryDetail.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponHistoryDetail->SmsCouponProductRelation",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/SmsCouponHistoryDetail.java:6 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/SmsCouponHistoryDetail.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponHistoryMapper->SmsCouponHistory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponHistoryMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponHistoryMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponHistoryMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponHistoryMapper->SmsCouponHistoryExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponHistoryMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponHistoryMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponHistoryMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponHistoryServiceImpl->SmsCouponHistory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponHistoryServiceImpl.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponHistoryServiceImpl.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponHistoryServiceImpl->SmsCouponHistoryExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponHistoryServiceImpl.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponHistoryServiceImpl.java:25 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponHistoryServiceImpl.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponHistoryServiceImpl->SmsCouponHistoryMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponHistoryServiceImpl.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponHistoryServiceImpl.java:21 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponHistoryServiceImpl.java:36 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponMapper->SmsCoupon",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponParam->SmsCoupon",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/dto/SmsCouponParam.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/dto/SmsCouponParam.java:16 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponParam->SmsCouponProductCategoryRelation",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/dto/SmsCouponParam.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/dto/SmsCouponParam.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponParam->SmsCouponProductRelation",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/dto/SmsCouponParam.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/dto/SmsCouponParam.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponProductCategoryRelationMapper->SmsCouponProductCategoryRelation",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponProductCategoryRelationMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponProductCategoryRelationMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponProductCategoryRelationMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponProductCategoryRelationMapper->SmsCouponProductCategoryRelationExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponProductCategoryRelationMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponProductCategoryRelationMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponProductCategoryRelationMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponService->SmsCoupon",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/SmsCouponService.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsCouponService.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponService->SmsCouponParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/SmsCouponService.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsCouponService.java:18 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsCouponService.java:30 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponServiceImpl->SmsCouponDao",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java:36 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java:123 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponServiceImpl->SmsCouponMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java:9 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java:26 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java:43 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponServiceImpl->SmsCouponParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 20
+   },
+   "n_hits": 24,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java:8 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java:38 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java:39 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponServiceImpl->SmsCouponProductCategoryRelationMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java:10 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java:30 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java:75 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsCouponServiceImpl->SmsCouponService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java:13 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java:81 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java:85 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 16
+   },
+   "n_hits": 17,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java:32 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionController->SmsFlashPromotion",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionController->SmsFlashPromotionService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 6
+   },
+   "n_hits": 8,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java:24 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java:30 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionLogMapper->SmsFlashPromotionLog",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionLogMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionLogMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionLogMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionMapper->SmsFlashPromotion",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionProduct->PmsProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/dto/SmsFlashPromotionProduct.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/dto/SmsFlashPromotionProduct.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionProduct->SmsFlashPromotionProductRelation",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/dto/SmsFlashPromotionProduct.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/dto/SmsFlashPromotionProduct.java:13 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionProductRelationController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:71 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:76 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionProductRelationController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 13
+   },
+   "n_hits": 14,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:30 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionProductRelationController->SmsFlashPromotionProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:71 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:75 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionProductRelationController->SmsFlashPromotionProductRelation",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:30 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionProductRelationController->SmsFlashPromotionProductRelationService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:25 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionProductRelationController.java:31 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionProductRelationMapper->SmsFlashPromotionProductRelation",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionProductRelationMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionProductRelationMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionProductRelationMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionProductRelationService->SmsFlashPromotionProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionProductRelationService.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionProductRelationService.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionProductRelationService->SmsFlashPromotionProductRelation",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionProductRelationService.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionProductRelationService.java:18 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionProductRelationService.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionProductRelationServiceImpl->SmsFlashPromotionProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionProductRelationServiceImpl.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionProductRelationServiceImpl.java:50 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionProductRelationServiceImpl->SmsFlashPromotionProductRelation",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 1
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionProductRelationServiceImpl.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionProductRelationServiceImpl.java:26 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionProductRelationServiceImpl.java:27 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionProductRelationServiceImpl->SmsFlashPromotionProductRelationMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionProductRelationServiceImpl.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionProductRelationServiceImpl.java:22 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionProductRelationServiceImpl.java:28 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionProductRelationServiceImpl->SmsFlashPromotionProductRelationService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionProductRelationServiceImpl.java:9 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionProductRelationServiceImpl.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionService->SmsFlashPromotion",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionService.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionService.java:15 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionService.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 18
+   },
+   "n_hits": 19,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionSessionController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionSessionController.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionSessionController.java:32 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionController->SmsFlashPromotionSession",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionSessionController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionSessionController.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionSessionController.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionController->SmsFlashPromotionSessionDetail",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionSessionController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionSessionController.java:89 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionSessionController.java:90 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionController->SmsFlashPromotionSessionService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 7
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionSessionController.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionSessionController.java:24 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionSessionController.java:30 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionDetail->SmsFlashPromotionSession",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/dto/SmsFlashPromotionSessionDetail.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/dto/SmsFlashPromotionSessionDetail.java:12 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionMapper->SmsFlashPromotionSession",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionSessionMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionSessionMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionSessionMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionMapper->SmsFlashPromotionSessionExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionSessionMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionSessionMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionSessionMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionService->SmsFlashPromotionSession",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionSessionService.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionSessionService.java:16 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionSessionService.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionService->SmsFlashPromotionSessionDetail",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionSessionService.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionSessionService.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionServiceImpl->SmsFlashPromotionProductRelationService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:26 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:73 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionServiceImpl->SmsFlashPromotionSession",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7,
+    "var_use": 5
+   },
+   "n_hits": 13,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:30 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionServiceImpl->SmsFlashPromotionSessionDetail",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:65 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:66 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionServiceImpl->SmsFlashPromotionSessionExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:60 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:67 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionServiceImpl->SmsFlashPromotionSessionMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 7
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:24 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:31 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsFlashPromotionSessionServiceImpl->SmsFlashPromotionSessionService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:8 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeAdvertiseController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeAdvertiseController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeAdvertiseController.java:77 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeAdvertiseController.java:83 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeAdvertiseController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 16
+   },
+   "n_hits": 17,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeAdvertiseController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeAdvertiseController.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeAdvertiseController.java:32 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeAdvertiseController->SmsHomeAdvertise",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeAdvertiseController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeAdvertiseController.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeAdvertiseController.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeAdvertiseMapper->SmsHomeAdvertise",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeAdvertiseMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeAdvertiseMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeAdvertiseMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeBrandController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java:73 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java:78 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeBrandController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 14
+   },
+   "n_hits": 15,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java:32 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeBrandController->SmsHomeBrand",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java:73 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeBrandController->SmsHomeBrandService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java:24 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java:30 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeBrandService->SmsHomeBrand",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/SmsHomeBrandService.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsHomeBrandService.java:17 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsHomeBrandService.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeBrandServiceImpl->SmsHomeBrand",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5,
+    "var_use": 3
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeBrandServiceImpl.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeBrandServiceImpl.java:23 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeBrandServiceImpl.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeBrandServiceImpl->SmsHomeBrandService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeBrandServiceImpl.java:8 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeBrandServiceImpl.java:19 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeNewProductMapper->SmsHomeNewProductExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeNewProductMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeNewProductMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeNewProductMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeNewProductServiceImpl->SmsHomeNewProductExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 4
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeNewProductServiceImpl.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeNewProductServiceImpl.java:42 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeNewProductServiceImpl.java:43 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeNewProductServiceImpl->SmsHomeNewProductMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeNewProductServiceImpl.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeNewProductServiceImpl.java:21 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeNewProductServiceImpl.java:27 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeNewProductServiceImpl->SmsHomeNewProductService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeNewProductServiceImpl.java:8 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeNewProductServiceImpl.java:19 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendProductController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendProductController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendProductController.java:73 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendProductController.java:78 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendProductController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 14
+   },
+   "n_hits": 15,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendProductController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendProductController.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendProductController.java:32 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendProductController->SmsHomeRecommendProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendProductController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendProductController.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendProductController.java:73 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendProductMapper->SmsHomeRecommendProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeRecommendProductMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeRecommendProductMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeRecommendProductMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendProductServiceImpl->SmsHomeRecommendProduct",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5,
+    "var_use": 5
+   },
+   "n_hits": 11,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendProductServiceImpl.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendProductServiceImpl.java:23 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendProductServiceImpl.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendProductServiceImpl->SmsHomeRecommendProductMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendProductServiceImpl.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendProductServiceImpl.java:21 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendProductServiceImpl.java:27 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendSubjectController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendSubjectController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendSubjectController.java:73 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendSubjectController.java:78 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendSubjectController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 14
+   },
+   "n_hits": 15,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendSubjectController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendSubjectController.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendSubjectController.java:32 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendSubjectController->SmsHomeRecommendSubject",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendSubjectController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendSubjectController.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendSubjectController.java:73 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendSubjectController->SmsHomeRecommendSubjectService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendSubjectController.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendSubjectController.java:24 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeRecommendSubjectController.java:30 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendSubjectMapper->SmsHomeRecommendSubject",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeRecommendSubjectMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeRecommendSubjectMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeRecommendSubjectMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendSubjectMapper->SmsHomeRecommendSubjectExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeRecommendSubjectMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeRecommendSubjectMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeRecommendSubjectMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendSubjectService->SmsHomeRecommendSubject",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/SmsHomeRecommendSubjectService.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsHomeRecommendSubjectService.java:17 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/SmsHomeRecommendSubjectService.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendSubjectServiceImpl->SmsHomeRecommendSubject",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5,
+    "var_use": 5
+   },
+   "n_hits": 11,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendSubjectServiceImpl.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendSubjectServiceImpl.java:23 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendSubjectServiceImpl.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendSubjectServiceImpl->SmsHomeRecommendSubjectExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 4
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendSubjectServiceImpl.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendSubjectServiceImpl.java:42 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendSubjectServiceImpl.java:43 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendSubjectServiceImpl->SmsHomeRecommendSubjectMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendSubjectServiceImpl.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendSubjectServiceImpl.java:21 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendSubjectServiceImpl.java:27 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SmsHomeRecommendSubjectServiceImpl->SmsHomeRecommendSubjectService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendSubjectServiceImpl.java:8 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendSubjectServiceImpl.java:19 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminCacheServiceImpl->RedisService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 9
+   },
+   "n_hits": 11,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminCacheServiceImpl.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminCacheServiceImpl.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminCacheServiceImpl.java:48 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminCacheServiceImpl->UmsAdmin",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 2
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminCacheServiceImpl.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminCacheServiceImpl.java:45 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminCacheServiceImpl.java:47 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminCacheServiceImpl->UmsAdminService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminCacheServiceImpl.java:12 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminCacheServiceImpl.java:27 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminCacheServiceImpl.java:45 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:118 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:122 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 38
+   },
+   "n_hits": 39,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:49 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminController->UmsAdmin",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 9,
+    "var_use": 5
+   },
+   "n_hits": 15,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:9 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:49 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:50 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminController->UmsAdminParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminController->UmsAdminService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 14
+   },
+   "n_hits": 16,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:11 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:42 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:50 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminController->UmsRole",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:10 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:99 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:101 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminController->UmsRoleService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:12 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:44 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:97 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminMapper->UmsAdmin",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsAdminMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsAdminMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsAdminMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminMapper->UmsAdminExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsAdminMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsAdminMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsAdminMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminPermissionRelationMapper->UmsAdminPermissionRelation",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsAdminPermissionRelationMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsAdminPermissionRelationMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsAdminPermissionRelationMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminService->UmsAdmin",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/UmsAdminService.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/UmsAdminService.java:21 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/UmsAdminService.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminService->UmsAdminParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/UmsAdminService.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/UmsAdminService.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminService->UmsRole",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/UmsAdminService.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/UmsAdminService.java:71 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminServiceImpl->Asserts",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:105 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:108 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminServiceImpl->UmsAdminMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 11
+   },
+   "n_hits": 13,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:13 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:52 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:68 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminServiceImpl->UmsAdminParam",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:10 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:79 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsAdminServiceImpl->UmsAdminService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:19 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberCacheServiceImpl->RedisService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCacheServiceImpl.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCacheServiceImpl.java:19 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCacheServiceImpl.java:38 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberCacheServiceImpl->UmsMember",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 2
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCacheServiceImpl.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCacheServiceImpl.java:35 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCacheServiceImpl.java:37 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberCacheServiceImpl->UmsMemberMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCacheServiceImpl.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCacheServiceImpl.java:21 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCacheServiceImpl.java:35 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 15
+   },
+   "n_hits": 16,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberController.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberController.java:39 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberController.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberController->UmsMember",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberController.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberController.java:69 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberController->UmsMemberService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 6
+   },
+   "n_hits": 8,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberController.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberController.java:34 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberController.java:43 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberCouponService->CartPromotionItem",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberCouponService.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberCouponService.java:30 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberCouponService->SmsCoupon",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberCouponService.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberCouponService.java:35 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberCouponService.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberCouponService->SmsCouponHistory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberCouponService.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberCouponService.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberCouponService->SmsCouponHistoryDetail",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberCouponService.java:6 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberCouponService.java:30 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberCouponServiceImpl->Asserts",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:48 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberCouponServiceImpl->CartPromotionItem",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7
+   },
+   "n_hits": 8,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:8 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:115 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:213 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberCouponServiceImpl->SmsCouponHistoryDao",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:7 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:35 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:119 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberCouponServiceImpl->SmsCouponHistoryDetail",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:9 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:115 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:119 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberCouponServiceImpl->UmsMemberCouponService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:10 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:27 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberCouponServiceImpl->UmsMemberService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:11 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:29 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:44 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberLevelController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMemberLevelController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMemberLevelController.java:31 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMemberLevelController.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberLevelController->UmsMemberLevelService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMemberLevelController.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMemberLevelController.java:26 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMemberLevelController.java:32 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberLevelServiceImpl->UmsMemberLevelMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsMemberLevelServiceImpl.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsMemberLevelServiceImpl.java:19 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsMemberLevelServiceImpl.java:24 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberLevelServiceImpl->UmsMemberLevelService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsMemberLevelServiceImpl.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsMemberLevelServiceImpl.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberLoginLogMapper->UmsMemberLoginLogExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberLoginLogMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberLoginLogMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberLoginLogMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberMapper->UmsMember",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberMapper->UmsMemberExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberRuleSettingMapper->UmsMemberRuleSetting",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberRuleSettingMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberRuleSettingMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberRuleSettingMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberService->UmsMember",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberService.java:3 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberService.java:15 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberService.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberServiceImpl->Asserts",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:4 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:81 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:89 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberServiceImpl->UmsMember",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 11,
+    "var_use": 11
+   },
+   "n_hits": 23,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:7 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:58 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberServiceImpl->UmsMemberExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 4
+   },
+   "n_hits": 8,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:8 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:61 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:62 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberServiceImpl->UmsMemberLevelMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:5 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:49 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:101 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberServiceImpl->UmsMemberMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 7
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:6 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:47 (use)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:63 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMemberServiceImpl->UmsMemberService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:13 (import)",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMenuController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMenuController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMenuController.java:76 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMenuController.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMenuController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 18
+   },
+   "n_hits": 19,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMenuController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMenuController.java:31 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMenuController.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMenuController->UmsMenu",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMenuController.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMenuController.java:31 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMenuController.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMenuController->UmsMenuService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 7
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMenuController.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMenuController.java:26 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsMenuController.java:32 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMenuMapper->UmsMenu",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMenuMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMenuMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMenuMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMenuMapper->UmsMenuExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMenuMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMenuMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMenuMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMenuService->UmsMenu",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/UmsMenuService.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/UmsMenuService.java:16 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/UmsMenuService.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMenuServiceImpl->UmsMenuMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 8
+   },
+   "n_hits": 10,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsMenuServiceImpl.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsMenuServiceImpl.java:23 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsMenuServiceImpl.java:29 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsMenuServiceImpl->UmsMenuService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsMenuServiceImpl.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsMenuServiceImpl.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsPermissionMapper->UmsPermission",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsPermissionMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsPermissionMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsPermissionMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsResourceCategoryMapper->UmsResourceCategory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsResourceCategoryMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsResourceCategoryMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsResourceCategoryMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsResourceCategoryMapper->UmsResourceCategoryExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsResourceCategoryMapper.java:4 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsResourceCategoryMapper.java:9 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsResourceCategoryMapper.java:11 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsResourceCategoryService->UmsResourceCategory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/UmsResourceCategoryService.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/UmsResourceCategoryService.java:16 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/UmsResourceCategoryService.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsResourceCategoryServiceImpl->UmsResourceCategory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 2
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsResourceCategoryServiceImpl.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsResourceCategoryServiceImpl.java:23 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsResourceCategoryServiceImpl.java:30 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsResourceCategoryServiceImpl->UmsResourceCategoryExample",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsResourceCategoryServiceImpl.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsResourceCategoryServiceImpl.java:24 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsResourceCategoryServiceImpl.java:25 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsResourceCategoryServiceImpl->UmsResourceCategoryMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsResourceCategoryServiceImpl.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsResourceCategoryServiceImpl.java:20 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsResourceCategoryServiceImpl.java:26 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsResourceCategoryServiceImpl->UmsResourceCategoryService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsResourceCategoryServiceImpl.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsResourceCategoryServiceImpl.java:18 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsResourceController->CommonPage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsResourceController.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsResourceController.java:81 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsResourceController.java:87 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsResourceController->CommonResult",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 15
+   },
+   "n_hits": 16,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsResourceController.java:4 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsResourceController.java:33 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsResourceController.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsResourceController->DynamicSecurityMetadataSource",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 3
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsResourceController.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsResourceController.java:28 (use)",
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsResourceController.java:35 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsRoleDao->UmsMenu",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/dao/UmsRoleDao.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/dao/UmsRoleDao.java:17 (use)",
+    "mall-admin/src/main/java/com/macro/mall/dao/UmsRoleDao.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsRoleMapper->UmsRole",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsRoleMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsRoleMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsRoleMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsRoleResourceRelationMapper->UmsRoleResourceRelation",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsRoleResourceRelationMapper.java:3 (import)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsRoleResourceRelationMapper.java:15 (use)",
+    "mall-mbg/src/main/java/com/macro/mall/mapper/UmsRoleResourceRelationMapper.java:17 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsRoleService->UmsMenu",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/UmsRoleService.java:3 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/UmsRoleService.java:43 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/UmsRoleService.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsRoleService->UmsRole",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/UmsRoleService.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/UmsRoleService.java:18 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/UmsRoleService.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsRoleServiceImpl->UmsRoleDao",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 3
+   },
+   "n_hits": 5,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java:5 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java:31 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java:74 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsRoleServiceImpl->UmsRoleMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java:6 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java:25 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java:39 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsRoleServiceImpl->UmsRoleMenuRelationMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java:7 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java:27 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java:92 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsRoleServiceImpl->UmsRoleResourceRelationMapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java:8 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java:29 (use)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java:108 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UmsRoleServiceImpl->UmsRoleService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java:11 (import)",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  }
+ ]
+}
