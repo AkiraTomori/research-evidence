@@ -1,0 +1,503 @@
+{
+ "project": "jabref",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "cli->globals",
+   "status": "verified",
+   "kinds": {
+    "import": 3,
+    "use": 20
+   },
+   "n_hits": 23,
+   "examples": [
+    "src/main/java/org/jabref/cli/JabRefCLI.java:5 (import)",
+    "src/main/java/org/jabref/cli/JabRefCLI.java:294 (use)",
+    "src/main/java/org/jabref/cli/JabRefCLI.java:299 (use)"
+   ],
+   "sources": [
+    "drift:B2-r1"
+   ]
+  },
+  {
+   "edge": "cli->gui",
+   "status": "verified",
+   "kinds": {
+    "import": 4,
+    "use": 5,
+    "var_use": 1
+   },
+   "n_hits": 10,
+   "examples": [
+    "src/main/java/org/jabref/cli/AuxCommandLine.java:5 (import)",
+    "src/main/java/org/jabref/cli/AuxCommandLine.java:29 (use)",
+    "src/main/java/org/jabref/cli/Launcher.java:13 (import)"
+   ],
+   "sources": [
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "cli->logic",
+   "status": "verified",
+   "kinds": {
+    "import": 49,
+    "use": 148,
+    "var_use": 25
+   },
+   "n_hits": 222,
+   "examples": [
+    "src/main/java/org/jabref/cli/JabRefCLI.java:6 (import)",
+    "src/main/java/org/jabref/cli/JabRefCLI.java:7 (import)",
+    "src/main/java/org/jabref/cli/JabRefCLI.java:8 (import)"
+   ],
+   "sources": [
+    "drift:B2-r1"
+   ]
+  },
+  {
+   "edge": "cli->model",
+   "status": "verified",
+   "kinds": {
+    "import": 10,
+    "use": 31,
+    "var_use": 10
+   },
+   "n_hits": 51,
+   "examples": [
+    "src/main/java/org/jabref/cli/AuxCommandLine.java:9 (import)",
+    "src/main/java/org/jabref/cli/AuxCommandLine.java:10 (import)",
+    "src/main/java/org/jabref/cli/AuxCommandLine.java:14 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "cli->preferences",
+   "status": "verified",
+   "kinds": {
+    "import": 6,
+    "use": 11,
+    "var_use": 30
+   },
+   "n_hits": 47,
+   "examples": [
+    "src/main/java/org/jabref/cli/JabRefCLI.java:9 (import)",
+    "src/main/java/org/jabref/cli/JabRefCLI.java:291 (use)",
+    "src/main/java/org/jabref/cli/Launcher.java:28 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "globals->gui",
+   "status": "verified",
+   "kinds": {
+    "import": 7,
+    "use": 16,
+    "var_use": 1
+   },
+   "n_hits": 24,
+   "examples": [
+    "src/main/java/org/jabref/gui/Globals.java:9 (import)",
+    "src/main/java/org/jabref/gui/Globals.java:10 (import)",
+    "src/main/java/org/jabref/gui/Globals.java:11 (import)"
+   ],
+   "sources": [
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "globals->logic",
+   "status": "verified",
+   "kinds": {
+    "import": 6,
+    "use": 6,
+    "var_use": 2
+   },
+   "n_hits": 14,
+   "examples": [
+    "src/main/java/org/jabref/gui/Globals.java:16 (import)",
+    "src/main/java/org/jabref/gui/Globals.java:17 (import)",
+    "src/main/java/org/jabref/gui/Globals.java:18 (import)"
+   ],
+   "sources": [
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "globals->model",
+   "status": "verified",
+   "kinds": {
+    "import": 3,
+    "use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "src/main/java/org/jabref/gui/Globals.java:22 (import)",
+    "src/main/java/org/jabref/gui/Globals.java:23 (import)",
+    "src/main/java/org/jabref/gui/Globals.java:24 (import)"
+   ],
+   "sources": [
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "globals->preferences",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "src/main/java/org/jabref/gui/Globals.java:25 (import)",
+    "src/main/java/org/jabref/gui/Globals.java:57 (use)",
+    "src/main/java/org/jabref/gui/Globals.java:89 (var_use)"
+   ],
+   "sources": [
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "gui->cli",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/gui/remote/CLIMessageHandler.java:7 (import)",
+    "src/main/java/org/jabref/gui/remote/CLIMessageHandler.java:29 (use)",
+    "src/main/java/org/jabref/gui/remote/CLIMessageHandler.java:31 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "gui->globals",
+   "status": "verified",
+   "kinds": {
+    "use": 184,
+    "import": 80
+   },
+   "n_hits": 264,
+   "examples": [
+    "src/main/java/org/jabref/gui/ClipBoardManager.java:151 (use)",
+    "src/main/java/org/jabref/gui/JabRefFrame.java:164 (use)",
+    "src/main/java/org/jabref/gui/JabRefFrame.java:189 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "gui->logic",
+   "status": "verified",
+   "kinds": {
+    "import": 893,
+    "use": 2778,
+    "var_use": 539
+   },
+   "n_hits": 4210,
+   "examples": [
+    "src/main/java/org/jabref/gui/DragAndDropHelper.java:11 (import)",
+    "src/main/java/org/jabref/gui/DragAndDropHelper.java:23 (use)",
+    "src/main/java/org/jabref/gui/ClipBoardManager.java:20 (import)"
+   ],
+   "sources": [
+    "SAD_allowed",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "gui->model",
+   "status": "verified",
+   "kinds": {
+    "import": 946,
+    "use": 2198,
+    "var_use": 951
+   },
+   "n_hits": 4095,
+   "examples": [
+    "src/main/java/org/jabref/gui/ClipBoardManager.java:22 (import)",
+    "src/main/java/org/jabref/gui/ClipBoardManager.java:23 (import)",
+    "src/main/java/org/jabref/gui/ClipBoardManager.java:149 (use)"
+   ],
+   "sources": [
+    "SAD_allowed",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "gui->preferences",
+   "status": "verified",
+   "kinds": {
+    "import": 253,
+    "use": 466,
+    "var_use": 646
+   },
+   "n_hits": 1365,
+   "examples": [
+    "src/main/java/org/jabref/gui/ClipBoardManager.java:24 (import)",
+    "src/main/java/org/jabref/gui/ClipBoardManager.java:39 (use)",
+    "src/main/java/org/jabref/gui/ClipBoardManager.java:41 (use)"
+   ],
+   "sources": [
+    "drift:B2-r1"
+   ]
+  },
+  {
+   "edge": "logic->cli",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "SAD_forbidden"
+   ]
+  },
+  {
+   "edge": "logic->globals",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "SAD_forbidden"
+   ]
+  },
+  {
+   "edge": "logic->gui",
+   "status": "verified",
+   "kinds": {
+    "import": 11,
+    "use": 15,
+    "var_use": 2
+   },
+   "n_hits": 28,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/FulltextFetchers.java:20 (import)",
+    "src/main/java/org/jabref/logic/importer/FulltextFetchers.java:68 (use)",
+    "src/main/java/org/jabref/logic/util/DelayTaskThrottler.java:9 (import)"
+   ],
+   "sources": [
+    "SAD_forbidden",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "logic->model",
+   "status": "verified",
+   "kinds": {
+    "import": 1283,
+    "use": 3917,
+    "var_use": 1327
+   },
+   "n_hits": 6527,
+   "examples": [
+    "src/main/java/org/jabref/logic/TypedBibEntry.java:6 (import)",
+    "src/main/java/org/jabref/logic/TypedBibEntry.java:7 (import)",
+    "src/main/java/org/jabref/logic/TypedBibEntry.java:8 (import)"
+   ],
+   "sources": [
+    "SAD_allowed",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "logic->preferences",
+   "status": "verified",
+   "kinds": {
+    "import": 26,
+    "use": 46,
+    "var_use": 32
+   },
+   "n_hits": 104,
+   "examples": [
+    "src/main/java/org/jabref/logic/importer/ImportFormatPreferences.java:8 (import)",
+    "src/main/java/org/jabref/logic/importer/ImportFormatPreferences.java:11 (use)",
+    "src/main/java/org/jabref/logic/importer/WebFetchers.java:52 (import)"
+   ],
+   "sources": [
+    "SAD_forbidden",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "model->cli",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "SAD_forbidden"
+   ]
+  },
+  {
+   "edge": "model->globals",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/model/search/rules/GrammarBasedSearchRule.java:16 (import)",
+    "src/main/java/org/jabref/model/search/rules/GrammarBasedSearchRule.java:74 (use)",
+    "src/main/java/org/jabref/model/search/rules/FullTextSearchRule.java:10 (import)"
+   ],
+   "sources": [
+    "SAD_forbidden"
+   ]
+  },
+  {
+   "edge": "model->gui",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jabref/model/database/BibDatabaseContext.java:12 (import)",
+    "src/main/java/org/jabref/model/database/BibDatabaseContext.java:42 (use)",
+    "src/main/java/org/jabref/model/entry/field/StandardField.java:8 (import)"
+   ],
+   "sources": [
+    "SAD_forbidden",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "model->logic",
+   "status": "verified",
+   "kinds": {
+    "import": 24,
+    "use": 43,
+    "var_use": 11
+   },
+   "n_hits": 78,
+   "examples": [
+    "src/main/java/org/jabref/model/database/BibDatabaseContext.java:13 (import)",
+    "src/main/java/org/jabref/model/database/BibDatabaseContext.java:14 (import)",
+    "src/main/java/org/jabref/model/database/BibDatabaseContext.java:15 (import)"
+   ],
+   "sources": [
+    "SAD_forbidden",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "model->preferences",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 3,
+    "var_use": 3
+   },
+   "n_hits": 8,
+   "examples": [
+    "src/main/java/org/jabref/model/database/BibDatabaseContext.java:23 (import)",
+    "src/main/java/org/jabref/model/database/BibDatabaseContext.java:155 (use)",
+    "src/main/java/org/jabref/model/database/BibDatabaseContext.java:159 (var_use)"
+   ],
+   "sources": [
+    "SAD_forbidden",
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "preferences->globals",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jabref/preferences/JabRefPreferences.java:41 (import)",
+    "src/main/java/org/jabref/preferences/JabRefPreferences.java:2313 (use)",
+    "src/main/java/org/jabref/preferences/JabRefPreferences.java:2345 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "preferences->gui",
+   "status": "verified",
+   "kinds": {
+    "import": 34,
+    "use": 129,
+    "var_use": 45
+   },
+   "n_hits": 208,
+   "examples": [
+    "src/main/java/org/jabref/preferences/GuiPreferences.java:17 (import)",
+    "src/main/java/org/jabref/preferences/GuiPreferences.java:35 (use)",
+    "src/main/java/org/jabref/preferences/GuiPreferences.java:51 (use)"
+   ],
+   "sources": [
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "preferences->logic",
+   "status": "verified",
+   "kinds": {
+    "import": 68,
+    "use": 186,
+    "var_use": 77
+   },
+   "n_hits": 331,
+   "examples": [
+    "src/main/java/org/jabref/preferences/GuiPreferences.java:18 (import)",
+    "src/main/java/org/jabref/preferences/GuiPreferences.java:32 (use)",
+    "src/main/java/org/jabref/preferences/GuiPreferences.java:49 (use)"
+   ],
+   "sources": [
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  },
+  {
+   "edge": "preferences->model",
+   "status": "verified",
+   "kinds": {
+    "import": 19,
+    "use": 95,
+    "var_use": 15
+   },
+   "n_hits": 129,
+   "examples": [
+    "src/main/java/org/jabref/preferences/SearchPreferences.java:15 (import)",
+    "src/main/java/org/jabref/preferences/JabRefPreferences.java:105 (import)",
+    "src/main/java/org/jabref/preferences/JabRefPreferences.java:106 (import)"
+   ],
+   "sources": [
+    "drift:B2-r1",
+    "drift:B2-r2"
+   ]
+  }
+ ]
+}

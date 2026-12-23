@@ -101,8 +101,13 @@ comps = set(json.load(open(P(C['pcm'])))['components']); code_comps = {c for _, 
 src = collections.defaultdict(set); llm_ev = []  # (run, A, T, file, line)
 g = json.load(open(P(C['pcm'])))
 for e in (g['edges_system'] or g['edges_interface']): src[tuple(e)].add('PCM')
-K = json.load(open(P(C['answer_key'])))[proj]
-for e in list(K['model_edges']) + K['missing_from_model']: src[tuple(e.split('->'))].add('key_cu')
+if 'answer_key' in C:
+    K = json.load(open(P(C['answer_key'])))[proj]
+    for e in list(K['model_edges']) + K['missing_from_model']: src[tuple(e.split('->'))].add('key_cu')
+if 'rules' in C:
+    RU = json.load(open(P(C['rules'])))
+    for x in RU['allowed']: src[tuple(x['edge'].split('->'))].add('SAD_allowed')
+    for x in RU['forbidden']: src[tuple(x['edge'].split('->'))].add('SAD_forbidden')
 def parse(rawp):
     d = json.load(open(rawp)); m = re.search(r'\{.*\}', d.get('result', ''), re.S)
     return None if d.get('is_error') or not m else json.loads(m.group(0))
@@ -189,6 +194,14 @@ for k, ss in src.items():
     if k[0] in comps and k[1] in comps:
         for s_ in ss: by[s_].add(k)
 for s_ in sorted(by):
-    if s_ == 'key_cu': continue
+    if s_ in ('key_cu', 'SAD_allowed', 'SAD_forbidden'): continue
+    if not G: continue
     p = by[s_]; tp = len(p & G)
     print(f"  {s_:<16} P={tp/len(p):.2f} R={tp/len(G):.2f} (TP {tp}, FP {len(p-G)}, FN {len(G-p)})  FP: {sorted('->'.join(x) for x in p-G)[:4]}")
+# --- đối chiếu quy tắc SAD (nếu có)
+if 'rules' in C:
+    st_of = {r['edge']: r for r in rows}
+    print('  -- quy tắc SAD:')
+    for x in RU['forbidden'] + RU['allowed']:
+        r = st_of.get(x['edge'], {'status': 'khong_co_hit', 'n_hits': 0, 'examples': []}); bad = x in RU['forbidden'] and r['status'] == 'verified'
+        print(f"  {'VI PHẠM' if bad else ('cấm' if x in RU['forbidden'] else 'cho phép'):<9}{x['edge']:<22}{r['status']:<20}hits={r['n_hits']:<5}{r['examples'][:1]}")

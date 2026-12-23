@@ -27,6 +27,7 @@
 | [pilot/02-ardoco.md](pilot/02-ardoco.md) | B1/B2 trên MediaStore, TeaStore (code ± SAD): **PCM lệch code ở mức mũi tên** (cả 4 dự án ArDoCo) | Đọc trước khi bàn gap G3 |
 | [pilot/03-phat-hien-lech.md](pilot/03-phat-hien-lech.md) | Cho LLM phát hiện lệch PCM↔code: **làm tốt**; điểm yếu nằm ở đáp án và kiểm chứng evidence | Đọc trước khi chốt gap |
 | [pilot/04-gt-kiem-chung.md](pilot/04-gt-kiem-chung.md) | GT mũi tên tất định (MediaStore, TeaStore, TEAMMATES) + kiểm nội dung evidence: PCM R 0.14–0.62; ~7% trích dẫn LLM sai chủ thể | Khi bàn cách đánh giá |
+| [pilot/05-jabref-kiem-mu.md](pilot/05-jabref-kiem-mu.md) | Kiểm mù trên JabRef (chốt cấu hình trước): code vi phạm 6/9 quy tắc của SAD; LLM bắt 5/6, sót 1; bộ kiểm không cần chỉnh | Khi bàn phần "đặc tả NL" |
 
 ## Tiến độ theo research brief (Master Prompt), cập nhật 2026-12-23
 

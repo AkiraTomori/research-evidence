@@ -1,0 +1,20 @@
+{
+ "_note": "Quy tắc rút CHỈ từ SAD jabref.txt (ArDoCo, text_2021), viết TRƯỚC khi chạy bộ kiểm trên code JabRef (2026-12-23). Không sửa sau khi xem kết quả.",
+ "forbidden": [
+  {"edge": "model->logic", "rule": "R1", "src": "SAD dòng 9: model should have no dependencies to other classes of JabRef"},
+  {"edge": "model->gui", "rule": "R1", "src": "SAD dòng 9"},
+  {"edge": "model->cli", "rule": "R1", "src": "SAD dòng 9"},
+  {"edge": "model->preferences", "rule": "R1", "src": "SAD dòng 9"},
+  {"edge": "model->globals", "rule": "R1", "src": "SAD dòng 9"},
+  {"edge": "logic->gui", "rule": "R2", "src": "SAD dòng 9: logic should only depend on model classes; dòng 3: dependencies only directed towards the center"},
+  {"edge": "logic->cli", "rule": "R2", "src": "SAD dòng 9"},
+  {"edge": "logic->preferences", "rule": "R2", "src": "SAD dòng 9; dòng 7: only the gui knows the user and his preferences"},
+  {"edge": "logic->globals", "rule": "R2", "src": "SAD dòng 9"}
+ ],
+ "allowed": [
+  {"edge": "logic->model", "src": "SAD dòng 6, 9"},
+  {"edge": "gui->logic", "src": "SAD dòng 1, 6"},
+  {"edge": "gui->model", "src": "SAD dòng 1, 3"}
+ ],
+ "unspecified": "cli, preferences, globals ngoài các cặp trên: SAD chỉ gọi là utility packages, không chấm"
+}

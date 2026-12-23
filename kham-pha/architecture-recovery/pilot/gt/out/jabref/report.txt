@@ -1,0 +1,48 @@
+== jabref: 1984 file java, 28 ứng viên | {'verified': 25, 'no_evidence': 3} | hit trong file không thuộc component nào: {'logic': 73, 'model': 222, 'preferences': 200, 'gui': 24, 'globals': 4}
+  verified           cli->globals                                 {'import': 3, 'use': 20}              drift:B2-r1
+  verified           cli->gui                                     {'import': 4, 'use': 5, 'var_use': 1} drift:B2-r1,drift:B2-r2
+  verified           cli->logic                                   {'import': 49, 'use': 148, 'var_use': 25}drift:B2-r1
+  verified           cli->model                                   {'import': 10, 'use': 31, 'var_use': 10}chi_code_scan
+  verified           cli->preferences                             {'import': 6, 'use': 11, 'var_use': 30}chi_code_scan
+  verified           globals->gui                                 {'import': 7, 'use': 16, 'var_use': 1}drift:B2-r2
+  verified           globals->logic                               {'import': 6, 'use': 6, 'var_use': 2} drift:B2-r1,drift:B2-r2
+  verified           globals->model                               {'import': 3, 'use': 4}               drift:B2-r1,drift:B2-r2
+  verified           globals->preferences                         {'import': 1, 'use': 1, 'var_use': 5} drift:B2-r1,drift:B2-r2
+  verified           gui->cli                                     {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           gui->globals                                 {'use': 184, 'import': 80}            chi_code_scan
+  verified           gui->logic                                   {'import': 893, 'use': 2778, 'var_use': 539}SAD_allowed,drift:B2-r1,drift:B2-r2
+  verified           gui->model                                   {'import': 946, 'use': 2198, 'var_use': 951}SAD_allowed,drift:B2-r1,drift:B2-r2
+  verified           gui->preferences                             {'import': 253, 'use': 466, 'var_use': 646}drift:B2-r1
+  no_evidence        logic->cli                                   {}                                    SAD_forbidden
+  no_evidence        logic->globals                               {}                                    SAD_forbidden
+  verified           logic->gui                                   {'import': 11, 'use': 15, 'var_use': 2}SAD_forbidden,drift:B2-r1,drift:B2-r2
+  verified           logic->model                                 {'import': 1283, 'use': 3917, 'var_use': 1327}SAD_allowed,drift:B2-r1,drift:B2-r2
+  verified           logic->preferences                           {'import': 26, 'use': 46, 'var_use': 32}SAD_forbidden,drift:B2-r1,drift:B2-r2
+  no_evidence        model->cli                                   {}                                    SAD_forbidden
+  verified           model->globals                               {'import': 2, 'use': 2}               SAD_forbidden
+  verified           model->gui                                   {'import': 2, 'use': 1}               SAD_forbidden,drift:B2-r1,drift:B2-r2
+  verified           model->logic                                 {'import': 24, 'use': 43, 'var_use': 11}SAD_forbidden,drift:B2-r1,drift:B2-r2
+  verified           model->preferences                           {'import': 2, 'use': 3, 'var_use': 3} SAD_forbidden,drift:B2-r1,drift:B2-r2
+  verified           preferences->globals                         {'import': 1, 'use': 3}               chi_code_scan
+  verified           preferences->gui                             {'import': 34, 'use': 129, 'var_use': 45}drift:B2-r1,drift:B2-r2
+  verified           preferences->logic                           {'import': 68, 'use': 186, 'var_use': 77}drift:B2-r1,drift:B2-r2
+  verified           preferences->model                           {'import': 19, 'use': 95, 'var_use': 15}drift:B2-r1,drift:B2-r2
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  drift:B2-r1      n=30  đúng_nội_dung=27  đúng_chủ_thể_không_marker=1   sai_chủ_thể=2   sai_vị_trí=0  vd: ['logic->model @ TypedBibEntry.java:1', 'gui->logic @ Globals.java:16 (thuộc globals)']
+  drift:B2-r2      n=28  đúng_nội_dung=27  đúng_chủ_thể_không_marker=1   sai_chủ_thể=0   sai_vị_trí=0  vd: ['cli->gui @ Launcher.java:1']
+  -- P/R so với GT verified (25 mũi tên):
+  drift:B2-r1      P=1.00 R=0.72 (TP 18, FP 0, FN 7)  FP: []
+  drift:B2-r2      P=1.00 R=0.64 (TP 16, FP 0, FN 9)  FP: []
+  -- quy tắc SAD:
+  VI PHẠM  model->logic          verified            hits=78   ['src/main/java/org/jabref/model/database/BibDatabaseContext.java:13 (import)']
+  VI PHẠM  model->gui            verified            hits=3    ['src/main/java/org/jabref/model/database/BibDatabaseContext.java:12 (import)']
+  cấm      model->cli            no_evidence         hits=0    []
+  VI PHẠM  model->preferences    verified            hits=8    ['src/main/java/org/jabref/model/database/BibDatabaseContext.java:23 (import)']
+  VI PHẠM  model->globals        verified            hits=4    ['src/main/java/org/jabref/model/search/rules/GrammarBasedSearchRule.java:16 (import)']
+  VI PHẠM  logic->gui            verified            hits=28   ['src/main/java/org/jabref/logic/importer/FulltextFetchers.java:20 (import)']
+  cấm      logic->cli            no_evidence         hits=0    []
+  VI PHẠM  logic->preferences    verified            hits=104  ['src/main/java/org/jabref/logic/importer/ImportFormatPreferences.java:8 (import)']
+  cấm      logic->globals        no_evidence         hits=0    []
+  cho phép logic->model          verified            hits=6527 ['src/main/java/org/jabref/logic/TypedBibEntry.java:6 (import)']
+  cho phép gui->logic            verified            hits=4210 ['src/main/java/org/jabref/gui/DragAndDropHelper.java:11 (import)']
+  cho phép gui->model            verified            hits=4095 ['src/main/java/org/jabref/gui/ClipBoardManager.java:22 (import)']
