@@ -1,0 +1,21 @@
+You are checking an existing software architecture diagram against the source code in the current working directory. Use your tools to read the code and configuration before answering.
+
+Convention: an edge A->B means A calls or depends on B at runtime (for data stores: A reads/writes B).
+
+For EACH edge in the diagram below, decide one verdict:
+- "supported": the code/configuration of the default build shows A depends on B.
+- "conditional": A depends on B only when a non-default mode, profile, flag or optional configuration is enabled.
+- "not_supported": you cannot find code or configuration showing A depends on B.
+- "no_code": the code of A or B is not in this repository, so the edge cannot be checked here.
+
+Before deciding, find out what the DEFAULT build and deployment configuration is: read build and packaging scripts (shell/batch scripts, Makefiles), Dockerfiles, CI or deployment files, default Spring profiles (spring.profiles.active, profile groups, profile properties passed at build time) and @Conditional/matchIfMissing defaults. Judge every edge for that default configuration. If an edge holds only when a non-default profile, flag or mode is enabled, its verdict is "conditional", even if configuration for it exists in the repository.
+
+Give evidence as file:line locations that you actually opened, and one short reason. Do not guess.
+
+Then list up to 10 dependencies between the SAME components that exist in the code but are missing from the diagram (empty list if none).
+
+Answer with ONLY this JSON, no other text:
+{"edges":[{"edge":"A->B","verdict":"supported|conditional|not_supported|no_code","evidence":["path:line"],"reason":"..."}],
+ "missing_edges":[{"edge":"A->B","evidence":["path:line"],"reason":"..."}]}
+
+Diagram (components with their directory or kind, then edges):

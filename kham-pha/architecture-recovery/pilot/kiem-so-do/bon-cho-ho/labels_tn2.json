@@ -1,0 +1,21 @@
+{
+ "apollo_post_3e4d152": {
+  "Portal->ConfigService": "T",
+  "Portal->AdminService": "T",
+  "Portal->PortalDB": "T",
+  "ConfigService->ConfigDB": "T",
+  "AdminService->ConfigDB": "T",
+  "AdminService->ConfigService": "C",
+  "Client->ConfigService": "N"
+ },
+ "apollo_pre_4c527a46": {
+  "Portal->ConfigService": "T",
+  "Portal->AdminService": "T",
+  "Portal->PortalDB": "T",
+  "ConfigService->ConfigDB": "T",
+  "AdminService->ConfigDB": "T",
+  "AdminService->ConfigService": "T",
+  "Client->ConfigService": "N"
+ },
+ "_doc": "TN2: nhãn apollo trước/sau PR #5580 (đổi mặc định sang database-discovery). Chỉ AdminService->ConfigService khác nhau."
+}
