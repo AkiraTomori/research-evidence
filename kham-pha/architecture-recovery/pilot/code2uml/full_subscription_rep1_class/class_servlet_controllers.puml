@@ -1,0 +1,275 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam backgroundColor #FEFEFE
+skinparam class {
+    BackgroundColor #F8F9FA
+    BorderColor #495057
+    ArrowColor #495057
+    FontColor #212529
+}
+skinparam package {
+    BackgroundColor #E9ECEF
+    BorderColor #6C757D
+}
+skinparam stereotypeCBackgroundColor #D0E8FF
+skinparam stereotypeIBackgroundColor #D8F5D8
+
+title Servlet Controllers (Web Layer)
+
+' ─────────────────────────────────────────────
+' External parent
+' ─────────────────────────────────────────────
+class HttpServlet <<external>> {
+    #doGet(request: HttpServletRequest, response: HttpServletResponse): void
+    #doPost(request: HttpServletRequest, response: HttpServletResponse): void
+}
+
+' ─────────────────────────────────────────────
+' Service Layer (dependencies — simplified)
+' ─────────────────────────────────────────────
+package "com.shashi.service.impl" {
+
+    class UserServiceImpl {
+        +isValidCredential(emailId: String, password: String): String
+        +getUserDetails(emailId: String, password: String): UserBean
+        +registerUser(user: UserBean): String
+        +getFName(emailId: String): String
+    }
+
+    class ProductServiceImpl {
+        +addProduct(name: String, type: String, info: String, price: double, qty: int, image: InputStream): String
+        +getProductDetails(prodId: String): ProductBean
+        +getImage(prodId: String): byte[]
+        +removeProduct(prodId: String): String
+        +updateProductWithoutImage(prodId: String, product: ProductBean): String
+    }
+
+    class CartServiceImpl {
+        +getProductCount(userId: String, prodId: String): int
+        +removeProductFromCart(userId: String, prodId: String): String
+        +updateProductToCart(userId: String, prodId: String, qty: int): String
+    }
+
+    class OrderServiceImpl {
+        +paymentSuccess(userName: String, paidAmount: double): String
+        +shipNow(orderId: String, prodId: String): String
+    }
+
+    class DemandServiceImpl {
+        +addProduct(demandBean: DemandBean): boolean
+    }
+}
+
+' ─────────────────────────────────────────────
+' Utility
+' ─────────────────────────────────────────────
+package "com.shashi.utility" {
+    class MailMessage {
+        +sendMessage(to: String, subject: String, htmlBody: String): String
+        +orderShipped(userName: String, firstName: String, orderId: String, amount: double): void
+    }
+}
+
+' ─────────────────────────────────────────────
+' Data Beans (used directly by servlets)
+' ─────────────────────────────────────────────
+package "com.shashi.beans" {
+    class UserBean {
+        -email: String
+        -name: String
+        -password: String
+        -mobile: Long
+        -address: String
+        -pinCode: int
+    }
+
+    class ProductBean {
+        -prodId: String
+        -prodName: String
+        -prodType: String
+        -prodPrice: double
+        -prodQuantity: int
+        -prodImage: InputStream
+    }
+
+    class DemandBean {
+        -userName: String
+        -prodId: String
+        -demandQty: int
+    }
+}
+
+' ─────────────────────────────────────────────
+' Servlet Controllers — com.shashi.srv
+' ─────────────────────────────────────────────
+package "com.shashi.srv" {
+
+    ' ── Authentication ──────────────────────
+    class LoginSrv <<@WebServlet("/LoginSrv")>> {
+        -serialVersionUID: long
+        +LoginSrv()
+        #doGet(request: HttpServletRequest, response: HttpServletResponse): void
+        #doPost(request: HttpServletRequest, response: HttpServletResponse): void
+    }
+
+    class LogoutSrv <<@WebServlet("/LogoutSrv")>> {
+        -serialVersionUID: long
+        +LogoutSrv()
+        #doGet(request: HttpServletRequest, response: HttpServletResponse): void
+        #doPost(request: HttpServletRequest, response: HttpServletResponse): void
+    }
+
+    class RegisterSrv <<@WebServlet("/RegisterSrv")>> {
+        -serialVersionUID: long
+        #doGet(request: HttpServletRequest, response: HttpServletResponse): void
+        #doPost(request: HttpServletRequest, response: HttpServletResponse): void
+    }
+
+    ' ── Product Management (admin) ──────────
+    class AddProductSrv <<@WebServlet("/AddProductSrv") @MultipartConfig>> {
+        -serialVersionUID: long
+        #doGet(request: HttpServletRequest, response: HttpServletResponse): void
+        #doPost(request: HttpServletRequest, response: HttpServletResponse): void
+    }
+
+    class RemoveProductSrv <<@WebServlet("/RemoveProductSrv")>> {
+        -serialVersionUID: long
+        +RemoveProductSrv()
+        #doGet(request: HttpServletRequest, response: HttpServletResponse): void
+        #doPost(request: HttpServletRequest, response: HttpServletResponse): void
+    }
+
+    class UpdateProductSrv <<@WebServlet("/UpdateProductSrv")>> {
+        -serialVersionUID: long
+        +UpdateProductSrv()
+        #doGet(request: HttpServletRequest, response: HttpServletResponse): void
+        #doPost(request: HttpServletRequest, response: HttpServletResponse): void
+    }
+
+    class ShowImage <<@WebServlet("/ShowImage")>> {
+        -serialVersionUID: long
+        +ShowImage()
+        #doGet(request: HttpServletRequest, response: HttpServletResponse): void
+        #doPost(request: HttpServletRequest, response: HttpServletResponse): void
+    }
+
+    ' ── Cart Operations ──────────────────────
+    class AddtoCart <<@WebServlet("/AddtoCart")>> {
+        -serialVersionUID: long
+        +AddtoCart()
+        #doGet(request: HttpServletRequest, response: HttpServletResponse): void
+        #doPost(request: HttpServletRequest, response: HttpServletResponse): void
+    }
+
+    class UpdateToCart <<@WebServlet("/UpdateToCart")>> {
+        -serialVersionUID: long
+        +UpdateToCart()
+        #doGet(request: HttpServletRequest, response: HttpServletResponse): void
+        #doPost(request: HttpServletRequest, response: HttpServletResponse): void
+    }
+
+    ' ── Order / Payment ──────────────────────
+    class OrderServlet <<@WebServlet("/OrderServlet")>> {
+        -serialVersionUID: long
+        #doGet(request: HttpServletRequest, response: HttpServletResponse): void
+        #doPost(request: HttpServletRequest, response: HttpServletResponse): void
+    }
+
+    ' ── Shipment (admin) ─────────────────────
+    class ShipmentServlet <<@WebServlet("/ShipmentServlet")>> {
+        -serialVersionUID: long
+        +ShipmentServlet()
+        #doGet(request: HttpServletRequest, response: HttpServletResponse): void
+        #doPost(request: HttpServletRequest, response: HttpServletResponse): void
+    }
+
+    ' ── Contact / Demand Messaging ───────────
+    class FansMessage <<@WebServlet("/fansMessage")>> {
+        -serialVersionUID: long
+        #doGet(request: HttpServletRequest, response: HttpServletResponse): void
+        #doPost(request: HttpServletRequest, response: HttpServletResponse): void
+    }
+}
+
+' ─────────────────────────────────────────────
+' Inheritance — all servlets extend HttpServlet
+' ─────────────────────────────────────────────
+LoginSrv        --|> HttpServlet
+LogoutSrv       --|> HttpServlet
+RegisterSrv     --|> HttpServlet
+AddProductSrv   --|> HttpServlet
+RemoveProductSrv --|> HttpServlet
+UpdateProductSrv --|> HttpServlet
+ShowImage       --|> HttpServlet
+AddtoCart       --|> HttpServlet
+UpdateToCart    --|> HttpServlet
+OrderServlet    --|> HttpServlet
+ShipmentServlet --|> HttpServlet
+FansMessage     --|> HttpServlet
+
+' ─────────────────────────────────────────────
+' Service Dependencies (..> = uses / instantiates)
+' ─────────────────────────────────────────────
+LoginSrv        ..> UserServiceImpl    : uses
+RegisterSrv     ..> UserServiceImpl    : uses
+ShipmentServlet ..> UserServiceImpl    : uses
+
+AddProductSrv   ..> ProductServiceImpl : uses
+RemoveProductSrv ..> ProductServiceImpl : uses
+UpdateProductSrv ..> ProductServiceImpl : uses
+ShowImage       ..> ProductServiceImpl  : uses
+AddtoCart       ..> ProductServiceImpl  : uses
+UpdateToCart    ..> ProductServiceImpl  : uses
+
+AddtoCart       ..> CartServiceImpl    : uses
+UpdateToCart    ..> CartServiceImpl    : uses
+
+OrderServlet    ..> OrderServiceImpl   : uses
+ShipmentServlet ..> OrderServiceImpl   : uses
+
+AddtoCart       ..> DemandServiceImpl  : uses
+UpdateToCart    ..> DemandServiceImpl  : uses
+
+ShipmentServlet ..> MailMessage        : uses
+FansMessage     ..> MailMessage        : uses
+
+' ─────────────────────────────────────────────
+' Bean Usage
+' ─────────────────────────────────────────────
+LoginSrv         ..> UserBean      : reads
+RegisterSrv      ..> UserBean      : creates
+UpdateProductSrv ..> ProductBean   : creates
+AddtoCart        ..> ProductBean   : reads
+AddtoCart        ..> DemandBean    : creates
+UpdateToCart     ..> ProductBean   : reads
+UpdateToCart     ..> DemandBean    : creates
+
+' ─────────────────────────────────────────────
+' Notes
+' ─────────────────────────────────────────────
+note bottom of AddProductSrv
+  @MultipartConfig(maxFileSize=16177215)
+  Handles binary image upload (max 16 MB)
+  Admin-only access
+end note
+
+note bottom of AddtoCart
+  Complex stock logic:
+  removes from cart if qty==cartQty,
+  caps at available stock,
+  creates DemandBean if out-of-stock
+end note
+
+note right of LoginSrv
+  Admin login hardcoded
+  (admin@gmail.com / admin).
+  Customer auth via UserServiceImpl.
+  Writes: username, password,
+  usertype, userdata to session.
+end note
+
+@enduml

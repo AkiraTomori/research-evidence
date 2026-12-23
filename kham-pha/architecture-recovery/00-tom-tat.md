@@ -28,6 +28,7 @@
 | [pilot/03-phat-hien-lech.md](pilot/03-phat-hien-lech.md) | Cho LLM phát hiện lệch PCM↔code: **làm tốt**; điểm yếu nằm ở đáp án và kiểm chứng evidence | Đọc trước khi chốt gap |
 | [pilot/04-gt-kiem-chung.md](pilot/04-gt-kiem-chung.md) | GT mũi tên tất định (MediaStore, TeaStore, TEAMMATES) + kiểm nội dung evidence: PCM R 0.14–0.62; ~7% trích dẫn LLM sai chủ thể | Khi bàn cách đánh giá |
 | [pilot/05-jabref-kiem-mu.md](pilot/05-jabref-kiem-mu.md) | Kiểm mù trên JabRef (chốt cấu hình trước): code vi phạm 6/9 quy tắc của SAD; LLM bắt 5/6, sót 1; bộ kiểm không cần chỉnh | Khi bàn phần "đặc tả NL" |
+| [pilot/06-artifact-subscription.md](pilot/06-artifact-subscription.md) | CIAO và Code2UML generation chạy bằng subscription; kiểm lại audit Code2UML (55/66 "not_found" có dùng trong code); R2ABench tái lập thống kê | Khi bàn baseline và novelty của G-b |
 | [06-khao-sat-multi-agent-diagram.md](06-khao-sat-multi-agent-diagram.md) | Khảo sát multi-agent × sinh sơ đồ theo khung training: ai làm gì, kiểm chứng ra sao, gap G-a…G-f; audit R2ABench, ArchView | Viết chương khảo sát / chọn hướng |
 
 ## Tiến độ theo research brief (Master Prompt), cập nhật 2026-12-23
@@ -35,9 +36,9 @@
 | WP / Gate | Trạng thái | Đã làm | Còn thiếu |
 |---|---|---|---|
 | WP01 Literature Review → **Gate 1** | ✅ **GO** (người dùng xác nhận 2026-12-23) | Ma trận 26 công trình (+ bổ sung C2), so sánh 8 tiêu chí, gap G1–G4 (G4 `On Hold`) | — |
-| WP02 Existing System Audit → **Gate 2** | ✅ Xong, CONDITIONAL GO | Audit 12 artifact; tái lập một phần Code2DFD (Docker, 2 phiên bản); xác nhận Code2UML đã có kiểm chứng quan hệ class diagram nên G1 thu hẹp thành G1a/G1b | R2ABench: artifact figshare bị chặn, chỉ audit qua paper; ArchView: RQ1 tái hiện được ([06](06-khao-sat-multi-agent-diagram.md#3-audit-artifact-r2abench-và-archview-2026-12-23)) |
+| WP02 Existing System Audit → **Gate 2** | ✅ Xong, CONDITIONAL GO | Audit 12 artifact; tái lập một phần Code2DFD (Docker, 2 phiên bản); xác nhận Code2UML đã có kiểm chứng quan hệ class diagram nên G1 thu hẹp thành G1a/G1b | Đã gỡ chặn 2026-12-23: R2ABench (người dùng tải tay, thống kê tái lập được), CIAO và Code2UML generation (chạy bằng subscription), ArchView RQ1 tái hiện được ([pilot/06](pilot/06-artifact-subscription.md)). Theo bằng chứng, tiêu chí Gate 2 đã đạt; **chờ người dùng quyết định nâng GO**. Còn hoãn: TransArC (~50 GB) |
 | WP03 Dataset Discovery & Audit | 🟡 Một phần | Audit ground truth microSecEnD (lỗi trace, tên không nhất quán, thiếu SHA); kiểm tra PCM của ArDoCo (5 dự án); ArchView: GT chỉ là ảnh | Chưa chốt quy ước chiều mũi tên; chưa làm sạch GT |
-| WP04 Baseline Reproduction | 🟡 Một phần | Code2DFD (static); B1/B2 qua `claude -p` trên 3 app (n=1); chạy lại thống kê ArchView (khớp paper, RQ1 tái hiện được; chỉ lệch file CSV đi kèm) | Chưa chạy ArDoCo (code + SAD); chưa có app lớn; chưa lặp |
+| WP04 Baseline Reproduction | 🟡 Một phần | Code2DFD (static); B1/B2 qua `claude -p` trên 3 app (n=1); chạy lại thống kê ArchView (khớp paper, RQ1 tái hiện được; chỉ lệch file CSV đi kèm) | *Cập nhật 2026-12-23:* đã chạy ArDoCo (B1/B2, [pilot/02](pilot/02-ardoco.md)), CIAO và Code2UML generation bằng subscription ([pilot/06](pilot/06-artifact-subscription.md)). Còn: chưa có app lớn; chưa lặp (n = 1–2) |
 | WP05 Failure Case Collection → **Gate 3** | 🟡 Bắt đầu | Điểm gãy: chiều mũi tên, đặt tên, tác tử đơn khám phá nông, cạnh gián tiếp ([pilot](pilot/00-ket-qua-pilot.md)); **mô hình tham chiếu ArDoCo lệch code ở mức mũi tên** ở cả 2 dự án ([02-ardoco](pilot/02-ardoco.md)) | Chưa đủ để qua Gate 3 |
 | WP06–WP10 (root cause, giải pháp, giả thuyết, thiết kế đánh giá, đề cương) → Gate 4–7 | ⬜ Chưa làm | | |
 

@@ -23,8 +23,8 @@
 |---|---|---|
 | Q1 | Có paper nào kiểm chứng quan hệ trong sơ đồ do LLM sinh với static evidence mà vòng tìm kiếm này bỏ sót không? | Citation graph từ Code2UML, ArchView, CIAO, R2ABench (Semantic Scholar, Google Scholar) |
 | Q2 | Dòng ArDoCo có phát hiện mâu thuẫn **ở mức quan hệ** không? | Đọc ICSA 2023 và các luận án ở KIT |
-| Q3 | Nhóm TUHH (Code2DFD) đã thử LLM trên microSecEnD chưa? | Tìm publication của Schneider và Scandariato 2024–2026 |
-| Q4 | ArchAgent được nhận ở ICASSP 2026 hay chưa có venue? | Kiểm tra trang arXiv abs và proceedings |
+| Q3 | Nhóm TUHH (Code2DFD) đã thử LLM trên microSecEnD chưa? | Tìm publication của Schneider và Scandariato 2024–2026. **2026-12-23:** 2 lượt tìm web (một lượt mở rộng) chưa thấy; các bài 2025 của Schneider là kiểm quy tắc microservice (TOSEM) và Node-RED (ARES), không dùng LLM sinh DFD. "Chưa thấy" không có nghĩa là không có |
+| Q4 | ArchAgent được nhận ở ICASSP 2026 hay chưa có venue? | Kiểm tra trang arXiv abs và proceedings. **2026-12-23:** arXiv chỉ ghi Comments "to be published in ICASSP 2026", không có journal-ref; chưa thấy trong proceedings ([01](01-ma-tran-tai-lieu.md)) |
 | Q5 | UMLBot và text2uml có paper không, có liên quan tới code không? | Hỏi nhóm: ai đưa hai tên này vào, nguồn gốc là gì? |
 
 ### Về dữ liệu và baseline (chuyển sang WP02–WP03)

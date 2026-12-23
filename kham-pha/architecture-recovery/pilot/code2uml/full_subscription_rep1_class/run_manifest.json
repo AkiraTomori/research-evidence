@@ -1,0 +1,266 @@
+{
+  "run_id": "20261223-144011-279e0a14",
+  "status": "partial",
+  "project_id": "v2-shopping-cart",
+  "diagram_type": "class",
+  "condition": "full",
+  "route": "DEEP",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-6",
+  "phases": {
+    "planning_s": 52.65,
+    "analysis_s": 97.52,
+    "generation_s": 108.57
+  },
+  "scopes": [
+    {
+      "name": "domain_model_beans",
+      "analyzed": true,
+      "generated": true,
+      "error": null
+    },
+    {
+      "name": "service_layer_user_product",
+      "analyzed": true,
+      "generated": true,
+      "error": null
+    },
+    {
+      "name": "service_layer_cart_order_demand",
+      "analyzed": true,
+      "generated": true,
+      "error": null
+    },
+    {
+      "name": "servlet_controllers",
+      "analyzed": true,
+      "generated": true,
+      "error": null
+    },
+    {
+      "name": "utility_and_infrastructure",
+      "analyzed": true,
+      "generated": true,
+      "error": null
+    }
+  ],
+  "started_at": "2026-12-23T14:40:11+0700",
+  "finished_at": "2026-12-23T14:44:30+0700",
+  "ir_view": {
+    "budget_bytes": 60000,
+    "compaction_ms": 1.135,
+    "diagram_type": "class",
+    "elements_retained": 37,
+    "elements_total_in_ir": 37,
+    "final_bytes": 21516,
+    "final_max_elements": 60,
+    "iterations": 1,
+    "project_name": "shopping-cart",
+    "source_files_count": 37,
+    "source_files_sample": [
+      "corpus/repos/Java/shopping-cart/src/com/shashi/beans/CartBean.java",
+      "corpus/repos/Java/shopping-cart/src/com/shashi/beans/DemandBean.java",
+      "corpus/repos/Java/shopping-cart/src/com/shashi/beans/OrderBean.java",
+      "corpus/repos/Java/shopping-cart/src/com/shashi/beans/OrderDetails.java",
+      "corpus/repos/Java/shopping-cart/src/com/shashi/beans/ProductBean.java",
+      "corpus/repos/Java/shopping-cart/src/com/shashi/beans/TransactionBean.java",
+      "corpus/repos/Java/shopping-cart/src/com/shashi/beans/UserBean.java",
+      "corpus/repos/Java/shopping-cart/src/com/shashi/constants/IUserConstants.java",
+      "corpus/repos/Java/shopping-cart/src/com/shashi/service/CartService.java",
+      "corpus/repos/Java/shopping-cart/src/com/shashi/service/DemandService.java"
+    ],
+    "source_ir": "data/v2-shopping-cart/ir_postprocessed.json",
+    "source_languages": [
+      "java"
+    ]
+  },
+  "summary": {
+    "diagrams": 5,
+    "valid_before_correction": 0,
+    "valid_after_correction": 0,
+    "llm_corrections_invoked": 0,
+    "invalid_after_correction": 0,
+    "scopes_planned": 5,
+    "scopes_failed": 0,
+    "failed_agent_sessions": 0,
+    "checked": 0,
+    "input_tokens": 71,
+    "output_tokens": 52351,
+    "cache_read_input_tokens": 2052128,
+    "cache_creation_input_tokens": 256858,
+    "cost_usd": 2.9452,
+    "agent_sessions": 11,
+    "total_seconds": 258.74
+  },
+  "corrections": [],
+  "correction_errors": [
+    "[Errno 2] No such file or directory: 'plantuml'",
+    "[Errno 2] No such file or directory: 'plantuml'",
+    "[Errno 2] No such file or directory: 'plantuml'",
+    "[Errno 2] No such file or directory: 'plantuml'",
+    "[Errno 2] No such file or directory: 'plantuml'"
+  ],
+  "agent_sessions": [
+    {
+      "agent": "PlannerAgent-class",
+      "subtype": "success",
+      "duration_ms": 49837,
+      "num_turns": 3,
+      "cost_usd": 0.3788081,
+      "usage": {
+        "input_tokens": 4,
+        "output_tokens": 3281,
+        "cache_read_input_tokens": 44875,
+        "cache_creation_input_tokens": 52654,
+        "total_tokens": 3285
+      }
+    },
+    {
+      "agent": "AnalyzerAgent-domain_model_beans",
+      "subtype": "success",
+      "duration_ms": 63663,
+      "num_turns": 13,
+      "cost_usd": 0.21351030000000004,
+      "usage": {
+        "input_tokens": 7,
+        "output_tokens": 4285,
+        "cache_read_input_tokens": 203774,
+        "cache_creation_input_tokens": 14642,
+        "total_tokens": 4292
+      }
+    },
+    {
+      "agent": "AnalyzerAgent-service_layer_user_product",
+      "subtype": "success",
+      "duration_ms": 65696,
+      "num_turns": 10,
+      "cost_usd": 0.23897010000000002,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 3833,
+        "cache_read_input_tokens": 284039,
+        "cache_creation_input_tokens": 16003,
+        "total_tokens": 3842
+      }
+    },
+    {
+      "agent": "AnalyzerAgent-utility_and_infrastructure",
+      "subtype": "success",
+      "duration_ms": 89247,
+      "num_turns": 15,
+      "cost_usd": 0.2835645,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 4721,
+        "cache_read_input_tokens": 293330,
+        "cache_creation_input_tokens": 20749,
+        "total_tokens": 4730
+      }
+    },
+    {
+      "agent": "AnalyzerAgent-service_layer_cart_order_demand",
+      "subtype": "success",
+      "duration_ms": 93836,
+      "num_turns": 20,
+      "cost_usd": 0.2903849,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 5499,
+        "cache_read_input_tokens": 298510,
+        "cache_creation_input_tokens": 19680,
+        "total_tokens": 5508
+      }
+    },
+    {
+      "agent": "AnalyzerAgent-servlet_controllers",
+      "subtype": "success",
+      "duration_ms": 96861,
+      "num_turns": 12,
+      "cost_usd": 0.3248566,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 6520,
+        "cache_read_input_tokens": 251036,
+        "cache_creation_input_tokens": 25248,
+        "total_tokens": 6528
+      }
+    },
+    {
+      "agent": "DiagramAgent-class",
+      "subtype": "success",
+      "duration_ms": 60366,
+      "num_turns": 5,
+      "cost_usd": 0.18027939999999998,
+      "usage": {
+        "input_tokens": 5,
+        "output_tokens": 2112,
+        "cache_read_input_tokens": 133811,
+        "cache_creation_input_tokens": 18025,
+        "total_tokens": 2117
+      }
+    },
+    {
+      "agent": "DiagramAgent-class",
+      "subtype": "success",
+      "duration_ms": 72581,
+      "num_turns": 5,
+      "cost_usd": 0.22471230000000003,
+      "usage": {
+        "input_tokens": 5,
+        "output_tokens": 4062,
+        "cache_read_input_tokens": 134659,
+        "cache_creation_input_tokens": 20513,
+        "total_tokens": 4067
+      }
+    },
+    {
+      "agent": "DiagramAgent-class",
+      "subtype": "success",
+      "duration_ms": 76084,
+      "num_turns": 5,
+      "cost_usd": 0.247732,
+      "usage": {
+        "input_tokens": 5,
+        "output_tokens": 4517,
+        "cache_read_input_tokens": 138779,
+        "cache_creation_input_tokens": 23007,
+        "total_tokens": 4522
+      }
+    },
+    {
+      "agent": "DiagramAgent-class",
+      "subtype": "success",
+      "duration_ms": 88881,
+      "num_turns": 5,
+      "cost_usd": 0.26276089999999996,
+      "usage": {
+        "input_tokens": 5,
+        "output_tokens": 5889,
+        "cache_read_input_tokens": 134572,
+        "cache_creation_input_tokens": 22292,
+        "total_tokens": 5894
+      }
+    },
+    {
+      "agent": "DiagramAgent-class",
+      "subtype": "success",
+      "duration_ms": 107902,
+      "num_turns": 5,
+      "cost_usd": 0.2996157,
+      "usage": {
+        "input_tokens": 5,
+        "output_tokens": 7632,
+        "cache_read_input_tokens": 134743,
+        "cache_creation_input_tokens": 24045,
+        "total_tokens": 7637
+      }
+    }
+  ],
+  "output_files": [
+    "class_domain_model_beans.puml",
+    "class_service_layer_cart_order_demand.puml",
+    "class_service_layer_user_product.puml",
+    "class_servlet_controllers.puml",
+    "class_utility_and_infrastructure.puml"
+  ]
+}

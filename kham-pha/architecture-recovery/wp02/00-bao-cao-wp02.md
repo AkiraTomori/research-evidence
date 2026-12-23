@@ -15,7 +15,7 @@
 1. **Code2DFD chạy lại được trên cả 17 app** (CPU, mỗi app 1–10 giây). Đây là baseline static đầu tiên nhóm tái lập được, mức **một phần**: precision cạnh khớp với paper, nhưng recall cạnh (0.75) thấp hơn số paper báo cáo (0.84, đã đối chiếu PDF Table 5).
 2. **microSecEnD dùng được làm ground truth, nhưng phải làm sạch trước.** Tên node không nhất quán giữa các file, có cạnh thiếu, có trace trỏ sai file, và không ghi commit SHA.
 3. **Phát hiện ảnh hưởng tới novelty của G1:** replication package của Code2UML (cập nhật 2026-10-30) đã có **kiểm chứng tất định từng quan hệ trong class diagram** kèm evidence file:dòng. Vì vậy G1 phải thu hẹp lại (xem mục 6).
-4. Chưa chạy được baseline LLM nào (CIAO, ArchView, Code2UML generation) vì chưa có ngân sách API. *Cập nhật sau WP02: đã chạy baseline LLM thăm dò bằng subscription, xem [pilot](../pilot/00-ket-qua-pilot.md).*
+4. Chưa chạy được baseline LLM nào (CIAO, ArchView, Code2UML generation) vì chưa có ngân sách API. *Cập nhật sau WP02: đã chạy baseline LLM thăm dò bằng subscription, xem [pilot](../pilot/00-ket-qua-pilot.md). Ngày 2026-12-23 chạy được cả CIAO và Code2UML generation bằng subscription ([pilot/06](../pilot/06-artifact-subscription.md)).*
 
 **Gate 2 (dataset và baseline tái lập được): CONDITIONAL GO.** Xem mục 7.
 
@@ -41,10 +41,10 @@
 | Chạy baseline Config-Aware của ToCS (3 seed) | ✅ | Mục 3 |
 | Đọc kỹ replication package Code2UML | ✅ | Mục 6 |
 | Kiểm tra nội dung CIAO, ArchAgent benchmark, ArDoCo benchmark, SARIF, Code of Theseus | ✅ | Mục 3 |
-| Chạy CIAO / Code2UML generation / ArchView | ⛔ Bị chặn | Cần ngân sách API |
-| Tải ArchView replication (820 MB) | ⏸ Chưa làm | Chờ duyệt (lớn hơn mức "gói nhỏ") |
-| Tải và chạy TransArC (~50 GB) | ⛔ Bị chặn | Chờ duyệt |
-| R2ABench (figshare) | ⛔ Bị chặn (2026-12-23) | figshare trả 403/chống bot; audit qua paper ở [06 §3](../06-khao-sat-multi-agent-diagram.md#3-audit-artifact-r2abench-và-archview-2026-12-23) |
+| Chạy CIAO / Code2UML generation / ArchView | ✅ CIAO, Code2UML (2026-12-23) · ArchView: chưa | CIAO và Code2UML chạy bằng subscription, không cần API ([pilot/06](../pilot/06-artifact-subscription.md)). ArchView generation chưa thử |
+| Tải ArchView replication (820 MB) | ✅ (2026-12-23) | Người dùng cho tải; RQ1 tái hiện được ([pilot/01](../pilot/01-archview.md)) |
+| Tải và chạy TransArC (~50 GB) | ⏸ Hoãn | Người dùng: "từ từ" (2026-12-23) |
+| R2ABench (figshare) | ✅ (2026-12-23) | Agent bị chặn (403); người dùng tải tay. Thống kê tái lập được ([pilot/06 §4](../pilot/06-artifact-subscription.md#4-r2abench-bản-người-dùng-tải-tay)) |
 | Docker | ✅ | Ban đầu daemon tắt nên dùng venv; sau khi người dùng bật Docker, đã chạy lại Code2DFD bằng môi trường ghim: kết quả giống hệt (mục 5) |
 
 ## 3. Bảng audit artifact
@@ -160,13 +160,15 @@ Nguồn: `release/audits/` trong [uml-study-data](https://github.com/alingabriel
 
 | Tiêu chí | Kết quả |
 |---|---|
-| Có ít nhất một dataset dùng được | ✅ microSecEnD (cần làm sạch); ArDoCo benchmark (chưa dùng thử) |
+| Có ít nhất một dataset dùng được | ✅ microSecEnD (cần làm sạch); ArDoCo benchmark (*cập nhật: đã dùng, có GT mũi tên kiểm chứng cho 3 dự án, [pilot/04](../pilot/04-gt-kiem-chung.md)*) |
 | Có ít nhất một baseline static tái lập được | ✅ Code2DFD (một phần) |
-| Có ít nhất một baseline LLM tái lập được | ❌ **Chưa**: cần ngân sách API |
+| Có ít nhất một baseline LLM tái lập được | ❌ **Chưa**: cần ngân sách API. *Cập nhật 2026-12-23: ✅ B1/B2 ([pilot](../pilot/00-ket-qua-pilot.md)), CIAO và Code2UML generation chạy bằng subscription ([pilot/06](../pilot/06-artifact-subscription.md))* |
 | Tiêu chí hoàn thành của WP02: ≥ 5 artifact có kết luận | ✅ 12 artifact |
-| Tiêu chí hoàn thành: ≥ 1 cặp (hệ thống LLM, ground truth có truy vết) chạy từ đầu đến cuối | ❌ **Chưa đạt** |
+| Tiêu chí hoàn thành: ≥ 1 cặp (hệ thống LLM, ground truth có truy vết) chạy từ đầu đến cuối | ❌ **Chưa đạt**. *Cập nhật 2026-12-23: ✅ B1/B2/CIAO trên GT verified MediaStore, TeaStore ([pilot/04](../pilot/04-gt-kiem-chung.md), [pilot/06](../pilot/06-artifact-subscription.md)); B2 trên JabRef ([pilot/05](../pilot/05-jabref-kiem-mu.md))* |
 
 **Lý do không phải GO:** chưa chạy được hệ thống LLM nào, nên chưa thấy được failure mà G1 giả định. **Lý do không phải NO-GO:** dataset và baseline static dùng được, chi phí để chạy một baseline LLM là nhỏ.
+
+**Cập nhật 2026-12-23:** theo bằng chứng mới, cả hai tiêu chí còn thiếu đã đạt. Nâng Gate 2 lên GO hay không là **quyết định của người dùng**; trạng thái giữ CONDITIONAL GO cho tới khi người dùng xác nhận.
 
 ## 8. Giới hạn
 
@@ -183,9 +185,9 @@ Nguồn: `release/audits/` trong [uml-study-data](https://github.com/alingabriel
 |---|---|---|---|
 | 1 | Làm sạch microSecEnD: chuẩn hóa tên, gộp cạnh DFD ∪ trace, ghi danh sách sửa đổi; chọn tập con app có commit rõ ràng | WP03 | CPU, khoảng 1 ngày người |
 | 2 | **Chạy CIAO trên 3–5 app microSecEnD**, trích cạnh, so với GT đã làm sạch và với Code2DFD. Đây là cheap experiment quyết định của G1a | WP04 | **Khoảng $5–15 API** (CIAO trung bình $1.19/repo cho repo lớn hơn) |
-| 3 | Chạy lại script audit của Code2UML; lấy một mẫu cạnh association "not_found" và kiểm tra bằng cách đọc code (2 người độc lập) để biết tỉ lệ thật | WP05 (G1b) | Không tốn API |
+| 3 | Chạy lại script audit của Code2UML; lấy một mẫu cạnh association "not_found" và kiểm tra bằng cách đọc code (2 người độc lập) để biết tỉ lệ thật | WP05 (G1b) | Không tốn API. *2026-12-23: script gốc không chạy được (thiếu module); kiểm lại shopping-cart: 55/66 "not_found" có dùng trong code; chưa có người thứ hai ([pilot/06 §3](../pilot/06-artifact-subscription.md#3-kiểm-lại-cạnh-not_found-trong-audit-của-code2uml))* |
 | 4 | Phân loại nguyên nhân 91–102 cạnh Code2DFD bỏ sót | WP05–WP06 | CPU |
-| 5 | Tìm xem nhóm Code2UML đã đăng bản sửa (v2) chưa | WP01 bổ sung | Nhỏ |
+| 5 | Tìm xem nhóm Code2UML đã đăng bản sửa (v2) chưa | WP01 bổ sung | Nhỏ. *2026-12-23: arXiv vẫn chỉ có v1 (23/05/2026); nội dung sửa chỉ có trong gói replication* |
 
 ### Cần người dùng quyết định
 

@@ -35,7 +35,7 @@ Mỗi ứng viên theo [mẫu thẻ ý tưởng](../../mau/the-y-tuong.md), bổ
 | Chiều sâu kỹ thuật nằm ở đâu | Không phải ở việc gọi LLM, mà ở **bằng chứng cho các quan hệ ngầm**: dependency injection, message broker, REST call qua config, docker-compose. Static analysis đơn giản bỏ sót các quan hệ này (MicroDepGraph recall 0.58). |
 | Cheap experiment | Chạy CIAO hoặc cách của ArchView trên 3–5 app trong microSecEnD; trích cạnh từ PlantUML; so với DFD ground truth và với import graph; đếm cạnh không có căn cứ. Chi phí API ước tính dưới $10 (CIAO khoảng $1.19/repo). |
 | Kill criterion (đề xuất) | Loại hoặc thu hẹp nếu: tỉ lệ cạnh không có căn cứ trong baseline < 5% trên mẫu ≥ 5 app; **hoặc** static analysis thuần (không LLM) đã đạt F1 cạnh ngang/hơn LLM, khiến việc kiểm chứng LLM không còn giá trị |
-| Rủi ro trùng lặp | Trung bình. R2ABench đã đặt tên "edge hallucination". Nhóm Code2DFD/TUHH có thể đã thử LLM trên dataset của họ: **cần tìm** (Q3 ở [04](04-cau-hoi-mo-va-ke-hoach-wp02.md)). |
+| Rủi ro trùng lặp | Trung bình. R2ABench đã đặt tên "edge hallucination". Nhóm Code2DFD/TUHH có thể đã thử LLM trên dataset của họ: 2 lượt tìm (2026-12-23) **chưa thấy** (Q3 ở [04](04-cau-hoi-mo-va-ke-hoach-wp02.md)). |
 | Đánh giá kiểm chứng được? | **Có, phần lớn:** cạnh đúng/sai so với ground truth có file/dòng là thuộc tính khách quan, không cần chuyên gia. Phần "sơ đồ có hữu ích không" thì không đo được: phải nói rõ là ngoài phạm vi. |
 
 ### G2. Benchmark có truy vết cho sinh sơ đồ kiến trúc từ code

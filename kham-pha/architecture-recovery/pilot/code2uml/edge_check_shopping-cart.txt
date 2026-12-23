@@ -1,0 +1,24 @@
+== full_subscription rep1 class
+puml=5 edges=91 {'endpoint_not_in_repo': 22, ('assoc', 'supported'): 54, ('assoc', 'unsupported'): 9, ('inherit', 'supported'): 6}
+   ('assoc', 'CartBean', 'ProductBean', 'unsupported')
+   ('assoc', 'CartBean', 'UserBean', 'unsupported')
+   ('assoc', 'DemandBean', 'ProductBean', 'unsupported')
+   ('assoc', 'DemandBean', 'UserBean', 'unsupported')
+   ('assoc', 'OrderBean', 'ProductBean', 'unsupported')
+   ('assoc', 'OrderBean', 'TransactionBean', 'unsupported')
+   ('assoc', 'OrderDetails', 'ProductBean', 'unsupported')
+   ('assoc', 'OrderDetails', 'TransactionBean', 'unsupported')
+   ('assoc', 'TransactionBean', 'UserBean', 'unsupported')
+== full rep1 class
+puml=5 edges=98 {'endpoint_not_in_repo': 30, ('assoc', 'supported'): 53, ('assoc', 'unsupported'): 9, ('inherit', 'supported'): 6}
+   ('assoc', 'CartBean', 'ProductBean', 'unsupported')
+   ('assoc', 'CartBean', 'UserBean', 'unsupported')
+   ('assoc', 'DemandBean', 'ProductBean', 'unsupported')
+   ('assoc', 'DemandBean', 'UserBean', 'unsupported')
+   ('assoc', 'OrderBean', 'ProductBean', 'unsupported')
+   ('assoc', 'OrderBean', 'TransactionBean', 'unsupported')
+   ('assoc', 'OrderDetails', 'ProductBean', 'unsupported')
+   ('assoc', 'OrderDetails', 'TransactionBean', 'unsupported')
+   ('assoc', 'TransactionBean', 'UserBean', 'unsupported')
+== single_view rep1 class
+puml=1 edges=31 {'endpoint_not_in_repo': 19, ('inherit', 'supported'): 6, ('assoc', 'supported'): 6}

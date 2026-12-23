@@ -111,7 +111,7 @@ Truy cập tất cả nguồn ngày **2026-12-23**, trừ khi ghi khác.
 
 | Mục | Nội dung |
 |---|---|
-| Nguồn | Pan, Mao, Ma, Ling (HiThink Research; USTC). arXiv [2601.13007](https://arxiv.org/abs/2601.13007), 2026-01-19. Khảo sát 12-11 ghi arXiv comment là ICASSP 2026; HTML không ghi venue. **Cần kiểm tra lại.** |
+| Nguồn | Pan, Mao, Ma, Ling (HiThink Research; USTC). arXiv [2601.13007](https://arxiv.org/abs/2601.13007), 2026-01-19. Trang abs arXiv (kiểm 2026-12-23) chỉ có v1, Comments ghi *"to be published in ICASSP 2026"*; không có journal-ref hay DOI hội nghị. Coi là **tác giả tự khai**, chưa xác nhận được qua proceedings. |
 | Input → Output | Code, tài liệu, API spec của nhiều repo → sơ đồ **Mermaid** và README |
 | Phương pháp | Pipeline có **static analysis**: graph tham chiếu AST (file/class/function) → tóm tắt file → chia nhóm theo ngân sách token → tìm entry point → sinh và gộp sơ đồ. Gọi là "agent-based" nhưng mô tả như các bước pipeline. |
 | Dataset, ground truth | 8 dự án mã nguồn mở (1k–22k file) có sơ đồ kiến trúc công khai; ablation trên 120 sơ đồ từ repo của 30 kỹ sư |
