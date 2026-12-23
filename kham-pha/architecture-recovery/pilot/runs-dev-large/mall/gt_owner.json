@@ -1,0 +1,130 @@
+{
+ "project": "macrozheng/mall",
+ "commit": "dcaa93b",
+ "built": "2026-12-23",
+ "source": "Sơ đồ chủ repo document/resource/re_mall_system_arch.jpg (mũi tên vẽ từ cả khối backend tới từng kho); tách theo từng service bằng cấu hình và code, grep, không dùng LLM",
+ "level": "service/kho dữ liệu. R4: mall-common, mall-mbg, mall-security là thư viện dùng chung; client kết nối trong thư viện tính bắc cầu cho service dùng nó. R2: kho chỉ nhận X -> kho.",
+ "components": {
+  "MallAdmin": "mall-admin/",
+  "MallPortal": "mall-portal/",
+  "MallSearch": "mall-search/",
+  "MySQL": "jdbc:mysql .../mall",
+  "Redis": "spring.data.redis",
+  "MongoDB": "spring.data.mongodb",
+  "Elasticsearch": "spring.elasticsearch",
+  "RabbitMQ": "spring.rabbitmq",
+  "ObjectStorage": "OSS (aliyun) / MinIO",
+  "Logstash": "logstash.host"
+ },
+ "edges": [
+  {
+   "edge": "MallAdmin->MySQL",
+   "status": "verified",
+   "evidence": [
+    "mall-admin/src/main/resources/application-dev.yml:3",
+    "mall-admin/pom.xml (mall-mbg: mapper)"
+   ]
+  },
+  {
+   "edge": "MallPortal->MySQL",
+   "status": "verified",
+   "evidence": [
+    "mall-portal/src/main/resources/application-dev.yml:6"
+   ]
+  },
+  {
+   "edge": "MallSearch->MySQL",
+   "status": "verified",
+   "evidence": [
+    "mall-search/src/main/resources/application-dev.yml:3",
+    "mall-search/src/main/java/com/macro/mall/search/dao/EsProductDao.java:12"
+   ]
+  },
+  {
+   "edge": "MallAdmin->Redis",
+   "status": "verified",
+   "evidence": [
+    "mall-admin/src/main/resources/application-dev.yml:16-17",
+    "RedisService (mall-common) dùng trong mall-admin"
+   ]
+  },
+  {
+   "edge": "MallPortal->Redis",
+   "status": "verified",
+   "evidence": [
+    "mall-portal/src/main/resources/application-dev.yml:23-24"
+   ]
+  },
+  {
+   "edge": "MallPortal->MongoDB",
+   "status": "verified",
+   "evidence": [
+    "mall-portal/src/main/resources/application-dev.yml:19-20",
+    "MongoRepository trong mall-portal (3 file)"
+   ]
+  },
+  {
+   "edge": "MallSearch->Elasticsearch",
+   "status": "verified",
+   "evidence": [
+    "mall-search/src/main/resources/application-dev.yml:19-20",
+    "ElasticsearchRepository trong mall-search"
+   ]
+  },
+  {
+   "edge": "MallPortal->RabbitMQ",
+   "status": "verified",
+   "evidence": [
+    "mall-portal/src/main/resources/application-dev.yml:29-30",
+    "AmqpTemplate/RabbitListener trong mall-portal (2 file)"
+   ]
+  },
+  {
+   "edge": "MallAdmin->ObjectStorage",
+   "status": "verified",
+   "evidence": [
+    "mall-admin/src/main/resources/application-dev.yml:23-24 (minio.endpoint)",
+    "mall-admin/src/main/resources/application.yml:70-72 (aliyun.oss)"
+   ]
+  },
+  {
+   "edge": "MallAdmin->Logstash",
+   "status": "verified_co_dieu_kien",
+   "evidence": [
+    "mall-common/src/main/resources/logback-spring.xml:65-78",
+    "mall-admin/src/main/resources/application-prod.yml:36-37"
+   ],
+   "note": "Chỉ khi logstash.enableInnerLog=true; mặc định false, dev ghi false, prod không đặt"
+  },
+  {
+   "edge": "MallPortal->Logstash",
+   "status": "verified_co_dieu_kien",
+   "evidence": [
+    "mall-common/src/main/resources/logback-spring.xml:65-78",
+    "mall-portal/src/main/resources/application-prod.yml:47-48"
+   ],
+   "note": "như trên"
+  },
+  {
+   "edge": "MallSearch->Logstash",
+   "status": "verified_co_dieu_kien",
+   "evidence": [
+    "mall-common/src/main/resources/logback-spring.xml:65-78",
+    "mall-search/src/main/resources/application-prod.yml:29-30"
+   ],
+   "note": "như trên"
+  }
+ ],
+ "excluded": [
+  "Trình duyệt, điện thoại, frontend Vue/uni-app, Nginx: không có code trong repo",
+  "Jenkins, Docker: công cụ triển khai",
+  "Kibana, Elasticsearch của ELK: nội bộ hệ thống log",
+  "MallPortal -> Alipay: có trong code (AlipayConfig) nhưng sơ đồ không vẽ",
+  "mall-demo -> mall-admin (RestTemplate): module demo, sơ đồ không vẽ",
+  "Không có lời gọi trực tiếp giữa admin, portal, search"
+ ],
+ "drift_findings": [
+  "Sơ đồ vẽ backend nối tới ELK, nhưng logstash mặc định tắt (logstash.enableInnerLog=false)",
+  "Sơ đồ vẽ mọi kho nối với cả khối backend; code cho thấy mỗi service chỉ dùng một phần (vd. chỉ portal dùng MongoDB và RabbitMQ, chỉ search dùng Elasticsearch)"
+ ]
+}
