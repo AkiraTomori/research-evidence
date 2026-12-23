@@ -1,0 +1,427 @@
+{
+ "apache-maven-3.9.15__1__gemini-2.5-flash__code_only_c3_run1": {
+  "project": "apache-maven-3.9.15",
+  "package": "org.apache.maven.project",
+  "repo_dir": "apache-maven-3.9.15",
+  "components": {
+   "DefaultDependencyResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionRequest.java"
+   },
+   "DefaultDependencyResolutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionResult.java"
+   },
+   "DefaultMavenProjectBuilder": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java"
+   },
+   "DefaultProjectBuildingHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java"
+   },
+   "DefaultProjectBuildingRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingRequest.java"
+   },
+   "DefaultProjectBuildingResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingResult.java"
+   },
+   "DefaultProjectDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java"
+   },
+   "DefaultProjectRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectRealmCache.java"
+   },
+   "DependencyResolutionException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionException.java"
+   },
+   "DependencyResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionRequest.java"
+   },
+   "DependencyResolutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionResult.java"
+   },
+   "DuplicateArtifactAttachmentException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DuplicateArtifactAttachmentException.java"
+   },
+   "DuplicateProjectException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DuplicateProjectException.java"
+   },
+   "ExtensionDescriptor": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptor.java"
+   },
+   "ExtensionDescriptorBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptorBuilder.java"
+   },
+   "InvalidProjectVersionException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/InvalidProjectVersionException.java"
+   },
+   "MavenProject": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+   },
+   "MavenProjectHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/MavenProjectHelper.java"
+   },
+   "ProjectBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java"
+   },
+   "ProjectBuildingException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingException.java"
+   },
+   "ProjectBuildingHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingHelper.java"
+   },
+   "ProjectBuildingRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingRequest.java"
+   },
+   "ProjectBuildingResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingResult.java"
+   },
+   "ProjectDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectDependenciesResolver.java"
+   },
+   "ProjectModelResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectModelResolver.java"
+   },
+   "ProjectRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectRealmCache.java"
+   },
+   "ProjectSorter": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectSorter.java"
+   },
+   "ReactorModelCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ReactorModelCache.java"
+   },
+   "ReactorModelPool": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ReactorModelPool.java"
+   }
+  },
+  "edges": [
+   "DefaultDependencyResolutionRequest->DependencyResolutionRequest",
+   "DefaultDependencyResolutionRequest->MavenProject",
+   "DefaultDependencyResolutionResult->DependencyResolutionResult",
+   "DefaultMavenProjectBuilder->DefaultDependencyResolutionRequest",
+   "DefaultMavenProjectBuilder->DefaultDependencyResolutionResult",
+   "DefaultMavenProjectBuilder->DefaultProjectBuildingHelper",
+   "DefaultMavenProjectBuilder->DefaultProjectBuildingRequest",
+   "DefaultMavenProjectBuilder->DefaultProjectBuildingResult",
+   "DefaultMavenProjectBuilder->DefaultProjectDependenciesResolver",
+   "DefaultMavenProjectBuilder->DependencyResolutionException",
+   "DefaultMavenProjectBuilder->DuplicateProjectException",
+   "DefaultMavenProjectBuilder->InvalidProjectVersionException",
+   "DefaultMavenProjectBuilder->MavenProject",
+   "DefaultMavenProjectBuilder->ProjectBuilder",
+   "DefaultMavenProjectBuilder->ProjectBuildingException",
+   "DefaultMavenProjectBuilder->ProjectBuildingHelper",
+   "DefaultMavenProjectBuilder->ProjectBuildingRequest",
+   "DefaultMavenProjectBuilder->ProjectModelResolver",
+   "DefaultMavenProjectBuilder->ReactorModelCache",
+   "DefaultMavenProjectBuilder->ReactorModelPool",
+   "DefaultProjectBuildingHelper->DefaultProjectBuildingRequest",
+   "DefaultProjectBuildingHelper->DefaultProjectRealmCache",
+   "DefaultProjectBuildingHelper->MavenProject",
+   "DefaultProjectBuildingHelper->ProjectBuildingHelper",
+   "DefaultProjectBuildingHelper->ProjectRealmCache",
+   "DefaultProjectBuildingRequest->MavenProject",
+   "DefaultProjectBuildingRequest->ProjectBuildingRequest",
+   "DefaultProjectBuildingResult->DefaultDependencyResolutionResult",
+   "DefaultProjectBuildingResult->MavenProject",
+   "DefaultProjectBuildingResult->ProjectBuildingResult",
+   "DefaultProjectDependenciesResolver->DefaultDependencyResolutionResult",
+   "DefaultProjectDependenciesResolver->DependencyResolutionException",
+   "DefaultProjectDependenciesResolver->MavenProject",
+   "DefaultProjectDependenciesResolver->ProjectDependenciesResolver",
+   "DefaultProjectRealmCache->ProjectRealmCache",
+   "DependencyResolutionException->DependencyResolutionResult",
+   "DuplicateArtifactAttachmentException->MavenProject",
+   "DuplicateProjectException->MavenProject",
+   "ExtensionDescriptorBuilder->ExtensionDescriptor",
+   "InvalidProjectVersionException->ProjectBuildingException",
+   "MavenProject->DuplicateArtifactAttachmentException",
+   "MavenProjectHelper->DefaultProjectBuildingHelper",
+   "MavenProjectHelper->MavenProject",
+   "ProjectBuildingException->ProjectBuildingResult",
+   "ProjectModelResolver->ReactorModelPool",
+   "ProjectRealmCache->DefaultProjectRealmCache",
+   "ProjectSorter->DuplicateProjectException",
+   "ProjectSorter->MavenProject"
+  ]
+ },
+ "apache-maven-3.9.15__1__gpt-4.1-mini__code_only_c3_run4": {
+  "project": "apache-maven-3.9.15",
+  "package": "org.apache.maven.project",
+  "repo_dir": "apache-maven-3.9.15",
+  "components": {
+   "DefaultMavenProjectBuilder": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java"
+   },
+   "DefaultModelBuildingListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java"
+   },
+   "DefaultProjectBuildingHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java"
+   },
+   "DefaultProjectBuildingRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingRequest.java"
+   },
+   "DefaultProjectBuildingResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingResult.java"
+   },
+   "DefaultProjectDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java"
+   },
+   "DependencyResolutionException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionException.java"
+   },
+   "DependencyResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionRequest.java"
+   },
+   "DependencyResolutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionResult.java"
+   },
+   "DuplicateProjectException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DuplicateProjectException.java"
+   },
+   "ExtensionDescriptor": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptor.java"
+   },
+   "ExtensionDescriptorBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptorBuilder.java"
+   },
+   "MavenProject": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+   },
+   "ProjectBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java"
+   },
+   "ProjectBuildingException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingException.java"
+   },
+   "ProjectBuildingHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingHelper.java"
+   },
+   "ProjectBuildingRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingRequest.java"
+   },
+   "ProjectBuildingResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingResult.java"
+   },
+   "ProjectDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectDependenciesResolver.java"
+   },
+   "ProjectRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectRealmCache.java"
+   },
+   "ProjectSorter": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectSorter.java"
+   },
+   "RepositorySessionDecorator": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/RepositorySessionDecorator.java"
+   }
+  },
+  "edges": [
+   "DefaultMavenProjectBuilder->DefaultProjectBuildingHelper",
+   "DefaultMavenProjectBuilder->MavenProject",
+   "DefaultMavenProjectBuilder->ProjectBuilder",
+   "DefaultMavenProjectBuilder->ProjectBuildingException",
+   "DefaultMavenProjectBuilder->ProjectBuildingRequest",
+   "DefaultMavenProjectBuilder->ProjectBuildingResult",
+   "DefaultMavenProjectBuilder->ProjectDependenciesResolver",
+   "DefaultModelBuildingListener->ProjectBuildingHelper",
+   "DefaultModelBuildingListener->ProjectBuildingRequest",
+   "DefaultProjectBuildingHelper->ExtensionDescriptor",
+   "DefaultProjectBuildingHelper->ExtensionDescriptorBuilder",
+   "DefaultProjectBuildingHelper->MavenProject",
+   "DefaultProjectBuildingHelper->ProjectRealmCache",
+   "DefaultProjectBuildingRequest->MavenProject",
+   "DefaultProjectBuildingRequest->ProjectBuildingRequest",
+   "DefaultProjectBuildingResult->DependencyResolutionResult",
+   "DefaultProjectBuildingResult->MavenProject",
+   "DefaultProjectBuildingResult->ProjectBuildingResult",
+   "DefaultProjectDependenciesResolver->DependencyResolutionRequest",
+   "DefaultProjectDependenciesResolver->DependencyResolutionResult",
+   "DefaultProjectDependenciesResolver->MavenProject",
+   "DefaultProjectDependenciesResolver->ProjectDependenciesResolver",
+   "DefaultProjectDependenciesResolver->RepositorySessionDecorator",
+   "ExtensionDescriptorBuilder->ExtensionDescriptor",
+   "ProjectBuildingException->ProjectBuildingResult",
+   "ProjectBuildingRequest->MavenProject",
+   "ProjectBuildingResult->DependencyResolutionResult",
+   "ProjectBuildingResult->MavenProject",
+   "ProjectDependenciesResolver->DependencyResolutionException",
+   "ProjectDependenciesResolver->DependencyResolutionRequest",
+   "ProjectDependenciesResolver->DependencyResolutionResult",
+   "ProjectRealmCache->MavenProject",
+   "ProjectSorter->DuplicateProjectException",
+   "ProjectSorter->MavenProject"
+  ]
+ },
+ "apache-maven-3.9.15__0__gpt-4.1-mini__code_only_c3_run3": {
+  "project": "apache-maven-3.9.15",
+  "package": "org.apache.maven.model.building",
+  "repo_dir": "apache-maven-3.9.15",
+  "components": {
+   "AbstractModelBuildingListener": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/AbstractModelBuildingListener.java"
+   },
+   "DefaultModelBuilder": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java"
+   },
+   "DefaultModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java"
+   },
+   "DefaultModelBuildingResult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingResult.java"
+   },
+   "DefaultModelProblem": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblem.java"
+   },
+   "DefaultModelProblemCollector": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java"
+   },
+   "DefaultModelProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProcessor.java"
+   },
+   "FileModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/FileModelSource.java"
+   },
+   "FilterModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java"
+   },
+   "ModelBuildingEvent": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEvent.java"
+   },
+   "ModelBuildingEventCatapult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEventCatapult.java"
+   },
+   "ModelBuildingException": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java"
+   },
+   "ModelBuildingListener": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingListener.java"
+   },
+   "ModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingRequest.java"
+   },
+   "ModelBuildingResult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingResult.java"
+   },
+   "ModelCache": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCache.java"
+   },
+   "ModelCacheTag": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCacheTag.java"
+   },
+   "ModelData": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelData.java"
+   },
+   "ModelProblem": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblem.java"
+   },
+   "ModelProblemCollector": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollector.java"
+   },
+   "ModelProblemCollectorExt": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorExt.java"
+   },
+   "ModelProblemCollectorRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorRequest.java"
+   },
+   "ModelProblemUtils": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemUtils.java"
+   },
+   "ModelProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProcessor.java"
+   },
+   "ModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelSource.java"
+   },
+   "ModelSource2": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelSource2.java"
+   },
+   "Result": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/Result.java"
+   },
+   "StringModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/StringModelSource.java"
+   },
+   "UrlModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/UrlModelSource.java"
+   }
+  },
+  "edges": [
+   "AbstractModelBuildingListener->ModelBuildingListener",
+   "DefaultModelBuilder->DefaultModelBuildingRequest",
+   "DefaultModelBuilder->DefaultModelBuildingResult",
+   "DefaultModelBuilder->DefaultModelProblemCollector",
+   "DefaultModelBuilder->FilterModelBuildingRequest",
+   "DefaultModelBuilder->ModelBuildingEvent",
+   "DefaultModelBuilder->ModelBuildingEventCatapult",
+   "DefaultModelBuilder->ModelBuildingException",
+   "DefaultModelBuilder->ModelBuildingListener",
+   "DefaultModelBuilder->ModelCache",
+   "DefaultModelBuilder->ModelCacheTag",
+   "DefaultModelBuilder->ModelData",
+   "DefaultModelBuilder->ModelProblem",
+   "DefaultModelBuilder->ModelProblemCollector",
+   "DefaultModelBuilder->ModelProblemCollectorRequest",
+   "DefaultModelBuilder->ModelProblemUtils",
+   "DefaultModelBuilder->ModelProcessor",
+   "DefaultModelBuilder->ModelSource",
+   "DefaultModelBuilder->ModelSource2",
+   "DefaultModelBuilder->Result",
+   "DefaultModelBuilder->StringModelSource",
+   "DefaultModelBuilder->UrlModelSource",
+   "DefaultModelBuildingRequest->ModelBuildingRequest",
+   "DefaultModelBuildingResult->ModelBuildingResult",
+   "DefaultModelProblem->ModelProblem",
+   "DefaultModelProblemCollector->ModelProblemCollector",
+   "DefaultModelProblemCollector->ModelProblemCollectorExt",
+   "DefaultModelProcessor->ModelProcessor",
+   "FileModelSource->ModelSource",
+   "FileModelSource->ModelSource2",
+   "FilterModelBuildingRequest->ModelBuildingRequest",
+   "ModelBuildingEventCatapult->ModelBuildingEvent",
+   "ModelBuildingEventCatapult->ModelBuildingListener",
+   "ModelSource2->ModelSource",
+   "StringModelSource->ModelSource",
+   "UrlModelSource->ModelSource",
+   "UrlModelSource->ModelSource2"
+  ]
+ },
+ "spring-boot-admin-master__1__gemini-2.5-flash__code_only_c3_run1": {
+  "project": "spring-boot-admin-master",
+  "package": "de.codecentric.boot.admin.server.domain.values",
+  "repo_dir": "spring-boot-admin-master",
+  "components": {
+   "BuildVersion": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/BuildVersion.java"
+   },
+   "Endpoint": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/Endpoint.java"
+   },
+   "Endpoints": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/Endpoints.java"
+   },
+   "Info": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/Info.java"
+   },
+   "InstanceId": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/InstanceId.java"
+   },
+   "Registration": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/Registration.java"
+   },
+   "StatusInfo": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/StatusInfo.java"
+   },
+   "Tags": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/Tags.java"
+   }
+  },
+  "edges": [
+   "Endpoints->Endpoint",
+   "Registration->BuildVersion",
+   "Registration->Info",
+   "Registration->InstanceId",
+   "Registration->StatusInfo",
+   "Registration->Tags"
+  ]
+ }
+}
