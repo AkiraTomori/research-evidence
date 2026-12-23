@@ -1,0 +1,156 @@
+{
+ "checker": "V1_import_only",
+ "repo": "mall",
+ "edges": [
+  {
+   "edge": "MallAdmin->MySQL",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallPortal->MySQL",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallSearch->MySQL",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallAdmin->Redis",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallPortal->Redis",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallSearch->Redis",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallAdmin->MongoDB",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallPortal->MongoDB",
+   "verdict": "verified",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/MemberBrandAttention.java:6",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/MemberBrandAttention.java:7",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/MemberProductCollection.java:6",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/MemberProductCollection.java:7",
+    "mall-portal/src/main/java/com/macro/mall/portal/domain/MemberReadHistory.java:6"
+   ],
+   "n_hits": 9
+  },
+  {
+   "edge": "MallSearch->MongoDB",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallAdmin->Elasticsearch",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallPortal->Elasticsearch",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallSearch->Elasticsearch",
+   "verdict": "verified",
+   "evidence": [
+    "mall-search/src/main/java/com/macro/mall/search/domain/EsProduct.java:6",
+    "mall-search/src/main/java/com/macro/mall/search/domain/EsProduct.java:7",
+    "mall-search/src/main/java/com/macro/mall/search/domain/EsProduct.java:8",
+    "mall-search/src/main/java/com/macro/mall/search/domain/EsProduct.java:9",
+    "mall-search/src/main/java/com/macro/mall/search/domain/EsProductAttributeValue.java:5"
+   ],
+   "n_hits": 15
+  },
+  {
+   "edge": "MallAdmin->RabbitMQ",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallPortal->RabbitMQ",
+   "verdict": "verified",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/component/CancelOrderReceiver.java:6",
+    "mall-portal/src/main/java/com/macro/mall/portal/component/CancelOrderReceiver.java:7",
+    "mall-portal/src/main/java/com/macro/mall/portal/component/CancelOrderSender.java:6",
+    "mall-portal/src/main/java/com/macro/mall/portal/component/CancelOrderSender.java:7",
+    "mall-portal/src/main/java/com/macro/mall/portal/component/CancelOrderSender.java:8"
+   ],
+   "n_hits": 7
+  },
+  {
+   "edge": "MallSearch->RabbitMQ",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallAdmin->ObjectStorage",
+   "verdict": "verified",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/config/OssConfig.java:3",
+    "mall-admin/src/main/java/com/macro/mall/controller/MinioController.java:8",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OssServiceImpl.java:4",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OssServiceImpl.java:5",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OssServiceImpl.java:6"
+   ],
+   "n_hits": 6
+  },
+  {
+   "edge": "MallPortal->ObjectStorage",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallSearch->ObjectStorage",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallAdmin->Logstash",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallPortal->Logstash",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "MallSearch->Logstash",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "checker": "V2_spring_verifier_frozen",
+ "repo": "apollo",
+ "edges": [
+  {
+   "edge": "AdminService->ConfigService",
+   "verdict": "verified",
+   "detail": "explicit",
+   "evidence": [
+    "apollo-adminservice/src/main/resources/application.yml:51 (config_url:discovery)"
+   ],
+   "unmapped": []
+  },
+  {
+   "edge": "AdminService->ConfigDB",
+   "verdict": "no_evidence",
+   "detail": "",
+   "evidence": [],
+   "unmapped": []
+  },
+  {
+   "edge": "ConfigService->ConfigDB",
+   "verdict": "no_evidence",
+   "detail": "",
+   "evidence": [],
+   "unmapped": []
+  },
+  {
+   "edge": "Portal->AdminService",
+   "verdict": "no_evidence",
+   "detail": "",
+   "evidence": [],
+   "unmapped": []
+  },
+  {
+   "edge": "Portal->ConfigService",
+   "verdict": "verified",
+   "detail": "explicit",
+   "evidence": [
+    "apollo-portal/src/main/resources/apollo-env.properties:16 (config_url:generic)"
+   ],
+   "unmapped": []
+  },
+  {
+   "edge": "Portal->PortalDB",
+   "verdict": "no_evidence",
+   "detail": "",
+   "evidence": [],
+   "unmapped": []
+  },
+  {
+   "edge": "Client->ConfigService",
+   "verdict": "no_evidence",
+   "detail": "",
+   "evidence": [],
+   "unmapped": []
+  }
+ ],
+ "node_mapping": null,
+ "extra_edges_in_code": null,
+ "notes": []
+}

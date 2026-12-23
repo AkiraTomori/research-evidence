@@ -1,0 +1,27 @@
+{
+ "_doc": "Nhãn đáp án, lấy từ ../runs-dev-large/<repo>/gt_owner.json (dựng bằng grep, không LLM, trước thí nghiệm này). T = đúng ở bản build mặc định; C = chỉ đúng khi bật chế độ/profile không mặc định; F = không có trong code; N = code của thành phần không nằm trong repo. Nhãn F của mall lấy từ drift_findings của gt_owner.json ('mỗi service chỉ dùng một phần'), kiểm lại bằng pom và application-*.yml ngày 2026-12-23 (mall-search loại trừ spring-boot-starter-data-redis).",
+ "apollo": {
+  "Portal->ConfigService": "T",
+  "Portal->AdminService": "T",
+  "Portal->PortalDB": "T",
+  "ConfigService->ConfigDB": "T",
+  "AdminService->ConfigDB": "T",
+  "AdminService->ConfigService": "C",
+  "Client->ConfigService": "N"
+ },
+ "apollo_notes": {
+  "AdminService->ConfigService": "Chỉ ở chế độ Eureka. Bản build mặc định (scripts/build.sh, từ 2026-03-21) dùng database-discovery, tắt Eureka."
+ },
+ "mall": {
+  "MallAdmin->MySQL": "T", "MallPortal->MySQL": "T", "MallSearch->MySQL": "T",
+  "MallAdmin->Redis": "T", "MallPortal->Redis": "T", "MallSearch->Redis": "F",
+  "MallAdmin->MongoDB": "F", "MallPortal->MongoDB": "T", "MallSearch->MongoDB": "F",
+  "MallAdmin->Elasticsearch": "F", "MallPortal->Elasticsearch": "F", "MallSearch->Elasticsearch": "T",
+  "MallAdmin->RabbitMQ": "F", "MallPortal->RabbitMQ": "T", "MallSearch->RabbitMQ": "F",
+  "MallAdmin->ObjectStorage": "T", "MallPortal->ObjectStorage": "F", "MallSearch->ObjectStorage": "F",
+  "MallAdmin->Logstash": "C", "MallPortal->Logstash": "C", "MallSearch->Logstash": "C"
+ },
+ "mall_notes": {
+  "Logstash": "logstash.enableInnerLog=false mặc định; appender chỉ bật khi đổi cờ."
+ }
+}

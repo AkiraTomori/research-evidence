@@ -1,0 +1,51 @@
+{
+ "_doc": "Sơ đồ đưa cho bộ kiểm (V0, V1, V2). Chỉ có thành phần và quan hệ như sơ đồ chủ repo vẽ, KHÔNG có nhãn đáp án (nhãn ở labels.json). Quan hệ A->B: A gọi hoặc phụ thuộc B.",
+ "apollo": {
+  "repo": "apolloconfig/apollo",
+  "commit": "3e4d152",
+  "source": "doc/images/overall-architecture.png (sửa lần cuối 2018-07-28). Meta Server và Eureka gộp vào ConfigService vì chạy chung tiến trình apollo-configservice.",
+  "components": {
+   "Portal": {"dir": "apollo-portal"},
+   "ConfigService": {"dir": "apollo-configservice"},
+   "AdminService": {"dir": "apollo-adminservice"},
+   "PortalDB": {"kind": "mysql", "note": "database ApolloPortalDB"},
+   "ConfigDB": {"kind": "mysql", "note": "database ApolloConfigDB"},
+   "Client": {"note": "Apollo client SDK used by applications"}
+  },
+  "edges": [
+   "Portal->ConfigService",
+   "Portal->AdminService",
+   "Portal->PortalDB",
+   "ConfigService->ConfigDB",
+   "AdminService->ConfigDB",
+   "AdminService->ConfigService",
+   "Client->ConfigService"
+  ]
+ },
+ "mall": {
+  "repo": "macrozheng/mall",
+  "commit": "dcaa93b",
+  "source": "document/resource/re_mall_system_arch.jpg. Sơ đồ vẽ quan hệ từ cả khối backend tới từng kho; ở đây tách thành từng service -> từng kho.",
+  "components": {
+   "MallAdmin": {"dir": "mall-admin"},
+   "MallPortal": {"dir": "mall-portal"},
+   "MallSearch": {"dir": "mall-search"},
+   "MySQL": {"kind": "mysql"},
+   "Redis": {"kind": "redis"},
+   "MongoDB": {"kind": "mongodb"},
+   "Elasticsearch": {"kind": "elasticsearch"},
+   "RabbitMQ": {"kind": "rabbitmq"},
+   "ObjectStorage": {"kind": "object storage (OSS/MinIO)"},
+   "Logstash": {"kind": "logstash (ELK)"}
+  },
+  "edges": [
+   "MallAdmin->MySQL", "MallPortal->MySQL", "MallSearch->MySQL",
+   "MallAdmin->Redis", "MallPortal->Redis", "MallSearch->Redis",
+   "MallAdmin->MongoDB", "MallPortal->MongoDB", "MallSearch->MongoDB",
+   "MallAdmin->Elasticsearch", "MallPortal->Elasticsearch", "MallSearch->Elasticsearch",
+   "MallAdmin->RabbitMQ", "MallPortal->RabbitMQ", "MallSearch->RabbitMQ",
+   "MallAdmin->ObjectStorage", "MallPortal->ObjectStorage", "MallSearch->ObjectStorage",
+   "MallAdmin->Logstash", "MallPortal->Logstash", "MallSearch->Logstash"
+  ]
+ }
+}

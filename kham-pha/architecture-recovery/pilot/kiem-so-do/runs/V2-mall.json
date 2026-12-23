@@ -1,0 +1,205 @@
+{
+ "checker": "V2_spring_verifier_frozen",
+ "repo": "mall",
+ "edges": [
+  {
+   "edge": "MallAdmin->Elasticsearch",
+   "verdict": "no_evidence",
+   "detail": "",
+   "evidence": [],
+   "unmapped": []
+  },
+  {
+   "edge": "MallAdmin->Logstash",
+   "verdict": "verified",
+   "detail": "explicit",
+   "evidence": [
+    "mall-admin/src/main/resources/application-dev.yml:35 (config_host:logstash)",
+    "mall-admin/src/main/resources/application-prod.yml:37 (config_host:logstash)"
+   ],
+   "unmapped": []
+  },
+  {
+   "edge": "MallAdmin->MongoDB",
+   "verdict": "no_evidence",
+   "detail": "",
+   "evidence": [],
+   "unmapped": []
+  },
+  {
+   "edge": "MallAdmin->MySQL",
+   "verdict": "verified",
+   "detail": "explicit",
+   "evidence": [
+    "mall-admin/src/main/resources/application-dev.yml:3 (jdbc:mysql)",
+    "document/docker/docker-compose-app.yml:14 (compose_links)"
+   ],
+   "unmapped": []
+  },
+  {
+   "edge": "MallAdmin->ObjectStorage",
+   "verdict": "unmapped_node",
+   "detail": "",
+   "evidence": [],
+   "unmapped": [
+    "object_storage"
+   ]
+  },
+  {
+   "edge": "MallAdmin->RabbitMQ",
+   "verdict": "no_evidence",
+   "detail": "",
+   "evidence": [],
+   "unmapped": []
+  },
+  {
+   "edge": "MallAdmin->Redis",
+   "verdict": "verified",
+   "detail": "explicit",
+   "evidence": [
+    "mall-admin/src/main/resources/application-dev.yml:17 (config_host:redis)",
+    "mall-admin/src/main/resources/application-prod.yml:17 (config_host:redis)"
+   ],
+   "unmapped": []
+  },
+  {
+   "edge": "MallPortal->Elasticsearch",
+   "verdict": "no_evidence",
+   "detail": "",
+   "evidence": [],
+   "unmapped": []
+  },
+  {
+   "edge": "MallPortal->Logstash",
+   "verdict": "verified",
+   "detail": "explicit",
+   "evidence": [
+    "mall-portal/src/main/resources/application-dev.yml:42 (config_host:logstash)",
+    "mall-portal/src/main/resources/application-prod.yml:48 (config_host:logstash)"
+   ],
+   "unmapped": []
+  },
+  {
+   "edge": "MallPortal->MongoDB",
+   "verdict": "verified",
+   "detail": "explicit",
+   "evidence": [
+    "mall-portal/src/main/resources/application-dev.yml:20 (config_host:mongo)",
+    "mall-portal/pom.xml:32 (dependency:data-mongodb)",
+    "mall-portal/src/main/java/com/macro/mall/portal/repository/MemberBrandAttentionRepository.java:12 (api:MongoRepository)",
+    "mall-portal/src/main/java/com/macro/mall/portal/repository/MemberProductCollectionRepository.java:12 (api:MongoRepository)",
+    "mall-portal/src/main/java/com/macro/mall/portal/repository/MemberReadHistoryRepository.java:12 (api:MongoRepository)"
+   ],
+   "unmapped": []
+  },
+  {
+   "edge": "MallPortal->MySQL",
+   "verdict": "verified",
+   "detail": "explicit",
+   "evidence": [
+    "mall-portal/src/main/resources/application-dev.yml:6 (jdbc:mysql)",
+    "document/docker/docker-compose-app.yml:41 (compose_links)"
+   ],
+   "unmapped": []
+  },
+  {
+   "edge": "MallPortal->ObjectStorage",
+   "verdict": "unmapped_node",
+   "detail": "",
+   "evidence": [],
+   "unmapped": [
+    "object_storage"
+   ]
+  },
+  {
+   "edge": "MallPortal->RabbitMQ",
+   "verdict": "verified",
+   "detail": "explicit",
+   "evidence": [
+    "mall-portal/src/main/resources/application-dev.yml:30 (config_host:rabbit)",
+    "mall-portal/pom.xml:42 (dependency:starter-amqp)",
+    "mall-portal/src/main/java/com/macro/mall/portal/component/CancelOrderReceiver.java:16 (annotation:RabbitListener)",
+    "mall-portal/src/main/java/com/macro/mall/portal/component/CancelOrderSender.java:21 (api:AmqpTemplate)",
+    "document/docker/docker-compose-app.yml:42 (compose_links)"
+   ],
+   "unmapped": []
+  },
+  {
+   "edge": "MallPortal->Redis",
+   "verdict": "verified",
+   "detail": "explicit",
+   "evidence": [
+    "mall-portal/src/main/resources/application-dev.yml:24 (config_host:redis)",
+    "mall-portal/src/main/resources/application-prod.yml:24 (config_host:redis)",
+    "mall-portal/pom.xml:37 (dependency:data-redis)",
+    "document/docker/docker-compose-app.yml:39 (compose_links)"
+   ],
+   "unmapped": []
+  },
+  {
+   "edge": "MallSearch->Elasticsearch",
+   "verdict": "verified",
+   "detail": "explicit",
+   "evidence": [
+    "mall-search/src/main/resources/application-dev.yml:20 (config_host:elasticsearch)",
+    "document/docker/docker-compose-app.yml:26 (compose_links)"
+   ],
+   "unmapped": []
+  },
+  {
+   "edge": "MallSearch->Logstash",
+   "verdict": "verified",
+   "detail": "explicit",
+   "evidence": [
+    "mall-search/src/main/resources/application-dev.yml:28 (config_host:logstash)",
+    "mall-search/src/main/resources/application-prod.yml:30 (config_host:logstash)"
+   ],
+   "unmapped": []
+  },
+  {
+   "edge": "MallSearch->MongoDB",
+   "verdict": "no_evidence",
+   "detail": "",
+   "evidence": [],
+   "unmapped": []
+  },
+  {
+   "edge": "MallSearch->MySQL",
+   "verdict": "verified",
+   "detail": "explicit",
+   "evidence": [
+    "mall-search/src/main/resources/application-dev.yml:3 (jdbc:mysql)",
+    "document/docker/docker-compose-app.yml:27 (compose_links)"
+   ],
+   "unmapped": []
+  },
+  {
+   "edge": "MallSearch->ObjectStorage",
+   "verdict": "unmapped_node",
+   "detail": "",
+   "evidence": [],
+   "unmapped": [
+    "object_storage"
+   ]
+  },
+  {
+   "edge": "MallSearch->RabbitMQ",
+   "verdict": "no_evidence",
+   "detail": "",
+   "evidence": [],
+   "unmapped": []
+  },
+  {
+   "edge": "MallSearch->Redis",
+   "verdict": "verified",
+   "detail": "marker_only",
+   "evidence": [
+    "mall-search/pom.xml:27 (dependency:data-redis)"
+   ],
+   "unmapped": []
+  }
+ ],
+ "node_mapping": null,
+ "extra_edges_in_code": null,
+ "notes": []
+}

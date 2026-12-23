@@ -1,0 +1,48 @@
+{
+ "checker": "V1_import_only",
+ "repo": "apollo",
+ "edges": [
+  {
+   "edge": "Portal->ConfigService",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "Portal->AdminService",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "Portal->PortalDB",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "ConfigService->ConfigDB",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "AdminService->ConfigDB",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "AdminService->ConfigService",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "Client->ConfigService",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "Client không có thư mục trong repo"
+  }
+ ]
+}
