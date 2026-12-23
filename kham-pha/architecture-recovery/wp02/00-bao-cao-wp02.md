@@ -61,7 +61,7 @@
 | **ArDoCo benchmark** | ✅ commit `e60ddb2` | MIT | — | ✅ Có (SAD↔SAM↔code) | Có gold standard **UME** (thành phần có trong model nhưng không có trong tài liệu): đúng loại mâu thuẫn mà G3 nhắm tới |
 | **SARIF** | ✅ repo ẩn danh vẫn còn, commit `4d28be2` | **Không có license** | Chưa thử | ✅ Có (9 hệ thống) | Thực tế nặng 1.5 GB (GitHub báo 286 MB) *2026-12-23: binary demo (LFS) chạy được trong Docker Ubuntu 22.04, tất định nhưng không trùng kết quả công bố (17 vs 15 cụm); output không có mũi tên ([pilot/06 §6](../pilot/06-artifact-subscription.md#6-sarif))* |
 | **SemRef** | ⚠️ | CC-BY-4.0 | ❌ | ❌ | **Bản ghi Zenodo 16150876 chỉ có một file placeholder 0 MB** → artifact chưa thực sự công bố |
-| **Code of Theseus** | ✅ commit `d6ed1be` | MIT | Chưa thử (cần LLM) | ❌ (dùng LLM judge) | Dùng static analysis (Arcan) để dựng dependency graph *2026-12-23: chưa chạy, cần image Arcan trial ~1.2 GB, chờ duyệt ([pilot/06 §7](../pilot/06-artifact-subscription.md#7-code-of-theseus-chưa-chạy))* |
+| **Code of Theseus** | ✅ commit `d6ed1be` | MIT | Chưa thử (cần LLM) | ❌ (dùng LLM judge) | Dùng static analysis (Arcan) để dựng dependency graph *2026-12-23: chạy được (Arcan trong Docker + sinh C4 qua proxy). MediaStore P 0.50 / R 0.46 vì đồ thị tĩnh không có wiring `ejbconfig`; TeaStore P/R 1.00 ([pilot/06 §7](../pilot/06-artifact-subscription.md#7-code-of-theseus))* |
 | **TransArC** | ✅ (đã kiểm tra trong WP01) | MIT | Chưa thử | ✅ | ~50 GB, chờ duyệt |
 
 ## 4. Audit chất lượng ground truth microSecEnD

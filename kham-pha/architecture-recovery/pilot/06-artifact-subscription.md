@@ -1,4 +1,4 @@
-# Chạy lại artifact bằng subscription: CIAO, Code2UML, ArchView, R2ABench, SARIF (2026-12-23)
+# Chạy lại artifact bằng subscription: CIAO, Code2UML, ArchView, R2ABench, SARIF, Code of Theseus (2026-12-23)
 
 [← Tóm tắt domain](../00-tom-tat.md) · Trạng thái: `Exploring` · Người làm: agent (Claude), theo yêu cầu người dùng 2026-12-23
 
@@ -14,7 +14,7 @@ Các việc WP02 trước đây ghi là "bị chặn vì cần API" hoặc "chư
 | Kiểm lại "not_found" của audit Code2UML (4 corpus, 697 cạnh) | **438 cạnh (63%; 78% trong số kiểm được) có dùng trong code** | Bộ kiểm tất định của họ âm tính giả nhiều; "21.5% xác nhận" đánh giá thấp LLM |
 | R2ABench | Thống kê tái lập được; sinh view chạy được qua proxy; **đổi judge ghép node làm Edge F1 đổi tới 3 lần** trên cùng sơ đồ | Điểm mũi tên của benchmark phụ thuộc judge LLM: lý lẽ cho GT tất định (G-c) |
 | SARIF (binary Linux) | Chạy được, tất định giữa 2 lượt, nhưng **không trùng kết quả công bố** (17 vs 15 cụm) | Output là cụm file, không có mũi tên: không dùng làm baseline cho đề tài |
-| Code of Theseus | Chưa chạy: cần image Arcan trial ~1.2 GB (amd64) | Chờ người dùng duyệt tải |
+| Code of Theseus (Arcan → đồ thị package → LLM sinh C4) | TeaStore P 1.00 / R 1.00; MediaStore P 0.50 / R 0.46 | **Cùng loại case fail với ArchView:** đầu vào nén (đồ thị phụ thuộc tĩnh) không có wiring qua `ejbconfig`, LLM đoán Facade gọi thẳng 6 EJB |
 
 ## 1. CIAO bằng subscription
 
@@ -162,9 +162,23 @@ Bằng chứng: [r2abench/judge_sensitivity/](r2abench/judge_sensitivity/) (summ
 - Tất định giữa các lượt của mình nhưng **không trùng kết quả công bố**, trái với README ("should be identical"). Chưa rõ nguyên nhân: môi trường khác, hoặc binary khác bản dùng cho paper.
 - SARIF cho ra **cụm file** (module view), không có mũi tên giữa thành phần, nên không chấm được bằng GT mũi tên của nhóm. Bằng chứng: [sarif/](sarif/).
 
-## 7. Code of Theseus: chưa chạy
+## 7. Code of Theseus
 
-Pipeline cần: (1) Arcan, phân tích tĩnh qua image `ghcr.io/arcan-tech/arcan-2-cli-trial` (~1.2 GB, chỉ có amd64, sẽ chạy giả lập trên Apple Silicon, bản "trial"); (2) sinh tài liệu C4 bằng LiteLLM, có thể trỏ vào proxy ở mục 5b. Chưa tải image vì vượt mức "gói nhỏ"; chờ người dùng duyệt.
+Người dùng duyệt tải image Arcan (2026-12-23).
+
+**Cách làm:**
+1. **Phân tích tĩnh:** build `reverse-se-collector` từ `collect-kit/Dockerfile.collector` trên image `ghcr.io/arcan-tech/arcan-2-cli-trial` (tải 1.2 GB, 3.7 GB sau giải nén, amd64 chạy giả lập; Arcan là mã đóng, bản trial). Chạy `--network none`. Arcan cần lịch sử git của chính repo: thư mục `ardoco_code` không có, nên lần đầu Arcan báo "0 versions" và không ra output. Mình chép code ra thư mục tạm, tạo repo git một commit, rồi chạy lại: MediaStore 7 s, TeaStore 11 s.
+2. **Sinh C4:** `reverse_se.generation.inference_litellm --tasks c4` (prompt gốc), model `openai/...` trỏ vào proxy ở mục 5b. 2 lượt gọi, $0.30 quy đổi, 0 lỗi.
+3. **Chấm** ([script](scripts/score_theseus.py)): lấy `Rel(a, b)` trong sơ đồ C4 Container, ánh xạ alias viết tay.
+
+| Dự án | Đồ thị package (Arcan) | Pred | P | R | FP / FN |
+|---|---|---|---|---|---|
+| MediaStore | 26 node, 68 cạnh | 12 | 0.50 | 0.46 | FP: `Facade→{Cache, MediaAccess, Reencoding, AudioWatermarking, TagWatermarking, Packaging}`. FN: các `X→MediaAccess` của chuỗi download, `MediaManagement→Packaging` (+ 2 FN chiều DB) |
+| TeaStore | 50 node, 114 cạnh | 12 | 1.00 | 1.00 | — |
+
+**Vì sao MediaStore sai:** trong đồ thị package của Arcan **không có cạnh EJB→EJB nào**; mọi EJB chỉ phụ thuộc vào `basic.*` (interface, DTO, exception dùng chung). Wiring thật nằm trong `ejbconfig.xml`, mà phân tích tĩnh mức import không thấy. LLM chỉ còn mô tả chữ, nên đoán "Facade điều phối mọi EJB". Bộ kiểm của nhóm có đọc `ejbconfig` ([04](04-gt-kiem-chung.md)) nên lấy lại được các cạnh này. TeaStore thì quan hệ REST hiện ra trong code nên đồ thị đủ thông tin.
+
+Bằng chứng: [theseus/](theseus/) (`collect/*.jsonl` đầu ra Arcan, log, id image; `llm_results/` tài liệu C4; `score_*.txt`; `proxy_calls.jsonl`).
 
 ## Giới hạn
 

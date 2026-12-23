@@ -1,0 +1,78 @@
+━━━ Step 1/2: Running Arcan ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Repo:     /data/repos/MediaStore3
+  Language: JAVA
+
+Picked up JAVA_TOOL_OPTIONS: -Xmx6g
+	... 12 more
+
+08:21:00 [main] INFO  c.a.t.AnalyseCommand - Using in-memory database.
+Loading native lib linux/x86_64/lib_lightgbm.so
+Extracting native lib /tmp/lib_lightgbm.so
+Copied 5504976 bytes
+Extracted file: exists=true path=/tmp/lib_lightgbm.so
+Loading native lib linux/x86_64/lib_lightgbm_swig.so
+Extracting native lib /tmp/lib_lightgbm_swig.so
+Copied 154167 bytes
+Extracted file: exists=true path=/tmp/lib_lightgbm_swig.so
+08:21:03 [main] INFO  c.a.d.v.GitVersionControlSystem - Active branch set to 'master' from null.
+08:21:03 [main] INFO  c.a.a.ProjectVersioningManager - Version control system of 'MediaStore3' set to com.arcan.data.vcs.GitVersionControlSystem
+08:21:03 [main] WARN  c.a.d.v.GitVersionControlSystem - Remote URL was not provided.
+08:21:03 [main] INFO  c.a.a.ProjectVersioningManager - Discovering non-analysed versions using class com.arcan.data.ves.LastVersionEnumerationStrategy
+08:21:03 [main] INFO  c.a.a.ProjectVersioningManager - 1 non-analyzed versions discovered.
+08:21:03 [main] INFO  c.a.a.Arcan - Saved project 'MediaStore3' and '1' versions to database.
+08:21:03 [main] WARN  c.a.d.v.GitVersionControlSystem - Remote URL was not provided.
+08:21:03 [main] INFO  c.a.a.ProjectVersioningManager - Discovering non-analysed versions using class com.arcan.data.ves.LastVersionEnumerationStrategy
+08:21:03 [main] INFO  c.a.a.ProjectVersioningManager - 1 non-analyzed versions discovered.
+08:21:03 [main] INFO  c.a.a.ProjectAnalysis - Analysing 1 new versions. Total versions in MediaStore3: 1
+08:21:03 [main] INFO  c.a.a.ProjectAnalysis - Analysing version '1-93e062c6' (1/1)
+08:21:03 [main] INFO  c.a.m.GraphBuilder - Source files count: 97
+08:21:06 [main] INFO  c.a.m.GraphBuilder - Model built. Scanning for dependencies.
+08:21:07 [main] INFO  c.a.m.GraphBuilder - Building the dependency graph took 3 seconds: tinkergraph[vertices:123 edges:656]
+08:21:07 [main] INFO  c.a.a.VersionAnalysis - Graph of this version: 97 units, 26 containers
+08:21:07 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'InstabilityMetric'
+08:21:07 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'TotalAmountOfChanges'
+08:21:07 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'filePathReal'
+08:21:07 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'FanOut'
+08:21:07 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'LinesOfCode'
+08:21:08 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'AbstractnessMetric'
+08:21:08 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'FanIn'
+08:21:08 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'NumberOfChildren'
+08:21:08 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'ChangeHasOccurred'
+08:21:08 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'PageRank'
+08:21:08 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'IsNested'
+08:21:09 [main] INFO  c.a.p.a.ArchitecturalSmellDetectionProcessor - CD detector found 5 smells.
+08:21:09 [main] INFO  c.a.p.a.ArchitecturalSmellDetectionProcessor - GC detector found 0 smells.
+08:21:09 [main] INFO  c.a.p.a.ArchitecturalSmellDetectionProcessor - HL detector found 4 smells.
+08:21:09 [main] INFO  c.a.p.a.ArchitecturalSmellDetectionProcessor - UD detector found 0 smells.
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'Shape'
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'MeanContTreeDistance'
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'StDContTreeDistance'
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'InstabilityGap'
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'Strength'
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'Size'
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'AfferentAffectedRatio'
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'AffectedComponentType'
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'NumberOfEdges'
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'StDContTreeDepth'
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'CentralComponent'
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'AffectedClassesRatio'
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'AffectedConstructType'
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'EfferentAffectedRatio'
+08:21:09 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'MeanContTreeDepth'
+08:21:10 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'LOCDensity'
+08:21:10 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'PageRankWeighted'
+08:21:10 [main] INFO  c.a.p.m.VersionMetricProcessor - Calculating metric 'TotalNumberOfChanges'
+08:21:10 [main] INFO  c.a.p.a.ATDFactor - Calculating 'ATDI'
+08:21:10 [main] INFO  c.a.p.a.ATDFactor - Calculating 'ATDI_WEIGHTED'
+08:21:11 [main] INFO  c.a.a.ProjectAnalysis - Analysis completed.
+08:21:11 [main] INFO  c.a.a.ProjectAnalysis - Versions analysed successfully: 1/1
+08:21:11 [main] INFO  c.a.a.ProjectAnalysis - Elapsed time: 0 minutes 7 seconds 
+
+━━━ Step 2/2: Collecting data ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+INFO: Building package-level graph...
+INFO: Building full component graph...
+INFO: Scanning context files...
+INFO: Done. Nodes: 26 (pkg) / 123 (full) | Context files: 2 | Output: /data/output/MediaStore3.jsonl
+
+━━━ Done ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Output: /data/output/MediaStore3.jsonl
