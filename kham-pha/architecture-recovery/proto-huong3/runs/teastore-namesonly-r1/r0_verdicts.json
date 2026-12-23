@@ -1,0 +1,645 @@
+{
+ "round": 0,
+ "proposals": [
+  {
+   "source": "WebUI",
+   "target": "Persistence",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java",
+     "line": 74
+    }
+   ],
+   "rationale": "Calls the persistence service through LoadBalancedCRUDOperations with Service.PERSISTENCE."
+  },
+  {
+   "source": "WebUI",
+   "target": "Auth",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartActionServlet.java",
+     "line": 60
+    },
+    {
+     "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java",
+     "line": 54
+    }
+   ],
+   "rationale": "Cart, login and order actions go through LoadBalancedStoreOperations to the auth service, and Service.AUTH is pre-initialised at startup."
+  },
+  {
+   "source": "WebUI",
+   "target": "ImageProvider",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/AboutUsServlet.java",
+     "line": 64
+    }
+   ],
+   "rationale": "Fetches images with LoadBalancedImageOperations."
+  },
+  {
+   "source": "WebUI",
+   "target": "Recommender",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java",
+     "line": 79
+    }
+   ],
+   "rationale": "Requests recommendations with LoadBalancedRecommenderOperations."
+  },
+  {
+   "source": "WebUI",
+   "target": "Registry",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java",
+     "line": 71
+    }
+   ],
+   "rationale": "Uses RegistryClient to look up service instances."
+  },
+  {
+   "source": "Auth",
+   "target": "Persistence",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/rest/AuthCartRest.java",
+     "line": 60
+    },
+    {
+     "file": "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/rest/AuthUserActionsRest.java",
+     "line": 137
+    }
+   ],
+   "rationale": "Reads and creates products, users and orders through the persistence service."
+  },
+  {
+   "source": "Auth",
+   "target": "Registry",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java",
+     "line": 22
+    }
+   ],
+   "rationale": "Imports and uses RegistryClient at startup."
+  },
+  {
+   "source": "ImageProvider",
+   "target": "Persistence",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java",
+     "line": 194
+    },
+    {
+     "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java",
+     "line": 61
+    }
+   ],
+   "rationale": "Loads products and categories from the persistence service."
+  },
+  {
+   "source": "ImageProvider",
+   "target": "Registry",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java",
+     "line": 21
+    }
+   ],
+   "rationale": "Uses RegistryClient."
+  },
+  {
+   "source": "Persistence",
+   "target": "Registry",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/daemons/InitialDataGenerationDaemon.java",
+     "line": 26
+    },
+    {
+     "file": "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/rest/DatabaseGenerationEndpoint.java",
+     "line": 58
+    }
+   ],
+   "rationale": "Uses RegistryClient."
+  },
+  {
+   "source": "Recommender",
+   "target": "Persistence",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java",
+     "line": 184
+    },
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java",
+     "line": 194
+    }
+   ],
+   "rationale": "Fetches order items and orders for training."
+  },
+  {
+   "source": "Recommender",
+   "target": "Registry",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java",
+     "line": 25
+    }
+   ],
+   "rationale": "Uses RegistryClient."
+  },
+  {
+   "source": "Recommender",
+   "target": "PopularityBasedRecommender",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java",
+     "line": 74
+    }
+   ],
+   "rationale": "RecommenderSelector instantiates it as the fallback recommender."
+  },
+  {
+   "source": "Recommender",
+   "target": "SlopeOneRecommender",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java",
+     "line": 52
+    }
+   ],
+   "rationale": "Registered as a selectable algorithm and used as the default."
+  },
+  {
+   "source": "Recommender",
+   "target": "PreprocessedSlopeOneRecommender",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java",
+     "line": 53
+    }
+   ],
+   "rationale": "Registered as a selectable algorithm."
+  },
+  {
+   "source": "Recommender",
+   "target": "OrderBasedRecommender",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java",
+     "line": 54
+    }
+   ],
+   "rationale": "Registered as a selectable algorithm."
+  }
+ ],
+ "withdrawn": [],
+ "verdicts": [
+  {
+   "edge": "WebUI->Persistence",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java",
+     "line": 74,
+     "check": "ok",
+     "file_owner": "WebUI"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseActionServlet.java:67 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/IndexServlet.java:56 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java:74 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java:82 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java:92 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java:65 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java:69 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java:83 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProfileServlet.java:66 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProfileServlet.java:68 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProfileServlet.java:70 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ErrorServlet.java:61 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CategoryServlet.java:68 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CategoryServlet.java:72 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CategoryServlet.java:93 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CategoryServlet.java:101 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:73 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:95 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/LoginServlet.java:55 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/OrderServlet.java:69 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:55 (rest_enum)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "WebUI->Auth",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartActionServlet.java",
+     "line": 60,
+     "check": "ok",
+     "file_owner": "WebUI"
+    },
+    {
+     "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java",
+     "line": 54,
+     "check": "ok",
+     "file_owner": "WebUI"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/IndexServlet.java:58 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java:86 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java:68 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartActionServlet.java:60 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartActionServlet.java:66 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartActionServlet.java:77 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartActionServlet.java:113 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartActionServlet.java:155 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProfileServlet.java:59 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProfileServlet.java:73 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/LoginActionServlet.java:62 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/LoginActionServlet.java:80 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ErrorServlet.java:67 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/AboutUsServlet.java:68 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CategoryServlet.java:108 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:71 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/LoginServlet.java:59 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/OrderServlet.java:73 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:54 (rest_enum)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "WebUI->ImageProvider",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/AboutUsServlet.java",
+     "line": 64,
+     "check": "ok",
+     "file_owner": "WebUI"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseActionServlet.java:80 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/IndexServlet.java:60 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java:80 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java:101 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java:92 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java:94 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java:96 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProfileServlet.java:64 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ErrorServlet.java:63 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ErrorServlet.java:65 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/AboutUsServlet.java:54 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/AboutUsServlet.java:64 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/AboutUsServlet.java:66 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CategoryServlet.java:97 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CategoryServlet.java:99 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:59 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:75 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:110 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/LoginServlet.java:57 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/OrderServlet.java:71 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseServlet.java:52 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:54 (rest_enum)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "WebUI->Recommender",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java",
+     "line": 79,
+     "check": "ok",
+     "file_owner": "WebUI"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseActionServlet.java:84 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java:88 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java:79 (rest_wrapper)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:77 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:129 (rest_enum)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:55 (rest_enum)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "WebUI->Registry",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java",
+     "line": 71,
+     "check": "ok",
+     "file_owner": "WebUI"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseActionServlet.java:67 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseActionServlet.java:84 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CategoryServlet.java:71 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:69 (registry_client)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:71 (registry_client)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:73 (registry_client)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:75 (registry_client)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:77 (registry_client)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:95 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:110 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:129 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:45 (registry_client)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:54 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:56 (registry_client)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "Auth->Persistence",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/rest/AuthCartRest.java",
+     "line": 60,
+     "check": "ok",
+     "file_owner": "Auth"
+    },
+    {
+     "file": "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/rest/AuthUserActionsRest.java",
+     "line": 137,
+     "check": "ok",
+     "file_owner": "Auth"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:67 (rest_enum)",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/rest/AuthCartRest.java:60 (rest_enum)",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/rest/AuthUserActionsRest.java:96 (rest_enum)",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/rest/AuthUserActionsRest.java:106 (rest_enum)",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/rest/AuthUserActionsRest.java:137 (rest_enum)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "Auth->Registry",
+   "verdict": "reject",
+   "reasons": [
+    "no_marker"
+   ],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java",
+     "line": 22,
+     "check": "no_marker",
+     "file_owner": "Auth"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:56 (registry_client)",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:67 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:68 (registry_client)"
+   ]
+  },
+  {
+   "edge": "ImageProvider->Persistence",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java",
+     "line": 194,
+     "check": "ok",
+     "file_owner": "ImageProvider"
+    },
+    {
+     "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java",
+     "line": 61,
+     "check": "ok",
+     "file_owner": "ImageProvider"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:158 (rest_enum)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:194 (rest_enum)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:227 (rest_enum)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:60 (rest_enum)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:61 (rest_enum)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "ImageProvider->Registry",
+   "verdict": "reject",
+   "reasons": [
+    "no_marker"
+   ],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java",
+     "line": 21,
+     "check": "no_marker",
+     "file_owner": "ImageProvider"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:158 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:194 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:227 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:712 (registry_client)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:49 (registry_client)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:60 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:61 (registry_client)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:66 (registry_client)"
+   ]
+  },
+  {
+   "edge": "Persistence->Registry",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/daemons/InitialDataGenerationDaemon.java",
+     "line": 26,
+     "check": "no_marker",
+     "file_owner": "Persistence"
+    },
+    {
+     "file": "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/rest/DatabaseGenerationEndpoint.java",
+     "line": 58,
+     "check": "ok",
+     "file_owner": "Persistence"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/repository/CacheManager.java:52 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/repository/CacheManager.java:81 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/repository/CacheManager.java:137 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/repository/DataGenerator.java:415 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/daemons/InitialDataGenerationDaemon.java:56 (registry_client)",
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/daemons/InitialDataGenerationDaemon.java:76 (registry_client)",
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/rest/DatabaseGenerationEndpoint.java:58 (registry_client)"
+   ],
+   "warnings": [
+    "no_marker"
+   ]
+  },
+  {
+   "edge": "Recommender->Persistence",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java",
+     "line": 184,
+     "check": "ok",
+     "file_owner": "Recommender"
+    },
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java",
+     "line": 194,
+     "check": "ok",
+     "file_owner": "Recommender"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java:138 (rest_enum)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java:184 (rest_enum)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java:194 (rest_enum)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:72 (rest_enum)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:73 (rest_enum)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RetrainDaemon.java:61 (rest_enum)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "Recommender->Registry",
+   "verdict": "reject",
+   "reasons": [
+    "no_marker"
+   ],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java",
+     "line": 25,
+     "check": "no_marker",
+     "file_owner": "Recommender"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java:138 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java:214 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:61 (registry_client)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:72 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:73 (registry_client)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:75 (registry_client)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RetrainDaemon.java:61 (registry_client)"
+   ]
+  },
+  {
+   "edge": "Recommender->PopularityBasedRecommender",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java",
+     "line": 74,
+     "check": "ok",
+     "file_owner": "Recommender"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:31 (import)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:51 (use)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:74 (use)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "Recommender->SlopeOneRecommender",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java",
+     "line": 52,
+     "check": "ok",
+     "file_owner": "Recommender"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:29 (import)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:52 (use)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:60 (use)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "Recommender->PreprocessedSlopeOneRecommender",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java",
+     "line": 53,
+     "check": "ok",
+     "file_owner": "Recommender"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:28 (import)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:53 (use)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "Recommender->OrderBasedRecommender",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java",
+     "line": 54,
+     "check": "ok",
+     "file_owner": "Recommender"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:30 (import)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java:54 (use)"
+   ],
+   "warnings": []
+  }
+ ],
+ "parse_ok": true
+}

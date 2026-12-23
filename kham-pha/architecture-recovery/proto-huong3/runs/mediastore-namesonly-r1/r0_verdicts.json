@@ -1,0 +1,466 @@
+{
+ "round": 0,
+ "proposals": [
+  {
+   "source": "Facade",
+   "target": "MediaManagement",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java",
+     "line": 78
+    }
+   ],
+   "rationale": "Facade requires IMediaManagement"
+  },
+  {
+   "source": "Facade",
+   "target": "UserManagement",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java",
+     "line": 82
+    }
+   ],
+   "rationale": "Facade requires IUserManagement"
+  },
+  {
+   "source": "MediaManagement",
+   "target": "MediaAccess",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java",
+     "line": 57
+    },
+    {
+     "file": "Implementation/mediastore.basic/ejbconfig.xml",
+     "line": 25
+    },
+    {
+     "file": "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java",
+     "line": 61
+    },
+    {
+     "file": "Implementation/mediastore.basic/ejbconfig.xml",
+     "line": 45
+    }
+   ],
+   "rationale": "requires IMediaAccess, wired to mediaaccess"
+  },
+  {
+   "source": "MediaManagement",
+   "target": "Packaging",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java",
+     "line": 66
+    },
+    {
+     "file": "Implementation/mediastore.basic/ejbconfig.xml",
+     "line": 35
+    }
+   ],
+   "rationale": "requires IPackaging"
+  },
+  {
+   "source": "Cache",
+   "target": "MediaAccess",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.cache/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/cache/CacheImpl.java",
+     "line": 61
+    },
+    {
+     "file": "Implementation/mediastore.basic/ejbconfig.xml",
+     "line": 83
+    }
+   ],
+   "rationale": "Cache requires IDownload wired to mediaaccess"
+  },
+  {
+   "source": "TagWatermarking",
+   "target": "MediaAccess",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.tagwatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/tagwatermarking/TagWatermarkingImpl.java",
+     "line": 72
+    },
+    {
+     "file": "Implementation/mediastore.basic/ejbconfig.xml",
+     "line": 114
+    }
+   ],
+   "rationale": "requires IDownload wired to mediaaccess"
+  },
+  {
+   "source": "AudioWatermarking",
+   "target": "MediaAccess",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.audiowatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/audiowatermarking/AudioWatermarkingImpl.java",
+     "line": 85
+    },
+    {
+     "file": "Implementation/mediastore.basic/ejbconfig.xml",
+     "line": 199
+    }
+   ],
+   "rationale": "requires IDownload wired to mediaaccess"
+  },
+  {
+   "source": "Reencoding",
+   "target": "MediaAccess",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.reencoder/src/edu/kit/ipd/sdq/mediastore/ejb/reencoder/ReEncoderImpl.java",
+     "line": 67
+    },
+    {
+     "file": "Implementation/mediastore.basic/ejbconfig.xml",
+     "line": 230
+    }
+   ],
+   "rationale": "requires IDownload wired to mediaaccess"
+  },
+  {
+   "source": "UserManagement",
+   "target": "UserDBAdapter",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.usermanagement/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/usermanagement/UserManagementImpl.java",
+     "line": 46
+    }
+   ],
+   "rationale": "requires IUserDBAdapter"
+  },
+  {
+   "source": "UserDBAdapter",
+   "target": "DB",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/DbManager.java",
+     "line": 37
+    }
+   ],
+   "rationale": "JPA PersistenceContext Mediastore"
+  },
+  {
+   "source": "MediaAccess",
+   "target": "DB",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/DbManager.java",
+     "line": 37
+    }
+   ],
+   "rationale": "JPA PersistenceContext Mediastore"
+  }
+ ],
+ "withdrawn": [],
+ "verdicts": [
+  {
+   "edge": "Facade->MediaManagement",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java",
+     "line": 78,
+     "check": "ok",
+     "file_owner": "Facade"
+    }
+   ],
+   "hits": [
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:54 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:78 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:103 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:104 (var_use)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:110 (var_use)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:117 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:117 (var_use)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:128 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:128 (var_use)",
+    "Implementation/mediastore.basic/ejbconfig.xml:269 (config)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "Facade->UserManagement",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java",
+     "line": 82,
+     "check": "ok",
+     "file_owner": "Facade"
+    }
+   ],
+   "hits": [
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:52 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:82 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:88 (var_use)",
+    "Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java:95 (var_use)",
+    "Implementation/mediastore.basic/ejbconfig.xml:259 (config)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "MediaManagement->MediaAccess",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java",
+     "line": 57,
+     "check": "ok",
+     "file_owner": "MediaManagement"
+    },
+    {
+     "file": "Implementation/mediastore.basic/ejbconfig.xml",
+     "line": 25,
+     "check": "ok",
+     "file_owner": "MediaManagement"
+    },
+    {
+     "file": "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java",
+     "line": 61,
+     "check": "ok",
+     "file_owner": "MediaManagement"
+    },
+    {
+     "file": "Implementation/mediastore.basic/ejbconfig.xml",
+     "line": 45,
+     "check": "ok",
+     "file_owner": "MediaManagement"
+    }
+   ],
+   "hits": [
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:47 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:48 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:57 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:61 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:74 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:75 (var_use)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:81 (var_use)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:96 (var_use)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:97 (ejb_required_iface)",
+    "Implementation/mediastore.basic/ejbconfig.xml:23 (config)",
+    "Implementation/mediastore.basic/ejbconfig.xml:43 (config)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "MediaManagement->Packaging",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java",
+     "line": 66,
+     "check": "ok",
+     "file_owner": "MediaManagement"
+    },
+    {
+     "file": "Implementation/mediastore.basic/ejbconfig.xml",
+     "line": 35,
+     "check": "ok",
+     "file_owner": "MediaManagement"
+    }
+   ],
+   "hits": [
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:49 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:66 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:106 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:112 (var_use)",
+    "Implementation/mediastore.basic/ejbconfig.xml:33 (config)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "Cache->MediaAccess",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.cache/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/cache/CacheImpl.java",
+     "line": 61,
+     "check": "ok",
+     "file_owner": "Cache"
+    },
+    {
+     "file": "Implementation/mediastore.basic/ejbconfig.xml",
+     "line": 83,
+     "check": "ok",
+     "file_owner": "Cache"
+    }
+   ],
+   "hits": [
+    "Implementation/mediastore.ejb.cache/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/cache/CacheImpl.java:49 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.cache/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/cache/CacheImpl.java:61 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.cache/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/cache/CacheImpl.java:94 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.cache/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/cache/CacheImpl.java:95 (var_use)",
+    "Implementation/mediastore.basic/ejbconfig.xml:81 (config)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "TagWatermarking->MediaAccess",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.tagwatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/tagwatermarking/TagWatermarkingImpl.java",
+     "line": 72,
+     "check": "ok",
+     "file_owner": "TagWatermarking"
+    },
+    {
+     "file": "Implementation/mediastore.basic/ejbconfig.xml",
+     "line": 114,
+     "check": "ok",
+     "file_owner": "TagWatermarking"
+    }
+   ],
+   "hits": [
+    "Implementation/mediastore.ejb.tagwatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/tagwatermarking/TagWatermarkingImpl.java:60 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.tagwatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/tagwatermarking/TagWatermarkingImpl.java:72 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.tagwatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/tagwatermarking/TagWatermarkingImpl.java:79 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.tagwatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/tagwatermarking/TagWatermarkingImpl.java:79 (var_use)",
+    "Implementation/mediastore.basic/ejbconfig.xml:112 (config)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "AudioWatermarking->MediaAccess",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.audiowatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/audiowatermarking/AudioWatermarkingImpl.java",
+     "line": 85,
+     "check": "ok",
+     "file_owner": "AudioWatermarking"
+    },
+    {
+     "file": "Implementation/mediastore.basic/ejbconfig.xml",
+     "line": 199,
+     "check": "ok",
+     "file_owner": "AudioWatermarking"
+    }
+   ],
+   "hits": [
+    "Implementation/mediastore.ejb.audiowatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/audiowatermarking/AudioWatermarkingImpl.java:68 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.audiowatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/audiowatermarking/AudioWatermarkingImpl.java:85 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.audiowatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/audiowatermarking/AudioWatermarkingImpl.java:106 (var_use)",
+    "Implementation/mediastore.ejb.audiowatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/audiowatermarking/AudioWatermarkingImpl.java:107 (ejb_required_iface)",
+    "Implementation/mediastore.basic/ejbconfig.xml:197 (config)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "Reencoding->MediaAccess",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.reencoder/src/edu/kit/ipd/sdq/mediastore/ejb/reencoder/ReEncoderImpl.java",
+     "line": 67,
+     "check": "ok",
+     "file_owner": "Reencoding"
+    },
+    {
+     "file": "Implementation/mediastore.basic/ejbconfig.xml",
+     "line": 230,
+     "check": "ok",
+     "file_owner": "Reencoding"
+    }
+   ],
+   "hits": [
+    "Implementation/mediastore.ejb.reencoder/src/edu/kit/ipd/sdq/mediastore/ejb/reencoder/ReEncoderImpl.java:55 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.reencoder/src/edu/kit/ipd/sdq/mediastore/ejb/reencoder/ReEncoderImpl.java:67 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.reencoder/src/edu/kit/ipd/sdq/mediastore/ejb/reencoder/ReEncoderImpl.java:88 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.reencoder/src/edu/kit/ipd/sdq/mediastore/ejb/reencoder/ReEncoderImpl.java:88 (var_use)",
+    "Implementation/mediastore.basic/ejbconfig.xml:228 (config)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "UserManagement->UserDBAdapter",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.usermanagement/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/usermanagement/UserManagementImpl.java",
+     "line": 46,
+     "check": "ok",
+     "file_owner": "UserManagement"
+    }
+   ],
+   "hits": [
+    "Implementation/mediastore.ejb.usermanagement/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/usermanagement/UserManagementImpl.java:39 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.usermanagement/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/usermanagement/UserManagementImpl.java:46 (ejb_required_iface)",
+    "Implementation/mediastore.ejb.usermanagement/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/usermanagement/UserManagementImpl.java:54 (var_use)",
+    "Implementation/mediastore.ejb.usermanagement/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/usermanagement/UserManagementImpl.java:61 (var_use)",
+    "Implementation/mediastore.basic/ejbconfig.xml:143 (config)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "UserDBAdapter->DB",
+   "verdict": "reject",
+   "reasons": [
+    "wrong_subject"
+   ],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/DbManager.java",
+     "line": 37,
+     "check": "wrong_subject",
+     "file_owner": "DB"
+    }
+   ],
+   "hits": [
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:43 (use)",
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:53 (var_use)",
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:59 (var_use)",
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:64 (var_use)"
+   ]
+  },
+  {
+   "edge": "MediaAccess->DB",
+   "verdict": "reject",
+   "reasons": [
+    "wrong_subject"
+   ],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/DbManager.java",
+     "line": 37,
+     "check": "wrong_subject",
+     "file_owner": "DB"
+    }
+   ],
+   "hits": [
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:66 (use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:94 (var_use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:103 (var_use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:114 (var_use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:156 (var_use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:180 (var_use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:181 (var_use)"
+   ]
+  }
+ ],
+ "parse_ok": true
+}

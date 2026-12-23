@@ -1,0 +1,76 @@
+{
+ "round": 1,
+ "proposals": [
+  {
+   "source": "UserDBAdapter",
+   "target": "DB",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java",
+     "line": 43
+    }
+   ],
+   "rationale": "UserDBAdapterImpl declares a field of type DbManager (injected). The checker maps DbManager to the DB component, so this is a source-side reference to DB."
+  },
+  {
+   "source": "MediaAccess",
+   "target": "DB",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java",
+     "line": 66
+    }
+   ],
+   "rationale": "MediaAccessImpl declares a field of type DbManager (injected). The checker maps DbManager to the DB component, so this is a source-side reference to DB."
+  }
+ ],
+ "withdrawn": [],
+ "verdicts": [
+  {
+   "edge": "UserDBAdapter->DB",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java",
+     "line": 43,
+     "check": "ok",
+     "file_owner": "UserDBAdapter"
+    }
+   ],
+   "hits": [
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:43 (use)",
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:53 (var_use)",
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:59 (var_use)",
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:64 (var_use)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "MediaAccess->DB",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java",
+     "line": 66,
+     "check": "ok",
+     "file_owner": "MediaAccess"
+    }
+   ],
+   "hits": [
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:66 (use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:94 (var_use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:103 (var_use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:114 (var_use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:156 (var_use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:180 (var_use)",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:181 (var_use)"
+   ],
+   "warnings": []
+  }
+ ],
+ "parse_ok": true
+}

@@ -1,0 +1,17 @@
+{
+ "project": "mediastore",
+ "accepted": [
+  "Facade->MediaManagement",
+  "Facade->UserManagement",
+  "UserManagement->UserDBAdapter",
+  "UserDBAdapter->DB",
+  "MediaAccess->DB",
+  "MediaManagement->MediaAccess",
+  "MediaManagement->Packaging",
+  "Cache->MediaAccess",
+  "TagWatermarking->MediaAccess",
+  "AudioWatermarking->MediaAccess",
+  "Reencoding->MediaAccess"
+ ],
+ "still_rejected": []
+}

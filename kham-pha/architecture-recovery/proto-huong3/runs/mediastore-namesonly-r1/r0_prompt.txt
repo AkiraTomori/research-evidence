@@ -1,0 +1,28 @@
+You are recovering the component-level dependency graph of a software system from its source code.
+The repository is in the current working directory. Explore it with your tools (Read, Grep, Glob) before answering.
+
+The architecture has exactly these components. The code location of each component is fixed by a file->component mapping (given below when available); files outside the mapping belong to no component.
+(Code locations are NOT given: decide from the code which files implement each component. The checker uses a fixed hidden file->component mapping; file_owner in its feedback reveals it for the cited file.)
+- AudioWatermarking
+- Cache
+- DB
+- DownloadLoadBalancer
+- Facade
+- FileStorage
+- MediaAccess
+- MediaManagement
+- Packaging
+- ParallelWatermarking
+- Reencoding
+- TagWatermarking
+- UserDBAdapter
+- UserManagement
+
+Task: find every directed edge A -> B between these components.
+Rules:
+- A -> B means component A calls or depends on component B (A is the caller/user, B is the callee/provider).
+- For a data store (e.g. a component named DB) only edges X -> DB count, never DB -> X.
+- Each edge MUST cite at least one evidence location (file path relative to repo root + line number). The evidence must be a line inside the code of the SOURCE component A that references B (an import, a call, a field/variable of B's type, or a wiring/configuration entry that connects A to B). Do not invent locations.
+- Do not propose edges you cannot support with evidence.
+Return ONLY one JSON object, no prose:
+{"edges":[{"source":str,"target":str,"evidence":[{"file":str,"line":int}],"rationale":str}]}

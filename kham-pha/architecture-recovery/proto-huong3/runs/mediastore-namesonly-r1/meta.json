@@ -1,0 +1,95 @@
+{
+ "project": "mediastore",
+ "model": "sonnet (claude -p, subscription)",
+ "claude_version": "2.1.348 (Claude Code)",
+ "calls": 2,
+ "total_seconds": 54.6,
+ "runs": [
+  {
+   "tag": "r0",
+   "rc": 0,
+   "seconds": 36.3,
+   "num_turns": 7,
+   "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 24500,
+    "cache_read_input_tokens": 91239,
+    "output_tokens": 3153,
+    "output_tokens_details": {
+     "thinking_tokens": 369
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 24500,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1907,
+      "cache_read_input_tokens": 25737,
+      "cache_creation_input_tokens": 2073,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 2073
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "total_cost_usd_list_price": 0.13885989999999998,
+   "is_error": false,
+   "date": "2026-12-23T19:40:12"
+  },
+  {
+   "tag": "r1",
+   "rc": 0,
+   "seconds": 18.3,
+   "num_turns": 3,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 3103,
+    "cache_read_input_tokens": 12441,
+    "output_tokens": 684,
+    "output_tokens_details": {
+     "thinking_tokens": 79
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 3103,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 383,
+      "cache_read_input_tokens": 7363,
+      "cache_creation_input_tokens": 818,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 818
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "total_cost_usd_list_price": 0.0207542,
+   "is_error": false,
+   "date": "2026-12-23T19:40:30"
+  }
+ ]
+}

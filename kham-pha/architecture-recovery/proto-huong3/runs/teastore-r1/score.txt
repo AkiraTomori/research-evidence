@@ -1,0 +1,25 @@
+== teastore: GT verified 21 cạnh (dựng bởi build_gt.py = cùng bộ kiểm -> TỰ CHẤM, chỉ là smoke test)
+  vòng 0, không lọc (~B2)            n=16  P=1.00 R=0.76 (TP 16, FP 0, FN 5)  FP=[]  FN=['Auth->Registry', 'ImageProvider->Registry', 'Persistence->Registry', 'Recommender->Registry', 'WebUI->Registry']
+  vòng 0, chỉ cạnh accept            n=16  P=1.00 R=0.76 (TP 16, FP 0, FN 5)  FP=[]  FN=['Auth->Registry', 'ImageProvider->Registry', 'Persistence->Registry', 'Recommender->Registry', 'WebUI->Registry']
+  cuối (accept sau 0 vòng sửa)       n=16  P=1.00 R=0.76 (TP 16, FP 0, FN 5)  FP=[]  FN=['Auth->Registry', 'ImageProvider->Registry', 'Persistence->Registry', 'Recommender->Registry', 'WebUI->Registry']
+  -- vòng 0: 16 cạnh gửi bộ kiểm, accept 16, reject 0, rút 0, parse_ok=True
+     lý do reject: {}
+     evidence: {'ok': 25, 'n': 25}
+     accept WebUI->Persistence                      verified                  
+     accept WebUI->Recommender                      verified                  
+     accept WebUI->Auth                             verified                  
+     accept WebUI->ImageProvider                    verified                  
+     accept Auth->Persistence                       verified                  
+     accept ImageProvider->Persistence              verified                  
+     accept Recommender->Persistence                verified                  
+     accept Recommender->OrderBasedRecommender      verified                  
+     accept Recommender->PopularityBasedRecommender verified                  
+     accept Recommender->SlopeOneRecommender        verified                  
+     accept Recommender->PreprocessedSlopeOneRecommenderverified                  
+     accept DummyRecommender->Recommender           verified                  
+     accept OrderBasedRecommender->Recommender      verified                  
+     accept PopularityBasedRecommender->Recommender verified                  
+     accept SlopeOneRecommender->Recommender        verified                  
+     accept PreprocessedSlopeOneRecommender->SlopeOneRecommenderverified                  
+  -- cạnh bị reject ở vòng 0: 0; sửa được (accept ở vòng sau): 0 []
+  -- cạnh sửa được nằm trong GT: 0; cạnh thêm mới ở vòng sửa (không có ở vòng 0): []

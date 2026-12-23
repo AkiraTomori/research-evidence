@@ -1,0 +1,25 @@
+== mediastore: GT verified 11 cạnh (dựng bởi build_gt.py = cùng bộ kiểm -> TỰ CHẤM, chỉ là smoke test)
+  vòng 0, không lọc (~B2)            n=11  P=1.00 R=1.00 (TP 11, FP 0, FN 0)  FP=[]  FN=[]
+  vòng 0, chỉ cạnh accept            n=9   P=1.00 R=0.82 (TP 9, FP 0, FN 2)  FP=[]  FN=['MediaAccess->DB', 'UserDBAdapter->DB']
+  cuối (accept sau 1 vòng sửa)       n=11  P=1.00 R=1.00 (TP 11, FP 0, FN 0)  FP=[]  FN=[]
+  -- vòng 0: 11 cạnh gửi bộ kiểm, accept 9, reject 2, rút 0, parse_ok=True
+     lý do reject: {'wrong_subject': 2}
+     evidence: {'ok': 17, 'wrong_subject': 2, 'n': 19}
+     accept Facade->MediaManagement                 verified                  
+     accept Facade->UserManagement                  verified                  
+     accept MediaManagement->MediaAccess            verified                  
+     accept MediaManagement->Packaging              verified                  
+     accept Cache->MediaAccess                      verified                  
+     accept TagWatermarking->MediaAccess            verified                  
+     accept AudioWatermarking->MediaAccess          verified                  
+     accept Reencoding->MediaAccess                 verified                  
+     accept UserManagement->UserDBAdapter           verified                  
+     reject UserDBAdapter->DB                       verified                  wrong_subject
+     reject MediaAccess->DB                         verified                  wrong_subject
+  -- vòng 1: 2 cạnh gửi bộ kiểm, accept 2, reject 0, rút 0, parse_ok=True
+     lý do reject: {}
+     evidence: {'ok': 2, 'n': 2}
+     accept UserDBAdapter->DB                       verified                  
+     accept MediaAccess->DB                         verified                  
+  -- cạnh bị reject ở vòng 0: 2; sửa được (accept ở vòng sau): 2 ['MediaAccess->DB', 'UserDBAdapter->DB']
+  -- cạnh sửa được nằm trong GT: 2; cạnh thêm mới ở vòng sửa (không có ở vòng 0): []

@@ -1,0 +1,131 @@
+{
+ "round": 1,
+ "proposals": [
+  {
+   "source": "Auth",
+   "target": "Registry",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java",
+     "line": 68
+    }
+   ],
+   "rationale": "AuthStartup calls RegistryClient.getClient().register(...) at startup (and unregister at line 56)."
+  },
+  {
+   "source": "ImageProvider",
+   "target": "Registry",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java",
+     "line": 61
+    },
+    {
+     "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java",
+     "line": 66
+    }
+   ],
+   "rationale": "ImageProviderStartup uses RegistryClient.getClient().runAfterServiceIsAvailable and register."
+  },
+  {
+   "source": "Recommender",
+   "target": "Registry",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java",
+     "line": 73
+    },
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java",
+     "line": 75
+    }
+   ],
+   "rationale": "RecommenderStartup uses RegistryClient.getClient().runAfterServiceIsAvailable and register."
+  }
+ ],
+ "withdrawn": [],
+ "verdicts": [
+  {
+   "edge": "Auth->Registry",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java",
+     "line": 68,
+     "check": "ok",
+     "file_owner": "Auth"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:56 (registry_client)",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:67 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:68 (registry_client)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "ImageProvider->Registry",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java",
+     "line": 61,
+     "check": "ok",
+     "file_owner": "ImageProvider"
+    },
+    {
+     "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java",
+     "line": 66,
+     "check": "ok",
+     "file_owner": "ImageProvider"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:158 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:194 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:227 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:712 (registry_client)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:49 (registry_client)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:60 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:61 (registry_client)",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:66 (registry_client)"
+   ],
+   "warnings": []
+  },
+  {
+   "edge": "Recommender->Registry",
+   "verdict": "accept",
+   "reasons": [],
+   "edge_status": "verified",
+   "evidence": [
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java",
+     "line": 73,
+     "check": "ok",
+     "file_owner": "Recommender"
+    },
+    {
+     "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java",
+     "line": 75,
+     "check": "ok",
+     "file_owner": "Recommender"
+    }
+   ],
+   "hits": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java:138 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java:214 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:61 (registry_client)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:72 (registry_lb_indirect)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:73 (registry_client)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:75 (registry_client)",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RetrainDaemon.java:61 (registry_client)"
+   ],
+   "warnings": []
+  }
+ ],
+ "parse_ok": true
+}

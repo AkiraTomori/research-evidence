@@ -1,0 +1,31 @@
+== teastore: GT verified 21 cạnh (dựng bởi build_gt.py = cùng bộ kiểm -> TỰ CHẤM, chỉ là smoke test)
+  vòng 0, không lọc (~B2)            n=16  P=1.00 R=0.76 (TP 16, FP 0, FN 5)  FP=[]  FN=['DummyRecommender->Recommender', 'OrderBasedRecommender->Recommender', 'PopularityBasedRecommender->Recommender', 'PreprocessedSlopeOneRecommender->SlopeOneRecommender', 'SlopeOneRecommender->Recommender']
+  vòng 0, chỉ cạnh accept            n=13  P=1.00 R=0.62 (TP 13, FP 0, FN 8)  FP=[]  FN=['Auth->Registry', 'DummyRecommender->Recommender', 'ImageProvider->Registry', 'OrderBasedRecommender->Recommender', 'PopularityBasedRecommender->Recommender', 'PreprocessedSlopeOneRecommender->SlopeOneRecommender', 'Recommender->Registry', 'SlopeOneRecommender->Recommender']
+  cuối (accept sau 1 vòng sửa)       n=16  P=1.00 R=0.76 (TP 16, FP 0, FN 5)  FP=[]  FN=['DummyRecommender->Recommender', 'OrderBasedRecommender->Recommender', 'PopularityBasedRecommender->Recommender', 'PreprocessedSlopeOneRecommender->SlopeOneRecommender', 'SlopeOneRecommender->Recommender']
+  -- vòng 0: 16 cạnh gửi bộ kiểm, accept 13, reject 3, rút 0, parse_ok=True
+     lý do reject: {'no_marker': 3}
+     evidence: {'ok': 17, 'no_marker': 4, 'n': 21}
+     accept WebUI->Persistence                      verified                  
+     accept WebUI->Auth                             verified                  
+     accept WebUI->ImageProvider                    verified                  
+     accept WebUI->Recommender                      verified                  
+     accept WebUI->Registry                         verified                  
+     accept Auth->Persistence                       verified                  
+     reject Auth->Registry                          verified                  no_marker
+     accept ImageProvider->Persistence              verified                  
+     reject ImageProvider->Registry                 verified                  no_marker
+     accept Persistence->Registry                   verified                  
+     accept Recommender->Persistence                verified                  
+     reject Recommender->Registry                   verified                  no_marker
+     accept Recommender->PopularityBasedRecommender verified                  
+     accept Recommender->SlopeOneRecommender        verified                  
+     accept Recommender->PreprocessedSlopeOneRecommenderverified                  
+     accept Recommender->OrderBasedRecommender      verified                  
+  -- vòng 1: 3 cạnh gửi bộ kiểm, accept 3, reject 0, rút 0, parse_ok=True
+     lý do reject: {}
+     evidence: {'ok': 5, 'n': 5}
+     accept Auth->Registry                          verified                  
+     accept ImageProvider->Registry                 verified                  
+     accept Recommender->Registry                   verified                  
+  -- cạnh bị reject ở vòng 0: 3; sửa được (accept ở vòng sau): 3 ['Auth->Registry', 'ImageProvider->Registry', 'Recommender->Registry']
+  -- cạnh sửa được nằm trong GT: 3; cạnh thêm mới ở vòng sửa (không có ở vòng 0): []

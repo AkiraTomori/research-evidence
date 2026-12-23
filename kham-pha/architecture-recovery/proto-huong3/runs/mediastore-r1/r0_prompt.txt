@@ -1,0 +1,27 @@
+You are recovering the component-level dependency graph of a software system from its source code.
+The repository is in the current working directory. Explore it with your tools (Read, Grep, Glob) before answering.
+
+The architecture has exactly these components. The code location of each component (file or directory prefix, relative to repo root) is fixed and given below; files not listed belong to no component.
+- AudioWatermarking: Implementation/mediastore.ejb.audiowatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/audiowatermarking
+- Cache: Implementation/mediastore.ejb.cache/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/cache
+- DB: Implementation/mediastore.basic/src/edu/kit/ipd/sdq/mediastore/basic/exceptions/DbException.java, Implementation/mediastore.basic/src/edu/kit/ipd/sdq/mediastore/basic/exceptions/UserAlreadyExistsException.java, Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/DbManager.java, Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/DbManager.java
+- DownloadLoadBalancer: (no code location)
+- Facade: Implementation/mediastore.ejb.facade/src/edu/kit/ipd/sdq/mediastore/ejb/facade/FacadeImpl.java
+- FileStorage: (no code location)
+- MediaAccess: Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/Audio.java, Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java
+- MediaManagement: Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java
+- Packaging: Implementation/mediastore.ejb.packaging/src/edu/kit/ipd/sdq/mediastore/ejb/packaging/PackagingImpl.java
+- ParallelWatermarking: (no code location)
+- Reencoding: Implementation/mediastore.ejb.reencoder/src/edu/kit/ipd/sdq/mediastore/ejb/reencoder/ReEncoderImpl.java
+- TagWatermarking: Implementation/mediastore.ejb.tagwatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/tagwatermarking/TagWatermarkingImpl.java
+- UserDBAdapter: Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/User.java, Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java
+- UserManagement: Implementation/mediastore.ejb.usermanagement/ejbModule/edu/kit/ipd/sdq/mediastore/ejb/usermanagement
+
+Task: find every directed edge A -> B between these components.
+Rules:
+- A -> B means component A calls or depends on component B (A is the caller/user, B is the callee/provider).
+- For a data store (e.g. a component named DB) only edges X -> DB count, never DB -> X.
+- Each edge MUST cite at least one evidence location (file path relative to repo root + line number). The evidence must be a line inside the code of the SOURCE component A that references B (an import, a call, a field/variable of B's type, or a wiring/configuration entry that connects A to B). Do not invent locations.
+- Do not propose edges you cannot support with evidence.
+Return ONLY one JSON object, no prose:
+{"edges":[{"source":str,"target":str,"evidence":[{"file":str,"line":int}],"rationale":str}]}

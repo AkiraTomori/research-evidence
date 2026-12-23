@@ -1,0 +1,83 @@
+You are recovering the component-level dependency graph of a software system from its source code.
+The repository is in the current working directory. Explore it with your tools (Read, Grep, Glob) before answering.
+
+Components (fixed file->component mapping; files outside it belong to no component):
+(Code locations are NOT given: decide from the code which files implement each component. The checker uses a fixed hidden file->component mapping; file_owner in its feedback reveals it for the cited file.)
+- AudioWatermarking
+- Cache
+- DB
+- DownloadLoadBalancer
+- Facade
+- FileStorage
+- MediaAccess
+- MediaManagement
+- Packaging
+- ParallelWatermarking
+- Reencoding
+- TagWatermarking
+- UserDBAdapter
+- UserManagement
+
+Rules: A -> B means A calls or depends on B (caller -> callee). For a data store (DB) only X -> DB counts. Evidence must be a line inside the code of the SOURCE component A that references B (import, call, field/variable of B's type, or a wiring/configuration entry connecting A to B).
+
+You proposed edges earlier. A deterministic checker accepted these (no action needed):
+- Facade->MediaManagement
+- Facade->UserManagement
+- MediaManagement->MediaAccess
+- MediaManagement->Packaging
+- Cache->MediaAccess
+- TagWatermarking->MediaAccess
+- AudioWatermarking->MediaAccess
+- Reencoding->MediaAccess
+- UserManagement->UserDBAdapter
+
+The checker REJECTED these edges. For each one, the reasons and the per-evidence diagnosis are given:
+[
+ {
+  "edge": "UserDBAdapter->DB",
+  "verdict": "reject",
+  "reasons": [
+   "wrong_subject"
+  ],
+  "evidence": [
+   {
+    "file": "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/DbManager.java",
+    "line": 37,
+    "check": "wrong_subject",
+    "file_owner": "DB"
+   }
+  ]
+ },
+ {
+  "edge": "MediaAccess->DB",
+  "verdict": "reject",
+  "reasons": [
+   "wrong_subject"
+  ],
+  "evidence": [
+   {
+    "file": "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/DbManager.java",
+    "line": 37,
+    "check": "wrong_subject",
+    "file_owner": "DB"
+   }
+  ]
+ }
+]
+
+Meaning of the reason codes:
+- wrong_subject: the cited file does not belong to the source component (see file_owner; null = no component).
+- no_marker: the cited file belongs to the source component, but no reference to the target was found within +-3 lines of the cited line.
+- wrong_location: the file does not exist or the line number is out of range.
+- no_evidence: the checker found no reference from the source's code to the target's code at all.
+- reverse_only: references exist only in the opposite direction (target -> source).
+- exception_only: the source only references exception types declared in the target.
+- test_only: references only in test code.
+- no_code_owner: the source or target component has no code location.
+- convention_sink: edges out of a data store are not counted (only X -> DB).
+- evidence_missing: no evidence was given.
+
+For each rejected edge, either (a) re-propose it with NEW evidence that addresses the reasons, or (b) withdraw it if you now think it does not exist. You may also flip the direction if the code shows it.
+Return ONLY one JSON object, no prose:
+{"edges":[{"source":str,"target":str,"evidence":[{"file":str,"line":int}],"rationale":str}],
+ "withdrawn":[{"edge":"A->B","why":str}]}

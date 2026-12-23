@@ -1,0 +1,24 @@
+You are recovering the component-level dependency graph of a software system from its source code.
+The repository is in the current working directory. Explore it with your tools (Read, Grep, Glob) before answering.
+
+The architecture has exactly these components. The code location of each component is fixed by a file->component mapping (given below when available); files outside the mapping belong to no component.
+- Auth: services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth, services/tools.descartes.teastore.auth/src/test/java/tools/descartes/teastore/auth
+- DummyRecommender: services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/DummyRecommender.java, services/tools.descartes.teastore.recommender/src/test/java/tools/descartes/teastore/recommender/algorithm/DummyRecommenderTest.java
+- ImageProvider: services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image, services/tools.descartes.teastore.image/src/test/java/tools/descartes/teastore/image
+- OrderBasedRecommender: services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/orderbased/OrderBasedRecommender.java, services/tools.descartes.teastore.recommender/src/test/java/tools/descartes/teastore/recommender/algorithm/OrderBasedRecommenderTest.java
+- Persistence: services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence, services/tools.descartes.teastore.persistence/src/test/java/tools/descartes/teastore/persistence
+- PopularityBasedRecommender: services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/pop/PopularityBasedRecommender.java, services/tools.descartes.teastore.recommender/src/test/java/tools/descartes/teastore/recommender/algorithm/PopularityBasedRecommenderTest.java
+- PreprocessedSlopeOneRecommender: services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/cf/PreprocessedSlopeOneRecommender.java, services/tools.descartes.teastore.recommender/src/test/java/tools/descartes/teastore/recommender/algorithm/PreprocessedSlopeOneRecommenderTest.java
+- Recommender: services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/AbstractRecommender.java, services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/IRecommender.java, services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/OrderItemSet.java, services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/RecommenderSelector.java, services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/UseFallBackException.java, services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/rest, services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet, services/tools.descartes.teastore.recommender/src/test/java/tools/descartes/teastore/recommender/algorithm/AbstractRecommenderFunctionalityTest.java, services/tools.descartes.teastore.recommender/src/test/java/tools/descartes/teastore/recommender/algorithm/AbstractRecommenderTest.java
+- Registry: services/tools.descartes.teastore.registry/src/main/java/tools/descartes/teastore/registry
+- SlopeOneRecommender: services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/algorithm/impl/cf/SlopeOneRecommender.java, services/tools.descartes.teastore.recommender/src/test/java/tools/descartes/teastore/recommender/algorithm/SlopeOneRecommenderTest.java
+- WebUI: services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui, tools/test_webui.sh
+
+Task: find every directed edge A -> B between these components.
+Rules:
+- A -> B means component A calls or depends on component B (A is the caller/user, B is the callee/provider).
+- For a data store (e.g. a component named DB) only edges X -> DB count, never DB -> X.
+- Each edge MUST cite at least one evidence location (file path relative to repo root + line number). The evidence must be a line inside the code of the SOURCE component A that references B (an import, a call, a field/variable of B's type, or a wiring/configuration entry that connects A to B). Do not invent locations.
+- Do not propose edges you cannot support with evidence.
+Return ONLY one JSON object, no prose:
+{"edges":[{"source":str,"target":str,"evidence":[{"file":str,"line":int}],"rationale":str}]}

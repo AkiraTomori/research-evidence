@@ -1,0 +1,99 @@
+You are recovering the component-level dependency graph of a software system from its source code.
+The repository is in the current working directory. Explore it with your tools (Read, Grep, Glob) before answering.
+
+Components (fixed file->component mapping; files outside it belong to no component):
+(Code locations are NOT given: decide from the code which files implement each component. The checker uses a fixed hidden file->component mapping; file_owner in its feedback reveals it for the cited file.)
+- Auth
+- DummyRecommender
+- ImageProvider
+- OrderBasedRecommender
+- Persistence
+- PopularityBasedRecommender
+- PreprocessedSlopeOneRecommender
+- Recommender
+- Registry
+- SlopeOneRecommender
+- WebUI
+
+Rules: A -> B means A calls or depends on B (caller -> callee). For a data store (DB) only X -> DB counts. Evidence must be a line inside the code of the SOURCE component A that references B (import, call, field/variable of B's type, or a wiring/configuration entry connecting A to B).
+
+You proposed edges earlier. A deterministic checker accepted these (no action needed):
+- WebUI->Persistence
+- WebUI->Auth
+- WebUI->ImageProvider
+- WebUI->Recommender
+- WebUI->Registry
+- Auth->Persistence
+- ImageProvider->Persistence
+- Persistence->Registry
+- Recommender->Persistence
+- Recommender->PopularityBasedRecommender
+- Recommender->SlopeOneRecommender
+- Recommender->PreprocessedSlopeOneRecommender
+- Recommender->OrderBasedRecommender
+
+The checker REJECTED these edges. For each one, the reasons and the per-evidence diagnosis are given:
+[
+ {
+  "edge": "Auth->Registry",
+  "verdict": "reject",
+  "reasons": [
+   "no_marker"
+  ],
+  "evidence": [
+   {
+    "file": "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java",
+    "line": 22,
+    "check": "no_marker",
+    "file_owner": "Auth"
+   }
+  ]
+ },
+ {
+  "edge": "ImageProvider->Registry",
+  "verdict": "reject",
+  "reasons": [
+   "no_marker"
+  ],
+  "evidence": [
+   {
+    "file": "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java",
+    "line": 21,
+    "check": "no_marker",
+    "file_owner": "ImageProvider"
+   }
+  ]
+ },
+ {
+  "edge": "Recommender->Registry",
+  "verdict": "reject",
+  "reasons": [
+   "no_marker"
+  ],
+  "evidence": [
+   {
+    "file": "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java",
+    "line": 25,
+    "check": "no_marker",
+    "file_owner": "Recommender"
+   }
+  ]
+ }
+]
+
+Meaning of the reason codes:
+- wrong_subject: the cited file does not belong to the source component (see file_owner; null = no component).
+- no_marker: the cited file belongs to the source component, but no reference to the target was found within +-3 lines of the cited line.
+- wrong_location: the file does not exist or the line number is out of range.
+- no_evidence: the checker found no reference from the source's code to the target's code at all.
+- reverse_only: references exist only in the opposite direction (target -> source).
+- exception_only: the source only references exception types declared in the target.
+- test_only: references only in test code.
+- no_code_owner: the source or target component has no code location.
+- convention_sink: edges out of a data store are not counted (only X -> DB).
+- evidence_missing: no evidence was given.
+
+For each rejected edge, either (a) re-propose it with NEW evidence that addresses the reasons, or (b) withdraw it if you now think it does not exist. You may also flip the direction if the code shows it.
+Return ONLY one JSON object, no prose:
+{"edges":[{"source":str,"target":str,"evidence":[{"file":str,"line":int}],"rationale":str}],
+ "withdrawn":[{"edge":"A->B","why":str}]}
