@@ -331,6 +331,49 @@ Nguồn: Semantic Scholar API. Hạt giống là 35 mã arXiv trong file này v�
 
 **Kết luận sau C2b:** A27 thu hẹp khoảng trống. Đã có người đăng ký nghiên cứu sinh tài liệu kiến trúc từ repo có evidence grounding và traceability. Theo abstract, A27 chưa có kiểm chứng deterministic từng cạnh trong vòng sinh và chưa so multi-agent với single-agent, nên phần đó vẫn chưa thấy ai làm. Khi viết đóng góp phải trích A27 và nêu khác biệt. A28 đã đọc toàn văn: kết luận "grounding không giúp" của nó chỉ nói về độ ổn định; khi đo độ đúng trên chính dữ liệu của nó, đưa kết quả phân tích code vào làm recall tăng từ 0.205 lên 0.703 ([ngoai-dokovic-c3](../pilot/ngoai-dokovic-c3/README.md)).
 
+### Nhu cầu người dùng và công cụ cùng hướng (tìm 2026-12-23)
+
+Nguồn: tìm trên web (Hacker News, diễn đàn, blog, GitHub), khoảng 2024–2026. Không phải bài báo, nên không đánh mã A. Các trang dưới đây đã được mở và đọc, trừ những chỗ có ghi chú khác. Đây là bằng chứng có thật nhưng rời rạc, không phải khảo sát có hệ thống.
+
+**N1. Người dùng thật phàn nàn về sơ đồ hoặc tài liệu do AI sinh**
+
+| Thời điểm | Nguồn | Ai | Nội dung |
+|---|---|---|---|
+| 12/2024 | [HN Show HN: GitDiagram](https://news.ycombinator.com/item?id=42521769) (222 điểm, 62 bình luận) | Người dùng, tác giả repo | "erroneous and missed connections limit their usefulness" (có ví dụ một quan hệ không có thật và một import bị sót); chính tác giả repo cedit nói sơ đồ "missing a few connections"; GitDiagram chỉ đọc cây thư mục và README; repo lớn (linux, llvm, nixpkgs) báo lỗi ">200k tokens". Cũng có người khen là sơ đồ đúng ở mức tổng quan |
+| 12/2024 | [Reddit r/softwarearchitecture, luồng Swark](https://pol1.lr.ggtyler.dev/r/softwarearchitecture/comments/1h49nqj/swark_automatic_architecture_diagrams_from_code/m02p846/?context=3) | Người dùng | Với một repo C++, Copilot chỉ xử lý được 82/1000 file vì giới hạn token, nên sơ đồ thiếu phụ thuộc. **Chỉ thấy qua đoạn trích của công cụ tìm kiếm; mở trang thì bị timeout** |
+| 08/2025 | [HN: DeepWiki](https://news.ycombinator.com/item?id=45011615) | Người bảo trì OSS | "caught DeepWiki hallucinating pretty convincingly far more than once"; với LLVM: "incomplete to just plain incorrect" |
+| 11/2025 | [HN: DeepWiki](https://news.ycombinator.com/item?id=45884860) | Người bảo trì repo codebook | "so wrong in every section… The generated diagrams make no sense… It's also outdated". Một ví dụ bị người khác phản bác |
+| 04/2026 | [Diễn đàn OpenWrt](https://forum.openwrt.org/t/important-consideration-deepwiki-ai-generated-docs-may-contain-inaccuracies/249471) | Người bảo trì nhiều package | DeepWiki "frequently produces hallucinations", đưa "misleading architecture or dependency information", không tự cập nhật khi repo đổi |
+
+**N2. Khảo sát về tài liệu kiến trúc lỗi thời**
+
+| Nguồn | Loại | Mẫu | Kết quả |
+|---|---|---|---|
+| Anthony, Berntsson, Santilli, Wohlrab, "We're Drifting Apart", ICSA 2024 ([PDF](https://rebekkaa.github.io/files/2024_ICSA.pdf)) | Học thuật, đã đọc PDF | Phỏng vấn 11, khảo sát 63 lập trình viên | 64% đồng ý "Having outdated documentation is a big problem for us"; 85% cho rằng tài liệu kém làm code dễ lệch kiến trúc; 66% cho rằng drift gây vấn đề chất lượng. Người được phỏng vấn P7: "nothing [in the code] matches the documentation" |
+| [IcePanel State of Software Architecture 2025](https://icepanel.io/blog/state-of-software-architecture-survey-2025) (đăng 01/2026) | Bên bán công cụ | 75 người | "Keeping documentation up to date was overwhelmingly the biggest challenge". Bài không ghi phần trăm |
+| [Khảo sát vFunction 2025](https://www.businesswire.com/news/home/20250429304389/en/New-Survey-While-63-of-Companies-Claim-Sound-Software-Architecture-Practices-Over-Half-Face-Project-Delays-and-Security-Risks-Observed-Alongside-Architectural-Misalignment) | Bên bán công cụ | Hơn 600 người | 56% có tài liệu không khớp với kiến trúc đang chạy. **Chỉ thấy qua đoạn trích của công cụ tìm kiếm; trang gốc trả 403** |
+| CIAO (A03), khảo sát người dùng | Học thuật | 22 lập trình viên | Phần tài liệu sát code được đánh giá chính xác cao hơn phần diễn giải. Đây là cảm nhận của người dùng, không phải đo độ đúng |
+
+**N3. Công cụ kiểm sơ đồ bằng code (đối thủ trực tiếp)**
+
+| Công cụ | Thời điểm | Kiểm gì | Giới hạn |
+|---|---|---|---|
+| [Arrowproof](https://github.com/ahmtsahin/arrowproof) | [Show HN](https://hnshowcase.com/post/49933793/arrowproof-check-an-llm-drawn-architecture-diagram-against-y) 10/2026; 4 sao, MIT | Từng quan hệ trên sơ đồ Excalidraw: verified, gián tiếp, ngược chiều, không có trong code; liệt kê import có trong code mà sơ đồ không vẽ | **Chỉ đọc import**, tự ghi "HTTP calls, queues, dependency injection and imports with computed names are not visible". Chỉ Python và JS/TS. Đánh giá chỉ có 1 ví dụ là Flask |
+| [archproof](https://github.com/NebulaTris/archproof) | 2026; 4 sao, MIT | Quan hệ có dòng code làm bằng chứng; so sơ đồ có sẵn với code, báo quan hệ ngược chiều hoặc thiếu | Python, JS/TS, Go. Đánh giá là 1 bản demo (2/5 quan hệ sai, thiếu 7) |
+| [arch-drift](https://github.com/stmic168/arch-drift/pull/18) | PR merge 11/2026 | Quan hệ cấm, quan hệ hoặc thành phần chưa có trong tài liệu | Đánh giá thử nhỏ, ghi "5 TP / 27 FP" |
+| [CodeBoarding](https://news.ycombinator.com/item?id=44737689) | Show HN 07/2025 | Kiểm phân tích của LLM với control-flow graph của static analysis | Không có số đo |
+| [Archify](https://github.com/tt-a1i/archify) | 2026 | Node phải tồn tại trong repo ([Better Stack](https://betterstack.com/community/guides/ai/archify-architecture/)); có chẩn đoán dependency thiếu trên sơ đồ | Theo README, không có bước kiểm từng quan hệ. Không công bố số đo |
+
+GitDiagram và Swark (đề xuất ngày 30/10, nhóm công cụ bên ngoài): theo README, cả hai chỉ sinh Mermaid và không kiểm quan hệ với code.
+
+**Kết luận:**
+- Nhu cầu có thật, và có bằng chứng từ người dùng (N1, N2).
+- **Kiểm sơ đồ bằng import không còn mới** (N3, chủ yếu xuất hiện trong 10–11/2026). Các công cụ trên chưa có ba thứ:
+  1. Quan hệ không đi qua import (URL, config, profile, messaging). Đây là vùng mọi công cụ hụt, theo phát hiện 4.6 trong [TOM-TAT-NHANH](../../../TOM-TAT-NHANH.md).
+  2. Java/Spring.
+  3. Đánh giá có số liệu trên nhiều repo.
+- Khi viết đóng góp phải trích Arrowproof và archproof, rồi nêu khác biệt theo ba điểm trên.
+
 ### Ngoài phạm vi nhưng có liên quan
 
 - **Hallucinated Coupling** (arXiv [2512.04273](https://arxiv.org/abs/2512.04273)): dùng AST kiểm tra code do LLM sinh có import vi phạm layering không. Về sinh code, không phải sơ đồ; mẫu rất nhỏ (n = 5).
