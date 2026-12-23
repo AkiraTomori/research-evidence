@@ -1,0 +1,229 @@
+{
+ "components": [
+  "AccessLayer",
+  "Agent",
+  "AppClient",
+  "AppkeyManager",
+  "AppkeyValidate",
+  "AttachCheck",
+  "BusinessClient",
+  "BusinessServerA",
+  "BusinessServerB",
+  "BusinessServerC",
+  "BusinessServers",
+  "CaseManager",
+  "CgiCaseExecutor",
+  "CgiHealthCheck",
+  "CgiManager",
+  "CgiPortal",
+  "CgiProxy1",
+  "CgiProxy2",
+  "CheckParameter",
+  "Clients",
+  "DailyReport",
+  "DataBank",
+  "Developer",
+  "DocumentGenerate",
+  "Download",
+  "Formatter",
+  "GlobalLimit",
+  "HttpTestClient",
+  "LogAnalysis",
+  "LogConsumer",
+  "LogTreeInquire",
+  "Logging",
+  "LoginPermission",
+  "MetricsReport",
+  "Mock",
+  "MonitorAlarm",
+  "MsgCenter",
+  "Mysql",
+  "OpenrestyA",
+  "OpenrestyB",
+  "OtherBusinessServers",
+  "PermissionCenter",
+  "Plugin",
+  "ProxyCore",
+  "ProxyLayer",
+  "RedisCache",
+  "ServiceManager",
+  "SupportPlatform",
+  "TaskScheduler",
+  "Upload",
+  "UserCenter",
+  "WebClient"
+ ],
+ "edges_system": [
+  [
+   "Clients",
+   "AccessLayer"
+  ],
+  [
+   "AccessLayer",
+   "CgiProxy1"
+  ],
+  [
+   "AccessLayer",
+   "ProxyLayer"
+  ],
+  [
+   "CgiProxy1",
+   "ProxyCore"
+  ],
+  [
+   "CgiProxy1",
+   "SupportPlatform"
+  ],
+  [
+   "ProxyCore",
+   "CgiProxy1"
+  ],
+  [
+   "CgiProxy1",
+   "BusinessServers"
+  ],
+  [
+   "Clients",
+   "CgiPortal"
+  ],
+  [
+   "CgiPortal",
+   "SupportPlatform"
+  ],
+  [
+   "CgiPortal",
+   "AccessLayer"
+  ],
+  [
+   "SupportPlatform",
+   "LogConsumer"
+  ],
+  [
+   "LogConsumer",
+   "TaskScheduler"
+  ],
+  [
+   "TaskScheduler",
+   "SupportPlatform"
+  ],
+  [
+   "TaskScheduler",
+   "BusinessServers"
+  ]
+ ],
+ "edges_interface": [],
+ "ref_edges_raw": [
+  {
+   "ref": "WebClient->AccessLayer",
+   "lifted": "Clients->AccessLayer"
+  },
+  {
+   "ref": "AppClient->AccessLayer",
+   "lifted": "Clients->AccessLayer"
+  },
+  {
+   "ref": "BusinessClient->AccessLayer",
+   "lifted": "Clients->AccessLayer"
+  },
+  {
+   "ref": "AccessLayer->CgiProxy1",
+   "lifted": "AccessLayer->CgiProxy1"
+  },
+  {
+   "ref": "AccessLayer->CgiProxy2",
+   "lifted": "AccessLayer->ProxyLayer"
+  },
+  {
+   "ref": "Formatter->ProxyCore",
+   "lifted": "CgiProxy1->ProxyCore"
+  },
+  {
+   "ref": "AppkeyValidate->RedisCache",
+   "lifted": "CgiProxy1->SupportPlatform"
+  },
+  {
+   "ref": "AppkeyValidate->Mysql",
+   "lifted": "CgiProxy1->SupportPlatform"
+  },
+  {
+   "ref": "GlobalLimit->RedisCache",
+   "lifted": "CgiProxy1->SupportPlatform"
+  },
+  {
+   "ref": "LoginPermission->UserCenter",
+   "lifted": "CgiProxy1->SupportPlatform"
+  },
+  {
+   "ref": "LoginPermission->PermissionCenter",
+   "lifted": "CgiProxy1->SupportPlatform"
+  },
+  {
+   "ref": "Logging->MsgCenter",
+   "lifted": "CgiProxy1->SupportPlatform"
+  },
+  {
+   "ref": "ProxyCore->Plugin",
+   "lifted": "ProxyCore->CgiProxy1"
+  },
+  {
+   "ref": "Upload->DataBank",
+   "lifted": "CgiProxy1->SupportPlatform"
+  },
+  {
+   "ref": "Download->DataBank",
+   "lifted": "CgiProxy1->SupportPlatform"
+  },
+  {
+   "ref": "Agent->BusinessServers",
+   "lifted": "CgiProxy1->BusinessServers"
+  },
+  {
+   "ref": "Developer->CgiPortal",
+   "lifted": "Clients->CgiPortal"
+  },
+  {
+   "ref": "CgiPortal->Mysql",
+   "lifted": "CgiPortal->SupportPlatform"
+  },
+  {
+   "ref": "CgiPortal->DataBank",
+   "lifted": "CgiPortal->SupportPlatform"
+  },
+  {
+   "ref": "HttpTestClient->AccessLayer",
+   "lifted": "CgiPortal->AccessLayer"
+  },
+  {
+   "ref": "MsgCenter->LogConsumer",
+   "lifted": "SupportPlatform->LogConsumer"
+  },
+  {
+   "ref": "LogConsumer->LogAnalysis",
+   "lifted": "LogConsumer->TaskScheduler"
+  },
+  {
+   "ref": "LogConsumer->DailyReport",
+   "lifted": "LogConsumer->TaskScheduler"
+  },
+  {
+   "ref": "LogAnalysis->DataBank",
+   "lifted": "TaskScheduler->SupportPlatform"
+  },
+  {
+   "ref": "DailyReport->DataBank",
+   "lifted": "TaskScheduler->SupportPlatform"
+  },
+  {
+   "ref": "CgiCaseExecutor->BusinessServers",
+   "lifted": "TaskScheduler->BusinessServers"
+  },
+  {
+   "ref": "CgiHealthCheck->BusinessServers",
+   "lifted": "TaskScheduler->BusinessServers"
+  }
+ ],
+ "mapped_nodes": [
+  "CgiProxy1",
+  "ProxyCore"
+ ]
+}

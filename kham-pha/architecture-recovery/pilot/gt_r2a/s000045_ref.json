@@ -1,0 +1,74 @@
+{
+ "components": [
+  "Application",
+  "PluginInitCompile",
+  "QapmCollect",
+  "QapmPlugin",
+  "QapmPluginPackage",
+  "QapmReport",
+  "QapmSdk",
+  "QapmSdkPackage",
+  "QapmStorage"
+ ],
+ "edges_system": [
+  [
+   "Application",
+   "QapmSdk"
+  ],
+  [
+   "QapmSdk",
+   "QapmCollect"
+  ],
+  [
+   "QapmSdk",
+   "QapmStorage"
+  ],
+  [
+   "QapmSdk",
+   "QapmReport"
+  ],
+  [
+   "Application",
+   "QapmPlugin"
+  ],
+  [
+   "QapmPlugin",
+   "QapmPluginPackage"
+  ]
+ ],
+ "edges_interface": [],
+ "ref_edges_raw": [
+  {
+   "ref": "Application->QapmSdk",
+   "lifted": "Application->QapmSdk"
+  },
+  {
+   "ref": "QapmSdk->QapmCollect",
+   "lifted": "QapmSdk->QapmCollect"
+  },
+  {
+   "ref": "QapmSdk->QapmStorage",
+   "lifted": "QapmSdk->QapmStorage"
+  },
+  {
+   "ref": "QapmSdk->QapmReport",
+   "lifted": "QapmSdk->QapmReport"
+  },
+  {
+   "ref": "Application->QapmPlugin",
+   "lifted": "Application->QapmPlugin"
+  },
+  {
+   "ref": "QapmPlugin->PluginInitCompile",
+   "lifted": "QapmPlugin->QapmPluginPackage"
+  }
+ ],
+ "mapped_nodes": [
+  "Application",
+  "QapmCollect",
+  "QapmPlugin",
+  "QapmReport",
+  "QapmSdk",
+  "QapmStorage"
+ ]
+}

@@ -1,0 +1,15 @@
+== s000045: 61 file java, 11 ứng viên | {'no_evidence': 2, 'verified': 8, 'no_code_owner': 1} | hit trong file không thuộc component nào: {'QapmSdk': 2, 'QapmStorage': 2, 'QapmReport': 11, 'QapmPlugin': 6, 'QapmCollect': 2}
+  no_evidence        Application->QapmPlugin                      {}                                    PCM
+  verified           Application->QapmSdk                         {'import': 1, 'use': 1}               PCM
+  verified           QapmCollect->QapmPlugin                      {'import': 2, 'use': 4}               chi_code_scan
+  verified           QapmCollect->QapmSdk                         {'import': 1, 'use': 2}               chi_code_scan
+  verified           QapmCollect->QapmStorage                     {'import': 2, 'use': 2}               chi_code_scan
+  verified           QapmPlugin->QapmCollect                      {'import': 2, 'use': 6, 'var_use': 2} chi_code_scan
+  no_code_owner      QapmPlugin->QapmPluginPackage                {}                                    PCM
+  verified           QapmSdk->QapmCollect                         {'import': 2, 'use': 2}               PCM
+  no_evidence        QapmSdk->QapmReport                          {}                                    PCM
+  verified           QapmSdk->QapmStorage                         {'import': 1, 'use': 1}               PCM
+  verified           QapmStorage->QapmSdk                         {'import': 1, 'use': 1}               chi_code_scan
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  -- P/R so với GT verified (8 mũi tên):
+  PCM              P=0.50 R=0.38 (TP 3, FP 3, FN 5)  FP: ['Application->QapmPlugin', 'QapmPlugin->QapmPluginPackage', 'QapmSdk->QapmReport']

@@ -1,0 +1,26 @@
+== s000001: 42 file java, 22 ứng viên | {'no_code_owner': 3, 'no_evidence': 5, 'verified': 14} | hit trong file không thuộc component nào: {'Processor': 33, 'Result': 40, 'Tally': 38, 'ResultDecorators': 21, 'TallyFilters': 15, 'Parameters': 1, 'SeatAllocationMethod': 29}
+  no_code_owner      CandidatesVotes->Tally                       {}                                    PCM
+  no_code_owner      Config->Processor                            {}                                    PCM
+  no_evidence        Parameters->Processor                        {}                                    PCM
+  verified           Parameters->ResultDecorators                 {'import': 1, 'use': 5}               chi_code_scan
+  verified           Parameters->SeatAllocationMethod             {'import': 1, 'use': 3}               chi_code_scan
+  verified           Parameters->Tally                            {'import': 1, 'use': 3}               chi_code_scan
+  verified           Parameters->TallyFilters                     {'import': 1, 'use': 5}               chi_code_scan
+  verified           Processor->Parameters                        {'use': 5, 'var_use': 28}             chi_code_scan
+  verified           Processor->Result                            {'import': 1, 'use': 2}               PCM
+  verified           Processor->ResultDecorators                  {'import': 1, 'use': 4, 'var_use': 1} chi_code_scan
+  verified           Processor->SeatAllocationMethod              {'import': 1, 'use': 2}               chi_code_scan
+  verified           Processor->Tally                             {'import': 1, 'use': 2}               chi_code_scan
+  verified           Processor->TallyFilters                      {'import': 1, 'use': 4, 'var_use': 1} chi_code_scan
+  no_code_owner      Result->CandidatesSeats                      {}                                    PCM
+  no_evidence        ResultDecorators->Processor                  {}                                    PCM
+  verified           ResultDecorators->Result                     {'use': 4, 'import': 3, 'var_use': 2} chi_code_scan
+  no_evidence        SeatAllocationMethod->Processor              {}                                    PCM
+  verified           SeatAllocationMethod->Result                 {'use': 22, 'import': 13, 'var_use': 18}chi_code_scan
+  verified           SeatAllocationMethod->Tally                  {'use': 8, 'import': 7, 'var_use': 39}chi_code_scan
+  no_evidence        Tally->Processor                             {}                                    PCM
+  no_evidence        TallyFilters->Processor                      {}                                    PCM
+  verified           TallyFilters->Tally                          {'use': 3, 'import': 2, 'var_use': 1} chi_code_scan
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  -- P/R so với GT verified (14 mũi tên):
+  PCM              P=0.11 R=0.07 (TP 1, FP 8, FN 13)  FP: ['CandidatesVotes->Tally', 'Config->Processor', 'Parameters->Processor', 'Result->CandidatesSeats']

@@ -1,0 +1,68 @@
+{
+ "components": [
+  "Blockchain",
+  "Frontend",
+  "IPFS",
+  "OracleService",
+  "PredictionContract",
+  "PredictionProcess",
+  "User"
+ ],
+ "edges_system": [
+  [
+   "User",
+   "Frontend"
+  ],
+  [
+   "PredictionProcess",
+   "Blockchain"
+  ],
+  [
+   "OracleService",
+   "Blockchain"
+  ],
+  [
+   "Frontend",
+   "Blockchain"
+  ],
+  [
+   "Blockchain",
+   "Frontend"
+  ],
+  [
+   "Frontend",
+   "IPFS"
+  ]
+ ],
+ "edges_interface": [],
+ "ref_edges_raw": [
+  {
+   "ref": "User->Frontend",
+   "lifted": "User->Frontend"
+  },
+  {
+   "ref": "PredictionProcess->PredictionContract",
+   "lifted": "PredictionProcess->Blockchain"
+  },
+  {
+   "ref": "OracleService->PredictionContract",
+   "lifted": "OracleService->Blockchain"
+  },
+  {
+   "ref": "Frontend->PredictionContract",
+   "lifted": "Frontend->Blockchain"
+  },
+  {
+   "ref": "PredictionContract->Frontend",
+   "lifted": "Blockchain->Frontend"
+  },
+  {
+   "ref": "Frontend->IPFS",
+   "lifted": "Frontend->IPFS"
+  }
+ ],
+ "mapped_nodes": [
+  "OracleService",
+  "PredictionProcess"
+ ]
+}

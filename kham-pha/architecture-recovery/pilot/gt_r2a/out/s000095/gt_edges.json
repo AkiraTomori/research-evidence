@@ -1,0 +1,551 @@
+{
+ "project": "s000095",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "DetailedView->EventBus",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 14
+   },
+   "n_hits": 16,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GpsDetailedViewFragment.java:31 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GpsDetailedViewFragment.java:34 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GpsDetailedViewFragment.java:284 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DetailedView->Loggers",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GpsDetailedViewFragment.java:35 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GpsDetailedViewFragment.java:36 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GpsDetailedViewFragment.java:140 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DetailedView->OtherFragments",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GpsDetailedViewFragment.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DetailedView->Uploaders",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GpsDetailedViewFragment.java:37 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GpsDetailedViewFragment.java:38 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GpsDetailedViewFragment.java:201 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EventBus->DetailedView",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "EventBus->Loggers",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "EventBus->OtherFragments",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "EventBus->SimpleView",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "EventBus->Uploaders",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "GpsLogger->LocationListeners",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "GpxLogger->Loggers",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/Gpx10FileLogger.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "KmlLogger->Loggers",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/Kml22FileLogger.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "LocationListeners->EventBus",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Loggers->EventBus",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/opengts/OpenGTSJob.java:5 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/opengts/OpenGTSJob.java:52 (use)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/opengts/OpenGTSJob.java:57 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Loggers->GpxLogger",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/FileLoggerFactory.java:43 (use)"
+   ],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Loggers->KmlLogger",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/FileLoggerFactory.java:48 (use)"
+   ],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Loggers->NmeaEncoder",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Loggers->OtherLoggers",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/FileLoggerFactory.java:25 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/FileLoggerFactory.java:53 (use)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/FileLoggerFactory.java:63 (use)"
+   ],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "MainActivity->DetailedView",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/GpsMainActivity.java:54 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/GpsMainActivity.java:460 (use)"
+   ],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "MainActivity->EventBus",
+   "status": "verified",
+   "kinds": {
+    "import": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/GpsMainActivity.java:45 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/GpsMainActivity.java:46 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MainActivity->OtherFragments",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/GpsMainActivity.java:52 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/GpsMainActivity.java:53 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/GpsMainActivity.java:464 (use)"
+   ],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "MainActivity->SimpleView",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/GpsMainActivity.java:55 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/GpsMainActivity.java:457 (use)"
+   ],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "MainActivity->Uploaders",
+   "status": "verified",
+   "kinds": {
+    "import": 5,
+    "use": 10,
+    "var_use": 2
+   },
+   "n_hits": 17,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/GpsMainActivity.java:47 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/GpsMainActivity.java:48 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/GpsMainActivity.java:49 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NmeaEncoder->OpenGtsEndpoint",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "OtherFragments->EventBus",
+   "status": "verified",
+   "kinds": {
+    "import": 5,
+    "use": 7
+   },
+   "n_hits": 12,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GenericViewFragment.java:34 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GenericViewFragment.java:37 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GenericViewFragment.java:38 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OtherLoggers->EventBus",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/customurl/CustomUrlJob.java:6 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/customurl/CustomUrlJob.java:75 (use)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/customurl/CustomUrlJob.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OtherLoggers->Loggers",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "import": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/PlainTextFileLogger.java:37 (use)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/customurl/CustomUrlLogger.java:23 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/loggers/customurl/CustomUrlLogger.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SimpleView->EventBus",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 10
+   },
+   "n_hits": 12,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GpsSimpleViewFragment.java:37 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GpsSimpleViewFragment.java:40 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GpsSimpleViewFragment.java:282 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SimpleView->OtherFragments",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/views/GpsSimpleViewFragment.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UploadJobs->Dropbox",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "UploadJobs->EventBus",
+   "status": "verified",
+   "kinds": {
+    "import": 5,
+    "use": 14
+   },
+   "n_hits": 19,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/ftp/FtpJob.java:4 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/ftp/FtpJob.java:172 (use)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/ftp/FtpJob.java:174 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UploadJobs->OpenStreetMap",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "UploadJobs->Uploaders",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/gdocs/GDocsJob.java:48 (use)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/email/AutoEmailJob.java:50 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Uploaders->EventBus",
+   "status": "verified",
+   "kinds": {
+    "import": 9,
+    "use": 12
+   },
+   "n_hits": 21,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/AlarmReceiver.java:23 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/AlarmReceiver.java:37 (use)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/ftp/AutoFtpFragment.java:25 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Uploaders->Loggers",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/opengts/OpenGTSHelper.java:23 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/opengts/OpenGTSHelper.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Uploaders->MainActivity",
+   "status": "verified",
+   "kinds": {
+    "import": 3,
+    "use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/osm/OSMAuthorizationFragment.java:28 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/osm/OSMAuthorizationFragment.java:118 (use)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/dropbox/DropboxAuthorizationFragment.java:26 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Uploaders->OtherFragments",
+   "status": "verified",
+   "kinds": {
+    "import": 3,
+    "use": 9,
+    "var_use": 11
+   },
+   "n_hits": 23,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/ftp/AutoFtpFragment.java:29 (import)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/ftp/AutoFtpFragment.java:67 (use)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/ftp/AutoFtpFragment.java:73 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Uploaders->UploadJobs",
+   "status": "verified",
+   "kinds": {
+    "use": 7
+   },
+   "n_hits": 7,
+   "examples": [
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/ftp/FtpHelper.java:69 (use)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/ftp/FtpHelper.java:88 (use)",
+    "gpslogger/src/main/java/com/mendhak/gpslogger/senders/osm/OSMHelper.java:112 (use)"
+   ],
+   "sources": [
+    "PCM"
+   ]
+  }
+ ]
+}

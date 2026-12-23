@@ -2,6 +2,8 @@
 
 [← Tóm tắt domain](../00-tom-tat.md) · Trước đó: [03-phat-hien-lech](03-phat-hien-lech.md) · Ngày: 2026-12-23 · Trạng thái: `Exploring`, do agent dựng, **chưa có người duyệt**
 
+> **Cập nhật 2026-12-23 (quy ước chiều mũi tên do người dùng chốt):** A → B nghĩa là A gọi hoặc phụ thuộc B; với DB chỉ tính X → DB. MediaStore bỏ `DB→MediaAccess` và `DB→UserDBAdapter` (gắn nhãn `excluded_convention_sink`), nên số mũi tên verified là **11** thay vì 13. Các số liệu MediaStore bên dưới viết trước khi chốt quy ước; số mới nằm trong `gt/out/mediastore/report.txt`. TeaStore, TEAMMATES, JabRef không đổi. Kiểm mù trên dự án mới: [07](07-g-r2a-kiem-mu.md).
+
 ## Vì sao làm
 
 [03-phat-hien-lech](03-phat-hien-lech.md) cho thấy trên các dự án này, chỗ yếu nằm ở đáp án dùng để chấm, không phải ở LLM:

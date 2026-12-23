@@ -1,0 +1,160 @@
+{
+ "components": [
+  "BlockchainNetwork",
+  "BootstrapServer",
+  "BootstrapStore",
+  "ExternalApps",
+  "Lwm2mClientOne",
+  "Lwm2mClientTwo",
+  "Lwm2mServer",
+  "ManagementUi",
+  "Platform",
+  "SecureApi"
+ ],
+ "edges_system": [
+  [
+   "Platform",
+   "SecureApi"
+  ],
+  [
+   "SecureApi",
+   "Platform"
+  ],
+  [
+   "SecureApi",
+   "Lwm2mServer"
+  ],
+  [
+   "Lwm2mServer",
+   "Lwm2mClientOne"
+  ],
+  [
+   "Lwm2mClientOne",
+   "Lwm2mServer"
+  ],
+  [
+   "Lwm2mClientOne",
+   "BootstrapServer"
+  ],
+  [
+   "BootstrapServer",
+   "Lwm2mClientOne"
+  ],
+  [
+   "Lwm2mServer",
+   "Platform"
+  ],
+  [
+   "Platform",
+   "Lwm2mServer"
+  ],
+  [
+   "BootstrapServer",
+   "Platform"
+  ],
+  [
+   "Platform",
+   "BootstrapServer"
+  ],
+  [
+   "BootstrapServer",
+   "SecureApi"
+  ]
+ ],
+ "edges_interface": [],
+ "ref_edges_raw": [
+  {
+   "ref": "ExternalApps->SecureApi",
+   "lifted": "Platform->SecureApi"
+  },
+  {
+   "ref": "SecureApi->ExternalApps",
+   "lifted": "SecureApi->Platform"
+  },
+  {
+   "ref": "SecureApi->Lwm2mServer",
+   "lifted": "SecureApi->Lwm2mServer"
+  },
+  {
+   "ref": "ExternalApps->ManagementUi",
+   "lifted": "Platform->Platform"
+  },
+  {
+   "ref": "ManagementUi->SecureApi",
+   "lifted": "Platform->SecureApi"
+  },
+  {
+   "ref": "ManagementUi->BlockchainNetwork",
+   "lifted": "Platform->Platform"
+  },
+  {
+   "ref": "Lwm2mServer->Lwm2mClientOne",
+   "lifted": "Lwm2mServer->Lwm2mClientOne"
+  },
+  {
+   "ref": "Lwm2mClientOne->Lwm2mServer",
+   "lifted": "Lwm2mClientOne->Lwm2mServer"
+  },
+  {
+   "ref": "Lwm2mServer->Lwm2mClientOne",
+   "lifted": "Lwm2mServer->Lwm2mClientOne"
+  },
+  {
+   "ref": "Lwm2mClientOne->Lwm2mServer",
+   "lifted": "Lwm2mClientOne->Lwm2mServer"
+  },
+  {
+   "ref": "Lwm2mClientOne->BootstrapServer",
+   "lifted": "Lwm2mClientOne->BootstrapServer"
+  },
+  {
+   "ref": "BootstrapServer->Lwm2mClientOne",
+   "lifted": "BootstrapServer->Lwm2mClientOne"
+  },
+  {
+   "ref": "Lwm2mServer->BlockchainNetwork",
+   "lifted": "Lwm2mServer->Platform"
+  },
+  {
+   "ref": "BlockchainNetwork->Lwm2mServer",
+   "lifted": "Platform->Lwm2mServer"
+  },
+  {
+   "ref": "BootstrapServer->BlockchainNetwork",
+   "lifted": "BootstrapServer->Platform"
+  },
+  {
+   "ref": "BlockchainNetwork->BootstrapServer",
+   "lifted": "Platform->BootstrapServer"
+  },
+  {
+   "ref": "BlockchainNetwork->BootstrapStore",
+   "lifted": "Platform->Platform"
+  },
+  {
+   "ref": "BlockchainNetwork->BootstrapStore",
+   "lifted": "Platform->Platform"
+  },
+  {
+   "ref": "BlockchainNetwork->BootstrapStore",
+   "lifted": "Platform->Platform"
+  },
+  {
+   "ref": "SecureApi->BlockchainNetwork",
+   "lifted": "SecureApi->Platform"
+  },
+  {
+   "ref": "BootstrapServer->SecureApi",
+   "lifted": "BootstrapServer->SecureApi"
+  }
+ ],
+ "mapped_nodes": [
+  "BootstrapServer",
+  "Lwm2mClientOne",
+  "Lwm2mServer",
+  "SecureApi"
+ ],
+ "aliases": {
+  "Lwm2mClientTwo": "Lwm2mClientOne"
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "project": "s000007",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "AccessLayer->CgiProxy1",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "AccessLayer->ProxyLayer",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "CgiPortal->AccessLayer",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "CgiPortal->SupportPlatform",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "CgiProxy1->BusinessServers",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "CgiProxy1->ProxyCore",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "proxy-server/src/main/java/org/lyh/http/proxy/HttpProxyServer.java:9 (import)",
+    "proxy-server/src/main/java/org/lyh/http/proxy/HttpProxyServer.java:42 (use)",
+    "proxy-server/src/main/java/org/lyh/http/proxy/bean/AccessLog.java:5 (import)"
+   ],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "CgiProxy1->SupportPlatform",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Clients->AccessLayer",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Clients->CgiPortal",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "LogConsumer->TaskScheduler",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "ProxyCore->CgiProxy1",
+   "status": "verified",
+   "kinds": {
+    "import": 22,
+    "use": 30,
+    "var_use": 6
+   },
+   "n_hits": 58,
+   "examples": [
+    "proxy-server/src/main/java/org/lyh/http/proxy/core/ClientToProxyHandler.java:12 (import)",
+    "proxy-server/src/main/java/org/lyh/http/proxy/core/ClientToProxyHandler.java:13 (import)",
+    "proxy-server/src/main/java/org/lyh/http/proxy/core/ClientToProxyHandler.java:14 (import)"
+   ],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "SupportPlatform->LogConsumer",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "TaskScheduler->BusinessServers",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "TaskScheduler->SupportPlatform",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  }
+ ]
+}

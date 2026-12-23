@@ -4,6 +4,8 @@
 
 Các việc WP02 trước đây ghi là "bị chặn vì cần API" hoặc "chưa làm". Các bước gọi LLM đều chạy bằng subscription (`claude -p`, Claude Agent SDK đăng nhập CLI, hoặc proxy cục bộ chuyển request OpenAI sang `claude -p`), không dùng API trả phí. Chi phí ghi bên dưới là "USD quy đổi" do CLI báo, không phải tiền đã trả. Code do LLM sinh (ArchView) và binary tải về (SARIF) đều chạy trong Docker, `--network none`.
 
+> **Cập nhật 2026-12-23 (quy ước chiều mũi tên):** sau khi người dùng chốt "DB chỉ tính X → DB", GT MediaStore còn 11 mũi tên verified. Chấm lại MediaStore: CIAO P 1.00 / **R 1.00**, ArchView P 0.67 / **R 0.73**, Code of Theseus P 0.50 / **R 0.55** (file `score*.txt` đã cập nhật). Các số MediaStore bên dưới là trước khi chốt quy ước; TeaStore không đổi.
+
 ## Tóm tắt
 
 | Việc | Kết quả | Ý nghĩa cho đề tài |

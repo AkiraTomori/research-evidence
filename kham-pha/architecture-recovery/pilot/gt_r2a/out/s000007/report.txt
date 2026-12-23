@@ -1,0 +1,18 @@
+== s000007: 36 file java, 14 ứng viên | {'no_code_owner': 12, 'verified': 2} | hit trong file không thuộc component nào: {}
+  no_code_owner      AccessLayer->CgiProxy1                       {}                                    PCM
+  no_code_owner      AccessLayer->ProxyLayer                      {}                                    PCM
+  no_code_owner      CgiPortal->AccessLayer                       {}                                    PCM
+  no_code_owner      CgiPortal->SupportPlatform                   {}                                    PCM
+  no_code_owner      CgiProxy1->BusinessServers                   {}                                    PCM
+  verified           CgiProxy1->ProxyCore                         {'import': 2, 'use': 4}               PCM
+  no_code_owner      CgiProxy1->SupportPlatform                   {}                                    PCM
+  no_code_owner      Clients->AccessLayer                         {}                                    PCM
+  no_code_owner      Clients->CgiPortal                           {}                                    PCM
+  no_code_owner      LogConsumer->TaskScheduler                   {}                                    PCM
+  verified           ProxyCore->CgiProxy1                         {'import': 22, 'use': 30, 'var_use': 6}PCM
+  no_code_owner      SupportPlatform->LogConsumer                 {}                                    PCM
+  no_code_owner      TaskScheduler->BusinessServers               {}                                    PCM
+  no_code_owner      TaskScheduler->SupportPlatform               {}                                    PCM
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  -- P/R so với GT verified (2 mũi tên):
+  PCM              P=0.14 R=1.00 (TP 2, FP 12, FN 0)  FP: ['AccessLayer->CgiProxy1', 'AccessLayer->ProxyLayer', 'CgiPortal->AccessLayer', 'CgiPortal->SupportPlatform']

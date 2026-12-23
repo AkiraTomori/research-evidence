@@ -17,7 +17,7 @@
 3. **Phát hiện ảnh hưởng tới novelty của G1:** replication package của Code2UML (cập nhật 2026-10-30) đã có **kiểm chứng tất định từng quan hệ trong class diagram** kèm evidence file:dòng. Vì vậy G1 phải thu hẹp lại (xem mục 6).
 4. Chưa chạy được baseline LLM nào (CIAO, ArchView, Code2UML generation) vì chưa có ngân sách API. *Cập nhật sau WP02: đã chạy baseline LLM thăm dò bằng subscription, xem [pilot](../pilot/00-ket-qua-pilot.md). Ngày 2026-12-23 chạy được cả CIAO và Code2UML generation bằng subscription ([pilot/06](../pilot/06-artifact-subscription.md)).*
 
-**Gate 2 (dataset và baseline tái lập được): CONDITIONAL GO.** Xem mục 7.
+**Gate 2 (dataset và baseline tái lập được): GO** (người dùng xác nhận 2026-12-23; trước đó CONDITIONAL GO). Xem mục 7.
 
 ---
 
@@ -168,7 +168,7 @@ Nguồn: `release/audits/` trong [uml-study-data](https://github.com/alingabriel
 
 **Lý do không phải GO:** chưa chạy được hệ thống LLM nào, nên chưa thấy được failure mà G1 giả định. **Lý do không phải NO-GO:** dataset và baseline static dùng được, chi phí để chạy một baseline LLM là nhỏ.
 
-**Cập nhật 2026-12-23:** theo bằng chứng mới, cả hai tiêu chí còn thiếu đã đạt. Nâng Gate 2 lên GO hay không là **quyết định của người dùng**; trạng thái giữ CONDITIONAL GO cho tới khi người dùng xác nhận.
+**Cập nhật 2026-12-23:** theo bằng chứng mới, cả hai tiêu chí còn thiếu đã đạt. **Người dùng xác nhận Gate 2 GO (2026-12-23).** Các việc chưa làm được ghi thành giới hạn: chưa có người thứ hai kiểm các mẫu agent tự đọc; CIAO/ArchView chạy bằng Sonnet thay model của paper; SARIF lệch kết quả công bố; TransArC hoãn.
 
 ## 8. Giới hạn
 

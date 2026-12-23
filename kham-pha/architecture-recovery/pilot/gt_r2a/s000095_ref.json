@@ -1,0 +1,190 @@
+{
+ "components": [
+  "DetailedView",
+  "Dropbox",
+  "EventBus",
+  "GooglePlayServices",
+  "GpsLogger",
+  "GpxLogger",
+  "KmlLogger",
+  "LocationCapture",
+  "LocationListeners",
+  "Loggers",
+  "LoggingLayer",
+  "MainActivity",
+  "NmeaEncoder",
+  "OpenGtsEndpoint",
+  "OpenStreetMap",
+  "OtherFragments",
+  "OtherLoggers",
+  "SimpleView",
+  "UploadJobs",
+  "UploadLayer",
+  "Uploaders",
+  "UserInterface"
+ ],
+ "edges_system": [
+  [
+   "MainActivity",
+   "SimpleView"
+  ],
+  [
+   "MainActivity",
+   "DetailedView"
+  ],
+  [
+   "MainActivity",
+   "OtherFragments"
+  ],
+  [
+   "GpsLogger",
+   "LocationListeners"
+  ],
+  [
+   "LocationListeners",
+   "EventBus"
+  ],
+  [
+   "EventBus",
+   "SimpleView"
+  ],
+  [
+   "EventBus",
+   "DetailedView"
+  ],
+  [
+   "EventBus",
+   "OtherFragments"
+  ],
+  [
+   "EventBus",
+   "Loggers"
+  ],
+  [
+   "EventBus",
+   "Uploaders"
+  ],
+  [
+   "Loggers",
+   "GpxLogger"
+  ],
+  [
+   "Loggers",
+   "KmlLogger"
+  ],
+  [
+   "Loggers",
+   "NmeaEncoder"
+  ],
+  [
+   "Loggers",
+   "OtherLoggers"
+  ],
+  [
+   "Uploaders",
+   "UploadJobs"
+  ],
+  [
+   "UploadJobs",
+   "OpenStreetMap"
+  ],
+  [
+   "UploadJobs",
+   "Dropbox"
+  ],
+  [
+   "NmeaEncoder",
+   "OpenGtsEndpoint"
+  ]
+ ],
+ "edges_interface": [],
+ "ref_edges_raw": [
+  {
+   "ref": "MainActivity->SimpleView",
+   "lifted": "MainActivity->SimpleView"
+  },
+  {
+   "ref": "MainActivity->DetailedView",
+   "lifted": "MainActivity->DetailedView"
+  },
+  {
+   "ref": "MainActivity->OtherFragments",
+   "lifted": "MainActivity->OtherFragments"
+  },
+  {
+   "ref": "GooglePlayServices->LocationListeners",
+   "lifted": "GpsLogger->LocationListeners"
+  },
+  {
+   "ref": "LocationListeners->EventBus",
+   "lifted": "LocationListeners->EventBus"
+  },
+  {
+   "ref": "EventBus->SimpleView",
+   "lifted": "EventBus->SimpleView"
+  },
+  {
+   "ref": "EventBus->DetailedView",
+   "lifted": "EventBus->DetailedView"
+  },
+  {
+   "ref": "EventBus->OtherFragments",
+   "lifted": "EventBus->OtherFragments"
+  },
+  {
+   "ref": "EventBus->Loggers",
+   "lifted": "EventBus->Loggers"
+  },
+  {
+   "ref": "EventBus->Uploaders",
+   "lifted": "EventBus->Uploaders"
+  },
+  {
+   "ref": "Loggers->GpxLogger",
+   "lifted": "Loggers->GpxLogger"
+  },
+  {
+   "ref": "Loggers->KmlLogger",
+   "lifted": "Loggers->KmlLogger"
+  },
+  {
+   "ref": "Loggers->NmeaEncoder",
+   "lifted": "Loggers->NmeaEncoder"
+  },
+  {
+   "ref": "Loggers->OtherLoggers",
+   "lifted": "Loggers->OtherLoggers"
+  },
+  {
+   "ref": "Uploaders->UploadJobs",
+   "lifted": "Uploaders->UploadJobs"
+  },
+  {
+   "ref": "UploadJobs->OpenStreetMap",
+   "lifted": "UploadJobs->OpenStreetMap"
+  },
+  {
+   "ref": "UploadJobs->Dropbox",
+   "lifted": "UploadJobs->Dropbox"
+  },
+  {
+   "ref": "NmeaEncoder->OpenGtsEndpoint",
+   "lifted": "NmeaEncoder->OpenGtsEndpoint"
+  }
+ ],
+ "mapped_nodes": [
+  "DetailedView",
+  "EventBus",
+  "GpxLogger",
+  "KmlLogger",
+  "LocationListeners",
+  "Loggers",
+  "MainActivity",
+  "NmeaEncoder",
+  "OtherFragments",
+  "OtherLoggers",
+  "SimpleView",
+  "UploadJobs",
+  "Uploaders"
+ ]
+}

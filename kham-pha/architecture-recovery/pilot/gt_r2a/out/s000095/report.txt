@@ -1,0 +1,42 @@
+== s000095: 73 file java, 38 ứng viên | {'verified': 27, 'no_evidence': 7, 'no_code_owner': 4} | hit trong file không thuộc component nào: {'Uploaders': 29, 'LocationListeners': 36, 'GpxLogger': 16, 'KmlLogger': 2, 'EventBus': 38, 'Loggers': 3, 'NmeaEncoder': 3, 'MainActivity': 1, 'OtherFragments': 13}
+  verified           DetailedView->EventBus                       {'import': 2, 'use': 14}              chi_code_scan
+  verified           DetailedView->Loggers                        {'import': 2, 'use': 2}               chi_code_scan
+  verified           DetailedView->OtherFragments                 {'use': 1}                            chi_code_scan
+  verified           DetailedView->Uploaders                      {'import': 2, 'use': 2}               chi_code_scan
+  no_evidence        EventBus->DetailedView                       {}                                    PCM
+  no_evidence        EventBus->Loggers                            {}                                    PCM
+  no_evidence        EventBus->OtherFragments                     {}                                    PCM
+  no_evidence        EventBus->SimpleView                         {}                                    PCM
+  no_evidence        EventBus->Uploaders                          {}                                    PCM
+  no_code_owner      GpsLogger->LocationListeners                 {}                                    PCM
+  verified           GpxLogger->Loggers                           {'use': 1}                            chi_code_scan
+  verified           KmlLogger->Loggers                           {'use': 1}                            chi_code_scan
+  no_evidence        LocationListeners->EventBus                  {}                                    PCM
+  verified           Loggers->EventBus                            {'import': 1, 'use': 2}               chi_code_scan
+  verified           Loggers->GpxLogger                           {'use': 1}                            PCM
+  verified           Loggers->KmlLogger                           {'use': 1}                            PCM
+  no_evidence        Loggers->NmeaEncoder                         {}                                    PCM
+  verified           Loggers->OtherLoggers                        {'import': 1, 'use': 2}               PCM
+  verified           MainActivity->DetailedView                   {'import': 1, 'use': 1}               PCM
+  verified           MainActivity->EventBus                       {'import': 2}                         chi_code_scan
+  verified           MainActivity->OtherFragments                 {'import': 2, 'use': 4}               PCM
+  verified           MainActivity->SimpleView                     {'import': 1, 'use': 1}               PCM
+  verified           MainActivity->Uploaders                      {'import': 5, 'use': 10, 'var_use': 2}chi_code_scan
+  no_code_owner      NmeaEncoder->OpenGtsEndpoint                 {}                                    PCM
+  verified           OtherFragments->EventBus                     {'import': 5, 'use': 7}               chi_code_scan
+  verified           OtherLoggers->EventBus                       {'import': 1, 'use': 2}               chi_code_scan
+  verified           OtherLoggers->Loggers                        {'use': 2, 'import': 1}               chi_code_scan
+  verified           SimpleView->EventBus                         {'import': 2, 'use': 10}              chi_code_scan
+  verified           SimpleView->OtherFragments                   {'use': 1}                            chi_code_scan
+  no_code_owner      UploadJobs->Dropbox                          {}                                    PCM
+  verified           UploadJobs->EventBus                         {'import': 5, 'use': 14}              chi_code_scan
+  no_code_owner      UploadJobs->OpenStreetMap                    {}                                    PCM
+  verified           UploadJobs->Uploaders                        {'use': 2}                            chi_code_scan
+  verified           Uploaders->EventBus                          {'import': 9, 'use': 12}              chi_code_scan
+  verified           Uploaders->Loggers                           {'import': 1, 'use': 1}               chi_code_scan
+  verified           Uploaders->MainActivity                      {'import': 3, 'use': 4}               chi_code_scan
+  verified           Uploaders->OtherFragments                    {'import': 3, 'use': 9, 'var_use': 11}chi_code_scan
+  verified           Uploaders->UploadJobs                        {'use': 7}                            PCM
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  -- P/R so với GT verified (27 mũi tên):
+  PCM              P=0.39 R=0.26 (TP 7, FP 11, FN 20)  FP: ['EventBus->DetailedView', 'EventBus->Loggers', 'EventBus->OtherFragments', 'EventBus->SimpleView']

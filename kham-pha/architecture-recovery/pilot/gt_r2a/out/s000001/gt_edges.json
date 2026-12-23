@@ -1,0 +1,330 @@
+{
+ "project": "s000001",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "CandidatesVotes->Tally",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Config->Processor",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Parameters->Processor",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Parameters->ResultDecorators",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jseats/ProcessorConfig.java:22 (import)",
+    "src/main/java/org/jseats/ProcessorConfig.java:50 (use)",
+    "src/main/java/org/jseats/ProcessorConfig.java:60 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Parameters->SeatAllocationMethod",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jseats/ProcessorConfig.java:24 (import)",
+    "src/main/java/org/jseats/ProcessorConfig.java:36 (use)",
+    "src/main/java/org/jseats/ProcessorConfig.java:130 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Parameters->Tally",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/org/jseats/ProcessorConfig.java:25 (import)",
+    "src/main/java/org/jseats/ProcessorConfig.java:42 (use)",
+    "src/main/java/org/jseats/ProcessorConfig.java:74 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Parameters->TallyFilters",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jseats/ProcessorConfig.java:26 (import)",
+    "src/main/java/org/jseats/ProcessorConfig.java:46 (use)",
+    "src/main/java/org/jseats/ProcessorConfig.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Processor->Parameters",
+   "status": "verified",
+   "kinds": {
+    "use": 5,
+    "var_use": 28
+   },
+   "n_hits": 33,
+   "examples": [
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:20 (use)",
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:28 (use)",
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Processor->Result",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:7 (import)",
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:145 (use)",
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:172 (use)"
+   ],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Processor->ResultDecorators",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 1
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:8 (import)",
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:83 (use)",
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:87 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Processor->SeatAllocationMethod",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:10 (import)",
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:123 (use)",
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:130 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Processor->Tally",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:11 (import)",
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:59 (use)",
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:63 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Processor->TallyFilters",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 1
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:12 (import)",
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:67 (use)",
+    "src/main/java/org/jseats/SeatAllocatorProcessor.java:71 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Result->CandidatesSeats",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "ResultDecorators->Processor",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "ResultDecorators->Result",
+   "status": "verified",
+   "kinds": {
+    "use": 4,
+    "import": 3,
+    "var_use": 2
+   },
+   "n_hits": 9,
+   "examples": [
+    "src/main/java/org/jseats/model/ResultDecorator.java:4 (use)",
+    "src/main/java/org/jseats/model/result/SuffixTextToCandidateNameDecorator.java:6 (import)",
+    "src/main/java/org/jseats/model/result/SuffixTextToCandidateNameDecorator.java:19 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SeatAllocationMethod->Processor",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "SeatAllocationMethod->Result",
+   "status": "verified",
+   "kinds": {
+    "use": 22,
+    "import": 13,
+    "var_use": 18
+   },
+   "n_hits": 53,
+   "examples": [
+    "src/main/java/org/jseats/model/SeatAllocationMethod.java:7 (use)",
+    "src/main/java/org/jseats/model/methods/LargestRemainderMethod.java:6 (import)",
+    "src/main/java/org/jseats/model/methods/LargestRemainderMethod.java:9 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SeatAllocationMethod->Tally",
+   "status": "verified",
+   "kinds": {
+    "use": 8,
+    "import": 7,
+    "var_use": 39
+   },
+   "n_hits": 54,
+   "examples": [
+    "src/main/java/org/jseats/model/SeatAllocationMethod.java:7 (use)",
+    "src/main/java/org/jseats/model/methods/LargestRemainderMethod.java:5 (import)",
+    "src/main/java/org/jseats/model/methods/LargestRemainderMethod.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Tally->Processor",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "TallyFilters->Processor",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "TallyFilters->Tally",
+   "status": "verified",
+   "kinds": {
+    "use": 3,
+    "import": 2,
+    "var_use": 1
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/org/jseats/model/TallyFilter.java:4 (use)",
+    "src/main/java/org/jseats/model/tally/RemoveCandidatesBelow.java:6 (import)",
+    "src/main/java/org/jseats/model/tally/RemoveCandidatesBelow.java:18 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  }
+ ]
+}

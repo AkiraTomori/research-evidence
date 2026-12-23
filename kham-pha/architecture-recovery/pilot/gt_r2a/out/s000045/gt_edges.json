@@ -1,0 +1,170 @@
+{
+ "project": "s000045",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "Application->QapmPlugin",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "Application->QapmSdk",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "app/src/main/java/com.qunar.moudle/TestApplication.java:5 (import)",
+    "app/src/main/java/com.qunar.moudle/TestApplication.java:22 (use)"
+   ],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "QapmCollect->QapmPlugin",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "qapm/src/main/java/com/mqunar/qapm/tracing/BaseTracer.java:9 (import)",
+    "qapm/src/main/java/com/mqunar/qapm/tracing/BaseTracer.java:18 (use)",
+    "qapm/src/main/java/com/mqunar/qapm/tracing/BaseTracer.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "QapmCollect->QapmSdk",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "qapm/src/main/java/com/mqunar/qapm/network/instrumentation/TransactionStateUtil.java:5 (import)",
+    "qapm/src/main/java/com/mqunar/qapm/network/instrumentation/TransactionStateUtil.java:55 (use)",
+    "qapm/src/main/java/com/mqunar/qapm/network/instrumentation/TransactionStateUtil.java:56 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "QapmCollect->QapmStorage",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "qapm/src/main/java/com/mqunar/qapm/tracing/FPSTracer.java:11 (import)",
+    "qapm/src/main/java/com/mqunar/qapm/tracing/FPSTracer.java:252 (use)",
+    "qapm/src/main/java/com/mqunar/qapm/network/instrumentation/TransactionStateUtil.java:6 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "QapmPlugin->QapmCollect",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 6,
+    "var_use": 2
+   },
+   "n_hits": 10,
+   "examples": [
+    "qapm/src/main/java/com/mqunar/qapm/plugin/TracePlugin.java:10 (import)",
+    "qapm/src/main/java/com/mqunar/qapm/plugin/TracePlugin.java:11 (import)",
+    "qapm/src/main/java/com/mqunar/qapm/plugin/TracePlugin.java:16 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "QapmPlugin->QapmPluginPackage",
+   "status": "no_code_owner",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "QapmSdk->QapmCollect",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "qapm/src/main/java/com/mqunar/qapm/QAPM.java:12 (import)",
+    "qapm/src/main/java/com/mqunar/qapm/QAPM.java:13 (import)",
+    "qapm/src/main/java/com/mqunar/qapm/QAPM.java:23 (use)"
+   ],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "QapmSdk->QapmReport",
+   "status": "no_evidence",
+   "kinds": {},
+   "n_hits": 0,
+   "examples": [],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "QapmSdk->QapmStorage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "qapm/src/main/java/com/mqunar/qapm/QAPM.java:9 (import)",
+    "qapm/src/main/java/com/mqunar/qapm/QAPM.java:61 (use)"
+   ],
+   "sources": [
+    "PCM"
+   ]
+  },
+  {
+   "edge": "QapmStorage->QapmSdk",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "qapm/src/main/java/com/mqunar/qapm/dao/Storage.java:6 (import)",
+    "qapm/src/main/java/com/mqunar/qapm/dao/Storage.java:63 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  }
+ ]
+}

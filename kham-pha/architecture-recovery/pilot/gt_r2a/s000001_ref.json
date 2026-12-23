@@ -1,0 +1,116 @@
+{
+ "components": [
+  "CandidatesSeats",
+  "CandidatesVotes",
+  "Config",
+  "Decorate",
+  "Filter",
+  "Parameters",
+  "Process",
+  "Processor",
+  "Result",
+  "ResultDecorators",
+  "SeatAllocationMethod",
+  "Tally",
+  "TallyFilters",
+  "TieBreaker"
+ ],
+ "edges_system": [
+  [
+   "CandidatesVotes",
+   "Tally"
+  ],
+  [
+   "Tally",
+   "Processor"
+  ],
+  [
+   "Config",
+   "Processor"
+  ],
+  [
+   "Parameters",
+   "Processor"
+  ],
+  [
+   "SeatAllocationMethod",
+   "Processor"
+  ],
+  [
+   "TallyFilters",
+   "Processor"
+  ],
+  [
+   "ResultDecorators",
+   "Processor"
+  ],
+  [
+   "Processor",
+   "Result"
+  ],
+  [
+   "Result",
+   "CandidatesSeats"
+  ]
+ ],
+ "edges_interface": [],
+ "ref_edges_raw": [
+  {
+   "ref": "Filter->Process",
+   "lifted": "Processor->Processor"
+  },
+  {
+   "ref": "Process->Decorate",
+   "lifted": "Processor->Processor"
+  },
+  {
+   "ref": "CandidatesVotes->Tally",
+   "lifted": "CandidatesVotes->Tally"
+  },
+  {
+   "ref": "Tally->Processor",
+   "lifted": "Tally->Processor"
+  },
+  {
+   "ref": "Config->Processor",
+   "lifted": "Config->Processor"
+  },
+  {
+   "ref": "Parameters->Filter",
+   "lifted": "Parameters->Processor"
+  },
+  {
+   "ref": "SeatAllocationMethod->Process",
+   "lifted": "SeatAllocationMethod->Processor"
+  },
+  {
+   "ref": "TallyFilters->Filter",
+   "lifted": "TallyFilters->Processor"
+  },
+  {
+   "ref": "TieBreaker->Process",
+   "lifted": "Config->Processor"
+  },
+  {
+   "ref": "ResultDecorators->Decorate",
+   "lifted": "ResultDecorators->Processor"
+  },
+  {
+   "ref": "Decorate->Result",
+   "lifted": "Processor->Result"
+  },
+  {
+   "ref": "Result->CandidatesSeats",
+   "lifted": "Result->CandidatesSeats"
+  }
+ ],
+ "mapped_nodes": [
+  "Parameters",
+  "Processor",
+  "Result",
+  "ResultDecorators",
+  "SeatAllocationMethod",
+  "Tally",
+  "TallyFilters"
+ ]
+}

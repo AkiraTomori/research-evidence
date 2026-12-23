@@ -139,6 +139,7 @@ own_files = collections.defaultdict(list)
 for rel in files:
     if owner(rel): own_files[owner(rel)].append(rel)
 test_comps = {c for c, fs in own_files.items() if fs and all(is_test(f) for f in fs)}  # component vốn là code test
+sinks = set(C.get('sink_components', []))  # quy ước R2 (2026-12-23): kho dữ liệu chỉ nhận mũi tên X -> sink
 # --- hợp nhất
 rows = []
 for k in sorted(set(hits) | set(src)):
@@ -151,7 +152,8 @@ for k in sorted(set(hits) | set(src)):
         l = files.get(h[0], [''])[h[1] - 1]; refs = {n for n in comp_types[b] if re.search(r'\b' + n + r'\b', l)}
         return bool(refs) and all(n.endswith('Exception') for n in refs)
     strong = [h for h in main if not exc_only(h)]
-    if strong: st = 'verified'
+    if a in sinks: st = 'excluded_convention_sink'
+    elif strong: st = 'verified'
     elif main: st = 'weak_exception_only'
     elif H: st = 'verified_test_only'
     elif a not in code_comps or b not in code_comps: st = 'no_code_owner'

@@ -1,0 +1,11 @@
+== s000003: 14 file java, 7 ứng viên | {'no_code_owner': 6, 'verified': 1} | hit trong file không thuộc component nào: {'OracleService': 1}
+  no_code_owner      Blockchain->Frontend                         {}                                    PCM
+  no_code_owner      Frontend->Blockchain                         {}                                    PCM
+  no_code_owner      Frontend->IPFS                               {}                                    PCM
+  no_code_owner      OracleService->Blockchain                    {}                                    PCM
+  no_code_owner      PredictionProcess->Blockchain                {}                                    PCM
+  verified           PredictionProcess->OracleService             {'use': 1}                            chi_code_scan
+  no_code_owner      User->Frontend                               {}                                    PCM
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  -- P/R so với GT verified (1 mũi tên):
+  PCM              P=0.00 R=0.00 (TP 0, FP 6, FN 1)  FP: ['Blockchain->Frontend', 'Frontend->Blockchain', 'Frontend->IPFS', 'OracleService->Blockchain']

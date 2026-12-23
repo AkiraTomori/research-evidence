@@ -1,0 +1,77 @@
+== s000001: ref=9 checkable=6 | verified=1, reverse_only=5, no_evidence=0, no_code_owner=3, weak_exception_only=0, verified_test_only=0
+   no_code_owner       CandidatesVotes->Tally
+   no_code_owner       Config->Processor
+   reverse_only        Parameters->Processor
+   verified            Processor->Result
+   no_code_owner       Result->CandidatesSeats
+   reverse_only        ResultDecorators->Processor
+   reverse_only        SeatAllocationMethod->Processor
+   reverse_only        Tally->Processor
+   reverse_only        TallyFilters->Processor
+   code-only verified (không có trong sơ đồ, cả 2 chiều): 8 ['Parameters->ResultDecorators', 'Parameters->SeatAllocationMethod', 'Parameters->Tally', 'Parameters->TallyFilters', 'ResultDecorators->Result', 'SeatAllocationMethod->Result', 'SeatAllocationMethod->Tally', 'TallyFilters->Tally']
+== s000003: ref=6 checkable=0 | verified=0, reverse_only=0, no_evidence=0, no_code_owner=6, weak_exception_only=0, verified_test_only=0
+   no_code_owner       Blockchain->Frontend
+   no_code_owner       Frontend->Blockchain
+   no_code_owner       Frontend->IPFS
+   no_code_owner       OracleService->Blockchain
+   no_code_owner       PredictionProcess->Blockchain
+   no_code_owner       User->Frontend
+   code-only verified (không có trong sơ đồ, cả 2 chiều): 1 ['PredictionProcess->OracleService']
+== s000007: ref=14 checkable=2 | verified=2, reverse_only=0, no_evidence=0, no_code_owner=12, weak_exception_only=0, verified_test_only=0
+   no_code_owner       AccessLayer->CgiProxy1
+   no_code_owner       AccessLayer->ProxyLayer
+   no_code_owner       CgiPortal->AccessLayer
+   no_code_owner       CgiPortal->SupportPlatform
+   no_code_owner       CgiProxy1->BusinessServers
+   verified            CgiProxy1->ProxyCore
+   no_code_owner       CgiProxy1->SupportPlatform
+   no_code_owner       Clients->AccessLayer
+   no_code_owner       Clients->CgiPortal
+   no_code_owner       LogConsumer->TaskScheduler
+   verified            ProxyCore->CgiProxy1
+   no_code_owner       SupportPlatform->LogConsumer
+   no_code_owner       TaskScheduler->BusinessServers
+   no_code_owner       TaskScheduler->SupportPlatform
+   code-only verified (không có trong sơ đồ, cả 2 chiều): 0 []
+== s000045: ref=6 checkable=5 | verified=3, reverse_only=0, no_evidence=2, no_code_owner=1, weak_exception_only=0, verified_test_only=0
+   no_evidence         Application->QapmPlugin
+   verified            Application->QapmSdk
+   no_code_owner       QapmPlugin->QapmPluginPackage
+   verified            QapmSdk->QapmCollect
+   no_evidence         QapmSdk->QapmReport
+   verified            QapmSdk->QapmStorage
+   code-only verified (không có trong sơ đồ, cả 2 chiều): 3 ['QapmCollect->QapmPlugin', 'QapmCollect->QapmStorage', 'QapmPlugin->QapmCollect']
+== s000091: ref=12 checkable=6 | verified=1, reverse_only=0, no_evidence=5, no_code_owner=6, weak_exception_only=0, verified_test_only=0
+   no_evidence         BootstrapServer->Lwm2mClientOne
+   no_code_owner       BootstrapServer->Platform
+   no_evidence         BootstrapServer->SecureApi
+   no_evidence         Lwm2mClientOne->BootstrapServer
+   no_evidence         Lwm2mClientOne->Lwm2mServer
+   no_evidence         Lwm2mServer->Lwm2mClientOne
+   no_code_owner       Lwm2mServer->Platform
+   no_code_owner       Platform->BootstrapServer
+   no_code_owner       Platform->Lwm2mServer
+   no_code_owner       Platform->SecureApi
+   verified            SecureApi->Lwm2mServer
+   no_code_owner       SecureApi->Platform
+   code-only verified (không có trong sơ đồ, cả 2 chiều): 0 []
+== s000095: ref=18 checkable=14 | verified=7, reverse_only=5, no_evidence=2, no_code_owner=4, weak_exception_only=0, verified_test_only=0
+   reverse_only        EventBus->DetailedView
+   reverse_only        EventBus->Loggers
+   reverse_only        EventBus->OtherFragments
+   reverse_only        EventBus->SimpleView
+   reverse_only        EventBus->Uploaders
+   no_code_owner       GpsLogger->LocationListeners
+   no_evidence         LocationListeners->EventBus
+   verified            Loggers->GpxLogger
+   verified            Loggers->KmlLogger
+   no_evidence         Loggers->NmeaEncoder
+   verified            Loggers->OtherLoggers
+   verified            MainActivity->DetailedView
+   verified            MainActivity->OtherFragments
+   verified            MainActivity->SimpleView
+   no_code_owner       NmeaEncoder->OpenGtsEndpoint
+   no_code_owner       UploadJobs->Dropbox
+   no_code_owner       UploadJobs->OpenStreetMap
+   verified            Uploaders->UploadJobs
+   code-only verified (không có trong sơ đồ, cả 2 chiều): 11 ['DetailedView->Loggers', 'DetailedView->OtherFragments', 'DetailedView->Uploaders', 'MainActivity->EventBus', 'MainActivity->Uploaders', 'OtherLoggers->EventBus', 'SimpleView->OtherFragments', 'UploadJobs->EventBus', 'Uploaders->Loggers', 'Uploaders->MainActivity', 'Uploaders->OtherFragments']
