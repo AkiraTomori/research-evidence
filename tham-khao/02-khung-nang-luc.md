@@ -1,6 +1,6 @@
 # Khung năng lực nghiên cứu (Research Competency Framework)
 
-[← Về trang chính](RESEARCH_CONTEXT.md)
+[← Về trang chính](../RESEARCH_CONTEXT.md)
 
 > **Nguồn:** sáu nhóm năng lực lấy từ [Training lúc bắt đầu đồ án / khóa luận](https://app.notion.com/p/tdquang7/Training-l-c-b-t-u-n-kh-a-lu-n-4238139672a080aca969fd05a0176cab), trang con *"Các nhóm kiến thức và kĩ năng sinh viên cần có"* (truy cập 2026-12-11). Bảng so sánh Internship/Thesis ở cuối file lấy từ bản mô tả nhiệm vụ của người dùng (2026-12-11), không có trong training.
 

@@ -1,6 +1,6 @@
 # So sánh các phương pháp hiện có
 
-[← Tóm tắt WP01](00-tom-tat.md) · Nguồn của từng ô: [ma trận tài liệu](01-ma-tran-tai-lieu.md)
+[← Tóm tắt WP01](../00-tom-tat.md) · Nguồn của từng ô: [ma trận tài liệu](01-ma-tran-tai-lieu.md)
 
 ## 1. Tám tiêu chí so sánh
 

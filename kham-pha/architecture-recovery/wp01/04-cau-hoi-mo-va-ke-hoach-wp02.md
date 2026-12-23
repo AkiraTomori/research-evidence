@@ -1,6 +1,6 @@
 # Câu hỏi mở và kế hoạch WP02
 
-[← Tóm tắt WP01](00-tom-tat.md)
+[← Tóm tắt WP01](../00-tom-tat.md)
 
 ## 1. Trạng thái các việc của WP01
 
@@ -12,7 +12,7 @@
 | Ma trận tài liệu | ✅ Xong | [01](01-ma-tran-tai-lieu.md) |
 | So sánh phương pháp | ✅ Xong | [02](02-so-sanh-phuong-phap.md) |
 | Phân tích gap sơ bộ | ✅ Xong | [03](03-phan-tich-gap-so-bo.md) |
-| Đối chiếu số liệu với bảng gốc | ✅ Xong 2026-12-23 | Điều kiện C1, xem [00](00-tom-tat.md) |
+| Đối chiếu số liệu với bảng gốc | ✅ Xong 2026-12-23 | Điều kiện C1, xem [00](../00-tom-tat.md) |
 | Đọc full text ArDoCo inconsistency (ICSA 2023) | ✅ Xong 2026-12-23 | Điều kiện C4, xem [A13](01-ma-tran-tai-lieu.md) |
 
 ## 2. Câu hỏi chưa giải quyết
@@ -51,7 +51,7 @@
 
 ### Mục tiêu
 
-Với mỗi artifact quan trọng, trả lời: **có tồn tại không, chạy được không, input/output thật là gì, có ground truth không, chi phí bao nhiêu.** Không kết luận chỉ dựa trên README (quy tắc ở [04-tieu-chi](../../04-tieu-chi-paper-baseline.md)).
+Với mỗi artifact quan trọng, trả lời: **có tồn tại không, chạy được không, input/output thật là gì, có ground truth không, chi phí bao nhiêu.** Không kết luận chỉ dựa trên README (quy tắc ở [04-tieu-chi](../../../tham-khao/04-tieu-chi-paper-baseline.md)).
 
 ### Danh sách audit, theo thứ tự ưu tiên
 
@@ -69,7 +69,7 @@ Với mỗi artifact quan trọng, trả lời: **có tồn tại không, chạy
 
 ### Đầu ra của WP02
 
-- Mỗi artifact một bản ghi theo [mẫu kiểm tra baseline](../../mau/kiem-tra-baseline.md): URL, commit SHA, môi trường, lệnh đã chạy, log, kết quả, thời gian, chi phí.
+- Mỗi artifact một bản ghi theo [mẫu kiểm tra baseline](../../../tham-khao/mau/kiem-tra-baseline.md): URL, commit SHA, môi trường, lệnh đã chạy, log, kết quả, thời gian, chi phí.
 - Bằng chứng thô (log, output) lưu tách riêng khỏi phần diễn giải.
 - Bảng tổng hợp: artifact nào đủ điều kiện làm baseline cho WP04.
 

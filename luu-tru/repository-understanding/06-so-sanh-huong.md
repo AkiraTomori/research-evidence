@@ -25,12 +25,12 @@
 | **Research Novelty** (câu hỏi còn mở, không phải "novel") | Trung bình: chưa thấy router trên benchmark repository retrieval nhiều task; có router cho document RAG và cho sinh code (chưa đọc) | Trung bình: chưa thấy benchmark đo độ đúng citation trong repo QA (một vòng tìm kiếm) | Trung bình: hướng mở rộng đã được tác giả P13 nêu là future work, **rủi ro trùng lặp cao** | Thấp–Trung bình: co-change và edit propagation cho code đã có nhiều công trình (CodePlan, Coeditor, Next Edit Prediction); phần còn mở hẹp hơn: file không phải code và file mới trong bối cảnh agent | Unknown |
 | **Baseline Availability** | Cao: ARB có 8 baseline, code MIT | Trung bình: SWE-QA baseline (direct/RAG/agent), DeepRepoQA (Apache-2.0) | Thấp–Trung bình: artifact P13 chưa công khai; Codetrip (Go) có | Trung bình: ARB `edit2ripple` + baseline; TDAD | Thấp: RepoShapley cần H100; CODEFILTER không có code |
 | **Evaluation Quality** | Cao: metric xác định (MRR, Recall, BCY), gold rõ, không cần LLM judge. Hạn chế: 345 mẫu, lệch repo | Trung bình–Thấp: phụ thuộc LLM judge; phải tự gán nhãn ở mức khẳng định | Trung bình: có thể dùng oracle chạy được (test) hoặc regex | Trung bình: Recall theo loại file xác định được; 58 mẫu `edit2ripple` ít | Trung bình (completion có EM/ES) |
-| **Technical Depth** | Trung bình: chỉ là một classifier thì nông; sâu hơn nếu phân tích **vì sao** method thắng ở từng task | Cao: định nghĩa "hỗ trợ", thiết kế dataset, metric. Đúng loại "evaluation problem" mà training gọi là hướng mạnh nhất ([05](../../05-danh-gia-khoa-luan.md)) | Trung bình–Cao: thiết kế thí nghiệm có kiểm soát theo loại thay đổi | Trung bình: kết hợp tín hiệu lịch sử, cấu trúc, ngữ nghĩa | Cao, nhưng vượt nguồn lực |
+| **Technical Depth** | Trung bình: chỉ là một classifier thì nông; sâu hơn nếu phân tích **vì sao** method thắng ở từng task | Cao: định nghĩa "hỗ trợ", thiết kế dataset, metric. Đúng loại "evaluation problem" mà training gọi là hướng mạnh nhất ([05](../../tham-khao/05-danh-gia-khoa-luan.md)) | Trung bình–Cao: thiết kế thí nghiệm có kiểm soát theo loại thay đổi | Trung bình: kết hợp tín hiệu lịch sử, cấu trúc, ngữ nghĩa | Cao, nhưng vượt nguồn lực |
 | **Reproducibility** | Cao (theo tài liệu): lexical/BM25/RepoMap chạy CPU | Trung bình: cần API cho cả model trả lời và judge | Cao nếu tự xây lại (quy mô nhỏ, model 7B) | Cao (theo tài liệu) cho phần retrieval; cần kiểm tra corpus ARB có git history không | Thấp |
 | **Feasibility** (giả định nguồn lực thấp) | Cao | Trung bình: tốn công gán nhãn và API | Cao | Trung bình–Cao | Thấp |
 | **Research Interest** | Trung bình | Cao: liên quan trực tiếp tới độ tin cậy của coding agent | Trung bình–Cao: còn ít người làm, gắn với agent đang sửa code | Trung bình | Trung bình |
 
-## Bảng Lookahead (theo [quy trình MAP](../../03-quy-trinh-chon-de-tai.md#bước-1--map-lookahead-table))
+## Bảng Lookahead (theo [quy trình MAP](../../tham-khao/03-quy-trinh-chon-de-tai.md#bước-1--map-lookahead-table))
 
 Thang 1–5, sơ bộ, **chỉ để thảo luận**. Cột "Mình hiểu đến đâu?" là của nhóm, agent không điền.
 
@@ -42,7 +42,7 @@ Thang 1–5, sơ bộ, **chỉ để thảo luận**. Cột "Mình hiểu đến
 | D4 Change ripple | 4 | 2 | 3 | 3 | `TBD` |
 | D5 Context interaction | 3 | 2 | 1 | 3 | `TBD` |
 
-## Kiểm tra theo công thức A–B–C–D và checklist "khó thật" ([05](../../05-danh-gia-khoa-luan.md))
+## Kiểm tra theo công thức A–B–C–D và checklist "khó thật" ([05](../../tham-khao/05-danh-gia-khoa-luan.md))
 
 | Hướng | B (bài toán) | C (ràng buộc) | D (đánh giá) | Cần thiết kế dataset? | Có failure case? | Phần AI "không biết đúng sai"? |
 |---|---|---|---|---|---|---|

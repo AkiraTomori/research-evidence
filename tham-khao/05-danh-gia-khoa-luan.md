@@ -1,6 +1,6 @@
 # Đánh giá đề tài khóa luận
 
-[← Về trang chính](RESEARCH_CONTEXT.md)
+[← Về trang chính](../RESEARCH_CONTEXT.md)
 
 > **Nguồn:** [Training lúc bắt đầu đồ án / khóa luận](https://app.notion.com/p/tdquang7/Training-l-c-b-t-u-n-kh-a-lu-n-4238139672a080aca969fd05a0176cab), các trang con *"Các câu hỏi phải trả lời của đồ án / khóa luận"* và *"Loại đề tài nào thì khó trong thời AI coding agent?"*. Truy cập 2026-12-11.
 > Đây là **khung đánh giá** từ training. Các đề tài ví dụ bên dưới chỉ để minh họa, **không** phải hướng nhóm đã chọn.
@@ -146,4 +146,4 @@ Trang training còn một phần dài về các nền tảng phần cứng: Rasp
 ## Điều cần nhớ
 
 - Đánh giá đề tài dựa trên: **dataset, metrics, baseline, trade-offs, failure cases, reproducibility**.
-- Không chọn công nghệ, phần cứng hoặc AI chỉ để đề tài trông phức tạp. Chúng phải gắn với **research question** (xem thêm D7, D8 ở [01](01-boi-canh-va-uu-tien.md)).
+- Không chọn công nghệ, phần cứng hoặc AI chỉ để đề tài trông phức tạp. Chúng phải gắn với **research question** (xem thêm D7, D8 ở [01](../01-boi-canh-va-uu-tien.md)).

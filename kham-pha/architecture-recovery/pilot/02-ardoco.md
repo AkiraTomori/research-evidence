@@ -35,7 +35,7 @@ Bốn cấu hình cho điểm cấu trúc **giống hệt nhau**. Thêm SAD khô
 **Diễn giải (giả thuyết):** PCM là mô hình hiệu năng hoặc mô hình thiết kế (một cấu hình có thể có), không phải ảnh chụp của code. Có hai hệ quả:
 
 1. **Không dùng được PCM của ArDoCo làm ground truth mũi tên** mà không kiểm chứng lại với code. Muốn đánh giá đề tài khách quan thì cần GT mũi tên có bằng chứng trong code.
-2. Chính sự lệch "mô hình/tài liệu ↔ code ở mức quan hệ" là loại mâu thuẫn mà ArDoCo **chưa phát hiện** (chỉ làm mức phần tử, xem [A13](../01-ma-tran-tai-lieu.md)). Ở đây có 2 trường hợp thật, kiểm chứng được tất định. Đây là ứng viên gap mạnh nhất tìm được đến giờ, củng cố cho G3.
+2. Chính sự lệch "mô hình/tài liệu ↔ code ở mức quan hệ" là loại mâu thuẫn mà ArDoCo **chưa phát hiện** (chỉ làm mức phần tử, xem [A13](../wp01/01-ma-tran-tai-lieu.md)). Ở đây có 2 trường hợp thật, kiểm chứng được tất định. Đây là ứng viên gap mạnh nhất tìm được đến giờ, củng cố cho G3.
 
 ## Kiểm tra mở rộng: BigBlueButton và TEAMMATES (chỉ đối chiếu PCM với code, không chạy LLM)
 

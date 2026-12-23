@@ -1,6 +1,6 @@
 # Mẫu kiểm tra baseline
 
-[← Về trang chính](../RESEARCH_CONTEXT.md)
+[← Về trang chính](../../RESEARCH_CONTEXT.md)
 
 Sao chép khối dưới đây cho mỗi baseline. Chỉ ghi `Reproduced` khi có bằng chứng.
 

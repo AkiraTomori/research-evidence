@@ -1,9 +1,9 @@
 # Quy trình tìm và chọn đề tài (Topic Discovery Framework)
 
-[← Về trang chính](RESEARCH_CONTEXT.md)
+[← Về trang chính](../RESEARCH_CONTEXT.md)
 
 > **Nguồn:** Training của giảng viên, [Training lúc bắt đầu đồ án / khóa luận](https://app.notion.com/p/tdquang7/Training-l-c-b-t-u-n-kh-a-lu-n-4238139672a080aca969fd05a0176cab), các trang con *"Cách tìm đề tài đồ án / khóa luận khi chưa biết gì"* và *"Các gợi ý bắt đầu đồ án / khóa luận"*. Truy cập 2026-12-11.
-> File này là **khung làm việc** lấy từ training, không phải quyết định của nhóm. Quyết định của nhóm nằm ở [01](01-boi-canh-va-uu-tien.md) và [07](07-nhat-ky-quyet-dinh.md).
+> File này là **khung làm việc** lấy từ training, không phải quyết định của nhóm. Quyết định của nhóm nằm ở [01](../01-boi-canh-va-uu-tien.md) và [07](../07-nhat-ky-quyet-dinh.md).
 
 ## Tư tưởng chung
 

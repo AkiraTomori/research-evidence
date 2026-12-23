@@ -4,7 +4,7 @@
 
 > **Đây là ứng viên, chưa phải gap đã xác nhận.** Không ứng viên nào được gọi là "novel". Mỗi ứng viên đã qua **một vòng** tìm kiếm "đã có ai làm chưa" (ngày 2026-12-11, web search + arXiv). Một vòng tìm kiếm **không đủ** để kết luận chưa ai làm.
 > Mỗi ứng viên đi theo chuỗi: **Problem → Evidence → Existing Method → Observed Limitation → Unresolved Question**.
-> Mỗi thẻ dùng các trường của [mẫu thẻ ý tưởng](../../mau/the-y-tuong.md) (Problem / Existing Work / Research Gap / Cheap Experiment / Kill Criterion), cộng thêm các trường brief yêu cầu (Evidence, Partial prior work, Required validation, Risks).
+> Mỗi thẻ dùng các trường của [mẫu thẻ ý tưởng](../../tham-khao/mau/the-y-tuong.md) (Problem / Existing Work / Research Gap / Cheap Experiment / Kill Criterion), cộng thêm các trường brief yêu cầu (Evidence, Partial prior work, Required validation, Risks).
 > Trạng thái tất cả: `Exploring` (theo [07](../../07-nhat-ky-quyet-dinh.md)). Agent **không** chọn đề tài.
 
 ## Tổng quan

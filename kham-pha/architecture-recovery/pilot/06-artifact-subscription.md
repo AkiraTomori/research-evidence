@@ -141,7 +141,7 @@ Bằng chứng: [r2abench/judge_sensitivity/](r2abench/judge_sensitivity/) (summ
 | Điểm | Chi tiết |
 |---|---|
 | Quy mô | 68 dự án (17 E-R2A + 51 G-R2A), 5 model × 4 cách chạy = 1,360 case; 1,128 view hợp lệ |
-| Edge F1 | Bản phát hành dùng metric "hierarchy-aware": gộp lại 0.20; theo cấu hình 0.12–0.27. Con số "≤ 0.176" trong [06](../06-khao-sat-multi-agent-diagram.md) là theo bản paper đã đọc |
+| Edge F1 | Bản phát hành dùng metric "hierarchy-aware": gộp lại 0.20; theo cấu hình 0.12–0.27. Con số "≤ 0.176" trong [06](../wp01/06-khao-sat-multi-agent-diagram.md) là theo bản paper đã đọc |
 | Ghép node L1 | Do LLM (`gpt-5.4-mini`). Người duyệt 100 câu hỏi: chấp nhận 86% (matched 92.8%, unmatched 52.9%) |
 | G-R2A | 51 repo GitHub, mỗi repo có commit SHA (`candidate_scores.csv`). SRS do LLM sinh từ "evidence pack" rồi người duyệt. Sơ đồ tham chiếu vẽ lại từ ảnh kiến trúc có sẵn trong repo. `jseats` có mặt cả trong ArchView |
 | Ngôn ngữ G-R2A (ước lượng theo đuôi file trong evidence pack) | JS 8, Java 7, Python 7, Go 6, TS 4, Kotlin 1, C# 1; 17 repo evidence không có file code |

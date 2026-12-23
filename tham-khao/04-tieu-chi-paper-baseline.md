@@ -1,6 +1,6 @@
 # Tiêu chí chọn paper, baseline và benchmark
 
-[← Về trang chính](RESEARCH_CONTEXT.md)
+[← Về trang chính](../RESEARCH_CONTEXT.md)
 
 ## Tiêu chí của nhóm
 
@@ -42,7 +42,7 @@ Khi lướt paper, không cần hiểu hết. Chỉ cần trả lời: **bài to
 - Có hướng dẫn chạy (README rõ ràng).
 - Không yêu cầu GPU quá mạnh.
 
-> Training nhấn mạnh: **không chạy được baseline thì gần như chắc chắn thất bại khóa luận**. Đây là lý do nhóm đặt quy tắc D1 (feasibility-first) ở [01](01-boi-canh-va-uu-tien.md). Cách xử lý khi baseline chưa chạy được vẫn theo quy tắc xác minh của nhóm ở trên.
+> Training nhấn mạnh: **không chạy được baseline thì gần như chắc chắn thất bại khóa luận**. Đây là lý do nhóm đặt quy tắc D1 (feasibility-first) ở [01](../01-boi-canh-va-uu-tien.md). Cách xử lý khi baseline chưa chạy được vẫn theo quy tắc xác minh của nhóm ở trên.
 
 ### Đọc paper theo kiểu "engineering"
 

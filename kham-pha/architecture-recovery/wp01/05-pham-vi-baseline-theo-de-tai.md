@@ -1,12 +1,12 @@
 # Phạm vi baseline theo đề tài đã đăng ký
 
-[← Tóm tắt WP01](00-tom-tat.md) · [Báo cáo WP02](wp02/00-bao-cao-wp02.md)
+[← Tóm tắt WP01](../00-tom-tat.md) · [Báo cáo WP02](../wp02/00-bao-cao-wp02.md)
 
 | | |
 |---|---|
 | Ngày | 2026-12-23 |
 | Mục tiêu | **Không** tái lập toàn bộ. Chạy một số ít baseline **khớp với đề tài**, trên phạm vi nhỏ, để tìm **điểm gãy (breakpoint)**: baseline sai ở đâu, sai thế nào, vì sao |
-| Trạng thái | **Đã chạy thử một phần (2026-12-23):** B1/B2 trên 3 app microSecEnD (koushikkothagal, ewolff-kafka, callista). Kết quả: [pilot](pilot/00-ket-qua-pilot.md). Chưa chạy 2 dự án ArDoCo (code + SAD). |
+| Trạng thái | **Đã chạy thử một phần (2026-12-23):** B1/B2 trên 3 app microSecEnD (koushikkothagal, ewolff-kafka, callista). Kết quả: [pilot](../pilot/00-ket-qua-pilot.md). Chưa chạy 2 dự án ArDoCo (code + SAD). |
 
 ## 1. Đề tài (người dùng cung cấp, 2026-12-23)
 
@@ -22,7 +22,7 @@
 | Tiêu chí: độ chính xác thành phần, quan hệ, độ đầy đủ, **tỷ lệ phần tử có bằng chứng**, nhất quán với tham chiếu | Cần ground truth ở mức node và edge; cần kiểm tra được bằng chứng |
 | **Ablation** cơ chế đa tác tử và kiểm chứng | Multi-agent phải được kiểm chứng bằng thí nghiệm, đúng với Rule C. Nếu ablation không cho thấy lợi ích thì báo cáo trung thực |
 
-> **Lưu ý về multi-agent:** tên đề tài đã cố định hướng "đa tác tử", nên nhóm sẽ xây hệ thống đó. Tuy vậy, đóng góp chỉ được khẳng định khi ablation cho thấy nó tốt hơn single agent. Bằng chứng hiện có (WP01, WP02) **chưa** cho thấy điều này: Code2UML có 5 agent tốn khoảng $2.70/lần chạy, trong khi single-agent chỉ khoảng $0.15–0.36, và họ chưa báo cáo chênh lệch chất lượng ([báo cáo WP02](wp02/00-bao-cao-wp02.md)).
+> **Lưu ý về multi-agent:** tên đề tài đã cố định hướng "đa tác tử", nên nhóm sẽ xây hệ thống đó. Tuy vậy, đóng góp chỉ được khẳng định khi ablation cho thấy nó tốt hơn single agent. Bằng chứng hiện có (WP01, WP02) **chưa** cho thấy điều này: Code2UML có 5 agent tốn khoảng $2.70/lần chạy, trong khi single-agent chỉ khoảng $0.15–0.36, và họ chưa báo cáo chênh lệch chất lượng ([báo cáo WP02](../wp02/00-bao-cao-wp02.md)).
 
 ## 2. Dataset: chọn 4 dự án thay vì 17
 
@@ -71,7 +71,7 @@ Với 2 dự án ArDoCo, B1 và B2 chạy **hai điều kiện**: chỉ code, v�
 | Node P/R | Ghép tên thành phần với tham chiếu (chuẩn hóa; ghép bằng tay có ghi lại nếu tên khác nhau) | Độ chính xác trích xuất thành phần |
 | Edge P/R | So cạnh với tham chiếu | Độ chính xác phát hiện quan hệ |
 | Phân loại từng cạnh dư | **có căn cứ** (tìm thấy evidence trong code) / **mâu thuẫn với code** / **không xác định bằng static** | Quan hệ không có bằng chứng hỗ trợ |
-| Evidence mà LLM trích dẫn có hợp lệ không | File có tồn tại, dòng có tồn tại, dòng có liên quan (dùng lại script [validate_trace_locations.py](wp02/scripts/validate_trace_locations.py)) | Tỷ lệ phần tử có bằng chứng hỗ trợ |
+| Evidence mà LLM trích dẫn có hợp lệ không | File có tồn tại, dòng có tồn tại, dòng có liên quan (dùng lại script [validate_trace_locations.py](../wp02/scripts/validate_trace_locations.py)) | Tỷ lệ phần tử có bằng chứng hỗ trợ |
 | Mâu thuẫn SAD↔code có được nêu ra không | So với gold standard UME của ArDoCo | Phát hiện điểm không nhất quán |
 
 ## 5. Các loại điểm gãy cần tìm

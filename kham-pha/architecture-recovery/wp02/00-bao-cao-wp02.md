@@ -1,6 +1,6 @@
 # WP02: Audit hệ thống và repository hiện có
 
-[← Tóm tắt WP01](../00-tom-tat.md) · [Kế hoạch WP02 gốc](../04-cau-hoi-mo-va-ke-hoach-wp02.md)
+[← Tóm tắt WP01](../00-tom-tat.md) · [Kế hoạch WP02 gốc](../wp01/04-cau-hoi-mo-va-ke-hoach-wp02.md)
 
 | | |
 |---|---|

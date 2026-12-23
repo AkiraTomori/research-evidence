@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Giai đoạn | DISCOVER (tương ứng bước MAP → đầu SHORTLIST trong [quy trình](../../03-quy-trinh-chon-de-tai.md)) |
+| Giai đoạn | DISCOVER (tương ứng bước MAP → đầu SHORTLIST trong [quy trình](../../tham-khao/03-quy-trinh-chon-de-tai.md)) |
 | Ngày khảo sát | 2026-12-11 |
 | Người thực hiện | Agent (Claude), theo research brief của người dùng |
 | Phạm vi bằng chứng | Chỉ đọc paper, README, metadata. **Chưa chạy baseline nào.** |
@@ -17,9 +17,9 @@
 | 00-tom-tat.md | File này: tổng quan, phát hiện chính | `00-executive-summary.md` |
 | [01-ban-do-nghien-cuu.md](01-ban-do-nghien-cuu.md) | Sáu nhánh A–F, khái niệm, quan hệ, vấn đề còn mở | `01-research-landscape.md` |
 | [02-ma-tran-paper.md](02-ma-tran-paper.md) | Research matrix 27 paper (P01–P27) + các paper mới xác minh metadata | `02-paper-matrix.md` |
-| [03-danh-muc-repo-benchmark.md](03-danh-muc-repo-benchmark.md) | Repo/benchmark, license, yêu cầu, phân loại tái lập (theo [mẫu kiểm tra baseline](../../mau/kiem-tra-baseline.md)) | `03-repository-and-benchmark-catalog.md` |
+| [03-danh-muc-repo-benchmark.md](03-danh-muc-repo-benchmark.md) | Repo/benchmark, license, yêu cầu, phân loại tái lập (theo [mẫu kiểm tra baseline](../../tham-khao/mau/kiem-tra-baseline.md)) | `03-repository-and-benchmark-catalog.md` |
 | [04-phan-tich-that-bai.md](04-phan-tich-that-bai.md) | 22 failure có nguồn (Documented/Observed) + 5 giả thuyết | `04-failure-analysis.md` |
-| [05-ung-vien-gap.md](05-ung-vien-gap.md) | 6 ứng viên gap G1–G6 (theo [mẫu thẻ ý tưởng](../../mau/the-y-tuong.md) + trường của brief) | `05-research-gap-candidates.md` |
+| [05-ung-vien-gap.md](05-ung-vien-gap.md) | 6 ứng viên gap G1–G6 (theo [mẫu thẻ ý tưởng](../../tham-khao/mau/the-y-tuong.md) + trường của brief) | `05-research-gap-candidates.md` |
 | [06-so-sanh-huong.md](06-so-sanh-huong.md) | So sánh D1–D5 theo 9 tiêu chí + Lookahead Table + A–B–C–D | `06-direction-comparison.md` |
 | [07-lo-trinh.md](07-lo-trinh.md) | Paper cần đọc, baseline cần chạy, failure cần tái hiện | `07-research-roadmap.md` |
 

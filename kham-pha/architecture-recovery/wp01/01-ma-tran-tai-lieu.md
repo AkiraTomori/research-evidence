@@ -1,6 +1,6 @@
 # Ma trận tài liệu (Literature Matrix)
 
-[← Tóm tắt WP01](00-tom-tat.md)
+[← Tóm tắt WP01](../00-tom-tat.md)
 
 Truy cập tất cả nguồn ngày **2026-12-23**, trừ khi ghi khác.
 
@@ -22,7 +22,7 @@ Truy cập tất cả nguồn ngày **2026-12-23**, trừ khi ghi khác.
 | `Full text` | Đã đọc toàn văn |
 | `Một phần` | Đã đọc văn bản gốc phần đầu; phần sau qua tóm tắt của công cụ. Số liệu từ phần sau từng ghi `[tóm tắt]`; ngày 2026-12-23 đã đối chiếu hết với PDF (C1), nay ghi `[đối chiếu PDF 2026-12-23]` |
 | `Abstract` | Chỉ đọc abstract, metadata hoặc snippet tìm kiếm |
-| `Workspace` | Đã đọc trong khảo sát 2026-12-11, xem [ma trận cũ](../repository-understanding/02-ma-tran-paper.md) |
+| `Workspace` | Đã đọc trong khảo sát 2026-12-11, xem [ma trận cũ](../../../luu-tru/repository-understanding/02-ma-tran-paper.md) |
 
 **Dòng nghiên cứu:** **R** = Architecture recovery cổ điển · **G** = LLM sinh tài liệu/sơ đồ từ code · **T** = Truy vết và mâu thuẫn tài liệu↔code · **S** = Static extraction có truy vết · **Q** = Sinh sơ đồ từ yêu cầu (NL→UML) · **C** = Conformance checking · **B** = Benchmark hiểu kiến trúc
 
@@ -212,7 +212,7 @@ Zhang, Xu, Liu, Chen, Sun, Qiu, Liu. **ESEC/FSE 2023**, DOI 10.1145/3611643.3616
 
 ### A16. SemRef
 
-Xem [P26](../repository-understanding/02-ma-tran-paper.md#p26-semantic-enhanced-automatic-refinement-of-architecture-recovery-results-using-llms-semref). Dùng GPT-4o-mini tinh chỉnh kết quả của 8 công cụ (có SARIF), MoJoFM trung bình 0.39 → 0.67 trên 9 hệ thống. Artifact Zenodo 16150876.
+Xem [P26](../../../luu-tru/repository-understanding/02-ma-tran-paper.md#p26-semantic-enhanced-automatic-refinement-of-architecture-recovery-results-using-llms-semref). Dùng GPT-4o-mini tinh chỉnh kết quả của 8 công cụ (có SARIF), MoJoFM trung bình 0.39 → 0.67 trên 9 hệ thống. Artifact Zenodo 16150876.
 
 ### A17. Lutellier et al. (TSE 2017), Garcia et al. (ICSE 2013)
 
@@ -282,7 +282,7 @@ Chỉ đọc abstract: NOMAD (multi-agent sinh class diagram từ yêu cầu, ar
 
 ### A25. Does the Agent's Map Match the Territory?
 
-Xem [P25](../repository-understanding/02-ma-tran-paper.md#p25-does-the-agents-map-match-the-territory-architectural-claims-in-ai-agent-context-files). Kiểm tra quy tắc dependency trong AGENTS.md/CLAUDE.md bằng **import checker tĩnh**: 29% (54/184) quy tắc bị code vi phạm. Một ví dụ kiểm chứng khẳng định kiến trúc bằng static analysis.
+Xem [P25](../../../luu-tru/repository-understanding/02-ma-tran-paper.md#p25-does-the-agents-map-match-the-territory-architectural-claims-in-ai-agent-context-files). Kiểm tra quy tắc dependency trong AGENTS.md/CLAUDE.md bằng **import checker tĩnh**: 29% (54/184) quy tắc bị code vi phạm. Một ví dụ kiểm chứng khẳng định kiến trúc bằng static analysis.
 
 ### A26. LLM phát hiện vi phạm architectural decision
 
@@ -302,7 +302,7 @@ Nguồn: Semantic Scholar API (bài trích dẫn TransArC: 24; ArchView: 4; CIAO
 
 *Nguồn bổ sung về multi-agent × sơ đồ (luận văn BTH, MAAD, Grabowski, NOMAD, Capability Equalizer, ArchBench, MAS-ProVe) được ghi tại [06-khao-sat-multi-agent-diagram](06-khao-sat-multi-agent-diagram.md), không lặp lại ở đây.*
 
-**Kết luận C2:** chưa thấy công trình nào làm đủ bộ "sinh sơ đồ kiến trúc từ code + đặc tả NL, gắn evidence từng cạnh, kiểm chứng tất định, so với single-agent". Phát hiện 1 trong [00](00-tom-tat.md) được giữ nguyên, độ tin cậy tăng nhẹ. Giới hạn: Semantic Scholar chưa index đủ bài tháng 11–12/2026, và luận văn hoặc tool trong ngành có thể chưa lên arXiv.
+**Kết luận C2:** chưa thấy công trình nào làm đủ bộ "sinh sơ đồ kiến trúc từ code + đặc tả NL, gắn evidence từng cạnh, kiểm chứng tất định, so với single-agent". Phát hiện 1 trong [00](../00-tom-tat.md) được giữ nguyên, độ tin cậy tăng nhẹ. Giới hạn: Semantic Scholar chưa index đủ bài tháng 11–12/2026, và luận văn hoặc tool trong ngành có thể chưa lên arXiv.
 
 ### Ngoài phạm vi nhưng có liên quan
 

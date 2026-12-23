@@ -1,6 +1,6 @@
 # Mẫu thẻ ý tưởng
 
-[← Về trang chính](../RESEARCH_CONTEXT.md)
+[← Về trang chính](../../RESEARCH_CONTEXT.md)
 
 Sao chép khối dưới đây cho mỗi ý tưởng. Mục chưa biết ghi `TBD`.
 

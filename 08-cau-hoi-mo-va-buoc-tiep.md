@@ -32,16 +32,16 @@ Thông tin dự án còn thiếu được liệt kê tại [01-boi-canh-va-uu-ti
 >
 > Tiến độ: [tóm tắt domain](kham-pha/architecture-recovery/00-tom-tat.md).
 
-> **Cập nhật 2026-12-23:** domain được thu hẹp về Architecture Recovery. WP01 đã xong; câu hỏi mở và kế hoạch WP02 nằm ở [04-cau-hoi-mo-va-ke-hoach-wp02](kham-pha/architecture-recovery/04-cau-hoi-mo-va-ke-hoach-wp02.md). Việc đầu tiên thuộc về người dùng: xác nhận Gate 1, ngân sách API và việc tải dữ liệu lớn.
+> **Cập nhật 2026-12-23:** domain được thu hẹp về Architecture Recovery. WP01 đã xong; câu hỏi mở và kế hoạch WP02 nằm ở [04-cau-hoi-mo-va-ke-hoach-wp02](kham-pha/architecture-recovery/wp01/04-cau-hoi-mo-va-ke-hoach-wp02.md). Việc đầu tiên thuộc về người dùng: xác nhận Gate 1, ngân sách API và việc tải dữ liệu lớn.
 
-> **Cập nhật 2026-12-11:** bước 2–3 đã làm cho domain Repository Understanding ([tóm tắt khám phá](kham-pha/repository-understanding/00-tom-tat.md)). Kế hoạch chi tiết cho bước 4–7 của domain này nằm ở [lộ trình](kham-pha/repository-understanding/07-lo-trinh.md). Câu hỏi còn thiếu bằng chứng của domain cũng được liệt kê ở đó.
+> **Cập nhật 2026-12-11:** bước 2–3 đã làm cho domain Repository Understanding ([tóm tắt khám phá](luu-tru/repository-understanding/00-tom-tat.md)). Kế hoạch chi tiết cho bước 4–7 của domain này nằm ở [lộ trình](luu-tru/repository-understanding/07-lo-trinh.md). Câu hỏi còn thiếu bằng chứng của domain cũng được liệt kê ở đó.
 
 1. **Điền các ràng buộc dự án** còn thiếu. Chưa có chúng thì chưa đánh giá được tính khả thi.
-2. **Lập bản đồ hướng nghiên cứu** (bước MAP ở [03](03-quy-trinh-chon-de-tai.md)) và ghi vào [06](06-huong-nghien-cuu.md).
+2. **Lập bản đồ hướng nghiên cứu** (bước MAP ở [03](tham-khao/03-quy-trinh-chon-de-tai.md)) và ghi vào [06](06-huong-nghien-cuu.md).
 3. **Khảo sát nhẹ từng hướng:** vài paper ứng viên (từ 2025 trở đi khi phù hợp) có code công khai, ghi kèm nguồn.
-4. **Điền một [thẻ ý tưởng](mau/the-y-tuong.md) cho mỗi ý tưởng còn lại**, viết Kill Criterion *trước* khi thử nghiệm.
+4. **Điền một [thẻ ý tưởng](tham-khao/mau/the-y-tuong.md) cho mỗi ý tưởng còn lại**, viết Kill Criterion *trước* khi thử nghiệm.
 5. **Thu hẹp còn 3–5 hướng**, người dùng quyết định.
-6. **Kiểm tra baseline ở mức tối thiểu** ([mẫu](mau/kiem-tra-baseline.md)) cho 1–2 hướng.
+6. **Kiểm tra baseline ở mức tối thiểu** ([mẫu](tham-khao/mau/kiem-tra-baseline.md)) cho 1–2 hướng.
 7. **Chạy cheap experiment trong 1–2 tuần**, sau đó so sánh bằng chứng.
 8. **Người dùng chọn đề tài.** Agent không được tự chọn.
 
@@ -49,4 +49,4 @@ Thông tin dự án còn thiếu được liệt kê tại [01-boi-canh-va-uu-ti
 
 Ngưỡng cụ thể: `TBD`, cần đặt riêng cho từng ý tưởng.
 
-Quy tắc duy nhất đã thống nhất: baseline không chạy được **chưa đủ** để loại một hướng, trừ khi đã phân tích nguyên nhân và thử phương án thay thế hoặc reproduction một phần ([tiêu chí](04-tieu-chi-paper-baseline.md)).
+Quy tắc duy nhất đã thống nhất: baseline không chạy được **chưa đủ** để loại một hướng, trừ khi đã phân tích nguyên nhân và thử phương án thay thế hoặc reproduction một phần ([tiêu chí](tham-khao/04-tieu-chi-paper-baseline.md)).

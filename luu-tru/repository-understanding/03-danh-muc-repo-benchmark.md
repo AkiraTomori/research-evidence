@@ -2,8 +2,8 @@
 
 [← Tổng quan khám phá](00-tom-tat.md) · [← Trang chính](../../RESEARCH_CONTEXT.md)
 
-> Kiểm tra ngày **2026-12-11**, chỉ ở mức đọc tài liệu và metadata: GitHub API (license, ngày push, ngôn ngữ), README, Hugging Face API. **Chưa clone hay chạy bất kỳ repository nào.** Theo [quy tắc của nhóm](../../04-tieu-chi-paper-baseline.md), không kết luận baseline khả thi chỉ từ README, nên **mọi mục đều có kết quả `Not run`**.
-> Các trường dưới đây lấy từ [mẫu kiểm tra baseline](../../mau/kiem-tra-baseline.md), cộng thêm phân loại tái lập theo brief.
+> Kiểm tra ngày **2026-12-11**, chỉ ở mức đọc tài liệu và metadata: GitHub API (license, ngày push, ngôn ngữ), README, Hugging Face API. **Chưa clone hay chạy bất kỳ repository nào.** Theo [quy tắc của nhóm](../../tham-khao/04-tieu-chi-paper-baseline.md), không kết luận baseline khả thi chỉ từ README, nên **mọi mục đều có kết quả `Not run`**.
+> Các trường dưới đây lấy từ [mẫu kiểm tra baseline](../../tham-khao/mau/kiem-tra-baseline.md), cộng thêm phân loại tái lập theo brief.
 
 ## Phân loại tái lập dùng trong file này
 

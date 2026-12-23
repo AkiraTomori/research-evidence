@@ -35,7 +35,7 @@ Trạng thái: **khám phá**, mỗi cấu hình chạy 1 lần. Đây không ph
 2. **Đặt tên** cũng làm điểm sập. Không chuẩn hóa tên thì F1 vô nghĩa. Cần có bước ánh xạ tên và ghi rõ trong log.
 3. **Tác tử đơn khám phá nông.** B2 chỉ dùng 4–6 lượt rồi dừng, nên ở callista nó bỏ sót cả cụm ELK (logstash, elasticsearch, kibana) và user (edge recall 0.52). Ở cấu hình này, B2 kém B1 dù repo vẫn vừa context window.
 4. **Không thấy bịa (BP1/BP7):** 0 thành phần không tồn tại, và 195/195 evidence trỏ đúng file và dòng có thật. Lưu ý là bước kiểm tra này chưa xác nhận *nội dung* dòng đó có thực sự chứng minh mũi tên hay không.
-5. **"FP" chưa chắc là sai.** Lấy ví dụ `product_service → rabbitmq` ở callista: model trích `build.gradle:50 spring-cloud-starter-bus-amqp`. Mũi tên này có bằng chứng thật nhưng gián tiếp, còn GT không có. Đây đúng là loại cạnh "không xác định được bằng static analysis" đã nêu trong [03-phan-tich-gap-so-bo.md](../03-phan-tich-gap-so-bo.md). GT cũng có lỗi gõ (`product_servive`).
+5. **"FP" chưa chắc là sai.** Lấy ví dụ `product_service → rabbitmq` ở callista: model trích `build.gradle:50 spring-cloud-starter-bus-amqp`. Mũi tên này có bằng chứng thật nhưng gián tiếp, còn GT không có. Đây đúng là loại cạnh "không xác định được bằng static analysis" đã nêu trong [03-phan-tich-gap-so-bo.md](../wp01/03-phan-tich-gap-so-bo.md). GT cũng có lỗi gõ (`product_servive`).
 6. **Mũi tên bị sót (BP3)** đều là quan hệ gián tiếp: `github_repository → config_server` (khai báo qua URL trong config), `auth_server → composite_service` (OAuth token), `turbine → monitor_dashboard`.
 
 ## Ý nghĩa với đề tài (giả thuyết, chưa kiểm chứng)

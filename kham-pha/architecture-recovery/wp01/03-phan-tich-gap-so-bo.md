@@ -1,6 +1,6 @@
 # Phân tích research gap sơ bộ
 
-[← Tóm tắt WP01](00-tom-tat.md)
+[← Tóm tắt WP01](../00-tom-tat.md)
 
 > **Đọc kỹ trước khi dùng.** Đây là các gap **ứng viên**, chưa phải research gap đã xác lập. "Chưa tìm thấy paper nào làm X" **không** có nghĩa là X là gap. Mỗi ứng viên chỉ được giữ lại khi WP04–WP05 **tái hiện được failure** tương ứng trên baseline thật.
 
@@ -21,7 +21,7 @@ Quan sát là điều tài liệu cho thấy; chưa suy ra điều cần làm.
 
 ## Phần 2. Gap ứng viên
 
-Mỗi ứng viên theo [mẫu thẻ ý tưởng](../../mau/the-y-tuong.md), bổ sung rủi ro trùng lặp.
+Mỗi ứng viên theo [mẫu thẻ ý tưởng](../../../tham-khao/mau/the-y-tuong.md), bổ sung rủi ro trùng lặp.
 
 ### G1. Kiểm chứng quan hệ trong sơ đồ kiến trúc do LLM sinh bằng bằng chứng tất định
 
@@ -57,7 +57,7 @@ Mỗi ứng viên theo [mẫu thẻ ý tưởng](../../mau/the-y-tuong.md), bổ
 | Existing work | ArDoCo/TransArC/ExArch: truy vết và mâu thuẫn **ở mức thành phần**. **Đã đọc A13 (C4, 2026-12-23):** ArDoCo 2023 chỉ phát hiện UME/MME (phần tử), giữa SAD và SAM (không phải code), và tự ghi việc truy vết quan hệ là hướng tương lai. Chưa thấy bài sau nào của KIT làm mức quan hệ (C2), nhưng chưa đọc hết. |
 | Rủi ro trùng lặp | **Trung bình** (trước là Cao). Mức quan hệ + đối chiếu trực tiếp với code chưa thấy ai làm. Nhưng KIT hoạt động mạnh và liên tục, có thể đang làm; phải so với ArDoCo ở mức phần tử. |
 | Ghi chú | Nếu đi hướng này, benchmark ArDoCo (5 dự án, MIT) là điểm xuất phát tự nhiên |
-| Bằng chứng mới (2026-12-23) | Pilot trên ArDoCo: PCM của MediaStore và TeaStore **lệch code ở mức mũi tên** (kiểm chứng tất định qua `ejbconfig.xml` và lời gọi `Service.X`). Tức là mâu thuẫn mức quan hệ có thật ngay trong benchmark, và LLM baseline vẽ đúng theo code. Xem [02-ardoco](pilot/02-ardoco.md). n = 2 dự án, chưa biết có phổ biến không. **Cập nhật:** cả 4 dự án đều lệch; nhưng khi đưa mô hình + code, LLM (B1/B2) **phát hiện lệch tốt** (FP = 0, bắt đủ mũi tên sai ở MediaStore và TeaStore; [03-phat-hien-lech](pilot/03-phat-hien-lech.md)). Vì vậy G3 dưới dạng "LLM không làm được" yếu đi; phần còn mở là đánh giá (GT thiếu) và kiểm chứng nội dung evidence **Cập nhật 2:** dựng thử GT mũi tên tất định + kiểm nội dung evidence trên 3 dự án Java ([04-gt-kiem-chung](pilot/04-gt-kiem-chung.md)): PCM chỉ đạt R 0.14–0.62 so với GT này; ~7% trích dẫn của LLM đúng vị trí nhưng sai chủ thể. Bộ kiểm còn cần marker viết tay theo dự án và được chỉnh có nhìn dữ liệu. **Cập nhật 3:** kiểm mù trên JabRef ([05](pilot/05-jabref-kiem-mu.md)): quy tắc phân tầng trong SAD bị code vi phạm 6/9, chính test ArchUnit của JabRef đang tắt và diễn giải khác SAD; LLM bắt 5/6 vi phạm, cả 2 lượt sót cùng 1. |
+| Bằng chứng mới (2026-12-23) | Pilot trên ArDoCo: PCM của MediaStore và TeaStore **lệch code ở mức mũi tên** (kiểm chứng tất định qua `ejbconfig.xml` và lời gọi `Service.X`). Tức là mâu thuẫn mức quan hệ có thật ngay trong benchmark, và LLM baseline vẽ đúng theo code. Xem [02-ardoco](../pilot/02-ardoco.md). n = 2 dự án, chưa biết có phổ biến không. **Cập nhật:** cả 4 dự án đều lệch; nhưng khi đưa mô hình + code, LLM (B1/B2) **phát hiện lệch tốt** (FP = 0, bắt đủ mũi tên sai ở MediaStore và TeaStore; [03-phat-hien-lech](../pilot/03-phat-hien-lech.md)). Vì vậy G3 dưới dạng "LLM không làm được" yếu đi; phần còn mở là đánh giá (GT thiếu) và kiểm chứng nội dung evidence **Cập nhật 2:** dựng thử GT mũi tên tất định + kiểm nội dung evidence trên 3 dự án Java ([04-gt-kiem-chung](../pilot/04-gt-kiem-chung.md)): PCM chỉ đạt R 0.14–0.62 so với GT này; ~7% trích dẫn của LLM đúng vị trí nhưng sai chủ thể. Bộ kiểm còn cần marker viết tay theo dự án và được chỉnh có nhìn dữ liệu. **Cập nhật 3:** kiểm mù trên JabRef ([05](../pilot/05-jabref-kiem-mu.md)): quy tắc phân tầng trong SAD bị code vi phạm 6/9, chính test ArchUnit của JabRef đang tắt và diễn giải khác SAD; LLM bắt 5/6 vi phạm, cả 2 lượt sót cùng 1. |
 
 ### G4. Mức trừu tượng (granularity) của sơ đồ sinh tự động
 
@@ -80,7 +80,7 @@ Mỗi ứng viên theo [mẫu thẻ ý tưởng](../../mau/the-y-tuong.md), bổ
 
 ## Phần 4. Hệ quả của việc không có chuyên gia
 
-*Người dùng xác nhận ngày 2026-12-23: khó thuê chuyên gia đánh giá. Quy tắc [D9](../../01-boi-canh-va-uu-tien.md).*
+*Người dùng xác nhận ngày 2026-12-23: khó thuê chuyên gia đánh giá. Quy tắc [D9](../../../01-boi-canh-va-uu-tien.md).*
 
 ### Claim được và không claim được
 

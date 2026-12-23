@@ -30,7 +30,7 @@ Theo mức ưu tiên. "Đọc sâu" = đọc trực tiếp bảng gốc và đ�
 
 Đồng thời: chạy citation graph (Semantic Scholar `/citations` và `/references`) cho P01, P13, P17, P20 để tìm công trình mới hơn hoặc đã giải quyết một phần các ứng viên.
 
-## Bước 2: baseline cần chạy (theo [mẫu kiểm tra baseline](../../mau/kiem-tra-baseline.md))
+## Bước 2: baseline cần chạy (theo [mẫu kiểm tra baseline](../../tham-khao/mau/kiem-tra-baseline.md))
 
 | Thứ tự | Baseline | Phần cứng dự kiến | Mục tiêu | Ghi kết quả vào |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ Theo mức ưu tiên. "Đọc sâu" = đọc trực tiếp bảng gốc và đ�
 | 3 | SWE-QA: direct + một RAG trên 2–3 repo | API (chi phí cần ước lượng trước) | Kiểm tra pipeline judge chạy được | như trên |
 | 4 | Stale-context harness tự xây theo P13 (5–10 mẫu thử) | Model 7B hoặc API rẻ | Kiểm tra tái hiện được hiện tượng 15/17 | như trên |
 
-Quy tắc: baseline không chạy được **chưa đủ** để loại hướng; phải ghi nguyên nhân và thử phương án thay thế hoặc tái lập một phần ([04](../../04-tieu-chi-paper-baseline.md)).
+Quy tắc: baseline không chạy được **chưa đủ** để loại hướng; phải ghi nguyên nhân và thử phương án thay thế hoặc tái lập một phần ([04](../../tham-khao/04-tieu-chi-paper-baseline.md)).
 
 ## Bước 3: dataset cần kiểm tra
 
