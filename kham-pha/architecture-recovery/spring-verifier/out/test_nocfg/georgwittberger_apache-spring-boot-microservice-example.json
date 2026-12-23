@@ -1,0 +1,138 @@
+{
+ "app": "georgwittberger_apache-spring-boot-microservice-example",
+ "config_clients": [],
+ "config_repos_used": [],
+ "edges": [
+  {
+   "detail": "",
+   "edge": "apache_server->cart_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "apache_server"
+   ]
+  },
+  {
+   "detail": "",
+   "edge": "apache_server->content_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "apache_server"
+   ]
+  },
+  {
+   "detail": "",
+   "edge": "apache_server->product_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "apache_server"
+   ]
+  },
+  {
+   "detail": "explicit",
+   "edge": "cart_service->product_service",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "cart_service",
+     "file": "cart-service/src/main/resources/application.yml",
+     "how": "R2_port:11081",
+     "kind": "config_url:generic",
+     "line": 11,
+     "raw": "http://localhost:11081",
+     "src": "app",
+     "target": "product_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->apache_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "apache_server",
+    "user"
+   ]
+  }
+ ],
+ "extra_code_edges": [],
+ "hits": [
+  {
+   "caller": "cart_service",
+   "file": "cart-service/src/main/resources/application.yml",
+   "how": "R2_port:11081",
+   "kind": "config_url:generic",
+   "line": 11,
+   "raw": "http://localhost:11081",
+   "src": "app",
+   "target": "product_service",
+   "tier": "explicit"
+  }
+ ],
+ "n_hits": 1,
+ "n_shared_dropped": 0,
+ "n_unresolved": 0,
+ "node_mapping": {
+  "apache_server": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "cart_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "cart-service"
+   ],
+   "names": [
+    "cart-service"
+   ],
+   "roles": []
+  },
+  "content_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "content-service"
+   ],
+   "names": [
+    "content-service"
+   ],
+   "roles": []
+  },
+  "product_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "product-service"
+   ],
+   "names": [
+    "product-service"
+   ],
+   "roles": []
+  },
+  "user": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  }
+ },
+ "notes": [],
+ "unowned_hits": 6,
+ "unresolved_sample": [],
+ "use_config_repo": false
+}

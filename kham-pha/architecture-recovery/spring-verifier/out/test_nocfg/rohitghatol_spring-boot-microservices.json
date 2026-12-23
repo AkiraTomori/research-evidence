@@ -1,0 +1,1414 @@
+{
+ "app": "rohitghatol_spring-boot-microservices",
+ "config_clients": [
+  "api_gateway",
+  "auth_server",
+  "comments_webservice",
+  "task_webservice",
+  "user",
+  "user_webservice",
+  "web_portal",
+  "webservice_registry"
+ ],
+ "config_repos_used": [],
+ "edges": [
+  {
+   "detail": "marker_only",
+   "edge": "api_gateway->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/src/main/java/com/rohitghatol/microservice/gateway/Application.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableOAuth2Sso",
+     "line": 53,
+     "raw": "@EnableOAuth2Sso",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->configserver",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 14,
+     "raw": "http://192.168.59.103:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-config-client",
+     "line": 37,
+     "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "api_gateway->database_auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "database_auth_server"
+   ]
+  },
+  {
+   "detail": "",
+   "edge": "api_gateway->task_webservice",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "api_gateway->user_webservice",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "api_gateway->web_portal",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "api_gateway->webservice_registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 38,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/src/main/java/com/rohitghatol/microservice/gateway/Application.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 52,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "auth_server->configserver",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "auth_server",
+     "file": "auth-server/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "auth_server",
+     "file": "auth-server/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 14,
+     "raw": "http://192.168.59.103:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "auth_server",
+     "file": "auth-server/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-config-client",
+     "line": 38,
+     "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "auth_server->database_auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "database_auth_server"
+   ]
+  },
+  {
+   "detail": "marker_only",
+   "edge": "auth_server->webservice_registry",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [
+    {
+     "caller": "auth_server",
+     "file": "auth-server/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 39,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "auth_server",
+     "file": "auth-server/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 40,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "auth_server",
+     "file": "auth-server/src/main/java/com/rohitghatol/microservice/auth/Application.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 26,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "comments_webservice->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "comments_webservice",
+     "file": "comments-webservice/src/main/java/com/rohitghatol/microservices/comments/config/CommentsConfiguration.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 20,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "comments_webservice->configserver",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "comments_webservice",
+     "file": "comments-webservice/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 11,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "comments_webservice",
+     "file": "comments-webservice/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 19,
+     "raw": "http://192.168.59.103:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "comments_webservice",
+     "file": "comments-webservice/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-config-client",
+     "line": 36,
+     "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "comments_webservice->webservice_registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "comments_webservice",
+     "file": "comments-webservice/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 37,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "comments_webservice",
+     "file": "comments-webservice/src/main/java/com/rohitghatol/microservices/comments/Application.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 40,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "configserver->github_repository",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "configserver",
+     "file": "config-server/src/main/resources/application.yml",
+     "how": "R3_role:github",
+     "kind": "git_repo_uri",
+     "line": 6,
+     "raw": "https://github.com/anilallewar/sample-config",
+     "src": "app",
+     "target": "github_repository",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "task_webservice->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/src/main/java/com/rohitghatol/microservices/task/config/OAuthClientConfiguration.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableOAuth2Client",
+     "line": 21,
+     "raw": "@EnableOAuth2Client",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/src/main/java/com/rohitghatol/microservices/task/config/TaskConfiguration.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 20,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "task_webservice->comments_webservice",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/src/main/java/com/rohitghatol/microservices/task/apis/CommentsService.java",
+     "how": "R1_alias",
+     "kind": "code_url:http",
+     "line": 71,
+     "raw": "http://comments-webservice/comments/%s",
+     "src": "app",
+     "target": "comments_webservice",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "task_webservice->configserver",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 11,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 19,
+     "raw": "http://192.168.59.103:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-config-client",
+     "line": 36,
+     "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "task_webservice->webservice_registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 37,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/src/main/java/com/rohitghatol/microservices/task/Application.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 46,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->api_gateway",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "user->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user",
+     "file": "user-webservice/src/main/java/com/rohitghatol/microservices/user/config/UserConfiguration.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 20,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "user_webservice->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/src/main/java/com/rohitghatol/microservices/user/config/UserConfiguration.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 20,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "user_webservice->configserver",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 11,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 19,
+     "raw": "http://192.168.59.103:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-config-client",
+     "line": 35,
+     "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "user_webservice->webservice_registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 36,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/src/main/java/com/rohitghatol/microservices/user/Application.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 39,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "web_portal->configserver",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "web_portal",
+     "file": "web-portal/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "web_portal",
+     "file": "web-portal/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 14,
+     "raw": "http://192.168.59.103:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "web_portal",
+     "file": "web-portal/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-config-client",
+     "line": 36,
+     "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "web_portal->webservice_registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "web_portal",
+     "file": "web-portal/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 37,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "web_portal",
+     "file": "web-portal/src/main/java/com/rohitghatol/microservices/portal/Application.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 33,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "webservice_registry->configserver",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "webservice_registry",
+     "file": "webservice-registry/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "webservice_registry",
+     "file": "webservice-registry/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 14,
+     "raw": "http://192.168.59.103:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "webservice_registry",
+     "file": "webservice-registry/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-config-client",
+     "line": 47,
+     "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  }
+ ],
+ "extra_code_edges": [
+  {
+   "edge": "user->configserver",
+   "example": "user-webservice/src/main/resources/bootstrap.yml:11",
+   "kinds": [
+    "config_url:config",
+    "dependency:spring-cloud-config-client"
+   ]
+  },
+  {
+   "edge": "user->webservice_registry",
+   "example": "user-webservice/build.gradle:36",
+   "kinds": [
+    "annotation:EnableEurekaClient",
+    "dependency:eureka"
+   ]
+  }
+ ],
+ "hits": [
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/java/com/rohitghatol/microservice/gateway/Application.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableOAuth2Sso",
+   "line": 53,
+   "raw": "@EnableOAuth2Sso",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 14,
+   "raw": "http://192.168.59.103:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-config-client",
+   "line": 37,
+   "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 38,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/java/com/rohitghatol/microservice/gateway/Application.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 52,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth-server/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth-server/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 14,
+   "raw": "http://192.168.59.103:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth-server/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-config-client",
+   "line": 38,
+   "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth-server/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 39,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth-server/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 40,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth-server/src/main/java/com/rohitghatol/microservice/auth/Application.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 26,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "comments-webservice/src/main/java/com/rohitghatol/microservices/comments/config/CommentsConfiguration.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 20,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "comments-webservice/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 11,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "comments-webservice/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 19,
+   "raw": "http://192.168.59.103:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "comments-webservice/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-config-client",
+   "line": 36,
+   "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "comments-webservice/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 37,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "comments-webservice/src/main/java/com/rohitghatol/microservices/comments/Application.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 40,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "configserver",
+   "file": "config-server/src/main/resources/application.yml",
+   "how": "R3_role:github",
+   "kind": "git_repo_uri",
+   "line": 6,
+   "raw": "https://github.com/anilallewar/sample-config",
+   "src": "app",
+   "target": "github_repository",
+   "tier": "explicit"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/src/main/java/com/rohitghatol/microservices/task/config/OAuthClientConfiguration.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableOAuth2Client",
+   "line": 21,
+   "raw": "@EnableOAuth2Client",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/src/main/java/com/rohitghatol/microservices/task/config/TaskConfiguration.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 20,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/src/main/java/com/rohitghatol/microservices/task/apis/CommentsService.java",
+   "how": "R1_alias",
+   "kind": "code_url:http",
+   "line": 71,
+   "raw": "http://comments-webservice/comments/%s",
+   "src": "app",
+   "target": "comments_webservice",
+   "tier": "explicit"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 11,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 19,
+   "raw": "http://192.168.59.103:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-config-client",
+   "line": 36,
+   "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 37,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/src/main/java/com/rohitghatol/microservices/task/Application.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 46,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/src/main/java/com/rohitghatol/microservices/user/config/UserConfiguration.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 20,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 11,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 19,
+   "raw": "http://192.168.59.103:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-config-client",
+   "line": 35,
+   "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 36,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/src/main/java/com/rohitghatol/microservices/user/Application.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 39,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/src/main/java/com/rohitghatol/microservices/user/config/UserConfiguration.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 20,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 11,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 19,
+   "raw": "http://192.168.59.103:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-config-client",
+   "line": 35,
+   "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 36,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/src/main/java/com/rohitghatol/microservices/user/Application.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 39,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "web_portal",
+   "file": "web-portal/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "web_portal",
+   "file": "web-portal/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 14,
+   "raw": "http://192.168.59.103:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "web_portal",
+   "file": "web-portal/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-config-client",
+   "line": 36,
+   "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "web_portal",
+   "file": "web-portal/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 37,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka:${project.cloudVersion}",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "web_portal",
+   "file": "web-portal/src/main/java/com/rohitghatol/microservices/portal/Application.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 33,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "webservice_registry",
+   "file": "webservice-registry/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "webservice_registry",
+   "file": "webservice-registry/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 14,
+   "raw": "http://192.168.59.103:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "webservice_registry",
+   "file": "webservice-registry/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-config-client",
+   "line": 47,
+   "raw": "org.springframework.cloud:spring-cloud-config-client:${project.cloudVersion}",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 47,
+ "n_shared_dropped": 0,
+ "n_unresolved": 2,
+ "node_mapping": {
+  "api_gateway": {
+   "level": "M2a_exact",
+   "modules": [
+    "api-gateway"
+   ],
+   "names": [
+    "api-gateway"
+   ],
+   "roles": []
+  },
+  "auth_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "auth-server"
+   ],
+   "names": [
+    "auth-server"
+   ],
+   "roles": [
+    "auth"
+   ]
+  },
+  "comments_webservice": {
+   "level": "M2a_exact",
+   "modules": [
+    "comments-webservice"
+   ],
+   "names": [
+    "comments-webservice"
+   ],
+   "roles": []
+  },
+  "configserver": {
+   "level": "M2a_exact",
+   "modules": [
+    "config-server"
+   ],
+   "names": [
+    "config-server",
+    "configserver"
+   ],
+   "roles": [
+    "config"
+   ]
+  },
+  "database_auth_server": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "github_repository": {
+   "level": "M3_pseudo_target:github",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "task_webservice": {
+   "level": "M2a_exact",
+   "modules": [
+    "task-webservice"
+   ],
+   "names": [
+    "task-webservice"
+   ],
+   "roles": []
+  },
+  "user": {
+   "level": "M2c_generic_tokens",
+   "modules": [
+    "user-webservice"
+   ],
+   "names": [
+    "user-webservice"
+   ],
+   "roles": []
+  },
+  "user_webservice": {
+   "level": "M2a_exact",
+   "modules": [
+    "user-webservice"
+   ],
+   "names": [
+    "user-webservice"
+   ],
+   "roles": []
+  },
+  "web_portal": {
+   "level": "M2a_exact",
+   "modules": [
+    "web-portal"
+   ],
+   "names": [
+    "web-portal"
+   ],
+   "roles": []
+  },
+  "webservice_registry": {
+   "level": "M2a_exact",
+   "modules": [
+    "webservice-registry"
+   ],
+   "names": [
+    "webservice-registry"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  }
+ },
+ "notes": [],
+ "unowned_hits": 16,
+ "unresolved_sample": [
+  {
+   "callers": [
+    "api_gateway"
+   ],
+   "file": "api-gateway/build.gradle",
+   "how": "no_role_node:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 36,
+   "raw": "mysql:mysql-connector-java:5.1.30",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "auth_server"
+   ],
+   "file": "auth-server/build.gradle",
+   "how": "no_role_node:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 37,
+   "raw": "mysql:mysql-connector-java:5.1.30",
+   "src": "app"
+  }
+ ],
+ "use_config_repo": false
+}

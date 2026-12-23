@@ -1,0 +1,525 @@
+{
+ "_doc": "Bảng luật của bộ kiểm Spring Cloud (spring_verifier.py). Mọi so khớp là regex/chuỗi, không dùng LLM. Xem README.md mục Luật.",
+ "skip_dirs": [
+  ".git",
+  "node_modules",
+  "target",
+  "out",
+  ".mvn",
+  ".gradle",
+  ".idea",
+  "test",
+  "tests",
+  "it",
+  "charts",
+  "k8s",
+  "kubernetes",
+  "helm"
+ ],
+ "code_ext": [
+  ".java",
+  ".kt",
+  ".groovy",
+  ".scala"
+ ],
+ "generic_name_tokens": [
+  "service",
+  "services",
+  "server",
+  "microservice",
+  "microservices",
+  "ms",
+  "app",
+  "application",
+  "webservice",
+  "web",
+  "spring",
+  "boot",
+  "cloud",
+  "netflix",
+  "api",
+  "srv",
+  "svc"
+ ],
+ "provider_markers": {
+  "discovery": {
+   "annotations": [
+    "EnableEurekaServer"
+   ],
+   "deps": [
+    "eureka-server",
+    "consul-server"
+   ],
+   "image_or_name": [
+    "eureka",
+    "consul"
+   ]
+  },
+  "config": {
+   "annotations": [
+    "EnableConfigServer"
+   ],
+   "deps": [
+    "spring-cloud-config-server"
+   ],
+   "image_or_name": []
+  },
+  "zipkin": {
+   "annotations": [
+    "EnableZipkinServer",
+    "EnableZipkinStreamServer"
+   ],
+   "deps": [
+    "zipkin-server",
+    "zipkin-autoconfigure-ui",
+    "sleuth-zipkin-stream"
+   ],
+   "image_or_name": [
+    "zipkin"
+   ]
+  },
+  "auth": {
+   "annotations": [
+    "EnableAuthorizationServer"
+   ],
+   "deps": [
+    "spring-security-oauth2-authorization-server"
+   ],
+   "image_or_name": [
+    "keycloak"
+   ]
+  },
+  "admin": {
+   "annotations": [
+    "EnableAdminServer"
+   ],
+   "deps": [
+    "spring-boot-admin-server",
+    "spring-boot-admin-starter-server"
+   ],
+   "image_or_name": []
+  },
+  "hystrix_dashboard": {
+   "annotations": [
+    "EnableHystrixDashboard"
+   ],
+   "deps": [],
+   "image_or_name": []
+  },
+  "turbine": {
+   "annotations": [
+    "EnableTurbine",
+    "EnableTurbineStream"
+   ],
+   "deps": [],
+   "image_or_name": [
+    "turbine"
+   ]
+  },
+  "rabbit": {
+   "annotations": [],
+   "deps": [],
+   "image_or_name": [
+    "rabbit"
+   ]
+  },
+  "kafka": {
+   "annotations": [],
+   "deps": [],
+   "image_or_name": [
+    "kafka"
+   ]
+  },
+  "zookeeper": {
+   "annotations": [],
+   "deps": [],
+   "image_or_name": [
+    "zookeeper"
+   ]
+  },
+  "redis": {
+   "annotations": [],
+   "deps": [],
+   "image_or_name": [
+    "redis"
+   ]
+  },
+  "mongo": {
+   "annotations": [],
+   "deps": [],
+   "image_or_name": [
+    "mongo"
+   ]
+  },
+  "postgres": {
+   "annotations": [],
+   "deps": [],
+   "image_or_name": [
+    "postgres"
+   ]
+  },
+  "mysql": {
+   "annotations": [],
+   "deps": [],
+   "image_or_name": [
+    "mysql",
+    "mariadb"
+   ]
+  },
+  "elasticsearch": {
+   "annotations": [],
+   "deps": [],
+   "image_or_name": [
+    "elasticsearch"
+   ]
+  },
+  "logstash": {
+   "annotations": [],
+   "deps": [],
+   "image_or_name": [
+    "logstash"
+   ]
+  },
+  "prometheus": {
+   "annotations": [],
+   "deps": [],
+   "image_or_name": [
+    "prometheus"
+   ]
+  },
+  "github": {
+   "annotations": [],
+   "deps": [],
+   "image_or_name": [
+    "github",
+    "git_repo",
+    "repository"
+   ]
+  },
+  "external": {
+   "annotations": [],
+   "deps": [],
+   "image_or_name": [
+    "external"
+   ]
+  }
+ },
+ "consumer_annotations": {
+  "EnableEurekaClient": "discovery",
+  "EnableDiscoveryClient": "discovery",
+  "EnableOAuth2Sso": "auth",
+  "EnableOAuth2Client": "auth",
+  "EnableResourceServer": "auth",
+  "KafkaListener": "kafka",
+  "RabbitListener": "rabbit"
+ },
+ "consumer_code_tokens": {
+  "KafkaTemplate": "kafka",
+  "RabbitTemplate": "rabbit",
+  "AmqpTemplate": "rabbit",
+  "MongoTemplate": "mongo",
+  "MongoRepository": "mongo",
+  "RedisTemplate": "redis",
+  "StringRedisTemplate": "redis"
+ },
+ "stream_tokens": [
+  "EnableBinding",
+  "StreamListener"
+ ],
+ "consumer_deps": [
+  [
+   "eureka-server",
+   null
+  ],
+  [
+   "eureka",
+   "discovery"
+  ],
+  [
+   "consul-discovery",
+   "discovery"
+  ],
+  [
+   "spring-cloud-config-server",
+   null
+  ],
+  [
+   "spring-cloud-starter-config",
+   "config"
+  ],
+  [
+   "spring-cloud-config-client",
+   "config"
+  ],
+  [
+   "sleuth-zipkin-stream",
+   null
+  ],
+  [
+   "sleuth-zipkin",
+   "zipkin"
+  ],
+  [
+   "starter-zipkin",
+   "zipkin"
+  ],
+  [
+   "zipkin-reporter",
+   "zipkin"
+  ],
+  [
+   "bus-amqp",
+   "rabbit"
+  ],
+  [
+   "bus-kafka",
+   "kafka"
+  ],
+  [
+   "stream-binder-rabbit",
+   "rabbit"
+  ],
+  [
+   "starter-stream-rabbit",
+   "rabbit"
+  ],
+  [
+   "stream-binder-kafka",
+   "kafka"
+  ],
+  [
+   "starter-stream-kafka",
+   "kafka"
+  ],
+  [
+   "turbine-amqp",
+   "rabbit"
+  ],
+  [
+   "turbine-stream",
+   "rabbit"
+  ],
+  [
+   "starter-amqp",
+   "rabbit"
+  ],
+  [
+   "spring-kafka",
+   "kafka"
+  ],
+  [
+   "data-mongodb",
+   "mongo"
+  ],
+  [
+   "mongodb-driver",
+   "mongo"
+  ],
+  [
+   "data-redis",
+   "redis"
+  ],
+  [
+   "jedis",
+   "redis"
+  ],
+  [
+   "postgresql",
+   "postgres"
+  ],
+  [
+   "mysql-connector",
+   "mysql"
+  ],
+  [
+   "mariadb-java-client",
+   "mysql"
+  ],
+  [
+   "spring-boot-admin-starter-client",
+   "admin"
+  ],
+  [
+   "logstash-logback-encoder",
+   "logstash"
+  ]
+ ],
+ "key_kind": [
+  [
+   "eureka",
+   "discovery"
+  ],
+  [
+   "consul",
+   "discovery"
+  ],
+  [
+   "spring.cloud.config.uri",
+   "config"
+  ],
+  [
+   "spring.config.import",
+   "config"
+  ],
+  [
+   "spring.cloud.config.discovery",
+   "config"
+  ],
+  [
+   "zipkin",
+   "zipkin"
+  ],
+  [
+   "sleuth",
+   "zipkin"
+  ],
+  [
+   "kafka",
+   "kafka"
+  ],
+  [
+   "zookeeper",
+   "zookeeper"
+  ],
+  [
+   "zk",
+   "zookeeper"
+  ],
+  [
+   "rabbit",
+   "rabbit"
+  ],
+  [
+   "amqp",
+   "rabbit"
+  ],
+  [
+   "datasource",
+   "db"
+  ],
+  [
+   "mongodb",
+   "mongo"
+  ],
+  [
+   "mongo",
+   "mongo"
+  ],
+  [
+   "redis",
+   "redis"
+  ],
+  [
+   "logstash",
+   "logstash"
+  ],
+  [
+   "elasticsearch",
+   "elasticsearch"
+  ],
+  [
+   "oauth2",
+   "auth"
+  ],
+  [
+   "security.oauth",
+   "auth"
+  ],
+  [
+   "admin",
+   "admin"
+  ],
+  [
+   "zuul.routes",
+   "zuul_route"
+  ],
+  [
+   "gateway.routes",
+   "gateway_route"
+  ],
+  [
+   "ribbon",
+   "ribbon"
+  ]
+ ],
+ "host_key_suffixes": [
+  "host",
+  "hosts",
+  "address",
+  "addresses",
+  "bootstrap-servers",
+  "bootstrap_servers",
+  "bootstrapservers",
+  "brokers",
+  "zk-nodes",
+  "zknodes",
+  "nodes",
+  "cluster-nodes",
+  "uri",
+  "url",
+  "uris",
+  "urls",
+  "servers",
+  "connect",
+  "destination",
+  "remotehost",
+  "base-url",
+  "baseurl",
+  "defaultzone",
+  "listofservers",
+  "serviceid",
+  "service-id",
+  "targets"
+ ],
+ "ignore_key_substrings": [
+  "password",
+  "username",
+  "user-name",
+  "instance.hostname",
+  "instance.ip",
+  "server.address",
+  "management.",
+  "info.",
+  "logging.file",
+  "logging.path",
+  "search-locations",
+  "searchlocations",
+  "spring.application.name",
+  "spring.zipkin.service.name",
+  "description",
+  "termsofservice",
+  "license",
+  "contact"
+ ],
+ "jdbc_scheme_role": {
+  "postgresql": "postgres",
+  "mysql": "mysql",
+  "mariadb": "mysql",
+  "mongodb": "mongo",
+  "redis": "redis",
+  "h2": null,
+  "hsqldb": null
+ },
+ "local_hosts": [
+  "localhost",
+  "127.0.0.1",
+  "0.0.0.0",
+  "127.0.1.1",
+  "host.docker.internal"
+ ],
+ "compose_ignore_top": [
+  "version",
+  "networks",
+  "volumes",
+  "secrets",
+  "configs",
+  "x-"
+ ],
+ "doc_file_markers": [
+  "springfox",
+  "swagger",
+  "springdoc",
+  "OpenAPI",
+  "ApiInfo"
+ ]
+}

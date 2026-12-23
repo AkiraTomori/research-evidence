@@ -1,0 +1,1255 @@
+{
+ "app": "jferrater_Tap-And-Eat-MicroServices",
+ "config_clients": [
+  "account_service",
+  "customer_service",
+  "foodtray_service",
+  "item_service",
+  "price_service",
+  "store_service"
+ ],
+ "config_repos_used": [],
+ "edges": [
+  {
+   "detail": "marker_only",
+   "edge": "account_service->config_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "account_service",
+     "file": "AccountService/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 27,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "account_service",
+     "file": "AccountService/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-config-client",
+     "line": 31,
+     "raw": "spring-cloud-config-client",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "account_service->discovery_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "account_service",
+     "file": "AccountService/src/main/resources/application.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:discovery",
+     "line": 5,
+     "raw": "http://localhost:8888/eureka/",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "account_service",
+     "file": "AccountService/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 5,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "account_service",
+     "file": "AccountService/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 35,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "account_service",
+     "file": "AccountService/src/main/java/com/github/joffryferrater/accountservice/AccountServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 20,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "config_service->discovery_service",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "config_service",
+     "file": "ConfigService/src/main/resources/application.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:discovery",
+     "line": 5,
+     "raw": "http://localhost:8888/eureka/",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "config_service",
+     "file": "ConfigService/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 31,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "config_service",
+     "file": "ConfigService/src/main/java/com/github/joffry/ferrater/configservice/ConfigServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 15,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "config_service->github_repository",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "config_service",
+     "file": "ConfigService/src/main/resources/application.yml",
+     "how": "R3_role:github",
+     "kind": "git_repo_uri",
+     "line": 12,
+     "raw": "https://github.com/jferrater/ConfigData",
+     "src": "app",
+     "target": "github_repository",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "customer_service->config_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "customer_service",
+     "file": "CustomerService/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 28,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "customer_service->discovery_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "customer_service",
+     "file": "CustomerService/src/main/resources/application.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:discovery",
+     "line": 6,
+     "raw": "http://localhost:8888/eureka/",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "customer_service",
+     "file": "CustomerService/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 8,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "customer_service",
+     "file": "CustomerService/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 32,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "customer_service",
+     "file": "CustomerService/src/main/java/com/github/joffryferrater/customerservice/CustomerServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 13,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "foodtray_service->config_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "foodtray_service",
+     "file": "FoodTrayService/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 27,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "foodtray_service",
+     "file": "FoodTrayService/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-config-client",
+     "line": 31,
+     "raw": "spring-cloud-config-client",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "foodtray_service->discovery_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "foodtray_service",
+     "file": "FoodTrayService/src/main/resources/application.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:discovery",
+     "line": 5,
+     "raw": "http://localhost:8888/eureka/",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "foodtray_service",
+     "file": "FoodTrayService/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 5,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "foodtray_service",
+     "file": "FoodTrayService/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 35,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "foodtray_service",
+     "file": "FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/FoodTrayServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 16,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "foodtray_service->item_service",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "foodtray_service",
+     "file": "FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/repository/ItemServiceRepository.java",
+     "how": "R1_alias",
+     "kind": "feign_name",
+     "line": 15,
+     "raw": "value=\"ITEM-SERVICE\", fallback=ItemServiceFallback.class",
+     "src": "app",
+     "target": "item_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "foodtray_service->price_service",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "foodtray_service",
+     "file": "FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/repository/PriceServiceRepository.java",
+     "how": "R1_alias",
+     "kind": "feign_name",
+     "line": 15,
+     "raw": "value=\"PRICE-SERVICE\", fallback=PriceServiceRepository.class",
+     "src": "app",
+     "target": "price_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "item_service->config_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "item_service",
+     "file": "ItemService/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 27,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "item_service",
+     "file": "ItemService/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-config-client",
+     "line": 31,
+     "raw": "spring-cloud-config-client",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "item_service->discovery_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "item_service",
+     "file": "ItemService/src/main/resources/application.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:discovery",
+     "line": 5,
+     "raw": "http://localhost:8888/eureka/",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "item_service",
+     "file": "ItemService/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 5,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "item_service",
+     "file": "ItemService/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 35,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "item_service",
+     "file": "ItemService/src/main/java/com/github/joffryferrater/itemservice/ItemServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 22,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "price_service->config_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "price_service",
+     "file": "PriceService/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 27,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "price_service",
+     "file": "PriceService/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-config-client",
+     "line": 31,
+     "raw": "spring-cloud-config-client",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "price_service->discovery_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "price_service",
+     "file": "PriceService/src/main/resources/application.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:discovery",
+     "line": 5,
+     "raw": "http://localhost:8888/eureka/",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "price_service",
+     "file": "PriceService/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 4,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "price_service",
+     "file": "PriceService/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 35,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "price_service",
+     "file": "PriceService/src/main/java/com/github/joffryferrater/priceservice/PriceServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 14,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "store_service->config_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "store_service",
+     "file": "StoreService/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 27,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "store_service",
+     "file": "StoreService/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-config-client",
+     "line": 31,
+     "raw": "spring-cloud-config-client",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "store_service->discovery_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "store_service",
+     "file": "StoreService/src/main/resources/application.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:discovery",
+     "line": 5,
+     "raw": "http://localhost:8888/eureka/",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "store_service",
+     "file": "StoreService/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 7,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "store_service",
+     "file": "StoreService/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 35,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "store_service",
+     "file": "StoreService/src/main/java/com/github/joffryferrater/storeservice/StoreServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 13,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  }
+ ],
+ "extra_code_edges": [],
+ "hits": [
+  {
+   "caller": "account_service",
+   "file": "AccountService/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 27,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "account_service",
+   "file": "AccountService/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-config-client",
+   "line": 31,
+   "raw": "spring-cloud-config-client",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "account_service",
+   "file": "AccountService/src/main/resources/application.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:discovery",
+   "line": 5,
+   "raw": "http://localhost:8888/eureka/",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "account_service",
+   "file": "AccountService/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "account_service",
+   "file": "AccountService/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 35,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "account_service",
+   "file": "AccountService/src/main/java/com/github/joffryferrater/accountservice/AccountServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 20,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "config_service",
+   "file": "ConfigService/src/main/resources/application.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:discovery",
+   "line": 5,
+   "raw": "http://localhost:8888/eureka/",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "config_service",
+   "file": "ConfigService/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 31,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "config_service",
+   "file": "ConfigService/src/main/java/com/github/joffry/ferrater/configservice/ConfigServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 15,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "config_service",
+   "file": "ConfigService/src/main/resources/application.yml",
+   "how": "R3_role:github",
+   "kind": "git_repo_uri",
+   "line": 12,
+   "raw": "https://github.com/jferrater/ConfigData",
+   "src": "app",
+   "target": "github_repository",
+   "tier": "explicit"
+  },
+  {
+   "caller": "customer_service",
+   "file": "CustomerService/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 28,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "customer_service",
+   "file": "CustomerService/src/main/resources/application.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:discovery",
+   "line": 6,
+   "raw": "http://localhost:8888/eureka/",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "customer_service",
+   "file": "CustomerService/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 8,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "customer_service",
+   "file": "CustomerService/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 32,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "customer_service",
+   "file": "CustomerService/src/main/java/com/github/joffryferrater/customerservice/CustomerServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 13,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "foodtray_service",
+   "file": "FoodTrayService/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 27,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "foodtray_service",
+   "file": "FoodTrayService/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-config-client",
+   "line": 31,
+   "raw": "spring-cloud-config-client",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "foodtray_service",
+   "file": "FoodTrayService/src/main/resources/application.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:discovery",
+   "line": 5,
+   "raw": "http://localhost:8888/eureka/",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "foodtray_service",
+   "file": "FoodTrayService/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "foodtray_service",
+   "file": "FoodTrayService/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 35,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "foodtray_service",
+   "file": "FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/FoodTrayServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 16,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "foodtray_service",
+   "file": "FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/repository/ItemServiceRepository.java",
+   "how": "R1_alias",
+   "kind": "feign_name",
+   "line": 15,
+   "raw": "value=\"ITEM-SERVICE\", fallback=ItemServiceFallback.class",
+   "src": "app",
+   "target": "item_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "foodtray_service",
+   "file": "FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/repository/PriceServiceRepository.java",
+   "how": "R1_alias",
+   "kind": "feign_name",
+   "line": 15,
+   "raw": "value=\"PRICE-SERVICE\", fallback=PriceServiceRepository.class",
+   "src": "app",
+   "target": "price_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "item_service",
+   "file": "ItemService/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 27,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "item_service",
+   "file": "ItemService/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-config-client",
+   "line": 31,
+   "raw": "spring-cloud-config-client",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "item_service",
+   "file": "ItemService/src/main/resources/application.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:discovery",
+   "line": 5,
+   "raw": "http://localhost:8888/eureka/",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "item_service",
+   "file": "ItemService/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "item_service",
+   "file": "ItemService/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 35,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "item_service",
+   "file": "ItemService/src/main/java/com/github/joffryferrater/itemservice/ItemServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 22,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "price_service",
+   "file": "PriceService/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 27,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "price_service",
+   "file": "PriceService/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-config-client",
+   "line": 31,
+   "raw": "spring-cloud-config-client",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "price_service",
+   "file": "PriceService/src/main/resources/application.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:discovery",
+   "line": 5,
+   "raw": "http://localhost:8888/eureka/",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "price_service",
+   "file": "PriceService/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 4,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "price_service",
+   "file": "PriceService/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 35,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "price_service",
+   "file": "PriceService/src/main/java/com/github/joffryferrater/priceservice/PriceServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 14,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "store_service",
+   "file": "StoreService/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 27,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "store_service",
+   "file": "StoreService/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-config-client",
+   "line": 31,
+   "raw": "spring-cloud-config-client",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "store_service",
+   "file": "StoreService/src/main/resources/application.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:discovery",
+   "line": 5,
+   "raw": "http://localhost:8888/eureka/",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "store_service",
+   "file": "StoreService/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 7,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "store_service",
+   "file": "StoreService/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 35,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "store_service",
+   "file": "StoreService/src/main/java/com/github/joffryferrater/storeservice/StoreServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 13,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 41,
+ "n_shared_dropped": 0,
+ "n_unresolved": 6,
+ "node_mapping": {
+  "account_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "AccountService"
+   ],
+   "names": [
+    "AccountService",
+    "account-service"
+   ],
+   "roles": []
+  },
+  "config_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "ConfigService"
+   ],
+   "names": [
+    "ConfigService",
+    "config-service"
+   ],
+   "roles": [
+    "config"
+   ]
+  },
+  "customer_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "CustomerService"
+   ],
+   "names": [
+    "CustomerService",
+    "customer-service"
+   ],
+   "roles": []
+  },
+  "discovery_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "DiscoveryService"
+   ],
+   "names": [
+    "DiscoveryService",
+    "discovery-service"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "foodtray_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "FoodTrayService"
+   ],
+   "names": [
+    "FoodTrayService",
+    "foodtray-service"
+   ],
+   "roles": [
+    "hystrix_dashboard"
+   ]
+  },
+  "github_repository": {
+   "level": "M3_pseudo_target:github",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "item_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "ItemService"
+   ],
+   "names": [
+    "ItemService",
+    "item-service"
+   ],
+   "roles": []
+  },
+  "price_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "PriceService"
+   ],
+   "names": [
+    "PriceService",
+    "price-service"
+   ],
+   "roles": []
+  },
+  "store_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "StoreService"
+   ],
+   "names": [
+    "StoreService",
+    "store-service"
+   ],
+   "roles": []
+  }
+ },
+ "notes": [],
+ "unowned_hits": 4,
+ "unresolved_sample": [
+  {
+   "callers": [
+    "account_service"
+   ],
+   "file": "AccountService/pom.xml",
+   "how": "no_role_node:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 47,
+   "raw": "mysql-connector-java",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "customer_service"
+   ],
+   "file": "CustomerService/pom.xml",
+   "how": "no_role_node:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 46,
+   "raw": "mysql-connector-java",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "foodtray_service"
+   ],
+   "file": "FoodTrayService/pom.xml",
+   "how": "no_role_node:mongo",
+   "kind": "dependency:data-mongodb",
+   "line": 59,
+   "raw": "spring-boot-starter-data-mongodb",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "item_service"
+   ],
+   "file": "ItemService/pom.xml",
+   "how": "no_role_node:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 52,
+   "raw": "mysql-connector-java",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "price_service"
+   ],
+   "file": "PriceService/pom.xml",
+   "how": "no_role_node:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 53,
+   "raw": "mysql-connector-java",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "store_service"
+   ],
+   "file": "StoreService/pom.xml",
+   "how": "no_role_node:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 53,
+   "raw": "mysql-connector-java",
+   "src": "app"
+  }
+ ],
+ "use_config_repo": false
+}

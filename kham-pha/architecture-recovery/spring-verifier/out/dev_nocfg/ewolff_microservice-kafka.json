@@ -1,0 +1,910 @@
+{
+ "app": "ewolff_microservice-kafka",
+ "config_clients": [],
+ "config_repos_used": [],
+ "edges": [
+  {
+   "detail": "fwd:links",
+   "edge": "apache->invoicing",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "apache",
+     "file": "docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 20,
+     "raw": "invoicing",
+     "src": "app",
+     "target": "invoicing",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:links",
+   "edge": "apache->order",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "apache",
+     "file": "docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 18,
+     "raw": "order",
+     "src": "app",
+     "target": "order",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:links",
+   "edge": "apache->shipping",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "apache",
+     "file": "docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 19,
+     "raw": "shipping",
+     "src": "app",
+     "target": "shipping",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "invoicing->kafka",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "invoicing",
+     "file": "microservice-kafka/microservice-kafka-invoicing/pom.xml",
+     "how": "R3_role:kafka",
+     "kind": "dependency:spring-kafka",
+     "line": 30,
+     "raw": "spring-kafka",
+     "src": "app",
+     "target": "kafka",
+     "tier": "marker"
+    },
+    {
+     "caller": "invoicing",
+     "file": "microservice-kafka/microservice-kafka-invoicing/pom.xml",
+     "how": "R3_role:kafka",
+     "kind": "dependency:spring-kafka",
+     "line": 34,
+     "raw": "spring-kafka-test",
+     "src": "app",
+     "target": "kafka",
+     "tier": "marker"
+    },
+    {
+     "caller": "invoicing",
+     "file": "microservice-kafka/microservice-kafka-invoicing/src/main/java/com/ewolff/microservice/invoicing/events/OrderKafkaListener.java",
+     "how": "R3_role:kafka",
+     "kind": "annotation:KafkaListener",
+     "line": 24,
+     "raw": "@KafkaListener(topics = \"order\")",
+     "src": "app",
+     "target": "kafka",
+     "tier": "marker"
+    },
+    {
+     "caller": "invoicing",
+     "file": "docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 49,
+     "raw": "kafka",
+     "src": "app",
+     "target": "kafka",
+     "tier": "compose"
+    },
+    {
+     "caller": "invoicing",
+     "file": "docker/docker-compose.yml",
+     "how": "R1_alias",
+     "kind": "compose_env:config_host:kafka",
+     "line": 52,
+     "raw": "kafka:9092",
+     "src": "app",
+     "target": "kafka",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "invoicing->postgres",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "invoicing",
+     "file": "microservice-kafka/microservice-kafka-invoicing/src/main/resources/application.properties",
+     "how": "R1_alias",
+     "kind": "jdbc:postgresql",
+     "line": 11,
+     "raw": "jdbc:postgresql://postgres/dbinvoicing",
+     "src": "app",
+     "target": "postgres",
+     "tier": "explicit"
+    },
+    {
+     "caller": "invoicing",
+     "file": "microservice-kafka/microservice-kafka-invoicing/pom.xml",
+     "how": "R3_role:postgres",
+     "kind": "dependency:postgresql",
+     "line": 57,
+     "raw": "postgresql",
+     "src": "app",
+     "target": "postgres",
+     "tier": "marker"
+    },
+    {
+     "caller": "invoicing",
+     "file": "docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 50,
+     "raw": "postgres",
+     "src": "app",
+     "target": "postgres",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "order->kafka",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "order",
+     "file": "microservice-kafka/microservice-kafka-order/pom.xml",
+     "how": "R3_role:kafka",
+     "kind": "dependency:spring-kafka",
+     "line": 35,
+     "raw": "spring-kafka",
+     "src": "app",
+     "target": "kafka",
+     "tier": "marker"
+    },
+    {
+     "caller": "order",
+     "file": "microservice-kafka/microservice-kafka-order/pom.xml",
+     "how": "R3_role:kafka",
+     "kind": "dependency:spring-kafka",
+     "line": 39,
+     "raw": "spring-kafka-test",
+     "src": "app",
+     "target": "kafka",
+     "tier": "marker"
+    },
+    {
+     "caller": "order",
+     "file": "microservice-kafka/microservice-kafka-order/src/main/java/com/ewolff/microservice/order/logic/OrderService.java",
+     "how": "R3_role:kafka",
+     "kind": "api:KafkaTemplate",
+     "line": 13,
+     "raw": "private KafkaTemplate<String, Order> kafkaTemplate;",
+     "src": "app",
+     "target": "kafka",
+     "tier": "marker"
+    },
+    {
+     "caller": "order",
+     "file": "microservice-kafka/microservice-kafka-order/src/main/java/com/ewolff/microservice/order/logic/OrderService.java",
+     "how": "R3_role:kafka",
+     "kind": "api:KafkaTemplate",
+     "line": 15,
+     "raw": "private OrderService(OrderRepository orderRepository, KafkaTemplate<String, Order> kafkaTemplate) {",
+     "src": "app",
+     "target": "kafka",
+     "tier": "marker"
+    },
+    {
+     "caller": "order",
+     "file": "docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 31,
+     "raw": "kafka",
+     "src": "app",
+     "target": "kafka",
+     "tier": "compose"
+    },
+    {
+     "caller": "order",
+     "file": "docker/docker-compose.yml",
+     "how": "R1_alias",
+     "kind": "compose_env:config_host:kafka",
+     "line": 34,
+     "raw": "kafka:9092",
+     "src": "app",
+     "target": "kafka",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "order->postgres",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "order",
+     "file": "microservice-kafka/microservice-kafka-order/src/main/resources/application.properties",
+     "how": "R1_alias",
+     "kind": "jdbc:postgresql",
+     "line": 9,
+     "raw": "jdbc:postgresql://postgres/dborder",
+     "src": "app",
+     "target": "postgres",
+     "tier": "explicit"
+    },
+    {
+     "caller": "order",
+     "file": "microservice-kafka/microservice-kafka-order/pom.xml",
+     "how": "R3_role:postgres",
+     "kind": "dependency:postgresql",
+     "line": 70,
+     "raw": "postgresql",
+     "src": "app",
+     "target": "postgres",
+     "tier": "marker"
+    },
+    {
+     "caller": "order",
+     "file": "docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 32,
+     "raw": "postgres",
+     "src": "app",
+     "target": "postgres",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "shipping->kafka",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "shipping",
+     "file": "microservice-kafka/microservice-kafka-shipping/pom.xml",
+     "how": "R3_role:kafka",
+     "kind": "dependency:spring-kafka",
+     "line": 35,
+     "raw": "spring-kafka",
+     "src": "app",
+     "target": "kafka",
+     "tier": "marker"
+    },
+    {
+     "caller": "shipping",
+     "file": "microservice-kafka/microservice-kafka-shipping/pom.xml",
+     "how": "R3_role:kafka",
+     "kind": "dependency:spring-kafka",
+     "line": 39,
+     "raw": "spring-kafka-test",
+     "src": "app",
+     "target": "kafka",
+     "tier": "marker"
+    },
+    {
+     "caller": "shipping",
+     "file": "microservice-kafka/microservice-kafka-shipping/src/main/java/com/ewolff/microservice/shipping/events/OrderKafkaListener.java",
+     "how": "R3_role:kafka",
+     "kind": "annotation:KafkaListener",
+     "line": 24,
+     "raw": "@KafkaListener(topics = \"order\")",
+     "src": "app",
+     "target": "kafka",
+     "tier": "marker"
+    },
+    {
+     "caller": "shipping",
+     "file": "docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 40,
+     "raw": "kafka",
+     "src": "app",
+     "target": "kafka",
+     "tier": "compose"
+    },
+    {
+     "caller": "shipping",
+     "file": "docker/docker-compose.yml",
+     "how": "R1_alias",
+     "kind": "compose_env:config_host:kafka",
+     "line": 43,
+     "raw": "kafka:9092",
+     "src": "app",
+     "target": "kafka",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "shipping->postgres",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "shipping",
+     "file": "microservice-kafka/microservice-kafka-shipping/src/main/resources/application.properties",
+     "how": "R1_alias",
+     "kind": "jdbc:postgresql",
+     "line": 11,
+     "raw": "jdbc:postgresql://postgres/dbshipping",
+     "src": "app",
+     "target": "postgres",
+     "tier": "explicit"
+    },
+    {
+     "caller": "shipping",
+     "file": "microservice-kafka/microservice-kafka-shipping/pom.xml",
+     "how": "R3_role:postgres",
+     "kind": "dependency:postgresql",
+     "line": 58,
+     "raw": "postgresql",
+     "src": "app",
+     "target": "postgres",
+     "tier": "marker"
+    },
+    {
+     "caller": "shipping",
+     "file": "docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 41,
+     "raw": "postgres",
+     "src": "app",
+     "target": "postgres",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->apache",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "user"
+   ]
+  },
+  {
+   "detail": "rev:addr",
+   "edge": "zookeeper->kafka",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "kafka",
+     "file": "docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 8,
+     "raw": "zookeeper",
+     "src": "app",
+     "target": "zookeeper",
+     "tier": "compose"
+    },
+    {
+     "caller": "kafka",
+     "file": "docker/docker-compose.yml",
+     "how": "R1_alias",
+     "kind": "compose_env:config_host:kafka",
+     "line": 12,
+     "raw": "zookeeper:2181",
+     "src": "app",
+     "target": "zookeeper",
+     "tier": "compose"
+    }
+   ],
+   "status": "weak_only",
+   "unmapped": []
+  }
+ ],
+ "extra_code_edges": [
+  {
+   "edge": "order->invoicing",
+   "example": "microservice-kafka/microservice-kafka-order/src/main/java/com/ewolff/microservice/order/logic/OrderService.java:32",
+   "kinds": [
+    "topic_shared"
+   ]
+  },
+  {
+   "edge": "order->shipping",
+   "example": "microservice-kafka/microservice-kafka-order/src/main/java/com/ewolff/microservice/order/logic/OrderService.java:32",
+   "kinds": [
+    "topic_shared"
+   ]
+  }
+ ],
+ "hits": [
+  {
+   "caller": "apache",
+   "file": "docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 20,
+   "raw": "invoicing",
+   "src": "app",
+   "target": "invoicing",
+   "tier": "compose"
+  },
+  {
+   "caller": "apache",
+   "file": "docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 18,
+   "raw": "order",
+   "src": "app",
+   "target": "order",
+   "tier": "compose"
+  },
+  {
+   "caller": "apache",
+   "file": "docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 19,
+   "raw": "shipping",
+   "src": "app",
+   "target": "shipping",
+   "tier": "compose"
+  },
+  {
+   "caller": "invoicing",
+   "file": "docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 49,
+   "raw": "kafka",
+   "src": "app",
+   "target": "kafka",
+   "tier": "compose"
+  },
+  {
+   "caller": "invoicing",
+   "file": "docker/docker-compose.yml",
+   "how": "R1_alias",
+   "kind": "compose_env:config_host:kafka",
+   "line": 52,
+   "raw": "kafka:9092",
+   "src": "app",
+   "target": "kafka",
+   "tier": "compose"
+  },
+  {
+   "caller": "invoicing",
+   "file": "microservice-kafka/microservice-kafka-invoicing/pom.xml",
+   "how": "R3_role:kafka",
+   "kind": "dependency:spring-kafka",
+   "line": 30,
+   "raw": "spring-kafka",
+   "src": "app",
+   "target": "kafka",
+   "tier": "marker"
+  },
+  {
+   "caller": "invoicing",
+   "file": "microservice-kafka/microservice-kafka-invoicing/pom.xml",
+   "how": "R3_role:kafka",
+   "kind": "dependency:spring-kafka",
+   "line": 34,
+   "raw": "spring-kafka-test",
+   "src": "app",
+   "target": "kafka",
+   "tier": "marker"
+  },
+  {
+   "caller": "invoicing",
+   "file": "microservice-kafka/microservice-kafka-invoicing/src/main/java/com/ewolff/microservice/invoicing/events/OrderKafkaListener.java",
+   "how": "R3_role:kafka",
+   "kind": "annotation:KafkaListener",
+   "line": 24,
+   "raw": "@KafkaListener(topics = \"order\")",
+   "src": "app",
+   "target": "kafka",
+   "tier": "marker"
+  },
+  {
+   "caller": "invoicing",
+   "file": "docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 50,
+   "raw": "postgres",
+   "src": "app",
+   "target": "postgres",
+   "tier": "compose"
+  },
+  {
+   "caller": "invoicing",
+   "file": "microservice-kafka/microservice-kafka-invoicing/src/main/resources/application.properties",
+   "how": "R1_alias",
+   "kind": "jdbc:postgresql",
+   "line": 11,
+   "raw": "jdbc:postgresql://postgres/dbinvoicing",
+   "src": "app",
+   "target": "postgres",
+   "tier": "explicit"
+  },
+  {
+   "caller": "invoicing",
+   "file": "microservice-kafka/microservice-kafka-invoicing/pom.xml",
+   "how": "R3_role:postgres",
+   "kind": "dependency:postgresql",
+   "line": 57,
+   "raw": "postgresql",
+   "src": "app",
+   "target": "postgres",
+   "tier": "marker"
+  },
+  {
+   "caller": "kafka",
+   "file": "docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 8,
+   "raw": "zookeeper",
+   "src": "app",
+   "target": "zookeeper",
+   "tier": "compose"
+  },
+  {
+   "caller": "kafka",
+   "file": "docker/docker-compose.yml",
+   "how": "R1_alias",
+   "kind": "compose_env:config_host:kafka",
+   "line": 12,
+   "raw": "zookeeper:2181",
+   "src": "app",
+   "target": "zookeeper",
+   "tier": "compose"
+  },
+  {
+   "caller": "order",
+   "file": "microservice-kafka/microservice-kafka-order/src/main/java/com/ewolff/microservice/order/logic/OrderService.java",
+   "how": "R6_topic",
+   "kind": "topic_shared",
+   "line": 32,
+   "raw": "topic=order consumer=microservice-kafka/microservice-kafka-invoicing/src/main/java/com/ewolff/microservice/invoicing/events/OrderKafkaListener.java:24",
+   "src": "app",
+   "target": "invoicing",
+   "tier": "marker"
+  },
+  {
+   "caller": "order",
+   "file": "docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 31,
+   "raw": "kafka",
+   "src": "app",
+   "target": "kafka",
+   "tier": "compose"
+  },
+  {
+   "caller": "order",
+   "file": "docker/docker-compose.yml",
+   "how": "R1_alias",
+   "kind": "compose_env:config_host:kafka",
+   "line": 34,
+   "raw": "kafka:9092",
+   "src": "app",
+   "target": "kafka",
+   "tier": "compose"
+  },
+  {
+   "caller": "order",
+   "file": "microservice-kafka/microservice-kafka-order/pom.xml",
+   "how": "R3_role:kafka",
+   "kind": "dependency:spring-kafka",
+   "line": 35,
+   "raw": "spring-kafka",
+   "src": "app",
+   "target": "kafka",
+   "tier": "marker"
+  },
+  {
+   "caller": "order",
+   "file": "microservice-kafka/microservice-kafka-order/pom.xml",
+   "how": "R3_role:kafka",
+   "kind": "dependency:spring-kafka",
+   "line": 39,
+   "raw": "spring-kafka-test",
+   "src": "app",
+   "target": "kafka",
+   "tier": "marker"
+  },
+  {
+   "caller": "order",
+   "file": "microservice-kafka/microservice-kafka-order/src/main/java/com/ewolff/microservice/order/logic/OrderService.java",
+   "how": "R3_role:kafka",
+   "kind": "api:KafkaTemplate",
+   "line": 13,
+   "raw": "private KafkaTemplate<String, Order> kafkaTemplate;",
+   "src": "app",
+   "target": "kafka",
+   "tier": "marker"
+  },
+  {
+   "caller": "order",
+   "file": "microservice-kafka/microservice-kafka-order/src/main/java/com/ewolff/microservice/order/logic/OrderService.java",
+   "how": "R3_role:kafka",
+   "kind": "api:KafkaTemplate",
+   "line": 15,
+   "raw": "private OrderService(OrderRepository orderRepository, KafkaTemplate<String, Order> kafkaTemplate) {",
+   "src": "app",
+   "target": "kafka",
+   "tier": "marker"
+  },
+  {
+   "caller": "order",
+   "file": "docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 32,
+   "raw": "postgres",
+   "src": "app",
+   "target": "postgres",
+   "tier": "compose"
+  },
+  {
+   "caller": "order",
+   "file": "microservice-kafka/microservice-kafka-order/src/main/resources/application.properties",
+   "how": "R1_alias",
+   "kind": "jdbc:postgresql",
+   "line": 9,
+   "raw": "jdbc:postgresql://postgres/dborder",
+   "src": "app",
+   "target": "postgres",
+   "tier": "explicit"
+  },
+  {
+   "caller": "order",
+   "file": "microservice-kafka/microservice-kafka-order/pom.xml",
+   "how": "R3_role:postgres",
+   "kind": "dependency:postgresql",
+   "line": 70,
+   "raw": "postgresql",
+   "src": "app",
+   "target": "postgres",
+   "tier": "marker"
+  },
+  {
+   "caller": "order",
+   "file": "microservice-kafka/microservice-kafka-order/src/main/java/com/ewolff/microservice/order/logic/OrderService.java",
+   "how": "R6_topic",
+   "kind": "topic_shared",
+   "line": 32,
+   "raw": "topic=order consumer=microservice-kafka/microservice-kafka-shipping/src/main/java/com/ewolff/microservice/shipping/events/OrderKafkaListener.java:24",
+   "src": "app",
+   "target": "shipping",
+   "tier": "marker"
+  },
+  {
+   "caller": "shipping",
+   "file": "docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 40,
+   "raw": "kafka",
+   "src": "app",
+   "target": "kafka",
+   "tier": "compose"
+  },
+  {
+   "caller": "shipping",
+   "file": "docker/docker-compose.yml",
+   "how": "R1_alias",
+   "kind": "compose_env:config_host:kafka",
+   "line": 43,
+   "raw": "kafka:9092",
+   "src": "app",
+   "target": "kafka",
+   "tier": "compose"
+  },
+  {
+   "caller": "shipping",
+   "file": "microservice-kafka/microservice-kafka-shipping/pom.xml",
+   "how": "R3_role:kafka",
+   "kind": "dependency:spring-kafka",
+   "line": 35,
+   "raw": "spring-kafka",
+   "src": "app",
+   "target": "kafka",
+   "tier": "marker"
+  },
+  {
+   "caller": "shipping",
+   "file": "microservice-kafka/microservice-kafka-shipping/pom.xml",
+   "how": "R3_role:kafka",
+   "kind": "dependency:spring-kafka",
+   "line": 39,
+   "raw": "spring-kafka-test",
+   "src": "app",
+   "target": "kafka",
+   "tier": "marker"
+  },
+  {
+   "caller": "shipping",
+   "file": "microservice-kafka/microservice-kafka-shipping/src/main/java/com/ewolff/microservice/shipping/events/OrderKafkaListener.java",
+   "how": "R3_role:kafka",
+   "kind": "annotation:KafkaListener",
+   "line": 24,
+   "raw": "@KafkaListener(topics = \"order\")",
+   "src": "app",
+   "target": "kafka",
+   "tier": "marker"
+  },
+  {
+   "caller": "shipping",
+   "file": "docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 41,
+   "raw": "postgres",
+   "src": "app",
+   "target": "postgres",
+   "tier": "compose"
+  },
+  {
+   "caller": "shipping",
+   "file": "microservice-kafka/microservice-kafka-shipping/src/main/resources/application.properties",
+   "how": "R1_alias",
+   "kind": "jdbc:postgresql",
+   "line": 11,
+   "raw": "jdbc:postgresql://postgres/dbshipping",
+   "src": "app",
+   "target": "postgres",
+   "tier": "explicit"
+  },
+  {
+   "caller": "shipping",
+   "file": "microservice-kafka/microservice-kafka-shipping/pom.xml",
+   "how": "R3_role:postgres",
+   "kind": "dependency:postgresql",
+   "line": 58,
+   "raw": "postgresql",
+   "src": "app",
+   "target": "postgres",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 32,
+ "n_shared_dropped": 0,
+ "n_unresolved": 0,
+ "node_mapping": {
+  "apache": {
+   "level": "M2a_exact",
+   "modules": [
+    "docker/apache"
+   ],
+   "names": [
+    "apache"
+   ],
+   "roles": []
+  },
+  "invoicing": {
+   "level": "M2a_exact",
+   "modules": [
+    "microservice-kafka/microservice-kafka-invoicing"
+   ],
+   "names": [
+    "invoicing",
+    "microservice-kafka-invoicing"
+   ],
+   "roles": []
+  },
+  "kafka": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:kafka"
+   ],
+   "names": [
+    "kafka"
+   ],
+   "roles": [
+    "kafka"
+   ]
+  },
+  "order": {
+   "level": "M2a_exact",
+   "modules": [
+    "microservice-kafka/microservice-kafka-order"
+   ],
+   "names": [
+    "microservice-kafka-order",
+    "order"
+   ],
+   "roles": []
+  },
+  "postgres": {
+   "level": "M2a_exact",
+   "modules": [
+    "docker/postgres"
+   ],
+   "names": [
+    "postgres"
+   ],
+   "roles": []
+  },
+  "shipping": {
+   "level": "M2a_exact",
+   "modules": [
+    "microservice-kafka/microservice-kafka-shipping"
+   ],
+   "names": [
+    "microservice-kafka-shipping",
+    "shipping"
+   ],
+   "roles": []
+  },
+  "user": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "zookeeper": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:zookeeper"
+   ],
+   "names": [
+    "zookeeper"
+   ],
+   "roles": [
+    "zookeeper"
+   ]
+  }
+ },
+ "notes": [],
+ "unowned_hits": 0,
+ "unresolved_sample": [],
+ "use_config_repo": false
+}

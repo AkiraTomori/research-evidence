@@ -1,0 +1,14 @@
+== dev_cfg
+app                                                    GT  ver  rev weak none  unm | extra
+callistaenterprise_blog-microservices                  42   28    0   11    1    2 | 6
+ewolff_microservice-kafka                              11    6    0    4    0    1 | 2
+koushikkothagal_spring-boot-microservices-workshop      6    6    0    0    0    0 | 0
+TOTAL                                                  59   40    0   15    1    3 | 8
+ambiguous GT pairs: 5; code (explicit/marker) chọn chiều GT: 0; chỉ thấy chiều ngược: 0; chỉ compose cùng chiều GT: 4; chỉ compose chiều ngược: 1
+detail: verified/explicit=32, verified/explicit+config_repo_only=2, verified/marker_only=6, weak_only/fwd:addr=10, weak_only/fwd:links=4, weak_only/rev:addr=1
+Code2DFD FN (current) theo nhóm -> status của cặp tương ứng trong GT sạch:
+   C1_ngoai_repo_config             verified       5
+   C6_trong_repo:annotation         verified       1
+   C6_trong_repo:config_addr        weak_only      9
+   C6_trong_repo:http_call          verified       3
+   C6_trong_repo:messaging          verified       3

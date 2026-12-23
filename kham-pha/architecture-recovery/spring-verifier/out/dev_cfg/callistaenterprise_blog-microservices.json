@@ -1,0 +1,3295 @@
+{
+ "app": "callistaenterprise_blog-microservices",
+ "config_clients": [
+  "auth_server",
+  "composite_service",
+  "edge_server",
+  "monitor_dashboard",
+  "product_service",
+  "recommendation_service",
+  "review_service",
+  "turbine_server"
+ ],
+ "config_repos_used": [
+  "callistaenterprise/blog-microservices-config@aaa315d"
+ ],
+ "edges": [
+  {
+   "detail": "explicit",
+   "edge": "auth_server->config_server",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "auth_server",
+     "file": "microservices/support/auth-server/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:config",
+     "line": 16,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "auth_server",
+     "file": "microservices/support/auth-server/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 18,
+     "raw": "https://localhost:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "auth_server",
+     "file": "microservices/support/auth-server/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 30,
+     "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "auth_server",
+     "file": "microservices/support/auth-server/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 38,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:addr",
+   "edge": "auth_server->logstash",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [
+    {
+     "caller": "auth_server",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R2_port:25826",
+     "kind": "compose_logging_driver",
+     "line": 101,
+     "raw": "tcp://127.0.0.1:25826",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    },
+    {
+     "caller": "auth_server",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 104,
+     "raw": "logstash",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "composite_service->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "composite_service",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:composite-service.yml",
+     "how": "R2_port:9999",
+     "kind": "config_url:auth",
+     "line": 15,
+     "raw": "https://localhost:9999/uaa/user",
+     "src": "config_repo",
+     "target": "auth_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "composite_service",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:composite-service.yml",
+     "how": "R1_alias",
+     "kind": "config_url:auth",
+     "line": 29,
+     "raw": "https://auth:9999/uaa/user",
+     "src": "config_repo",
+     "target": "auth_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "composite_service",
+     "file": "microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/ProductCompositeServiceApplication.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 21,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "composite_service->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "composite_service",
+     "file": "microservices/composite/product-composite-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:config",
+     "line": 16,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "composite_service",
+     "file": "microservices/composite/product-composite-service/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 18,
+     "raw": "https://localhost:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "composite_service",
+     "file": "microservices/composite/product-composite-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 30,
+     "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "composite_service",
+     "file": "microservices/composite/product-composite-service/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 48,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "composite_service->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "composite_service",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 127,
+     "raw": "http://discovery:8761/eureka/",
+     "shared": true,
+     "src": "config_repo",
+     "target": "discovery_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "composite_service",
+     "file": "microservices/composite/product-composite-service/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 47,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "composite_service",
+     "file": "microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/ProductCompositeServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 20,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:addr",
+   "edge": "composite_service->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "composite_service",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R2_port:25826",
+     "kind": "compose_logging_driver",
+     "line": 166,
+     "raw": "tcp://127.0.0.1:25826",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    },
+    {
+     "caller": "composite_service",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 169,
+     "raw": "logstash",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "composite_service->product_service",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "composite_service",
+     "file": "microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/service/ProductCompositeIntegration.java",
+     "how": "R1_alias",
+     "kind": "code_url:http",
+     "line": 50,
+     "raw": "http://product-service/product/",
+     "src": "app",
+     "target": "product_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "composite_service->rabbitmq",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "composite_service",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+     "how": "R4_role_fallback:rabbit",
+     "kind": "config_host:rabbit",
+     "line": 41,
+     "raw": "localhost",
+     "shared": true,
+     "src": "config_repo",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "composite_service",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:rabbit",
+     "line": 120,
+     "raw": "rabbitmq",
+     "shared": true,
+     "src": "config_repo",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "composite_service",
+     "file": "microservices/composite/product-composite-service/build.gradle",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:bus-amqp",
+     "line": 49,
+     "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "composite_service->recommendation_service",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "composite_service",
+     "file": "microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/service/ProductCompositeIntegration.java",
+     "how": "R1_alias",
+     "kind": "code_url:http",
+     "line": 85,
+     "raw": "http://recommendation-service/recommendation?productId=",
+     "src": "app",
+     "target": "recommendation_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "composite_service->review_service",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "composite_service",
+     "file": "microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/service/ProductCompositeIntegration.java",
+     "how": "R1_alias",
+     "kind": "code_url:http",
+     "line": 125,
+     "raw": "http://review-service/review?productId=",
+     "src": "app",
+     "target": "review_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "config_server->discovery_server",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "config_server",
+     "file": "microservices/support/config-server/src/main/resources/application.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 14,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "config_server",
+     "file": "microservices/support/config-server/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 50,
+     "raw": "http://discovery:8761/eureka/",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "config_server",
+     "file": "microservices/support/config-server/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 40,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "config_server",
+     "file": "microservices/support/config-server/src/main/java/se/callista/microservises/support/ConfigServerApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 16,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "config_server->github_repository",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "config_server",
+     "file": "microservices/support/config-server/src/main/resources/application.yml",
+     "how": "R3_role:github",
+     "kind": "git_repo_uri",
+     "line": 12,
+     "raw": "file:///${PWD}/../../../../blog-microservices-config/",
+     "src": "app",
+     "target": "github_repository",
+     "tier": "explicit"
+    },
+    {
+     "caller": "config_server",
+     "file": "microservices/support/config-server/src/main/resources/application.yml",
+     "how": "R3_role:github",
+     "kind": "git_repo_uri",
+     "line": 43,
+     "raw": "/config-repo",
+     "src": "app",
+     "target": "github_repository",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:addr",
+   "edge": "config_server->logstash",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [
+    {
+     "caller": "config_server",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R2_port:25826",
+     "kind": "compose_logging_driver",
+     "line": 84,
+     "raw": "tcp://127.0.0.1:25826",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    },
+    {
+     "caller": "config_server",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 87,
+     "raw": "logstash",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "config_server->rabbitmq",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "config_server",
+     "file": "microservices/support/config-server/src/main/resources/application.yml",
+     "how": "R4_role_fallback:rabbit",
+     "kind": "config_host:rabbit",
+     "line": 17,
+     "raw": "localhost",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "config_server",
+     "file": "microservices/support/config-server/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:rabbit",
+     "line": 40,
+     "raw": "rabbitmq",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "config_server",
+     "file": "microservices/support/config-server/build.gradle",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:bus-amqp",
+     "line": 37,
+     "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:addr",
+   "edge": "discovery_server->logstash",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [
+    {
+     "caller": "discovery_server",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R2_port:25826",
+     "kind": "compose_logging_driver",
+     "line": 61,
+     "raw": "tcp://127.0.0.1:25826",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    },
+    {
+     "caller": "discovery_server",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 65,
+     "raw": "logstash",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "edge_server->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "edge_server",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:edge-server.yml",
+     "how": "R2_port:9999",
+     "kind": "config_url:auth",
+     "line": 18,
+     "raw": "https://localhost:9999/uaa/user",
+     "src": "config_repo",
+     "target": "auth_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "edge_server",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:edge-server.yml",
+     "how": "R1_alias",
+     "kind": "config_url:auth",
+     "line": 98,
+     "raw": "https://auth:9999/uaa/user",
+     "src": "config_repo",
+     "target": "auth_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "edge_server",
+     "file": "microservices/support/edge-server/src/main/java/se/callista/microservises/support/edge/ZuulApplication.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 19,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit+config_repo_only",
+   "edge": "edge_server->composite_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "edge_server",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:edge-server.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_name",
+     "line": 64,
+     "raw": "zuul.routes.composite-service",
+     "src": "config_repo",
+     "target": "composite_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "edge_server->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "edge_server",
+     "file": "microservices/support/edge-server/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:config",
+     "line": 16,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "edge_server",
+     "file": "microservices/support/edge-server/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 18,
+     "raw": "https://localhost:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "edge_server",
+     "file": "microservices/support/edge-server/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 30,
+     "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "edge_server",
+     "file": "microservices/support/edge-server/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 42,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "edge_server->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "edge_server",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 127,
+     "raw": "http://discovery:8761/eureka/",
+     "shared": true,
+     "src": "config_repo",
+     "target": "discovery_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "edge_server",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:edge-server.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 105,
+     "raw": "http://discovery:8761/eureka/",
+     "src": "config_repo",
+     "target": "discovery_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "edge_server",
+     "file": "microservices/support/edge-server/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 45,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:addr",
+   "edge": "edge_server->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "edge_server",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R2_port:25826",
+     "kind": "compose_logging_driver",
+     "line": 200,
+     "raw": "tcp://127.0.0.1:25826",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    },
+    {
+     "caller": "edge_server",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 203,
+     "raw": "logstash",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:links",
+   "edge": "kibana->elasticsearch",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "kibana",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 26,
+     "raw": "elasticsearch",
+     "src": "app",
+     "target": "elasticsearch",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "logstash->elasticsearch",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "logstash",
+     "file": "elk-config/logstash.config",
+     "how": "R1_alias",
+     "kind": "logstash_output",
+     "line": 52,
+     "raw": "hosts => \"elasticsearch\"",
+     "src": "app",
+     "target": "elasticsearch",
+     "tier": "explicit"
+    },
+    {
+     "caller": "logstash",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 37,
+     "raw": "elasticsearch",
+     "src": "app",
+     "target": "elasticsearch",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "monitor_dashboard->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "monitor_dashboard",
+     "file": "microservices/support/monitor-dashboard/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:config",
+     "line": 16,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "monitor_dashboard",
+     "file": "microservices/support/monitor-dashboard/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 18,
+     "raw": "https://localhost:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "monitor_dashboard",
+     "file": "microservices/support/monitor-dashboard/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 30,
+     "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "monitor_dashboard",
+     "file": "microservices/support/monitor-dashboard/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 39,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit+config_repo_only",
+   "edge": "monitor_dashboard->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "monitor_dashboard",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:monitor-dashboard.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 57,
+     "raw": "http://discovery:8761/eureka/",
+     "src": "config_repo",
+     "target": "discovery_server",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:addr",
+   "edge": "monitor_dashboard->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "monitor_dashboard",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R2_port:25826",
+     "kind": "compose_logging_driver",
+     "line": 183,
+     "raw": "tcp://127.0.0.1:25826",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    },
+    {
+     "caller": "monitor_dashboard",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 186,
+     "raw": "logstash",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "product_service->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "product_service",
+     "file": "microservices/core/product-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:config",
+     "line": 16,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "product_service",
+     "file": "microservices/core/product-service/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 18,
+     "raw": "https://localhost:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "product_service",
+     "file": "microservices/core/product-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 30,
+     "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "product_service",
+     "file": "microservices/core/product-service/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 49,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "product_service->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "product_service",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 127,
+     "raw": "http://discovery:8761/eureka/",
+     "shared": true,
+     "src": "config_repo",
+     "target": "discovery_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "product_service",
+     "file": "microservices/core/product-service/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 47,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "product_service",
+     "file": "microservices/core/product-service/src/main/java/se/callista/microservices/core/product/ProductServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 15,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:addr",
+   "edge": "product_service->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "product_service",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R2_port:25826",
+     "kind": "compose_logging_driver",
+     "line": 121,
+     "raw": "tcp://127.0.0.1:25826",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    },
+    {
+     "caller": "product_service",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 124,
+     "raw": "logstash",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "recommendation_service->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "recommendation_service",
+     "file": "microservices/core/recommendation-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:config",
+     "line": 16,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "recommendation_service",
+     "file": "microservices/core/recommendation-service/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 18,
+     "raw": "https://localhost:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "recommendation_service",
+     "file": "microservices/core/recommendation-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 30,
+     "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "recommendation_service",
+     "file": "microservices/core/recommendation-service/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 47,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "recommendation_service->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "recommendation_service",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 127,
+     "raw": "http://discovery:8761/eureka/",
+     "shared": true,
+     "src": "config_repo",
+     "target": "discovery_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "recommendation_service",
+     "file": "microservices/core/recommendation-service/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 45,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "recommendation_service",
+     "file": "microservices/core/recommendation-service/src/main/java/se/callista/microservices/core/recommendation/RecommendationServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 14,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:addr",
+   "edge": "recommendation_service->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "recommendation_service",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R2_port:25826",
+     "kind": "compose_logging_driver",
+     "line": 136,
+     "raw": "tcp://127.0.0.1:25826",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    },
+    {
+     "caller": "recommendation_service",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 139,
+     "raw": "logstash",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "review_service->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "review_service",
+     "file": "microservices/core/review-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:config",
+     "line": 16,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "review_service",
+     "file": "microservices/core/review-service/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 18,
+     "raw": "https://localhost:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "review_service",
+     "file": "microservices/core/review-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 30,
+     "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "review_service",
+     "file": "microservices/core/review-service/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 47,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "review_service->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "review_service",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 127,
+     "raw": "http://discovery:8761/eureka/",
+     "shared": true,
+     "src": "config_repo",
+     "target": "discovery_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "review_service",
+     "file": "microservices/core/review-service/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 46,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "review_service",
+     "file": "microservices/core/review-service/src/main/java/se/callista/microservices/core/review/ReviewServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 19,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:addr",
+   "edge": "review_service->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "review_service",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R2_port:25826",
+     "kind": "compose_logging_driver",
+     "line": 151,
+     "raw": "tcp://127.0.0.1:25826",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    },
+    {
+     "caller": "review_service",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 154,
+     "raw": "logstash",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "turbine_server->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "turbine_server",
+     "file": "microservices/support/turbine/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:config",
+     "line": 13,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine_server",
+     "file": "microservices/support/turbine/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 15,
+     "raw": "https://localhost:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine_server",
+     "file": "microservices/support/turbine/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 27,
+     "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "turbine_server->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "turbine_server",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 127,
+     "raw": "http://discovery:8761/eureka/",
+     "shared": true,
+     "src": "config_repo",
+     "target": "discovery_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine_server",
+     "file": "microservices/support/turbine/src/main/resources/application.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 42,
+     "raw": "${vcap.services.${PREFIX:}eureka.credentials.uri:http://user:password@localhost:8761}/eureka/",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine_server",
+     "file": "microservices/support/turbine/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 65,
+     "raw": "http://discovery:8761/eureka/",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine_server",
+     "file": "microservices/support/turbine/src/main/java/se/callista/microservises/support/turbine/TurbineApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 19,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "turbine_server->monitor_dashboard",
+   "gt_rule": "L6",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "turbine_server->rabbitmq",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "turbine_server",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+     "how": "R4_role_fallback:rabbit",
+     "kind": "config_host:rabbit",
+     "line": 41,
+     "raw": "localhost",
+     "shared": true,
+     "src": "config_repo",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine_server",
+     "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:rabbit",
+     "line": 120,
+     "raw": "rabbitmq",
+     "shared": true,
+     "src": "config_repo",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine_server",
+     "file": "microservices/support/turbine/src/main/resources/application.yml",
+     "how": "R4_role_fallback:rabbit",
+     "kind": "config_host:rabbit",
+     "line": 34,
+     "raw": "localhost",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine_server",
+     "file": "microservices/support/turbine/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:rabbit",
+     "line": 58,
+     "raw": "rabbitmq",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine_server",
+     "file": "microservices/support/turbine/build.gradle",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:turbine-amqp",
+     "line": 38,
+     "raw": "org.springframework.cloud:spring-cloud-starter-turbine-amqp",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "user"
+   ]
+  },
+  {
+   "detail": "",
+   "edge": "user->edge_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "user"
+   ]
+  },
+  {
+   "detail": "fwd:addr",
+   "edge": "zipkin_server->logstash",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [
+    {
+     "caller": "zipkin_server",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R2_port:25826",
+     "kind": "compose_logging_driver",
+     "line": 217,
+     "raw": "tcp://127.0.0.1:25826",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    },
+    {
+     "caller": "zipkin_server",
+     "file": "docker-compose-with-elk.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 220,
+     "raw": "logstash",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "zipkin_server->rabbitmq",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "zipkin_server",
+     "file": "microservices/support/zipkin-server/src/main/resources/application.yml",
+     "how": "R4_role_fallback:rabbit",
+     "kind": "config_host:rabbit",
+     "line": 3,
+     "raw": "localhost",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "zipkin_server",
+     "file": "microservices/support/zipkin-server/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:rabbit",
+     "line": 17,
+     "raw": "rabbitmq",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "zipkin_server",
+     "file": "microservices/support/zipkin-server/build.gradle",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:stream-binder-rabbit",
+     "line": 34,
+     "raw": "org.springframework.cloud:spring-cloud-stream-binder-rabbit",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  }
+ ],
+ "extra_code_edges": [
+  {
+   "edge": "auth_server->rabbitmq",
+   "example": "callistaenterprise/blog-microservices-config@aaa315d:application.yml:41",
+   "kinds": [
+    "config_host:rabbit",
+    "dependency:bus-amqp"
+   ]
+  },
+  {
+   "edge": "edge_server->rabbitmq",
+   "example": "callistaenterprise/blog-microservices-config@aaa315d:application.yml:41",
+   "kinds": [
+    "config_host:rabbit",
+    "dependency:bus-amqp"
+   ]
+  },
+  {
+   "edge": "monitor_dashboard->rabbitmq",
+   "example": "callistaenterprise/blog-microservices-config@aaa315d:application.yml:41",
+   "kinds": [
+    "config_host:rabbit",
+    "dependency:bus-amqp"
+   ]
+  },
+  {
+   "edge": "product_service->rabbitmq",
+   "example": "callistaenterprise/blog-microservices-config@aaa315d:application.yml:41",
+   "kinds": [
+    "config_host:rabbit",
+    "dependency:bus-amqp"
+   ]
+  },
+  {
+   "edge": "recommendation_service->rabbitmq",
+   "example": "callistaenterprise/blog-microservices-config@aaa315d:application.yml:41",
+   "kinds": [
+    "config_host:rabbit",
+    "dependency:bus-amqp"
+   ]
+  },
+  {
+   "edge": "review_service->rabbitmq",
+   "example": "callistaenterprise/blog-microservices-config@aaa315d:application.yml:41",
+   "kinds": [
+    "config_host:rabbit",
+    "dependency:bus-amqp"
+   ]
+  }
+ ],
+ "hits": [
+  {
+   "caller": "auth_server",
+   "file": "microservices/support/auth-server/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:config",
+   "line": 16,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_server",
+   "file": "microservices/support/auth-server/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 18,
+   "raw": "https://localhost:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_server",
+   "file": "microservices/support/auth-server/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 30,
+   "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_server",
+   "file": "microservices/support/auth-server/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 38,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "auth_server",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R2_port:25826",
+   "kind": "compose_logging_driver",
+   "line": 101,
+   "raw": "tcp://127.0.0.1:25826",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "auth_server",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 104,
+   "raw": "logstash",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "auth_server",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R4_role_fallback:rabbit",
+   "kind": "config_host:rabbit",
+   "line": 41,
+   "raw": "localhost",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_server",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 120,
+   "raw": "rabbitmq",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_server",
+   "file": "microservices/support/auth-server/build.gradle",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 39,
+   "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "composite_service",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:composite-service.yml",
+   "how": "R2_port:9999",
+   "kind": "config_url:auth",
+   "line": 15,
+   "raw": "https://localhost:9999/uaa/user",
+   "src": "config_repo",
+   "target": "auth_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "composite_service",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:composite-service.yml",
+   "how": "R1_alias",
+   "kind": "config_url:auth",
+   "line": 29,
+   "raw": "https://auth:9999/uaa/user",
+   "src": "config_repo",
+   "target": "auth_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "composite_service",
+   "file": "microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/ProductCompositeServiceApplication.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 21,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "composite_service",
+   "file": "microservices/composite/product-composite-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:config",
+   "line": 16,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "composite_service",
+   "file": "microservices/composite/product-composite-service/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 18,
+   "raw": "https://localhost:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "composite_service",
+   "file": "microservices/composite/product-composite-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 30,
+   "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "composite_service",
+   "file": "microservices/composite/product-composite-service/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 48,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "composite_service",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 127,
+   "raw": "http://discovery:8761/eureka/",
+   "shared": true,
+   "src": "config_repo",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "composite_service",
+   "file": "microservices/composite/product-composite-service/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 47,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "composite_service",
+   "file": "microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/ProductCompositeServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 20,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "composite_service",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R2_port:25826",
+   "kind": "compose_logging_driver",
+   "line": 166,
+   "raw": "tcp://127.0.0.1:25826",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "composite_service",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 169,
+   "raw": "logstash",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "composite_service",
+   "file": "microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/service/ProductCompositeIntegration.java",
+   "how": "R1_alias",
+   "kind": "code_url:http",
+   "line": 50,
+   "raw": "http://product-service/product/",
+   "src": "app",
+   "target": "product_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "composite_service",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R4_role_fallback:rabbit",
+   "kind": "config_host:rabbit",
+   "line": 41,
+   "raw": "localhost",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "composite_service",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 120,
+   "raw": "rabbitmq",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "composite_service",
+   "file": "microservices/composite/product-composite-service/build.gradle",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 49,
+   "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "composite_service",
+   "file": "microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/service/ProductCompositeIntegration.java",
+   "how": "R1_alias",
+   "kind": "code_url:http",
+   "line": 85,
+   "raw": "http://recommendation-service/recommendation?productId=",
+   "src": "app",
+   "target": "recommendation_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "composite_service",
+   "file": "microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/service/ProductCompositeIntegration.java",
+   "how": "R1_alias",
+   "kind": "code_url:http",
+   "line": 125,
+   "raw": "http://review-service/review?productId=",
+   "src": "app",
+   "target": "review_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "config_server",
+   "file": "microservices/support/config-server/src/main/resources/application.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 14,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "config_server",
+   "file": "microservices/support/config-server/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 50,
+   "raw": "http://discovery:8761/eureka/",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "config_server",
+   "file": "microservices/support/config-server/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 40,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "config_server",
+   "file": "microservices/support/config-server/src/main/java/se/callista/microservises/support/ConfigServerApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 16,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "config_server",
+   "file": "microservices/support/config-server/src/main/resources/application.yml",
+   "how": "R3_role:github",
+   "kind": "git_repo_uri",
+   "line": 12,
+   "raw": "file:///${PWD}/../../../../blog-microservices-config/",
+   "src": "app",
+   "target": "github_repository",
+   "tier": "explicit"
+  },
+  {
+   "caller": "config_server",
+   "file": "microservices/support/config-server/src/main/resources/application.yml",
+   "how": "R3_role:github",
+   "kind": "git_repo_uri",
+   "line": 43,
+   "raw": "/config-repo",
+   "src": "app",
+   "target": "github_repository",
+   "tier": "explicit"
+  },
+  {
+   "caller": "config_server",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R2_port:25826",
+   "kind": "compose_logging_driver",
+   "line": 84,
+   "raw": "tcp://127.0.0.1:25826",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "config_server",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 87,
+   "raw": "logstash",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "config_server",
+   "file": "microservices/support/config-server/src/main/resources/application.yml",
+   "how": "R4_role_fallback:rabbit",
+   "kind": "config_host:rabbit",
+   "line": 17,
+   "raw": "localhost",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "config_server",
+   "file": "microservices/support/config-server/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 40,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "config_server",
+   "file": "microservices/support/config-server/build.gradle",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 37,
+   "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "discovery_server",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R2_port:25826",
+   "kind": "compose_logging_driver",
+   "line": 61,
+   "raw": "tcp://127.0.0.1:25826",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "discovery_server",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 65,
+   "raw": "logstash",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "edge_server",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:edge-server.yml",
+   "how": "R2_port:9999",
+   "kind": "config_url:auth",
+   "line": 18,
+   "raw": "https://localhost:9999/uaa/user",
+   "src": "config_repo",
+   "target": "auth_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:edge-server.yml",
+   "how": "R1_alias",
+   "kind": "config_url:auth",
+   "line": 98,
+   "raw": "https://auth:9999/uaa/user",
+   "src": "config_repo",
+   "target": "auth_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "microservices/support/edge-server/src/main/java/se/callista/microservises/support/edge/ZuulApplication.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 19,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "edge_server",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:edge-server.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_name",
+   "line": 64,
+   "raw": "zuul.routes.composite-service",
+   "src": "config_repo",
+   "target": "composite_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "microservices/support/edge-server/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:config",
+   "line": 16,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "microservices/support/edge-server/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 18,
+   "raw": "https://localhost:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "microservices/support/edge-server/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 30,
+   "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "microservices/support/edge-server/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 42,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "edge_server",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 127,
+   "raw": "http://discovery:8761/eureka/",
+   "shared": true,
+   "src": "config_repo",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:edge-server.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 105,
+   "raw": "http://discovery:8761/eureka/",
+   "src": "config_repo",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "microservices/support/edge-server/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 45,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "edge_server",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R2_port:25826",
+   "kind": "compose_logging_driver",
+   "line": 200,
+   "raw": "tcp://127.0.0.1:25826",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "edge_server",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 203,
+   "raw": "logstash",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "edge_server",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R4_role_fallback:rabbit",
+   "kind": "config_host:rabbit",
+   "line": 41,
+   "raw": "localhost",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 120,
+   "raw": "rabbitmq",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "microservices/support/edge-server/build.gradle",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 43,
+   "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "kibana",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 26,
+   "raw": "elasticsearch",
+   "src": "app",
+   "target": "elasticsearch",
+   "tier": "compose"
+  },
+  {
+   "caller": "logstash",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 37,
+   "raw": "elasticsearch",
+   "src": "app",
+   "target": "elasticsearch",
+   "tier": "compose"
+  },
+  {
+   "caller": "logstash",
+   "file": "elk-config/logstash.config",
+   "how": "R1_alias",
+   "kind": "logstash_output",
+   "line": 52,
+   "raw": "hosts => \"elasticsearch\"",
+   "src": "app",
+   "target": "elasticsearch",
+   "tier": "explicit"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "microservices/support/monitor-dashboard/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:config",
+   "line": 16,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "microservices/support/monitor-dashboard/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 18,
+   "raw": "https://localhost:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "microservices/support/monitor-dashboard/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 30,
+   "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "microservices/support/monitor-dashboard/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 39,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:monitor-dashboard.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 57,
+   "raw": "http://discovery:8761/eureka/",
+   "src": "config_repo",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R2_port:25826",
+   "kind": "compose_logging_driver",
+   "line": 183,
+   "raw": "tcp://127.0.0.1:25826",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 186,
+   "raw": "logstash",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R4_role_fallback:rabbit",
+   "kind": "config_host:rabbit",
+   "line": 41,
+   "raw": "localhost",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 120,
+   "raw": "rabbitmq",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "microservices/support/monitor-dashboard/build.gradle",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 40,
+   "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "product_service",
+   "file": "microservices/core/product-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:config",
+   "line": 16,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "product_service",
+   "file": "microservices/core/product-service/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 18,
+   "raw": "https://localhost:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "product_service",
+   "file": "microservices/core/product-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 30,
+   "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "product_service",
+   "file": "microservices/core/product-service/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 49,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "product_service",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 127,
+   "raw": "http://discovery:8761/eureka/",
+   "shared": true,
+   "src": "config_repo",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "product_service",
+   "file": "microservices/core/product-service/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 47,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "product_service",
+   "file": "microservices/core/product-service/src/main/java/se/callista/microservices/core/product/ProductServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 15,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "product_service",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R2_port:25826",
+   "kind": "compose_logging_driver",
+   "line": 121,
+   "raw": "tcp://127.0.0.1:25826",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "product_service",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 124,
+   "raw": "logstash",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "product_service",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R4_role_fallback:rabbit",
+   "kind": "config_host:rabbit",
+   "line": 41,
+   "raw": "localhost",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "product_service",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 120,
+   "raw": "rabbitmq",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "product_service",
+   "file": "microservices/core/product-service/build.gradle",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 50,
+   "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "microservices/core/recommendation-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:config",
+   "line": 16,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "microservices/core/recommendation-service/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 18,
+   "raw": "https://localhost:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "microservices/core/recommendation-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 30,
+   "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "microservices/core/recommendation-service/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 47,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 127,
+   "raw": "http://discovery:8761/eureka/",
+   "shared": true,
+   "src": "config_repo",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "microservices/core/recommendation-service/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 45,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "microservices/core/recommendation-service/src/main/java/se/callista/microservices/core/recommendation/RecommendationServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 14,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R2_port:25826",
+   "kind": "compose_logging_driver",
+   "line": 136,
+   "raw": "tcp://127.0.0.1:25826",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 139,
+   "raw": "logstash",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R4_role_fallback:rabbit",
+   "kind": "config_host:rabbit",
+   "line": 41,
+   "raw": "localhost",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 120,
+   "raw": "rabbitmq",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "microservices/core/recommendation-service/build.gradle",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 48,
+   "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "review_service",
+   "file": "microservices/core/review-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:config",
+   "line": 16,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "review_service",
+   "file": "microservices/core/review-service/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 18,
+   "raw": "https://localhost:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "review_service",
+   "file": "microservices/core/review-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 30,
+   "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "review_service",
+   "file": "microservices/core/review-service/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 47,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "review_service",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 127,
+   "raw": "http://discovery:8761/eureka/",
+   "shared": true,
+   "src": "config_repo",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "review_service",
+   "file": "microservices/core/review-service/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 46,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "review_service",
+   "file": "microservices/core/review-service/src/main/java/se/callista/microservices/core/review/ReviewServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 19,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "review_service",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R2_port:25826",
+   "kind": "compose_logging_driver",
+   "line": 151,
+   "raw": "tcp://127.0.0.1:25826",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "review_service",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 154,
+   "raw": "logstash",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "review_service",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R4_role_fallback:rabbit",
+   "kind": "config_host:rabbit",
+   "line": 41,
+   "raw": "localhost",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "review_service",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 120,
+   "raw": "rabbitmq",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "review_service",
+   "file": "microservices/core/review-service/build.gradle",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 48,
+   "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "turbine_server",
+   "file": "microservices/support/turbine/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:config",
+   "line": 13,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine_server",
+   "file": "microservices/support/turbine/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 15,
+   "raw": "https://localhost:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine_server",
+   "file": "microservices/support/turbine/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 27,
+   "raw": "https://${MY_CONFIG_USER}:${MY_CONFIG_PWD}@config:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine_server",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 127,
+   "raw": "http://discovery:8761/eureka/",
+   "shared": true,
+   "src": "config_repo",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine_server",
+   "file": "microservices/support/turbine/src/main/resources/application.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 42,
+   "raw": "${vcap.services.${PREFIX:}eureka.credentials.uri:http://user:password@localhost:8761}/eureka/",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine_server",
+   "file": "microservices/support/turbine/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 65,
+   "raw": "http://discovery:8761/eureka/",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine_server",
+   "file": "microservices/support/turbine/src/main/java/se/callista/microservises/support/turbine/TurbineApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 19,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "turbine_server",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R4_role_fallback:rabbit",
+   "kind": "config_host:rabbit",
+   "line": 41,
+   "raw": "localhost",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine_server",
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 120,
+   "raw": "rabbitmq",
+   "shared": true,
+   "src": "config_repo",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine_server",
+   "file": "microservices/support/turbine/src/main/resources/application.yml",
+   "how": "R4_role_fallback:rabbit",
+   "kind": "config_host:rabbit",
+   "line": 34,
+   "raw": "localhost",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine_server",
+   "file": "microservices/support/turbine/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 58,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine_server",
+   "file": "microservices/support/turbine/build.gradle",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:turbine-amqp",
+   "line": 38,
+   "raw": "org.springframework.cloud:spring-cloud-starter-turbine-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "zipkin_server",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R2_port:25826",
+   "kind": "compose_logging_driver",
+   "line": 217,
+   "raw": "tcp://127.0.0.1:25826",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "zipkin_server",
+   "file": "docker-compose-with-elk.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 220,
+   "raw": "logstash",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "zipkin_server",
+   "file": "microservices/support/zipkin-server/src/main/resources/application.yml",
+   "how": "R4_role_fallback:rabbit",
+   "kind": "config_host:rabbit",
+   "line": 3,
+   "raw": "localhost",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "zipkin_server",
+   "file": "microservices/support/zipkin-server/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 17,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "zipkin_server",
+   "file": "microservices/support/zipkin-server/build.gradle",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:stream-binder-rabbit",
+   "line": 34,
+   "raw": "org.springframework.cloud:spring-cloud-stream-binder-rabbit",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 122,
+ "n_shared_dropped": 2,
+ "n_unresolved": 7,
+ "node_mapping": {
+  "auth_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "microservices/support/auth-server"
+   ],
+   "names": [
+    "auth",
+    "auth-server"
+   ],
+   "roles": [
+    "auth"
+   ]
+  },
+  "composite_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "microservices/composite/product-composite-service"
+   ],
+   "names": [
+    "composite",
+    "composite-service",
+    "product-composite-service"
+   ],
+   "roles": []
+  },
+  "config_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "microservices/support/config-server"
+   ],
+   "names": [
+    "config",
+    "config-server"
+   ],
+   "roles": [
+    "config"
+   ]
+  },
+  "discovery_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "microservices/support/discovery-server"
+   ],
+   "names": [
+    "discovery",
+    "discovery-server"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "edge_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "microservices/support/edge-server"
+   ],
+   "names": [
+    "edge",
+    "edge-server"
+   ],
+   "roles": []
+  },
+  "elasticsearch": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:elasticsearch"
+   ],
+   "names": [
+    "elasticsearch"
+   ],
+   "roles": [
+    "elasticsearch"
+   ]
+  },
+  "github_repository": {
+   "level": "M3_pseudo_target:github",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "kibana": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:kibana"
+   ],
+   "names": [
+    "kibana"
+   ],
+   "roles": []
+  },
+  "logstash": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:logstash"
+   ],
+   "names": [
+    "logstash"
+   ],
+   "roles": [
+    "logstash"
+   ]
+  },
+  "monitor_dashboard": {
+   "level": "M2a_exact",
+   "modules": [
+    "microservices/support/monitor-dashboard"
+   ],
+   "names": [
+    "monitor",
+    "monitor-dashboard"
+   ],
+   "roles": [
+    "hystrix_dashboard"
+   ]
+  },
+  "product_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "microservices/core/product-service"
+   ],
+   "names": [
+    "pro",
+    "product-service"
+   ],
+   "roles": []
+  },
+  "rabbitmq": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:rabbitmq"
+   ],
+   "names": [
+    "rabbitmq"
+   ],
+   "roles": [
+    "rabbit"
+   ]
+  },
+  "recommendation_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "microservices/core/recommendation-service"
+   ],
+   "names": [
+    "rec",
+    "recommendation-service"
+   ],
+   "roles": []
+  },
+  "review_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "microservices/core/review-service"
+   ],
+   "names": [
+    "rev",
+    "review-service"
+   ],
+   "roles": []
+  },
+  "turbine_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "microservices/support/turbine"
+   ],
+   "names": [
+    "turbine",
+    "turbine-server"
+   ],
+   "roles": [
+    "turbine"
+   ]
+  },
+  "user": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "zipkin_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "microservices/support/zipkin-server"
+   ],
+   "names": [
+    "zipkin",
+    "zipkin-server"
+   ],
+   "roles": [
+    "zipkin"
+   ]
+  }
+ },
+ "notes": [],
+ "unowned_hits": 1,
+ "unresolved_sample": [
+  {
+   "callers": [
+    "auth_server",
+    "composite_service",
+    "edge_server",
+    "monitor_dashboard",
+    "product_service",
+    "recommendation_service",
+    "review_service",
+    "turbine_server"
+   ],
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:application.yml",
+   "how": "unresolved_external",
+   "kind": "config_url:discovery",
+   "line": 141,
+   "raw": "http://ml-public-ds-1.cfapps.io/eureka/",
+   "src": "config_repo"
+  },
+  {
+   "callers": [
+    "edge_server"
+   ],
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:edge-server.yml",
+   "how": "unresolved_external",
+   "kind": "config_url:auth",
+   "line": 113,
+   "raw": "https://ml-public-auth.cfapps.io/uaa/user",
+   "src": "config_repo"
+  },
+  {
+   "callers": [
+    "edge_server"
+   ],
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:edge-server.yml",
+   "how": "unresolved_external",
+   "kind": "config_url:discovery",
+   "line": 121,
+   "raw": "http://ml-public-ds-1.cfapps.io/eureka/",
+   "src": "config_repo"
+  },
+  {
+   "callers": [
+    "monitor_dashboard"
+   ],
+   "file": "callistaenterprise/blog-microservices-config@aaa315d:monitor-dashboard.yml",
+   "how": "unresolved_external",
+   "kind": "config_url:discovery",
+   "line": 70,
+   "raw": "http://ml-public-ds-1.cfapps.io/eureka/",
+   "src": "config_repo"
+  },
+  {
+   "callers": [
+    "discovery_server"
+   ],
+   "file": "microservices/support/discovery-server/src/main/resources/application.yml",
+   "how": "unresolved_external",
+   "kind": "config_url:discovery",
+   "line": 80,
+   "raw": "http://user:${eureka.password}@${PREFIX:}eureka.cfapps.io/eureka/",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "discovery_server"
+   ],
+   "file": "microservices/support/discovery-server/src/main/resources/application.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:discovery",
+   "line": 93,
+   "raw": "http://user:${eureka.password}@discovery2:8762/eureka/",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "turbine_server"
+   ],
+   "file": "microservices/support/turbine/src/main/resources/application.yml",
+   "how": "unresolved_external",
+   "kind": "config_url:discovery",
+   "line": 88,
+   "raw": "http://ml-public-ds-1.cfapps.io/eureka/",
+   "src": "app"
+  }
+ ],
+ "use_config_repo": true
+}

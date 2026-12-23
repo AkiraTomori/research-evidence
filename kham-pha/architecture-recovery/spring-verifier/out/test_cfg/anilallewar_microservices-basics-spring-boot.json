@@ -1,0 +1,2222 @@
+{
+ "app": "anilallewar_microservices-basics-spring-boot",
+ "config_clients": [
+  "api_gateway",
+  "auth_server",
+  "comments_webservice",
+  "task_webservice",
+  "user",
+  "user_webservice",
+  "web_portal",
+  "webservice_registry",
+  "zipkin_tracing"
+ ],
+ "config_repos_used": [
+  "anilallewar/microservices-basics-cloud-config@bb574b2"
+ ],
+ "edges": [
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:api-gateway.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_serviceId",
+     "line": 85,
+     "raw": "auth-server",
+     "src": "config_repo",
+     "target": "auth_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/src/main/java/com/anilallewar/microservices/gateway/security/WebSecurityConfiguration.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableOAuth2Sso",
+     "line": 21,
+     "raw": "@EnableOAuth2Sso",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->configserver",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 14,
+     "raw": "http://configserver:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 66,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit+config_repo_only",
+   "edge": "api_gateway->task_webservice",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:api-gateway.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_serviceId",
+     "line": 80,
+     "raw": "task-webservice",
+     "src": "config_repo",
+     "target": "task_webservice",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "api_gateway->user_webservice",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->webservice_registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:api-gateway.yml",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 122,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "config_repo",
+     "target": "webservice_registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 78,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/src/main/java/com/anilallewar/microservices/gateway/GatewayApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 47,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->zipkin_tracing",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:api-gateway.yml",
+     "how": "R4_role_fallback:zipkin",
+     "kind": "config_url:zipkin",
+     "line": 11,
+     "raw": "http://localhost:9411/",
+     "src": "config_repo",
+     "target": "zipkin_tracing",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:api-gateway.yml",
+     "how": "R1_alias_squash",
+     "kind": "config_url:zipkin",
+     "line": 129,
+     "raw": "http://zipkinserver:9411/",
+     "src": "config_repo",
+     "target": "zipkin_tracing",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/build.gradle",
+     "how": "R3_role:zipkin",
+     "kind": "dependency:starter-zipkin",
+     "line": 81,
+     "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+     "src": "app",
+     "target": "zipkin_tracing",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "auth_server->configserver",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "auth_server",
+     "file": "auth-server/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "auth_server",
+     "file": "auth-server/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 14,
+     "raw": "http://configserver:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "auth_server",
+     "file": "auth-server/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 56,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "auth_server->mysqldb",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "auth_server",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:auth-server.yml",
+     "how": "R4_role_fallback:mysql",
+     "kind": "jdbc:mysql",
+     "line": 24,
+     "raw": "jdbc:mysql://localhost:3306/auth",
+     "src": "config_repo",
+     "target": "mysqldb",
+     "tier": "explicit"
+    },
+    {
+     "caller": "auth_server",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:auth-server.yml",
+     "how": "R1_alias",
+     "kind": "jdbc:mysql",
+     "line": 42,
+     "raw": "jdbc:mysql://mysqldb:3306/auth",
+     "src": "config_repo",
+     "target": "mysqldb",
+     "tier": "explicit"
+    },
+    {
+     "caller": "auth_server",
+     "file": "auth-server/build.gradle",
+     "how": "R3_role:mysql",
+     "kind": "dependency:mysql-connector",
+     "line": 71,
+     "raw": "mysql:mysql-connector-java:8.0.13",
+     "src": "app",
+     "target": "mysqldb",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "auth_server->webservice_registry",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "auth_server",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:auth-server.yml",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 10,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "config_repo",
+     "target": "webservice_registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "auth_server",
+     "file": "auth-server/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 67,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "auth_server",
+     "file": "auth-server/src/main/java/com/anilallewar/microservices/auth/AuthServerApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 21,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "comments_webservice->configserver",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "comments_webservice",
+     "file": "comments-webservice/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 11,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "comments_webservice",
+     "file": "comments-webservice/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 19,
+     "raw": "http://configserver:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "comments_webservice",
+     "file": "comments-webservice/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 63,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "comments_webservice->webservice_registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "comments_webservice",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:comments-webservice.yml",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 7,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "config_repo",
+     "target": "webservice_registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "comments_webservice",
+     "file": "comments-webservice/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 73,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "comments_webservice",
+     "file": "comments-webservice/src/main/java/com/anilallewar/microservices/comments/CommentsApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 29,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "comments_webservice->zipkin_tracing",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "comments_webservice",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:comments-webservice.yml",
+     "how": "R4_role_fallback:zipkin",
+     "kind": "config_url:zipkin",
+     "line": 11,
+     "raw": "http://localhost:9411/",
+     "src": "config_repo",
+     "target": "zipkin_tracing",
+     "tier": "explicit"
+    },
+    {
+     "caller": "comments_webservice",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:comments-webservice.yml",
+     "how": "R1_alias_squash",
+     "kind": "config_url:zipkin",
+     "line": 35,
+     "raw": "http://zipkinserver:9411/",
+     "src": "config_repo",
+     "target": "zipkin_tracing",
+     "tier": "explicit"
+    },
+    {
+     "caller": "comments_webservice",
+     "file": "comments-webservice/build.gradle",
+     "how": "R3_role:zipkin",
+     "kind": "dependency:starter-zipkin",
+     "line": 79,
+     "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+     "src": "app",
+     "target": "zipkin_tracing",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "configserver->github_repository",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "configserver",
+     "file": "config-server/src/main/resources/application.yml",
+     "how": "R3_role:github",
+     "kind": "git_repo_uri",
+     "line": 6,
+     "raw": "https://github.com/anilallewar/microservices-basics-cloud-config",
+     "src": "app",
+     "target": "github_repository",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "task_webservice->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/src/main/java/com/anilallewar/microservices/task/TaskApplication.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 41,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/src/main/java/com/anilallewar/microservices/task/TaskApplication.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableOAuth2Client",
+     "line": 42,
+     "raw": "@EnableOAuth2Client",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/src/main/java/com/anilallewar/microservices/task/config/security/ResourceServerConfiguration.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 27,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "task_webservice->comments_webservice",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/src/main/java/com/anilallewar/microservices/task/apis/CommentsService.java",
+     "how": "R1_alias",
+     "kind": "code_url:http",
+     "line": 93,
+     "raw": "http://comments-webservice/comments/%s",
+     "src": "app",
+     "target": "comments_webservice",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "task_webservice->configserver",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 11,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 19,
+     "raw": "http://configserver:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 57,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "task_webservice->webservice_registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "task_webservice",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:task-webservice.yml",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 8,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "config_repo",
+     "target": "webservice_registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 69,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/src/main/java/com/anilallewar/microservices/task/TaskApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 39,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "task_webservice->zipkin_tracing",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "task_webservice",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:task-webservice.yml",
+     "how": "R4_role_fallback:zipkin",
+     "kind": "config_url:zipkin",
+     "line": 12,
+     "raw": "http://localhost:9411/",
+     "src": "config_repo",
+     "target": "zipkin_tracing",
+     "tier": "explicit"
+    },
+    {
+     "caller": "task_webservice",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:task-webservice.yml",
+     "how": "R1_alias_squash",
+     "kind": "config_url:zipkin",
+     "line": 36,
+     "raw": "http://zipkinserver:9411/",
+     "src": "config_repo",
+     "target": "zipkin_tracing",
+     "tier": "explicit"
+    },
+    {
+     "caller": "task_webservice",
+     "file": "task-webservice/build.gradle",
+     "how": "R3_role:zipkin",
+     "kind": "dependency:starter-zipkin",
+     "line": 77,
+     "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+     "src": "app",
+     "target": "zipkin_tracing",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->api_gateway",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "user->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user",
+     "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 32,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "user",
+     "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableOAuth2Client",
+     "line": 34,
+     "raw": "@EnableOAuth2Client",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "user",
+     "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/config/security/ResourceServerConfiguration.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 27,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "user_webservice->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 32,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableOAuth2Client",
+     "line": 34,
+     "raw": "@EnableOAuth2Client",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/config/security/ResourceServerConfiguration.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 27,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "user_webservice->configserver",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 9,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 17,
+     "raw": "http://configserver:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 56,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "user_webservice->webservice_registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 66,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 31,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "user_webservice->zipkin_tracing",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user_webservice",
+     "file": "user-webservice/build.gradle",
+     "how": "R3_role:zipkin",
+     "kind": "dependency:starter-zipkin",
+     "line": 69,
+     "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+     "src": "app",
+     "target": "zipkin_tracing",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "web_portal->configserver",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "web_portal",
+     "file": "web-portal/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "web_portal",
+     "file": "web-portal/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 14,
+     "raw": "http://configserver:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "web_portal",
+     "file": "web-portal/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 64,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "web_portal->task_webservice",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "web_portal->webservice_registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "web_portal",
+     "file": "anilallewar/microservices-basics-cloud-config@bb574b2:web-portal.yml",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 9,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "config_repo",
+     "target": "webservice_registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "web_portal",
+     "file": "web-portal/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 73,
+     "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "web_portal",
+     "file": "web-portal/src/main/java/com/anilallewar/microservices/portal/PortalApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 30,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "webservice_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "webservice_registry->configserver",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "webservice_registry",
+     "file": "webservice-registry/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "webservice_registry",
+     "file": "webservice-registry/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 14,
+     "raw": "http://configserver:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "webservice_registry",
+     "file": "webservice-registry/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 54,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "zipkin_tracing->configserver",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "zipkin_tracing",
+     "file": "zipkin-server/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 9,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "zipkin_tracing",
+     "file": "zipkin-server/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 17,
+     "raw": "http://configserver:8888",
+     "src": "app",
+     "target": "configserver",
+     "tier": "explicit"
+    },
+    {
+     "caller": "zipkin_tracing",
+     "file": "zipkin-server/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 58,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "configserver",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  }
+ ],
+ "extra_code_edges": [
+  {
+   "edge": "comments_webservice->auth_server",
+   "example": "comments-webservice/src/main/java/com/anilallewar/microservices/comments/CommentsApplication.java:30",
+   "kinds": [
+    "annotation:EnableResourceServer"
+   ]
+  },
+  {
+   "edge": "user->configserver",
+   "example": "user-webservice/src/main/resources/bootstrap.yml:9",
+   "kinds": [
+    "config_url:config",
+    "dependency:spring-cloud-starter-config"
+   ]
+  },
+  {
+   "edge": "user->webservice_registry",
+   "example": "anilallewar/microservices-basics-cloud-config@bb574b2:user-webservice.yml:8",
+   "kinds": [
+    "annotation:EnableEurekaClient",
+    "config_url:discovery",
+    "dependency:eureka"
+   ]
+  },
+  {
+   "edge": "user->zipkin_tracing",
+   "example": "anilallewar/microservices-basics-cloud-config@bb574b2:user-webservice.yml:12",
+   "kinds": [
+    "config_url:zipkin",
+    "dependency:starter-zipkin"
+   ]
+  }
+ ],
+ "hits": [
+  {
+   "caller": "api_gateway",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:api-gateway.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_serviceId",
+   "line": 85,
+   "raw": "auth-server",
+   "src": "config_repo",
+   "target": "auth_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/java/com/anilallewar/microservices/gateway/security/WebSecurityConfiguration.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableOAuth2Sso",
+   "line": 21,
+   "raw": "@EnableOAuth2Sso",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 14,
+   "raw": "http://configserver:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 66,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:api-gateway.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_serviceId",
+   "line": 80,
+   "raw": "task-webservice",
+   "src": "config_repo",
+   "target": "task_webservice",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:api-gateway.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 122,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "config_repo",
+   "target": "webservice_registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 78,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/java/com/anilallewar/microservices/gateway/GatewayApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 47,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:api-gateway.yml",
+   "how": "R4_role_fallback:zipkin",
+   "kind": "config_url:zipkin",
+   "line": 11,
+   "raw": "http://localhost:9411/",
+   "src": "config_repo",
+   "target": "zipkin_tracing",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:api-gateway.yml",
+   "how": "R1_alias_squash",
+   "kind": "config_url:zipkin",
+   "line": 129,
+   "raw": "http://zipkinserver:9411/",
+   "src": "config_repo",
+   "target": "zipkin_tracing",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/build.gradle",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 81,
+   "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+   "src": "app",
+   "target": "zipkin_tracing",
+   "tier": "marker"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth-server/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth-server/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 14,
+   "raw": "http://configserver:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth-server/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 56,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "auth_server",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:auth-server.yml",
+   "how": "R4_role_fallback:mysql",
+   "kind": "jdbc:mysql",
+   "line": 24,
+   "raw": "jdbc:mysql://localhost:3306/auth",
+   "src": "config_repo",
+   "target": "mysqldb",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_server",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:auth-server.yml",
+   "how": "R1_alias",
+   "kind": "jdbc:mysql",
+   "line": 42,
+   "raw": "jdbc:mysql://mysqldb:3306/auth",
+   "src": "config_repo",
+   "target": "mysqldb",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth-server/build.gradle",
+   "how": "R3_role:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 71,
+   "raw": "mysql:mysql-connector-java:8.0.13",
+   "src": "app",
+   "target": "mysqldb",
+   "tier": "marker"
+  },
+  {
+   "caller": "auth_server",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:auth-server.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 10,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "config_repo",
+   "target": "webservice_registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth-server/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 67,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth-server/src/main/java/com/anilallewar/microservices/auth/AuthServerApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 21,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "comments-webservice/src/main/java/com/anilallewar/microservices/comments/CommentsApplication.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 30,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "comments-webservice/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 11,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "comments-webservice/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 19,
+   "raw": "http://configserver:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "comments-webservice/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 63,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:comments-webservice.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 7,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "config_repo",
+   "target": "webservice_registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "comments-webservice/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 73,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "comments-webservice/src/main/java/com/anilallewar/microservices/comments/CommentsApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 29,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:comments-webservice.yml",
+   "how": "R4_role_fallback:zipkin",
+   "kind": "config_url:zipkin",
+   "line": 11,
+   "raw": "http://localhost:9411/",
+   "src": "config_repo",
+   "target": "zipkin_tracing",
+   "tier": "explicit"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:comments-webservice.yml",
+   "how": "R1_alias_squash",
+   "kind": "config_url:zipkin",
+   "line": 35,
+   "raw": "http://zipkinserver:9411/",
+   "src": "config_repo",
+   "target": "zipkin_tracing",
+   "tier": "explicit"
+  },
+  {
+   "caller": "comments_webservice",
+   "file": "comments-webservice/build.gradle",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 79,
+   "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+   "src": "app",
+   "target": "zipkin_tracing",
+   "tier": "marker"
+  },
+  {
+   "caller": "configserver",
+   "file": "config-server/src/main/resources/application.yml",
+   "how": "R3_role:github",
+   "kind": "git_repo_uri",
+   "line": 6,
+   "raw": "https://github.com/anilallewar/microservices-basics-cloud-config",
+   "src": "app",
+   "target": "github_repository",
+   "tier": "explicit"
+  },
+  {
+   "caller": "configserver",
+   "file": "docker-orchestration/docker-compose/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 31,
+   "raw": "mysqldb",
+   "src": "app",
+   "target": "mysqldb",
+   "tier": "compose"
+  },
+  {
+   "caller": "configserver",
+   "file": "docker-orchestration/rancher/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 25,
+   "raw": "mysqldb",
+   "src": "app",
+   "target": "mysqldb",
+   "tier": "compose"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/src/main/java/com/anilallewar/microservices/task/TaskApplication.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 41,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/src/main/java/com/anilallewar/microservices/task/TaskApplication.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableOAuth2Client",
+   "line": 42,
+   "raw": "@EnableOAuth2Client",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/src/main/java/com/anilallewar/microservices/task/config/security/ResourceServerConfiguration.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 27,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/src/main/java/com/anilallewar/microservices/task/apis/CommentsService.java",
+   "how": "R1_alias",
+   "kind": "code_url:http",
+   "line": 93,
+   "raw": "http://comments-webservice/comments/%s",
+   "src": "app",
+   "target": "comments_webservice",
+   "tier": "explicit"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 11,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 19,
+   "raw": "http://configserver:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 57,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:task-webservice.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 8,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "config_repo",
+   "target": "webservice_registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 69,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/src/main/java/com/anilallewar/microservices/task/TaskApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 39,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:task-webservice.yml",
+   "how": "R4_role_fallback:zipkin",
+   "kind": "config_url:zipkin",
+   "line": 12,
+   "raw": "http://localhost:9411/",
+   "src": "config_repo",
+   "target": "zipkin_tracing",
+   "tier": "explicit"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:task-webservice.yml",
+   "how": "R1_alias_squash",
+   "kind": "config_url:zipkin",
+   "line": 36,
+   "raw": "http://zipkinserver:9411/",
+   "src": "config_repo",
+   "target": "zipkin_tracing",
+   "tier": "explicit"
+  },
+  {
+   "caller": "task_webservice",
+   "file": "task-webservice/build.gradle",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 77,
+   "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+   "src": "app",
+   "target": "zipkin_tracing",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 32,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableOAuth2Client",
+   "line": 34,
+   "raw": "@EnableOAuth2Client",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/config/security/ResourceServerConfiguration.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 27,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 9,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 17,
+   "raw": "http://configserver:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 56,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:user-webservice.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 8,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "config_repo",
+   "target": "webservice_registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 66,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 31,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:user-webservice.yml",
+   "how": "R4_role_fallback:zipkin",
+   "kind": "config_url:zipkin",
+   "line": 12,
+   "raw": "http://localhost:9411/",
+   "src": "config_repo",
+   "target": "zipkin_tracing",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:user-webservice.yml",
+   "how": "R1_alias_squash",
+   "kind": "config_url:zipkin",
+   "line": 36,
+   "raw": "http://zipkinserver:9411/",
+   "src": "config_repo",
+   "target": "zipkin_tracing",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user",
+   "file": "user-webservice/build.gradle",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 69,
+   "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+   "src": "app",
+   "target": "zipkin_tracing",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 32,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableOAuth2Client",
+   "line": 34,
+   "raw": "@EnableOAuth2Client",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/config/security/ResourceServerConfiguration.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 27,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 9,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 17,
+   "raw": "http://configserver:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 56,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 66,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 31,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_webservice",
+   "file": "user-webservice/build.gradle",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 69,
+   "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+   "src": "app",
+   "target": "zipkin_tracing",
+   "tier": "marker"
+  },
+  {
+   "caller": "web_portal",
+   "file": "web-portal/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "web_portal",
+   "file": "web-portal/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 14,
+   "raw": "http://configserver:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "web_portal",
+   "file": "web-portal/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 64,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "web_portal",
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:web-portal.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 9,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "config_repo",
+   "target": "webservice_registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "web_portal",
+   "file": "web-portal/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 73,
+   "raw": "org.springframework.cloud:spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "web_portal",
+   "file": "web-portal/src/main/java/com/anilallewar/microservices/portal/PortalApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 30,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "webservice_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "webservice_registry",
+   "file": "webservice-registry/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "webservice_registry",
+   "file": "webservice-registry/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 14,
+   "raw": "http://configserver:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "webservice_registry",
+   "file": "webservice-registry/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 54,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  },
+  {
+   "caller": "zipkin_tracing",
+   "file": "zipkin-server/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 9,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "zipkin_tracing",
+   "file": "zipkin-server/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 17,
+   "raw": "http://configserver:8888",
+   "src": "app",
+   "target": "configserver",
+   "tier": "explicit"
+  },
+  {
+   "caller": "zipkin_tracing",
+   "file": "zipkin-server/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 58,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "configserver",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 80,
+ "n_shared_dropped": 0,
+ "n_unresolved": 10,
+ "node_mapping": {
+  "api_gateway": {
+   "level": "M2a_exact",
+   "modules": [
+    "api-gateway"
+   ],
+   "names": [
+    "api-gateway"
+   ],
+   "roles": []
+  },
+  "auth_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "auth-server"
+   ],
+   "names": [
+    "auth-server"
+   ],
+   "roles": [
+    "auth"
+   ]
+  },
+  "comments_webservice": {
+   "level": "M2a_exact",
+   "modules": [
+    "comments-webservice"
+   ],
+   "names": [
+    "comments-webservice"
+   ],
+   "roles": []
+  },
+  "configserver": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:configserver",
+    "config-server"
+   ],
+   "names": [
+    "config-server",
+    "configserver"
+   ],
+   "roles": [
+    "config"
+   ]
+  },
+  "github_repository": {
+   "level": "M3_pseudo_target:github",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "mysqldb": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:mysqldb"
+   ],
+   "names": [
+    "mysqldb"
+   ],
+   "roles": [
+    "mysql"
+   ]
+  },
+  "task_webservice": {
+   "level": "M2a_exact",
+   "modules": [
+    "task-webservice"
+   ],
+   "names": [
+    "task-webservice"
+   ],
+   "roles": []
+  },
+  "user": {
+   "level": "M2c_generic_tokens",
+   "modules": [
+    "user-webservice"
+   ],
+   "names": [
+    "user-webservice"
+   ],
+   "roles": []
+  },
+  "user_webservice": {
+   "level": "M2a_exact",
+   "modules": [
+    "user-webservice"
+   ],
+   "names": [
+    "user-webservice"
+   ],
+   "roles": []
+  },
+  "web_portal": {
+   "level": "M2a_exact",
+   "modules": [
+    "web-portal"
+   ],
+   "names": [
+    "web-portal"
+   ],
+   "roles": [
+    "hystrix_dashboard",
+    "turbine"
+   ]
+  },
+  "webservice_registry": {
+   "level": "M2a_exact",
+   "modules": [
+    "webservice-registry"
+   ],
+   "names": [
+    "webservice-registry"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "zipkin_tracing": {
+   "level": "M2a_exact",
+   "modules": [
+    "zipkin-server"
+   ],
+   "names": [
+    "zipkin-server",
+    "zipkin-tracing"
+   ],
+   "roles": [
+    "zipkin"
+   ]
+  }
+ },
+ "notes": [],
+ "unowned_hits": 16,
+ "unresolved_sample": [
+  {
+   "callers": [
+    "api_gateway"
+   ],
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:api-gateway.yml",
+   "how": "unresolved_name",
+   "kind": "zuul_route_serviceId",
+   "line": 75,
+   "raw": "user-webservice",
+   "src": "config_repo"
+  },
+  {
+   "callers": [
+    "api_gateway"
+   ],
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:api-gateway.yml",
+   "how": "unresolved_name",
+   "kind": "zuul_route_name",
+   "line": 97,
+   "raw": "zuul.routes.eureka",
+   "src": "config_repo"
+  },
+  {
+   "callers": [
+    "api_gateway"
+   ],
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:api-gateway.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:discovery",
+   "line": 138,
+   "raw": "http://eurekaregistry:8761/eureka/",
+   "src": "config_repo"
+  },
+  {
+   "callers": [
+    "auth_server"
+   ],
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:auth-server.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:discovery",
+   "line": 59,
+   "raw": "http://eurekaregistry:8761/eureka/",
+   "src": "config_repo"
+  },
+  {
+   "callers": [
+    "comments_webservice"
+   ],
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:comments-webservice.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:discovery",
+   "line": 44,
+   "raw": "http://eurekaregistry:8761/eureka/",
+   "src": "config_repo"
+  },
+  {
+   "callers": [
+    "task_webservice"
+   ],
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:task-webservice.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:discovery",
+   "line": 45,
+   "raw": "http://eurekaregistry:8761/eureka/",
+   "src": "config_repo"
+  },
+  {
+   "callers": [
+    "user"
+   ],
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:user-webservice.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:discovery",
+   "line": 45,
+   "raw": "http://eurekaregistry:8761/eureka/",
+   "src": "config_repo"
+  },
+  {
+   "callers": [
+    "web_portal"
+   ],
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:web-portal.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:discovery",
+   "line": 30,
+   "raw": "http://eurekaregistry:8761/eureka/",
+   "src": "config_repo"
+  },
+  {
+   "callers": [
+    "webservice_registry"
+   ],
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:webservice-registry.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:discovery",
+   "line": 13,
+   "raw": "http://${eureka.instance.hostname}:${server.port}/eureka/",
+   "src": "config_repo"
+  },
+  {
+   "callers": [
+    "webservice_registry"
+   ],
+   "file": "anilallewar/microservices-basics-cloud-config@bb574b2:webservice-registry.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:discovery",
+   "line": 26,
+   "raw": "http://${eureka.instance.hostname}:${server.port}/eureka/",
+   "src": "config_repo"
+  }
+ ],
+ "use_config_repo": true
+}

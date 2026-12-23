@@ -1,0 +1,325 @@
+{
+ "app": "koushikkothagal_spring-boot-microservices-workshop",
+ "config_clients": [],
+ "config_repos_used": [],
+ "edges": [
+  {
+   "detail": "marker_only",
+   "edge": "movie_catalog_service->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "movie_catalog_service",
+     "file": "movie-catalog-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 33,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "movie_catalog_service",
+     "file": "movie-catalog-service/src/main/java/io/javabrains/moviecatalogservice/MovieCatalogServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 11,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "movie_catalog_service->movie_info_service",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "movie_catalog_service",
+     "file": "movie-catalog-service/src/main/java/io/javabrains/moviecatalogservice/resources/CatalogResource.java",
+     "how": "R1_alias",
+     "kind": "code_url:http",
+     "line": 36,
+     "raw": "http://movie-info-service/movies/",
+     "src": "app",
+     "target": "movie_info_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "movie_catalog_service->ratings_data_service",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "movie_catalog_service",
+     "file": "movie-catalog-service/src/main/java/io/javabrains/moviecatalogservice/resources/CatalogResource.java",
+     "how": "R1_alias",
+     "kind": "code_url:http",
+     "line": 32,
+     "raw": "http://ratings-data-service/ratingsdata/user/",
+     "src": "app",
+     "target": "ratings_data_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "movie_info_service->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "movie_info_service",
+     "file": "movie-info-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 29,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "movie_info_service",
+     "file": "movie-info-service/src/main/java/io/javabrains/movieinfoservice/MovieInfoServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 10,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "movie_info_service->external_website",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "movie_info_service",
+     "file": "movie-info-service/src/main/java/io/javabrains/movieinfoservice/resources/MovieResource.java",
+     "how": "R5_external_host",
+     "kind": "code_url:https",
+     "line": 24,
+     "raw": "https://api.themoviedb.org/3/movie/",
+     "src": "app",
+     "target": "external_website",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "ratings_data_service->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "ratings_data_service",
+     "file": "ratings-data-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 29,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "ratings_data_service",
+     "file": "ratings-data-service/src/main/java/io/javabrains/ratingsdataservice/RatingsDataServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 8,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  }
+ ],
+ "extra_code_edges": [],
+ "hits": [
+  {
+   "caller": "movie_catalog_service",
+   "file": "movie-catalog-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 33,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "movie_catalog_service",
+   "file": "movie-catalog-service/src/main/java/io/javabrains/moviecatalogservice/MovieCatalogServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 11,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "movie_catalog_service",
+   "file": "movie-catalog-service/src/main/java/io/javabrains/moviecatalogservice/resources/CatalogResource.java",
+   "how": "R1_alias",
+   "kind": "code_url:http",
+   "line": 36,
+   "raw": "http://movie-info-service/movies/",
+   "src": "app",
+   "target": "movie_info_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "movie_catalog_service",
+   "file": "movie-catalog-service/src/main/java/io/javabrains/moviecatalogservice/resources/CatalogResource.java",
+   "how": "R1_alias",
+   "kind": "code_url:http",
+   "line": 32,
+   "raw": "http://ratings-data-service/ratingsdata/user/",
+   "src": "app",
+   "target": "ratings_data_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "movie_info_service",
+   "file": "movie-info-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 29,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "movie_info_service",
+   "file": "movie-info-service/src/main/java/io/javabrains/movieinfoservice/MovieInfoServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 10,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "movie_info_service",
+   "file": "movie-info-service/src/main/java/io/javabrains/movieinfoservice/resources/MovieResource.java",
+   "how": "R5_external_host",
+   "kind": "code_url:https",
+   "line": 24,
+   "raw": "https://api.themoviedb.org/3/movie/",
+   "src": "app",
+   "target": "external_website",
+   "tier": "explicit"
+  },
+  {
+   "caller": "ratings_data_service",
+   "file": "ratings-data-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 29,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "ratings_data_service",
+   "file": "ratings-data-service/src/main/java/io/javabrains/ratingsdataservice/RatingsDataServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 8,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 9,
+ "n_shared_dropped": 0,
+ "n_unresolved": 0,
+ "node_mapping": {
+  "discovery_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "discovery-server"
+   ],
+   "names": [
+    "discovery-server"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "external_website": {
+   "level": "M3_pseudo_target:external",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "movie_catalog_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "movie-catalog-service"
+   ],
+   "names": [
+    "movie-catalog-service"
+   ],
+   "roles": []
+  },
+  "movie_info_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "movie-info-service"
+   ],
+   "names": [
+    "movie-info-service"
+   ],
+   "roles": []
+  },
+  "ratings_data_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "ratings-data-service"
+   ],
+   "names": [
+    "ratings-data-service"
+   ],
+   "roles": []
+  }
+ },
+ "notes": [],
+ "unowned_hits": 0,
+ "unresolved_sample": [],
+ "use_config_repo": false
+}

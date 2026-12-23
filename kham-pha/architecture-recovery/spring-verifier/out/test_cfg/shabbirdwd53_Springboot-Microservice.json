@@ -1,0 +1,1068 @@
+{
+ "app": "shabbirdwd53_Springboot-Microservice",
+ "config_clients": [
+  "api_gateway",
+  "department_service",
+  "hystrix_dashboard",
+  "user",
+  "user_service"
+ ],
+ "config_repos_used": [
+  "shabbirdwd53/config-server@d8d12a8"
+ ],
+ "edges": [
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "cloud-gateway/src/main/resources/bootstrap.yml",
+     "how": "R2_port:9296",
+     "kind": "config_url:config",
+     "line": 5,
+     "raw": "http://localhost:9296",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "cloud-gateway/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 38,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->department_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "cloud-gateway/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "gateway_route_lb",
+     "line": 20,
+     "raw": "lb://DEPARTMENT-SERVICE",
+     "src": "app",
+     "target": "department_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->service_registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "shabbirdwd53/config-server@d8d12a8:application.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 6,
+     "raw": "http://localhost:8761/eureka/",
+     "shared": true,
+     "src": "config_repo",
+     "target": "service_registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "cloud-gateway/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 33,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "service_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "cloud-gateway/src/main/java/com/dailycodebuffer/cloud/gateway/CloudGatewayApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 9,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "service_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "api_gateway->user_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "config_server->github_repository",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "config_server",
+     "file": "cloud-config-server/src/main/resources/application.yml",
+     "how": "R3_role:github",
+     "kind": "git_repo_uri",
+     "line": 11,
+     "raw": "https://github.com/shabbirdwd53/config-server",
+     "src": "app",
+     "target": "github_repository",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "config_server->service_registry",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "config_server",
+     "file": "cloud-config-server/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 29,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "service_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "config_server",
+     "file": "cloud-config-server/src/main/java/com/dailycodebuffer/cloud/CloudConfigServerApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 9,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "service_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "department_service->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "department_service",
+     "file": "department-service/src/main/resources/bootstrap.yml",
+     "how": "R2_port:9296",
+     "kind": "config_url:config",
+     "line": 5,
+     "raw": "http://localhost:9296",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "department_service",
+     "file": "department-service/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 38,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "department_service->service_registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "department_service",
+     "file": "shabbirdwd53/config-server@d8d12a8:application.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 6,
+     "raw": "http://localhost:8761/eureka/",
+     "shared": true,
+     "src": "config_repo",
+     "target": "service_registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "department_service",
+     "file": "department-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 33,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "service_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "department_service",
+     "file": "department-service/src/main/java/com/dailycodebuffer/department/DepartmentServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 8,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "service_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "department_service->zipkin_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "department_service",
+     "file": "department-service/src/main/resources/application.yml",
+     "how": "R4_role_fallback:zipkin",
+     "kind": "config_url:zipkin",
+     "line": 8,
+     "raw": "http://127.0.0.1:9411/",
+     "src": "app",
+     "target": "zipkin_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "department_service",
+     "file": "department-service/pom.xml",
+     "how": "R3_role:zipkin",
+     "kind": "dependency:starter-zipkin",
+     "line": 47,
+     "raw": "spring-cloud-starter-zipkin",
+     "src": "app",
+     "target": "zipkin_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "hystrix_dashboard->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "hystrix_dashboard",
+     "file": "hystrix-dashboard/src/main/resources/bootstrap.yml",
+     "how": "R2_port:9296",
+     "kind": "config_url:config",
+     "line": 5,
+     "raw": "http://localhost:9296",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "hystrix_dashboard",
+     "file": "hystrix-dashboard/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 34,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "hystrix_dashboard->service_registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "hystrix_dashboard",
+     "file": "shabbirdwd53/config-server@d8d12a8:application.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 6,
+     "raw": "http://localhost:8761/eureka/",
+     "shared": true,
+     "src": "config_repo",
+     "target": "service_registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "hystrix_dashboard",
+     "file": "hystrix-dashboard/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 25,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "service_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "hystrix_dashboard",
+     "file": "hystrix-dashboard/src/main/java/com/dailycodebuffer/hystrix/dashboard/HystrixDashboardApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 10,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "service_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "hystrix_dashboard->zipkin_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->api_gateway",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "user_service->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user_service",
+     "file": "user-service/src/main/resources/bootstrap.yml",
+     "how": "R2_port:9296",
+     "kind": "config_url:config",
+     "line": 5,
+     "raw": "http://localhost:9296",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "user_service",
+     "file": "user-service/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 39,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "user_service->department_service",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "user_service",
+     "file": "user-service/src/main/java/com/dailycodebuffer/user/service/UserService.java",
+     "how": "R1_alias",
+     "kind": "code_url:http",
+     "line": 33,
+     "raw": "http://DEPARTMENT-SERVICE/departments/",
+     "src": "app",
+     "target": "department_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "user_service->service_registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user_service",
+     "file": "shabbirdwd53/config-server@d8d12a8:application.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 6,
+     "raw": "http://localhost:8761/eureka/",
+     "shared": true,
+     "src": "config_repo",
+     "target": "service_registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "user_service",
+     "file": "user-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 53,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "service_registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "user_service",
+     "file": "user-service/src/main/java/com/dailycodebuffer/user/UserServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 11,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "service_registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "user_service->zipkin_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user_service",
+     "file": "user-service/src/main/resources/application.yml",
+     "how": "R4_role_fallback:zipkin",
+     "kind": "config_url:zipkin",
+     "line": 8,
+     "raw": "http://127.0.0.1:9411/",
+     "src": "app",
+     "target": "zipkin_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "user_service",
+     "file": "user-service/pom.xml",
+     "how": "R3_role:zipkin",
+     "kind": "dependency:starter-zipkin",
+     "line": 47,
+     "raw": "spring-cloud-starter-zipkin",
+     "src": "app",
+     "target": "zipkin_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  }
+ ],
+ "extra_code_edges": [
+  {
+   "edge": "user->config_server",
+   "example": "user-service/src/main/resources/bootstrap.yml:5",
+   "kinds": [
+    "config_url:config",
+    "dependency:spring-cloud-starter-config"
+   ]
+  },
+  {
+   "edge": "user->department_service",
+   "example": "user-service/src/main/java/com/dailycodebuffer/user/service/UserService.java:33",
+   "kinds": [
+    "code_url:http"
+   ]
+  },
+  {
+   "edge": "user->service_registry",
+   "example": "shabbirdwd53/config-server@d8d12a8:application.yml:6",
+   "kinds": [
+    "annotation:EnableEurekaClient",
+    "config_url:discovery",
+    "dependency:eureka"
+   ]
+  },
+  {
+   "edge": "user->zipkin_server",
+   "example": "user-service/src/main/resources/application.yml:8",
+   "kinds": [
+    "config_url:zipkin",
+    "dependency:starter-zipkin"
+   ]
+  }
+ ],
+ "hits": [
+  {
+   "caller": "api_gateway",
+   "file": "cloud-gateway/src/main/resources/bootstrap.yml",
+   "how": "R2_port:9296",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://localhost:9296",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "cloud-gateway/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 38,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "cloud-gateway/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "gateway_route_lb",
+   "line": 20,
+   "raw": "lb://DEPARTMENT-SERVICE",
+   "src": "app",
+   "target": "department_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "shabbirdwd53/config-server@d8d12a8:application.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 6,
+   "raw": "http://localhost:8761/eureka/",
+   "shared": true,
+   "src": "config_repo",
+   "target": "service_registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "cloud-gateway/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 33,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "service_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "cloud-gateway/src/main/java/com/dailycodebuffer/cloud/gateway/CloudGatewayApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 9,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "service_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "config_server",
+   "file": "cloud-config-server/src/main/resources/application.yml",
+   "how": "R3_role:github",
+   "kind": "git_repo_uri",
+   "line": 11,
+   "raw": "https://github.com/shabbirdwd53/config-server",
+   "src": "app",
+   "target": "github_repository",
+   "tier": "explicit"
+  },
+  {
+   "caller": "config_server",
+   "file": "cloud-config-server/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 29,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "service_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "config_server",
+   "file": "cloud-config-server/src/main/java/com/dailycodebuffer/cloud/CloudConfigServerApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 9,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "service_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "department_service",
+   "file": "department-service/src/main/resources/bootstrap.yml",
+   "how": "R2_port:9296",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://localhost:9296",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "department_service",
+   "file": "department-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 38,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "department_service",
+   "file": "shabbirdwd53/config-server@d8d12a8:application.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 6,
+   "raw": "http://localhost:8761/eureka/",
+   "shared": true,
+   "src": "config_repo",
+   "target": "service_registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "department_service",
+   "file": "department-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 33,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "service_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "department_service",
+   "file": "department-service/src/main/java/com/dailycodebuffer/department/DepartmentServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 8,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "service_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "department_service",
+   "file": "department-service/src/main/resources/application.yml",
+   "how": "R4_role_fallback:zipkin",
+   "kind": "config_url:zipkin",
+   "line": 8,
+   "raw": "http://127.0.0.1:9411/",
+   "src": "app",
+   "target": "zipkin_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "department_service",
+   "file": "department-service/pom.xml",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 47,
+   "raw": "spring-cloud-starter-zipkin",
+   "src": "app",
+   "target": "zipkin_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "hystrix_dashboard",
+   "file": "hystrix-dashboard/src/main/resources/bootstrap.yml",
+   "how": "R2_port:9296",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://localhost:9296",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "hystrix_dashboard",
+   "file": "hystrix-dashboard/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 34,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "hystrix_dashboard",
+   "file": "shabbirdwd53/config-server@d8d12a8:application.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 6,
+   "raw": "http://localhost:8761/eureka/",
+   "shared": true,
+   "src": "config_repo",
+   "target": "service_registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "hystrix_dashboard",
+   "file": "hystrix-dashboard/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 25,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "service_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "hystrix_dashboard",
+   "file": "hystrix-dashboard/src/main/java/com/dailycodebuffer/hystrix/dashboard/HystrixDashboardApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 10,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "service_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-service/src/main/resources/bootstrap.yml",
+   "how": "R2_port:9296",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://localhost:9296",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user",
+   "file": "user-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 39,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-service/src/main/java/com/dailycodebuffer/user/service/UserService.java",
+   "how": "R1_alias",
+   "kind": "code_url:http",
+   "line": 33,
+   "raw": "http://DEPARTMENT-SERVICE/departments/",
+   "src": "app",
+   "target": "department_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user",
+   "file": "shabbirdwd53/config-server@d8d12a8:application.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 6,
+   "raw": "http://localhost:8761/eureka/",
+   "shared": true,
+   "src": "config_repo",
+   "target": "service_registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user",
+   "file": "user-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 53,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "service_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-service/src/main/java/com/dailycodebuffer/user/UserServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 11,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "service_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-service/src/main/resources/application.yml",
+   "how": "R4_role_fallback:zipkin",
+   "kind": "config_url:zipkin",
+   "line": 8,
+   "raw": "http://127.0.0.1:9411/",
+   "src": "app",
+   "target": "zipkin_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user",
+   "file": "user-service/pom.xml",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 47,
+   "raw": "spring-cloud-starter-zipkin",
+   "src": "app",
+   "target": "zipkin_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_service",
+   "file": "user-service/src/main/resources/bootstrap.yml",
+   "how": "R2_port:9296",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://localhost:9296",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user_service",
+   "file": "user-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 39,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_service",
+   "file": "user-service/src/main/java/com/dailycodebuffer/user/service/UserService.java",
+   "how": "R1_alias",
+   "kind": "code_url:http",
+   "line": 33,
+   "raw": "http://DEPARTMENT-SERVICE/departments/",
+   "src": "app",
+   "target": "department_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user_service",
+   "file": "shabbirdwd53/config-server@d8d12a8:application.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 6,
+   "raw": "http://localhost:8761/eureka/",
+   "shared": true,
+   "src": "config_repo",
+   "target": "service_registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user_service",
+   "file": "user-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 53,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "service_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_service",
+   "file": "user-service/src/main/java/com/dailycodebuffer/user/UserServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 11,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "service_registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_service",
+   "file": "user-service/src/main/resources/application.yml",
+   "how": "R4_role_fallback:zipkin",
+   "kind": "config_url:zipkin",
+   "line": 8,
+   "raw": "http://127.0.0.1:9411/",
+   "src": "app",
+   "target": "zipkin_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user_service",
+   "file": "user-service/pom.xml",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 47,
+   "raw": "spring-cloud-starter-zipkin",
+   "src": "app",
+   "target": "zipkin_server",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 37,
+ "n_shared_dropped": 0,
+ "n_unresolved": 1,
+ "node_mapping": {
+  "api_gateway": {
+   "level": "M2a_exact",
+   "modules": [
+    "cloud-gateway"
+   ],
+   "names": [
+    "API-GATEWAY",
+    "cloud-gateway"
+   ],
+   "roles": []
+  },
+  "config_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "cloud-config-server"
+   ],
+   "names": [
+    "CONFIG-SERVER",
+    "cloud-config-server"
+   ],
+   "roles": [
+    "config"
+   ]
+  },
+  "department_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "department-service"
+   ],
+   "names": [
+    "DEPARTMENT-SERVICE",
+    "department-service"
+   ],
+   "roles": []
+  },
+  "github_repository": {
+   "level": "M3_pseudo_target:github",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "hystrix_dashboard": {
+   "level": "M2a_exact",
+   "modules": [
+    "hystrix-dashboard"
+   ],
+   "names": [
+    "HYSTRIX-DASHBOARD",
+    "hystrix-dashboard"
+   ],
+   "roles": [
+    "hystrix_dashboard"
+   ]
+  },
+  "service_registry": {
+   "level": "M2a_exact",
+   "modules": [
+    "service-registry"
+   ],
+   "names": [
+    "service-registry"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "user": {
+   "level": "M2c_generic_tokens",
+   "modules": [
+    "user-service"
+   ],
+   "names": [
+    "USER-SERVICE",
+    "user-service"
+   ],
+   "roles": []
+  },
+  "user_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "user-service"
+   ],
+   "names": [
+    "USER-SERVICE",
+    "user-service"
+   ],
+   "roles": []
+  },
+  "zipkin_server": {
+   "level": "M3_pseudo_target:zipkin",
+   "modules": [],
+   "names": [],
+   "roles": []
+  }
+ },
+ "notes": [],
+ "unowned_hits": 0,
+ "unresolved_sample": [
+  {
+   "callers": [
+    "api_gateway"
+   ],
+   "file": "cloud-gateway/src/main/resources/application.yml",
+   "how": "unresolved_name",
+   "kind": "gateway_route_lb",
+   "line": 11,
+   "raw": "lb://USER-SERVICE",
+   "src": "app"
+  }
+ ],
+ "use_config_repo": true
+}

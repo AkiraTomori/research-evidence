@@ -1,0 +1,1022 @@
+{
+ "app": "mdeket_spring-cloud-movie-recommendation",
+ "config_clients": [
+  "eureka_service",
+  "movie_service",
+  "recommendation_client",
+  "recommendation_service",
+  "user",
+  "user_service"
+ ],
+ "config_repos_used": [],
+ "edges": [
+  {
+   "detail": "",
+   "edge": "config_service->eureka_service",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "eureka_service",
+     "file": "eureka-service/src/main/resources/bootstrap.properties",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 2,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "config_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "eureka_service",
+     "file": "eureka-service/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 34,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "config_service->github_repository",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "config_service",
+     "file": "config-service/src/main/resources/application.properties",
+     "how": "R3_role:github",
+     "kind": "git_repo_uri",
+     "line": 3,
+     "raw": "https://github.com/mdeket/spring-cloud-example-config-repo.git",
+     "src": "app",
+     "target": "github_repository",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "movie_service->config_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "movie_service",
+     "file": "movie-service/src/main/resources/bootstrap.properties",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 2,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "config_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "movie_service",
+     "file": "movie-service/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 34,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "movie_service->database_movie_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "database_movie_service"
+   ]
+  },
+  {
+   "detail": "marker_only",
+   "edge": "movie_service->eureka_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "movie_service",
+     "file": "movie-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 73,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "eureka_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "movie_service",
+     "file": "movie-service/src/main/java/com/example/MovieServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 7,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "eureka_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "recommendation_client->config_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "recommendation_client",
+     "file": "recommendation-client/src/main/resources/bootstrap.properties",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 2,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "config_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "recommendation_client",
+     "file": "recommendation-client/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 38,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "recommendation_client->eureka_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "recommendation_client",
+     "file": "recommendation-client/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 60,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "eureka_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "recommendation_client",
+     "file": "recommendation-client/src/main/java/com/example/RecommendationClientApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 14,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "eureka_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "recommendation_client->movie_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "recommendation_client",
+     "file": "recommendation-client/src/main/java/com/example/service/MovieService.java",
+     "how": "R1_alias",
+     "kind": "feign_name",
+     "line": 17,
+     "raw": "\"movie-service\"",
+     "src": "app",
+     "target": "movie_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "recommendation_client",
+     "file": "recommendation-client/src/main/java/com/example/service/RecommendationClientService.java",
+     "how": "R1_alias",
+     "kind": "code_url:http",
+     "line": 87,
+     "raw": "http://movie-service/movie/list?ids={ids}",
+     "src": "app",
+     "target": "movie_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "recommendation_client->recommendation_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "recommendation_client",
+     "file": "recommendation-client/src/main/java/com/example/service/RecommendationClientService.java",
+     "how": "R1_alias",
+     "kind": "code_url:http",
+     "line": 54,
+     "raw": "http://recommendation-service/recommendation/recommend/user/",
+     "src": "app",
+     "target": "recommendation_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "recommendation_client",
+     "file": "recommendation-client/src/main/java/com/example/service/RecommendationService.java",
+     "how": "R1_alias",
+     "kind": "feign_name",
+     "line": 16,
+     "raw": "\"recommendation-service\"",
+     "src": "app",
+     "target": "recommendation_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "recommendation_client->user_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "recommendation_service->config_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "recommendation_service",
+     "file": "recommendation-service/src/main/resources/bootstrap.properties",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 2,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "config_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "recommendation_service",
+     "file": "recommendation-service/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 36,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "recommendation_service->database_recommendation_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "database_recommendation_service"
+   ]
+  },
+  {
+   "detail": "marker_only",
+   "edge": "recommendation_service->eureka_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "recommendation_service",
+     "file": "recommendation-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 48,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "eureka_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "recommendation_service",
+     "file": "recommendation-service/src/main/java/com/example/RecommendationServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 7,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "eureka_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->recommendation_client",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "user_service->config_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user_service",
+     "file": "user-service/src/main/resources/bootstrap.properties",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 2,
+     "raw": "http://localhost:8888",
+     "src": "app",
+     "target": "config_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "user_service",
+     "file": "user-service/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 30,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user_service->database_user_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "database_user_service"
+   ]
+  },
+  {
+   "detail": "marker_only",
+   "edge": "user_service->eureka_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user_service",
+     "file": "user-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 42,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "eureka_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "user_service",
+     "file": "user-service/src/main/java/com/example/UserServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 7,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "eureka_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  }
+ ],
+ "extra_code_edges": [
+  {
+   "edge": "user->config_service",
+   "example": "user-service/src/main/resources/bootstrap.properties:2",
+   "kinds": [
+    "config_url:config",
+    "dependency:spring-cloud-starter-config"
+   ]
+  },
+  {
+   "edge": "user->eureka_service",
+   "example": "user-service/pom.xml:42",
+   "kinds": [
+    "annotation:EnableDiscoveryClient",
+    "dependency:eureka"
+   ]
+  }
+ ],
+ "hits": [
+  {
+   "caller": "config_service",
+   "file": "config-service/src/main/resources/application.properties",
+   "how": "R3_role:github",
+   "kind": "git_repo_uri",
+   "line": 3,
+   "raw": "https://github.com/mdeket/spring-cloud-example-config-repo.git",
+   "src": "app",
+   "target": "github_repository",
+   "tier": "explicit"
+  },
+  {
+   "caller": "eureka_service",
+   "file": "eureka-service/src/main/resources/bootstrap.properties",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 2,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "config_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "eureka_service",
+   "file": "eureka-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 34,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "movie_service",
+   "file": "movie-service/src/main/resources/bootstrap.properties",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 2,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "config_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "movie_service",
+   "file": "movie-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 34,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "movie_service",
+   "file": "movie-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 73,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "eureka_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "movie_service",
+   "file": "movie-service/src/main/java/com/example/MovieServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 7,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "eureka_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "recommendation_client",
+   "file": "recommendation-client/src/main/resources/bootstrap.properties",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 2,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "config_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "recommendation_client",
+   "file": "recommendation-client/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 38,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "recommendation_client",
+   "file": "recommendation-client/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 60,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "eureka_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "recommendation_client",
+   "file": "recommendation-client/src/main/java/com/example/RecommendationClientApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 14,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "eureka_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "recommendation_client",
+   "file": "recommendation-client/src/main/java/com/example/service/MovieService.java",
+   "how": "R1_alias",
+   "kind": "feign_name",
+   "line": 17,
+   "raw": "\"movie-service\"",
+   "src": "app",
+   "target": "movie_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "recommendation_client",
+   "file": "recommendation-client/src/main/java/com/example/service/RecommendationClientService.java",
+   "how": "R1_alias",
+   "kind": "code_url:http",
+   "line": 87,
+   "raw": "http://movie-service/movie/list?ids={ids}",
+   "src": "app",
+   "target": "movie_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "recommendation_client",
+   "file": "recommendation-client/src/main/java/com/example/service/RecommendationClientService.java",
+   "how": "R1_alias",
+   "kind": "code_url:http",
+   "line": 54,
+   "raw": "http://recommendation-service/recommendation/recommend/user/",
+   "src": "app",
+   "target": "recommendation_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "recommendation_client",
+   "file": "recommendation-client/src/main/java/com/example/service/RecommendationService.java",
+   "how": "R1_alias",
+   "kind": "feign_name",
+   "line": 16,
+   "raw": "\"recommendation-service\"",
+   "src": "app",
+   "target": "recommendation_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "recommendation-service/src/main/resources/bootstrap.properties",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 2,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "config_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "recommendation-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 36,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "recommendation-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 48,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "eureka_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "recommendation_service",
+   "file": "recommendation-service/src/main/java/com/example/RecommendationServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 7,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "eureka_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-service/src/main/resources/bootstrap.properties",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 2,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "config_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user",
+   "file": "user-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 30,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 42,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "eureka_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-service/src/main/java/com/example/UserServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 7,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "eureka_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_service",
+   "file": "user-service/src/main/resources/bootstrap.properties",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 2,
+   "raw": "http://localhost:8888",
+   "src": "app",
+   "target": "config_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user_service",
+   "file": "user-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 30,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_service",
+   "file": "user-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 42,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "eureka_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_service",
+   "file": "user-service/src/main/java/com/example/UserServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 7,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "eureka_service",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 27,
+ "n_shared_dropped": 0,
+ "n_unresolved": 14,
+ "node_mapping": {
+  "config_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "config-service"
+   ],
+   "names": [
+    "config-service"
+   ],
+   "roles": [
+    "config"
+   ]
+  },
+  "database_movie_service": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "database_recommendation_service": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "database_user_service": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "eureka_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "eureka-service"
+   ],
+   "names": [
+    "eureka-service"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "github_repository": {
+   "level": "M3_pseudo_target:github",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "movie_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "movie-service"
+   ],
+   "names": [
+    "movie-service"
+   ],
+   "roles": []
+  },
+  "recommendation_client": {
+   "level": "M2a_exact",
+   "modules": [
+    "recommendation-client"
+   ],
+   "names": [
+    "recommendation-client"
+   ],
+   "roles": [
+    "hystrix_dashboard"
+   ]
+  },
+  "recommendation_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "recommendation-service"
+   ],
+   "names": [
+    "recommendation-service"
+   ],
+   "roles": []
+  },
+  "user": {
+   "level": "M2c_generic_tokens",
+   "modules": [
+    "user-service"
+   ],
+   "names": [
+    "user-service"
+   ],
+   "roles": []
+  },
+  "user_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "user-service"
+   ],
+   "names": [
+    "user-service"
+   ],
+   "roles": []
+  }
+ },
+ "notes": [],
+ "unowned_hits": 0,
+ "unresolved_sample": [
+  {
+   "callers": [
+    "movie_service"
+   ],
+   "file": "movie-service/pom.xml",
+   "how": "no_role_node:mongo",
+   "kind": "dependency:data-mongodb",
+   "line": 38,
+   "raw": "spring-boot-starter-data-mongodb",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "movie_service"
+   ],
+   "file": "movie-service/pom.xml",
+   "how": "no_role_node:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 77,
+   "raw": "spring-cloud-starter-zipkin",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "movie_service"
+   ],
+   "file": "movie-service/pom.xml",
+   "how": "no_role_node:rabbit",
+   "kind": "dependency:starter-stream-rabbit",
+   "line": 81,
+   "raw": "spring-cloud-starter-stream-rabbit",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "movie_service"
+   ],
+   "file": "movie-service/src/main/java/com/example/MovieRepo.java",
+   "how": "no_role_node:mongo",
+   "kind": "api:MongoRepository",
+   "line": 15,
+   "raw": "public interface MovieRepo extends MongoRepository<Movie, String>{",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "recommendation_client"
+   ],
+   "file": "recommendation-client/pom.xml",
+   "how": "no_role_node:rabbit",
+   "kind": "dependency:starter-stream-rabbit",
+   "line": 64,
+   "raw": "spring-cloud-starter-stream-rabbit",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "recommendation_client"
+   ],
+   "file": "recommendation-client/pom.xml",
+   "how": "no_role_node:rabbit",
+   "kind": "dependency:stream-binder-rabbit",
+   "line": 68,
+   "raw": "spring-cloud-stream-binder-rabbit",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "recommendation_client"
+   ],
+   "file": "recommendation-client/src/main/java/com/example/service/RecommendationClientService.java",
+   "how": "unresolved_name",
+   "kind": "code_url:http",
+   "line": 42,
+   "raw": "http://user-service/user/",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "recommendation_client"
+   ],
+   "file": "recommendation-client/src/main/java/com/example/service/UserService.java",
+   "how": "unresolved_name",
+   "kind": "feign_name",
+   "line": 19,
+   "raw": "\"user-service\"",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "recommendation_service"
+   ],
+   "file": "recommendation-service/pom.xml",
+   "how": "no_role_node:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 52,
+   "raw": "spring-cloud-starter-zipkin",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "recommendation_service"
+   ],
+   "file": "recommendation-service/pom.xml",
+   "how": "no_role_node:rabbit",
+   "kind": "dependency:starter-stream-rabbit",
+   "line": 56,
+   "raw": "spring-cloud-starter-stream-rabbit",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "recommendation_service"
+   ],
+   "file": "recommendation-service/src/main/java/com/example/MyConfiguration.java",
+   "how": "unresolved_local",
+   "kind": "code_url:http",
+   "line": 33,
+   "raw": "http://neo4j:root@localhost:7474",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "user",
+    "user_service"
+   ],
+   "file": "user-service/pom.xml",
+   "how": "no_role_node:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 50,
+   "raw": "mysql-connector-java",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "user",
+    "user_service"
+   ],
+   "file": "user-service/pom.xml",
+   "how": "no_role_node:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 54,
+   "raw": "spring-cloud-starter-zipkin",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "user",
+    "user_service"
+   ],
+   "file": "user-service/pom.xml",
+   "how": "no_role_node:rabbit",
+   "kind": "dependency:starter-stream-rabbit",
+   "line": 58,
+   "raw": "spring-cloud-starter-stream-rabbit",
+   "src": "app"
+  }
+ ],
+ "use_config_repo": false
+}

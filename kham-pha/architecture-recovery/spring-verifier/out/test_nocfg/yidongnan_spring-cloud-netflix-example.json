@@ -1,0 +1,2229 @@
+{
+ "app": "yidongnan_spring-cloud-netflix-example",
+ "config_clients": [
+  "service_a",
+  "service_b"
+ ],
+ "config_repos_used": [],
+ "edges": [
+  {
+   "detail": "",
+   "edge": "admin_dashboard->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "admin_dashboard",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 55,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [
+    {
+     "caller": "config_server",
+     "file": "config-server/build.gradle",
+     "how": "R3_role:admin",
+     "kind": "dependency:spring-boot-admin-starter-client",
+     "line": 6,
+     "raw": "de.codecentric:spring-boot-admin-starter-client:2.0.1",
+     "src": "app",
+     "target": "admin_dashboard",
+     "tier": "marker"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "admin_dashboard->eureka_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "admin_dashboard",
+     "file": "admin-dashboard/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 15,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "admin_dashboard",
+     "file": "admin-dashboard/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 43,
+     "raw": "http://eureka-server:8761/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "admin_dashboard",
+     "file": "admin-dashboard/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 7,
+     "raw": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "admin_dashboard",
+     "file": "admin-dashboard/src/main/java/net/devh/AdminDashboardApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 18,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "admin_dashboard",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 53,
+     "raw": "eureka-server",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [
+    {
+     "caller": "eureka_server",
+     "file": "eureka-server/build.gradle",
+     "how": "R3_role:admin",
+     "kind": "dependency:spring-boot-admin-starter-client",
+     "line": 3,
+     "raw": "de.codecentric:spring-boot-admin-starter-client:2.0.1",
+     "src": "app",
+     "target": "admin_dashboard",
+     "tier": "marker"
+    }
+   ],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:links",
+   "edge": "admin_dashboard->rabbitmq",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "admin_dashboard",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 54,
+     "raw": "rabbitmq",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "admin_dashboard->service_a",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "admin_dashboard",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 56,
+     "raw": "service-a",
+     "src": "app",
+     "target": "service_a",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [
+    {
+     "caller": "service_a",
+     "file": "service-a/build.gradle",
+     "how": "R3_role:admin",
+     "kind": "dependency:spring-boot-admin-starter-client",
+     "line": 14,
+     "raw": "de.codecentric:spring-boot-admin-starter-client:2.0.1",
+     "src": "app",
+     "target": "admin_dashboard",
+     "tier": "marker"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "admin_dashboard->service_b",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "admin_dashboard",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 57,
+     "raw": "service-b",
+     "src": "app",
+     "target": "service_b",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [
+    {
+     "caller": "service_b",
+     "file": "service-b/build.gradle",
+     "how": "R3_role:admin",
+     "kind": "dependency:spring-boot-admin-starter-client",
+     "line": 8,
+     "raw": "de.codecentric:spring-boot-admin-starter-client:2.0.1",
+     "src": "app",
+     "target": "admin_dashboard",
+     "tier": "marker"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "admin_dashboard->zuul",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [
+    {
+     "caller": "admin_dashboard",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 58,
+     "raw": "zuul",
+     "src": "app",
+     "target": "zuul",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [
+    {
+     "caller": "zuul",
+     "file": "zuul/build.gradle",
+     "how": "R3_role:admin",
+     "kind": "dependency:spring-boot-admin-starter-client",
+     "line": 5,
+     "raw": "de.codecentric:spring-boot-admin-starter-client:2.0.1",
+     "src": "app",
+     "target": "admin_dashboard",
+     "tier": "marker"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "config_server->eureka_server",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "config_server",
+     "file": "config-server/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 24,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "config_server",
+     "file": "config-server/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 59,
+     "raw": "http://eureka-server:8761/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "config_server",
+     "file": "config-server/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 5,
+     "raw": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "config_server",
+     "file": "config-server/src/main/java/net/devh/ConfigServeApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 17,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "config_server",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 24,
+     "raw": "eureka-server",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "config_server->rabbitmq",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "config_server",
+     "file": "config-server/src/main/resources/bootstrap.yml",
+     "how": "R4_role_fallback:rabbit",
+     "kind": "config_host:rabbit",
+     "line": 10,
+     "raw": "localhost",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "config_server",
+     "file": "config-server/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:rabbit",
+     "line": 41,
+     "raw": "rabbitmq",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "config_server",
+     "file": "config-server/build.gradle",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:bus-amqp",
+     "line": 4,
+     "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    },
+    {
+     "caller": "config_server",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 25,
+     "raw": "rabbitmq",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "hystrix_dashboard->admin_dashboard",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "hystrix_dashboard",
+     "file": "hystrix-dashboard/build.gradle",
+     "how": "R3_role:admin",
+     "kind": "dependency:spring-boot-admin-starter-client",
+     "line": 5,
+     "raw": "de.codecentric:spring-boot-admin-starter-client:2.0.1",
+     "src": "app",
+     "target": "admin_dashboard",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [
+    {
+     "caller": "admin_dashboard",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 59,
+     "raw": "hystrix-dashboard",
+     "src": "app",
+     "target": "hystrix_dashboard",
+     "tier": "compose"
+    }
+   ],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "hystrix_dashboard->eureka_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "hystrix_dashboard",
+     "file": "hystrix-dashboard/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 14,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "hystrix_dashboard",
+     "file": "hystrix-dashboard/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 46,
+     "raw": "http://eureka-server:8761/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "hystrix_dashboard",
+     "file": "hystrix-dashboard/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 2,
+     "raw": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "hystrix_dashboard",
+     "file": "hystrix-dashboard/src/main/java/net/devh/HystrixDashboardApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 20,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "hystrix_dashboard",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 77,
+     "raw": "eureka-server",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "rev:links",
+   "edge": "hystrix_dashboard->service_a",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "service_a",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 44,
+     "raw": "hystrix-dashboard",
+     "src": "app",
+     "target": "hystrix_dashboard",
+     "tier": "compose"
+    }
+   ],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "rev:links",
+   "edge": "hystrix_dashboard->service_b",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "service_b",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 34,
+     "raw": "hystrix-dashboard",
+     "src": "app",
+     "target": "hystrix_dashboard",
+     "tier": "compose"
+    }
+   ],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "rabbitmq->zipkin",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_a->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_a",
+     "file": "service-a/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:config",
+     "line": 11,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_a",
+     "file": "service-a/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:config",
+     "line": 55,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_a",
+     "file": "service-a/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 11,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_a",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 42,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_a->eureka_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_a",
+     "file": "service-a/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 43,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_a",
+     "file": "service-a/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 83,
+     "raw": "http://eureka-server:8761/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_a",
+     "file": "service-a/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 2,
+     "raw": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_a",
+     "file": "service-a/src/main/java/net/devh/A1ServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 29,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_a",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 41,
+     "raw": "eureka-server",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_a->rabbitmq",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_a",
+     "file": "service-a/src/main/resources/bootstrap.yml",
+     "how": "R4_role_fallback:rabbit",
+     "kind": "config_host:rabbit",
+     "line": 19,
+     "raw": "localhost",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_a",
+     "file": "service-a/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:rabbit",
+     "line": 63,
+     "raw": "rabbitmq",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_a",
+     "file": "service-a/build.gradle",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:bus-amqp",
+     "line": 12,
+     "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_a",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 45,
+     "raw": "rabbitmq",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_a->service_b",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "service_a",
+     "file": "service-a/src/main/java/net/devh/feign/ServiceBClient.java",
+     "how": "R1_alias",
+     "kind": "feign_name",
+     "line": 12,
+     "raw": "name = \"service-b\"",
+     "src": "app",
+     "target": "service_b",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_a",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 43,
+     "raw": "service-b",
+     "src": "app",
+     "target": "service_b",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_a->zipkin",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_a",
+     "file": "service-a/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:zipkin",
+     "line": 68,
+     "raw": "http://zipkin:9411/",
+     "src": "app",
+     "target": "zipkin",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_a",
+     "file": "service-a/build.gradle",
+     "how": "R3_role:zipkin",
+     "kind": "dependency:starter-zipkin",
+     "line": 13,
+     "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+     "src": "app",
+     "target": "zipkin",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_a",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 46,
+     "raw": "zipkin",
+     "src": "app",
+     "target": "zipkin",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_b->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_b",
+     "file": "service-b/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:config",
+     "line": 14,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_b",
+     "file": "service-b/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:config",
+     "line": 62,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_b",
+     "file": "service-b/build.gradle",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 11,
+     "raw": "org.springframework.cloud:spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_b",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 33,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_b->eureka_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_b",
+     "file": "service-b/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 34,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_b",
+     "file": "service-b/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 83,
+     "raw": "http://eureka-server:8761/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_b",
+     "file": "service-b/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 2,
+     "raw": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_b",
+     "file": "service-b/src/main/java/net/devh/B1ServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 27,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_b",
+     "file": "service-b/src/main/java/net/devh/B1ServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 29,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_b",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 32,
+     "raw": "eureka-server",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_b->rabbitmq",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_b",
+     "file": "service-b/src/main/resources/bootstrap.yml",
+     "how": "R4_role_fallback:rabbit",
+     "kind": "config_host:rabbit",
+     "line": 22,
+     "raw": "localhost",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_b",
+     "file": "service-b/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_host:rabbit",
+     "line": 70,
+     "raw": "rabbitmq",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_b",
+     "file": "service-b/build.gradle",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:bus-amqp",
+     "line": 12,
+     "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_b",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 35,
+     "raw": "rabbitmq",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_b->zipkin",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_b",
+     "file": "service-b/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:zipkin",
+     "line": 55,
+     "raw": "http://zipkin:9411/",
+     "src": "app",
+     "target": "zipkin",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_b",
+     "file": "service-b/build.gradle",
+     "how": "R3_role:zipkin",
+     "kind": "dependency:starter-zipkin",
+     "line": 4,
+     "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+     "src": "app",
+     "target": "zipkin",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_b",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 36,
+     "raw": "zipkin",
+     "src": "app",
+     "target": "zipkin",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->zuul",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "user"
+   ]
+  },
+  {
+   "detail": "fwd:links",
+   "edge": "zuul->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "zuul",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 67,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "zuul->eureka_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "zuul",
+     "file": "zuul/src/main/resources/bootstrap.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 20,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "zuul",
+     "file": "zuul/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 74,
+     "raw": "http://eureka-server:8761/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "zuul",
+     "file": "zuul/build.gradle",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 2,
+     "raw": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "zuul",
+     "file": "zuul/src/main/java/net/devh/ZuulApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 16,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "zuul",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 66,
+     "raw": "eureka-server",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:links",
+   "edge": "zuul->rabbitmq",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "zuul",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 69,
+     "raw": "rabbitmq",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "zuul->service_a",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "zuul",
+     "file": "zuul/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_serviceId",
+     "line": 82,
+     "raw": "service-a",
+     "src": "app",
+     "target": "service_a",
+     "tier": "explicit"
+    },
+    {
+     "caller": "zuul",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 68,
+     "raw": "service-a",
+     "src": "app",
+     "target": "service_a",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "zuul->zipkin",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "zuul",
+     "file": "zuul/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:zipkin",
+     "line": 60,
+     "raw": "http://zipkin:9411/",
+     "src": "app",
+     "target": "zipkin",
+     "tier": "explicit"
+    },
+    {
+     "caller": "zuul",
+     "file": "zuul/build.gradle",
+     "how": "R3_role:zipkin",
+     "kind": "dependency:starter-zipkin",
+     "line": 6,
+     "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+     "src": "app",
+     "target": "zipkin",
+     "tier": "marker"
+    },
+    {
+     "caller": "zuul",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 70,
+     "raw": "zipkin",
+     "src": "app",
+     "target": "zipkin",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  }
+ ],
+ "extra_code_edges": [],
+ "hits": [
+  {
+   "caller": "admin_dashboard",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 55,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "admin_dashboard",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 53,
+   "raw": "eureka-server",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "admin_dashboard",
+   "file": "admin-dashboard/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 15,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "admin_dashboard",
+   "file": "admin-dashboard/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 43,
+   "raw": "http://eureka-server:8761/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "admin_dashboard",
+   "file": "admin-dashboard/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 7,
+   "raw": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "admin_dashboard",
+   "file": "admin-dashboard/src/main/java/net/devh/AdminDashboardApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 18,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "admin_dashboard",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 59,
+   "raw": "hystrix-dashboard",
+   "src": "app",
+   "target": "hystrix_dashboard",
+   "tier": "compose"
+  },
+  {
+   "caller": "admin_dashboard",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 54,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "compose"
+  },
+  {
+   "caller": "admin_dashboard",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 56,
+   "raw": "service-a",
+   "src": "app",
+   "target": "service_a",
+   "tier": "compose"
+  },
+  {
+   "caller": "admin_dashboard",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 57,
+   "raw": "service-b",
+   "src": "app",
+   "target": "service_b",
+   "tier": "compose"
+  },
+  {
+   "caller": "admin_dashboard",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 58,
+   "raw": "zuul",
+   "src": "app",
+   "target": "zuul",
+   "tier": "compose"
+  },
+  {
+   "caller": "config_server",
+   "file": "config-server/build.gradle",
+   "how": "R3_role:admin",
+   "kind": "dependency:spring-boot-admin-starter-client",
+   "line": 6,
+   "raw": "de.codecentric:spring-boot-admin-starter-client:2.0.1",
+   "src": "app",
+   "target": "admin_dashboard",
+   "tier": "marker"
+  },
+  {
+   "caller": "config_server",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 24,
+   "raw": "eureka-server",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "config_server",
+   "file": "config-server/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 24,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "config_server",
+   "file": "config-server/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 59,
+   "raw": "http://eureka-server:8761/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "config_server",
+   "file": "config-server/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 5,
+   "raw": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "config_server",
+   "file": "config-server/src/main/java/net/devh/ConfigServeApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 17,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "config_server",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 25,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "compose"
+  },
+  {
+   "caller": "config_server",
+   "file": "config-server/src/main/resources/bootstrap.yml",
+   "how": "R4_role_fallback:rabbit",
+   "kind": "config_host:rabbit",
+   "line": 10,
+   "raw": "localhost",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "config_server",
+   "file": "config-server/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 41,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "config_server",
+   "file": "config-server/build.gradle",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 4,
+   "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "eureka_server",
+   "file": "eureka-server/build.gradle",
+   "how": "R3_role:admin",
+   "kind": "dependency:spring-boot-admin-starter-client",
+   "line": 3,
+   "raw": "de.codecentric:spring-boot-admin-starter-client:2.0.1",
+   "src": "app",
+   "target": "admin_dashboard",
+   "tier": "marker"
+  },
+  {
+   "caller": "hystrix_dashboard",
+   "file": "hystrix-dashboard/build.gradle",
+   "how": "R3_role:admin",
+   "kind": "dependency:spring-boot-admin-starter-client",
+   "line": 5,
+   "raw": "de.codecentric:spring-boot-admin-starter-client:2.0.1",
+   "src": "app",
+   "target": "admin_dashboard",
+   "tier": "marker"
+  },
+  {
+   "caller": "hystrix_dashboard",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 77,
+   "raw": "eureka-server",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "hystrix_dashboard",
+   "file": "hystrix-dashboard/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 14,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "hystrix_dashboard",
+   "file": "hystrix-dashboard/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 46,
+   "raw": "http://eureka-server:8761/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "hystrix_dashboard",
+   "file": "hystrix-dashboard/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 2,
+   "raw": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "hystrix_dashboard",
+   "file": "hystrix-dashboard/src/main/java/net/devh/HystrixDashboardApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 20,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_a",
+   "file": "service-a/build.gradle",
+   "how": "R3_role:admin",
+   "kind": "dependency:spring-boot-admin-starter-client",
+   "line": 14,
+   "raw": "de.codecentric:spring-boot-admin-starter-client:2.0.1",
+   "src": "app",
+   "target": "admin_dashboard",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_a",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 42,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_a",
+   "file": "service-a/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:config",
+   "line": 11,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_a",
+   "file": "service-a/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:config",
+   "line": 55,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_a",
+   "file": "service-a/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 11,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_a",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 41,
+   "raw": "eureka-server",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_a",
+   "file": "service-a/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 43,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_a",
+   "file": "service-a/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 83,
+   "raw": "http://eureka-server:8761/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_a",
+   "file": "service-a/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 2,
+   "raw": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_a",
+   "file": "service-a/src/main/java/net/devh/A1ServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 29,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_a",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 44,
+   "raw": "hystrix-dashboard",
+   "src": "app",
+   "target": "hystrix_dashboard",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_a",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 45,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_a",
+   "file": "service-a/src/main/resources/bootstrap.yml",
+   "how": "R4_role_fallback:rabbit",
+   "kind": "config_host:rabbit",
+   "line": 19,
+   "raw": "localhost",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_a",
+   "file": "service-a/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 63,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_a",
+   "file": "service-a/build.gradle",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 12,
+   "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_a",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 43,
+   "raw": "service-b",
+   "src": "app",
+   "target": "service_b",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_a",
+   "file": "service-a/src/main/java/net/devh/feign/ServiceBClient.java",
+   "how": "R1_alias",
+   "kind": "feign_name",
+   "line": 12,
+   "raw": "name = \"service-b\"",
+   "src": "app",
+   "target": "service_b",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_a",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 46,
+   "raw": "zipkin",
+   "src": "app",
+   "target": "zipkin",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_a",
+   "file": "service-a/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:zipkin",
+   "line": 68,
+   "raw": "http://zipkin:9411/",
+   "src": "app",
+   "target": "zipkin",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_a",
+   "file": "service-a/build.gradle",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 13,
+   "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+   "src": "app",
+   "target": "zipkin",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_b",
+   "file": "service-b/build.gradle",
+   "how": "R3_role:admin",
+   "kind": "dependency:spring-boot-admin-starter-client",
+   "line": 8,
+   "raw": "de.codecentric:spring-boot-admin-starter-client:2.0.1",
+   "src": "app",
+   "target": "admin_dashboard",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_b",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 33,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_b",
+   "file": "service-b/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:config",
+   "line": 14,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_b",
+   "file": "service-b/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:config",
+   "line": 62,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_b",
+   "file": "service-b/build.gradle",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 11,
+   "raw": "org.springframework.cloud:spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_b",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 32,
+   "raw": "eureka-server",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_b",
+   "file": "service-b/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 34,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_b",
+   "file": "service-b/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 83,
+   "raw": "http://eureka-server:8761/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_b",
+   "file": "service-b/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 2,
+   "raw": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_b",
+   "file": "service-b/src/main/java/net/devh/B1ServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 27,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_b",
+   "file": "service-b/src/main/java/net/devh/B1ServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 29,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_b",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 34,
+   "raw": "hystrix-dashboard",
+   "src": "app",
+   "target": "hystrix_dashboard",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_b",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 35,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_b",
+   "file": "service-b/src/main/resources/bootstrap.yml",
+   "how": "R4_role_fallback:rabbit",
+   "kind": "config_host:rabbit",
+   "line": 22,
+   "raw": "localhost",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_b",
+   "file": "service-b/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 70,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_b",
+   "file": "service-b/build.gradle",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 12,
+   "raw": "org.springframework.cloud:spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_b",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 36,
+   "raw": "zipkin",
+   "src": "app",
+   "target": "zipkin",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_b",
+   "file": "service-b/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:zipkin",
+   "line": 55,
+   "raw": "http://zipkin:9411/",
+   "src": "app",
+   "target": "zipkin",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_b",
+   "file": "service-b/build.gradle",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 4,
+   "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+   "src": "app",
+   "target": "zipkin",
+   "tier": "marker"
+  },
+  {
+   "caller": "zuul",
+   "file": "zuul/build.gradle",
+   "how": "R3_role:admin",
+   "kind": "dependency:spring-boot-admin-starter-client",
+   "line": 5,
+   "raw": "de.codecentric:spring-boot-admin-starter-client:2.0.1",
+   "src": "app",
+   "target": "admin_dashboard",
+   "tier": "marker"
+  },
+  {
+   "caller": "zuul",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 67,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "zuul",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 66,
+   "raw": "eureka-server",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "zuul",
+   "file": "zuul/src/main/resources/bootstrap.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 20,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "zuul",
+   "file": "zuul/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 74,
+   "raw": "http://eureka-server:8761/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "zuul",
+   "file": "zuul/build.gradle",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 2,
+   "raw": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "zuul",
+   "file": "zuul/src/main/java/net/devh/ZuulApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 16,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "zuul",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 69,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "compose"
+  },
+  {
+   "caller": "zuul",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 68,
+   "raw": "service-a",
+   "src": "app",
+   "target": "service_a",
+   "tier": "compose"
+  },
+  {
+   "caller": "zuul",
+   "file": "zuul/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_serviceId",
+   "line": 82,
+   "raw": "service-a",
+   "src": "app",
+   "target": "service_a",
+   "tier": "explicit"
+  },
+  {
+   "caller": "zuul",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 70,
+   "raw": "zipkin",
+   "src": "app",
+   "target": "zipkin",
+   "tier": "compose"
+  },
+  {
+   "caller": "zuul",
+   "file": "zuul/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:zipkin",
+   "line": 60,
+   "raw": "http://zipkin:9411/",
+   "src": "app",
+   "target": "zipkin",
+   "tier": "explicit"
+  },
+  {
+   "caller": "zuul",
+   "file": "zuul/build.gradle",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 6,
+   "raw": "org.springframework.cloud:spring-cloud-starter-zipkin",
+   "src": "app",
+   "target": "zipkin",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 80,
+ "n_shared_dropped": 0,
+ "n_unresolved": 4,
+ "node_mapping": {
+  "admin_dashboard": {
+   "level": "M2a_exact",
+   "modules": [
+    "admin-dashboard",
+    "compose:admin-dashboard"
+   ],
+   "names": [
+    "admin-dashboard"
+   ],
+   "roles": [
+    "admin"
+   ]
+  },
+  "config_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:config-server",
+    "config-server"
+   ],
+   "names": [
+    "config-server"
+   ],
+   "roles": [
+    "config"
+   ]
+  },
+  "eureka_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:eureka-server",
+    "eureka-server"
+   ],
+   "names": [
+    "eureka-server"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "hystrix_dashboard": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:hystrix-dashboard",
+    "hystrix-dashboard"
+   ],
+   "names": [
+    "hystrix-dashboard"
+   ],
+   "roles": [
+    "hystrix_dashboard",
+    "turbine"
+   ]
+  },
+  "rabbitmq": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:rabbitmq"
+   ],
+   "names": [
+    "rabbitmq"
+   ],
+   "roles": [
+    "rabbit"
+   ]
+  },
+  "service_a": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:service-a",
+    "service-a"
+   ],
+   "names": [
+    "service-a"
+   ],
+   "roles": []
+  },
+  "service_b": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:service-b",
+    "service-b"
+   ],
+   "names": [
+    "service-b"
+   ],
+   "roles": []
+  },
+  "user": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "zipkin": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:zipkin"
+   ],
+   "names": [
+    "zipkin"
+   ],
+   "roles": [
+    "zipkin"
+   ]
+  },
+  "zuul": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:zuul",
+    "zuul"
+   ],
+   "names": [
+    "zuul"
+   ],
+   "roles": []
+  }
+ },
+ "notes": [],
+ "unowned_hits": 0,
+ "unresolved_sample": [
+  {
+   "callers": [
+    "service_a"
+   ],
+   "file": "service-a/src/main/java/net/devh/A1ServiceApplication.java",
+   "how": "unresolved_external",
+   "kind": "code_url:https",
+   "line": 44,
+   "raw": "https://github.com/yidongnan/spring-cloud-netflix-example",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "service_a"
+   ],
+   "file": "service-a/src/main/java/net/devh/A1ServiceApplication.java",
+   "how": "unresolved_external",
+   "kind": "code_url:https",
+   "line": 45,
+   "raw": "https://github.com/yidongnan",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "service_b"
+   ],
+   "file": "service-b/src/main/java/net/devh/B1ServiceApplication.java",
+   "how": "unresolved_external",
+   "kind": "code_url:https",
+   "line": 41,
+   "raw": "https://github.com/yidongnan/spring-cloud-netflix-example",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "service_b"
+   ],
+   "file": "service-b/src/main/java/net/devh/B1ServiceApplication.java",
+   "how": "unresolved_external",
+   "kind": "code_url:https",
+   "line": 42,
+   "raw": "https://github.com/yidongnan",
+   "src": "app"
+  }
+ ],
+ "use_config_repo": false
+}

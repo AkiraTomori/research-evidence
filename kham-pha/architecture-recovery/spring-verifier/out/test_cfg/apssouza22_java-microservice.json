@@ -1,0 +1,1793 @@
+{
+ "app": "apssouza22_java-microservice",
+ "config_clients": [
+  "eureka_server",
+  "reminder",
+  "user_service"
+ ],
+ "config_repos_used": [
+  "apssouza22/java-microservice@9172a90"
+ ],
+ "edges": [
+  {
+   "detail": "",
+   "edge": "admin->api_gateway",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "admin->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "admin->eureka_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "admin",
+     "file": "config-server/src/main/resources/application.yml",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 5,
+     "raw": "http://eureka:8010/eureka/,http://localhost:8011/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "admin",
+     "file": "admin-server/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 28,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "admin",
+     "file": "admin-server/src/main/java/de/codecentric/boot/admin/SpringBootAdminApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 29,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [
+    {
+     "caller": "eureka_server",
+     "file": "config-server/src/main/resources/offline-repository/eureka-server.yml",
+     "how": "R4_role_fallback:admin",
+     "kind": "config_url:admin",
+     "line": 6,
+     "raw": "http://admin:8026,http://localhost:8026",
+     "src": "app",
+     "target": "admin",
+     "tier": "explicit"
+    },
+    {
+     "caller": "eureka_server",
+     "file": "eureka-server/pom.xml",
+     "how": "R3_role:admin",
+     "kind": "dependency:spring-boot-admin-starter-client",
+     "line": 34,
+     "raw": "spring-boot-admin-starter-client",
+     "src": "app",
+     "target": "admin",
+     "tier": "marker"
+    }
+   ],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "admin->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "admin->mailer",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "rev:links",
+   "edge": "admin->oauth",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "oauth",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 70,
+     "raw": "admin",
+     "src": "app",
+     "target": "admin",
+     "tier": "compose"
+    }
+   ],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "admin->reminder",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "reminder",
+     "file": "config-server/src/main/resources/offline-repository/reminder.properties",
+     "how": "R4_role_fallback:admin",
+     "kind": "config_url:admin",
+     "line": 14,
+     "raw": "http://admin:8026,http://localhost:8026",
+     "src": "app",
+     "target": "admin",
+     "tier": "explicit"
+    },
+    {
+     "caller": "reminder",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 38,
+     "raw": "admin",
+     "src": "app",
+     "target": "admin",
+     "tier": "compose"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "admin->user_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "admin->zookeeper",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "api_gateway->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->eureka_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "config-server/src/main/resources/application.yml",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 5,
+     "raw": "http://eureka:8010/eureka/,http://localhost:8011/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 61,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/src/main/java/com/apssouza/configuration/ServiceDiscoveryConfiguration.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 12,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "api_gateway->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "api_gateway->proxy",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "api_gateway->user_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "api_gateway->zookeeper",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "config_server->logstash",
+   "gt_rule": "L6",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "eureka_server->config_server",
+   "gt_rule": "L6",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "config_server",
+     "file": "config-server/src/main/resources/application.yml",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 5,
+     "raw": "http://eureka:8010/eureka/,http://localhost:8011/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "eureka_server->logstash",
+   "gt_rule": "L6",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "eureka_server->zookeeper",
+   "gt_rule": "L6",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "mailer->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "mailer->eureka_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "mailer",
+     "file": "config-server/src/main/resources/application.yml",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 5,
+     "raw": "http://eureka:8010/eureka/,http://localhost:8011/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "mailer->kafka",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "mailer->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "mailer->zookeeper",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "oauth->config_server",
+   "gt_rule": "L6",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "oauth->eureka_server",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [
+    {
+     "caller": "oauth",
+     "file": "config-server/src/main/resources/application.yml",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 5,
+     "raw": "http://eureka:8010/eureka/,http://localhost:8011/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "oauth",
+     "file": "oauth-server/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 69,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "oauth",
+     "file": "oauth-server/src/main/java/com/apssouza/configuration/ServiceDiscoveryConfiguration.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 11,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "oauth->logstash",
+   "gt_rule": "L6",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "oauth->zookeeper",
+   "gt_rule": "L6",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "proxy->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "reminder->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "reminder->eureka_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "reminder",
+     "file": "config-server/src/main/resources/offline-repository/reminder.properties",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 2,
+     "raw": "http://eureka:8010/eureka/,http://localhost:8010/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "reminder",
+     "file": "remainder-service/src/main/java/com/apssouza/configuration/ServiceDiscoveryConfiguration.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 12,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "reminder->kafka",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "reminder",
+     "file": "config-server/src/main/resources/offline-repository/reminder.properties",
+     "how": "R1_alias",
+     "kind": "config_host:kafka",
+     "line": 25,
+     "raw": "kafka",
+     "src": "app",
+     "target": "kafka",
+     "tier": "explicit"
+    },
+    {
+     "caller": "reminder",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 43,
+     "raw": "kafka",
+     "src": "app",
+     "target": "kafka",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "reminder->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "reminder->zookeeper",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "reminder",
+     "file": "config-server/src/main/resources/offline-repository/reminder.properties",
+     "how": "R1_alias",
+     "kind": "config_host:kafka",
+     "line": 26,
+     "raw": "zookeeper",
+     "src": "app",
+     "target": "zookeeper",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:links",
+   "edge": "user->admin",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 53,
+     "raw": "admin",
+     "src": "app",
+     "target": "admin",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->api_gateway",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "user->eureka_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "user",
+     "file": "config-server/src/main/resources/application.yml",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 5,
+     "raw": "http://eureka:8010/eureka/,http://localhost:8011/eureka/",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "user",
+     "file": "user-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 66,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "user",
+     "file": "user-service/src/main/java/com/apssouza/configuration/ServiceDiscoveryConfiguration.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 12,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "eureka_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "rev:links",
+   "edge": "user->oauth",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "oauth",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 69,
+     "raw": "user",
+     "src": "app",
+     "target": "user",
+     "tier": "compose"
+    }
+   ],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->proxy",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->zookeeper",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user_service->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user_service->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user_service->oauth",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "rev:addr",
+   "edge": "zookeeper->kafka",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "kafka",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 139,
+     "raw": "zookeeper",
+     "src": "app",
+     "target": "zookeeper",
+     "tier": "compose"
+    },
+    {
+     "caller": "kafka",
+     "file": "docker-compose.yml",
+     "how": "R1_alias",
+     "kind": "compose_env:config_host:kafka",
+     "line": 142,
+     "raw": "zookeeper:2181",
+     "src": "app",
+     "target": "zookeeper",
+     "tier": "compose"
+    }
+   ],
+   "status": "weak_only",
+   "unmapped": []
+  }
+ ],
+ "extra_code_edges": [
+  {
+   "edge": "api_gateway->oauth",
+   "example": "api-gateway/src/main/java/com/apssouza/configuration/OAuth2ResourceServerConfiguration.java:19",
+   "kinds": [
+    "annotation:EnableResourceServer"
+   ]
+  },
+  {
+   "edge": "todo_infra->kafka",
+   "example": "todo-infra/pom.xml:24",
+   "kinds": [
+    "dependency:stream-binder-kafka",
+    "stream:EnableBinding"
+   ]
+  },
+  {
+   "edge": "user_service->eureka_server",
+   "example": "user-service/pom.xml:66",
+   "kinds": [
+    "annotation:EnableDiscoveryClient",
+    "dependency:eureka"
+   ]
+  }
+ ],
+ "hits": [
+  {
+   "caller": "admin",
+   "file": "config-server/src/main/resources/application.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 5,
+   "raw": "http://eureka:8010/eureka/,http://localhost:8011/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "admin",
+   "file": "admin-server/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 28,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "admin",
+   "file": "admin-server/src/main/java/de/codecentric/boot/admin/SpringBootAdminApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 29,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "config-server/src/main/resources/application.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 5,
+   "raw": "http://eureka:8010/eureka/,http://localhost:8011/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 61,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/java/com/apssouza/configuration/ServiceDiscoveryConfiguration.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 12,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/java/com/apssouza/configuration/OAuth2ResourceServerConfiguration.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 19,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "oauth",
+   "tier": "marker"
+  },
+  {
+   "caller": "config_server",
+   "file": "config-server/src/main/resources/application.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 5,
+   "raw": "http://eureka:8010/eureka/,http://localhost:8011/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "eureka_server",
+   "file": "config-server/src/main/resources/offline-repository/eureka-server.yml",
+   "how": "R4_role_fallback:admin",
+   "kind": "config_url:admin",
+   "line": 6,
+   "raw": "http://admin:8026,http://localhost:8026",
+   "src": "app",
+   "target": "admin",
+   "tier": "explicit"
+  },
+  {
+   "caller": "eureka_server",
+   "file": "eureka-server/pom.xml",
+   "how": "R3_role:admin",
+   "kind": "dependency:spring-boot-admin-starter-client",
+   "line": 34,
+   "raw": "spring-boot-admin-starter-client",
+   "src": "app",
+   "target": "admin",
+   "tier": "marker"
+  },
+  {
+   "caller": "kafka",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 139,
+   "raw": "zookeeper",
+   "src": "app",
+   "target": "zookeeper",
+   "tier": "compose"
+  },
+  {
+   "caller": "kafka",
+   "file": "docker-compose.yml",
+   "how": "R1_alias",
+   "kind": "compose_env:config_host:kafka",
+   "line": 142,
+   "raw": "zookeeper:2181",
+   "src": "app",
+   "target": "zookeeper",
+   "tier": "compose"
+  },
+  {
+   "caller": "mailer",
+   "file": "config-server/src/main/resources/application.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 5,
+   "raw": "http://eureka:8010/eureka/,http://localhost:8011/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "oauth",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 70,
+   "raw": "admin",
+   "src": "app",
+   "target": "admin",
+   "tier": "compose"
+  },
+  {
+   "caller": "oauth",
+   "file": "config-server/src/main/resources/application.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 5,
+   "raw": "http://eureka:8010/eureka/,http://localhost:8011/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "oauth",
+   "file": "oauth-server/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 69,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "oauth",
+   "file": "oauth-server/src/main/java/com/apssouza/configuration/ServiceDiscoveryConfiguration.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 11,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "oauth",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 69,
+   "raw": "user",
+   "src": "app",
+   "target": "user",
+   "tier": "compose"
+  },
+  {
+   "caller": "reminder",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 38,
+   "raw": "admin",
+   "src": "app",
+   "target": "admin",
+   "tier": "compose"
+  },
+  {
+   "caller": "reminder",
+   "file": "config-server/src/main/resources/offline-repository/reminder.properties",
+   "how": "R4_role_fallback:admin",
+   "kind": "config_url:admin",
+   "line": 14,
+   "raw": "http://admin:8026,http://localhost:8026",
+   "src": "app",
+   "target": "admin",
+   "tier": "explicit"
+  },
+  {
+   "caller": "reminder",
+   "file": "config-server/src/main/resources/offline-repository/reminder.properties",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 2,
+   "raw": "http://eureka:8010/eureka/,http://localhost:8010/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "reminder",
+   "file": "remainder-service/src/main/java/com/apssouza/configuration/ServiceDiscoveryConfiguration.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 12,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "reminder",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 43,
+   "raw": "kafka",
+   "src": "app",
+   "target": "kafka",
+   "tier": "compose"
+  },
+  {
+   "caller": "reminder",
+   "file": "config-server/src/main/resources/offline-repository/reminder.properties",
+   "how": "R1_alias",
+   "kind": "config_host:kafka",
+   "line": 25,
+   "raw": "kafka",
+   "src": "app",
+   "target": "kafka",
+   "tier": "explicit"
+  },
+  {
+   "caller": "reminder",
+   "file": "config-server/src/main/resources/offline-repository/reminder.properties",
+   "how": "R1_alias",
+   "kind": "config_host:kafka",
+   "line": 26,
+   "raw": "zookeeper",
+   "src": "app",
+   "target": "zookeeper",
+   "tier": "explicit"
+  },
+  {
+   "caller": "todo_infra",
+   "file": "todo-infra/pom.xml",
+   "how": "R3_role:kafka",
+   "kind": "dependency:stream-binder-kafka",
+   "line": 24,
+   "raw": "spring-cloud-stream-binder-kafka",
+   "src": "app",
+   "target": "kafka",
+   "tier": "marker"
+  },
+  {
+   "caller": "todo_infra",
+   "file": "todo-infra/src/main/java/com/apssouza/infra/EventPublisher.java",
+   "how": "R3_role:kafka",
+   "kind": "stream:EnableBinding",
+   "line": 20,
+   "raw": "@EnableBinding(Source.class)",
+   "src": "app",
+   "target": "kafka",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 53,
+   "raw": "admin",
+   "src": "app",
+   "target": "admin",
+   "tier": "compose"
+  },
+  {
+   "caller": "user",
+   "file": "config-server/src/main/resources/application.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 5,
+   "raw": "http://eureka:8010/eureka/,http://localhost:8011/eureka/",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "user",
+   "file": "user-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 66,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "user-service/src/main/java/com/apssouza/configuration/ServiceDiscoveryConfiguration.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 12,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "user",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 59,
+   "raw": "kafka",
+   "src": "app",
+   "target": "kafka",
+   "tier": "compose"
+  },
+  {
+   "caller": "user_service",
+   "file": "user-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 66,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "user_service",
+   "file": "user-service/src/main/java/com/apssouza/configuration/ServiceDiscoveryConfiguration.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 12,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "eureka_server",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 34,
+ "n_shared_dropped": 0,
+ "n_unresolved": 37,
+ "node_mapping": {
+  "admin": {
+   "level": "M2a_exact",
+   "modules": [
+    "admin-server",
+    "compose:admin",
+    "config-server"
+   ],
+   "names": [
+    "admin",
+    "admin-server",
+    "api-gateway",
+    "config-server",
+    "mailer",
+    "oauth",
+    "user"
+   ],
+   "roles": [
+    "admin",
+    "config"
+   ]
+  },
+  "api_gateway": {
+   "level": "M2a_exact",
+   "modules": [
+    "api-gateway",
+    "config-server"
+   ],
+   "names": [
+    "admin",
+    "api-gateway",
+    "config-server",
+    "mailer",
+    "oauth",
+    "user"
+   ],
+   "roles": [
+    "config"
+   ]
+  },
+  "config_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "config-server"
+   ],
+   "names": [
+    "admin",
+    "api-gateway",
+    "config-server",
+    "mailer",
+    "oauth",
+    "user"
+   ],
+   "roles": [
+    "config"
+   ]
+  },
+  "eureka_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "eureka-server"
+   ],
+   "names": [
+    "eureka-server"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "jmx_monitoring": {
+   "level": "M2a_exact",
+   "modules": [
+    "jmx-monitoring"
+   ],
+   "names": [
+    "jmx-monitoring"
+   ],
+   "roles": []
+  },
+  "kafka": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:kafka"
+   ],
+   "names": [
+    "kafka"
+   ],
+   "roles": [
+    "kafka"
+   ]
+  },
+  "logstash": {
+   "level": "M3_pseudo_target:logstash",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "mailer": {
+   "level": "M2a_exact",
+   "modules": [
+    "config-server",
+    "mail-service"
+   ],
+   "names": [
+    "admin",
+    "api-gateway",
+    "config-server",
+    "mail-service",
+    "mailer",
+    "mailservice",
+    "oauth",
+    "user"
+   ],
+   "roles": [
+    "config"
+   ]
+  },
+  "oauth": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:oauth",
+    "config-server",
+    "oauth-server"
+   ],
+   "names": [
+    "admin",
+    "api-gateway",
+    "config-server",
+    "mailer",
+    "oauth",
+    "oauth-server",
+    "oauth2-server",
+    "user"
+   ],
+   "roles": [
+    "auth",
+    "config"
+   ]
+  },
+  "proxy": {
+   "level": "M2a_exact",
+   "modules": [
+    "proxy"
+   ],
+   "names": [
+    "proxy"
+   ],
+   "roles": []
+  },
+  "reminder": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:reminder",
+    "remainder-service"
+   ],
+   "names": [
+    "remainder-service",
+    "reminder"
+   ],
+   "roles": []
+  },
+  "todo_infra": {
+   "level": "M2a_exact",
+   "modules": [
+    "todo-infra"
+   ],
+   "names": [
+    "todo-infra"
+   ],
+   "roles": []
+  },
+  "user": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:user",
+    "config-server",
+    "user-service"
+   ],
+   "names": [
+    "admin",
+    "api-gateway",
+    "config-server",
+    "mailer",
+    "oauth",
+    "user",
+    "user-service"
+   ],
+   "roles": [
+    "config"
+   ]
+  },
+  "user_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "user-service"
+   ],
+   "names": [
+    "user",
+    "user-service"
+   ],
+   "roles": []
+  },
+  "zookeeper": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:zookeeper"
+   ],
+   "names": [
+    "zookeeper"
+   ],
+   "roles": [
+    "zookeeper"
+   ]
+  }
+ },
+ "notes": [],
+ "unowned_hits": 44,
+ "unresolved_sample": [
+  {
+   "callers": [
+    "admin"
+   ],
+   "file": "admin-server/pom.xml",
+   "how": "ambiguous_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 33,
+   "raw": "spring-cloud-starter-config",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "admin"
+   ],
+   "file": "admin-server/src/main/resources/bootstrap.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://config:8888",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "api_gateway"
+   ],
+   "file": "api-gateway/pom.xml",
+   "how": "ambiguous_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 112,
+   "raw": "spring-cloud-starter-config",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "api_gateway"
+   ],
+   "file": "api-gateway/src/main/java/com/apssouza/clients/TodoClient.java",
+   "how": "unresolved_name",
+   "kind": "feign_name",
+   "line": 16,
+   "raw": "\"todo\"",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "api_gateway"
+   ],
+   "file": "api-gateway/src/main/java/com/apssouza/clients/UserClient.java",
+   "how": "unresolved_name",
+   "kind": "feign_name",
+   "line": 16,
+   "raw": "\"user\"",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "api_gateway"
+   ],
+   "file": "api-gateway/src/main/resources/bootstrap.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://config:8888",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "admin",
+    "api_gateway",
+    "config_server",
+    "mailer",
+    "oauth",
+    "user"
+   ],
+   "file": "config-server/src/main/resources/application.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:discovery",
+   "line": 5,
+   "raw": "http://eureka:8010/eureka/,http://localhost:8011/eureka/",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "admin",
+    "api_gateway",
+    "config_server",
+    "mailer",
+    "oauth",
+    "user"
+   ],
+   "file": "config-server/src/main/resources/application.yml",
+   "how": "no_role_node:github",
+   "kind": "git_repo_uri",
+   "line": 12,
+   "raw": "https://github.com/apssouza22/java-microservice",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "eureka_server"
+   ],
+   "file": "config-server/src/main/resources/offline-repository/eureka-server.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:admin",
+   "line": 6,
+   "raw": "http://admin:8026,http://localhost:8026",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "reminder"
+   ],
+   "file": "config-server/src/main/resources/offline-repository/reminder.properties",
+   "how": "unresolved_name",
+   "kind": "config_url:discovery",
+   "line": 2,
+   "raw": "http://eureka:8010/eureka/,http://localhost:8010/eureka/",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "reminder"
+   ],
+   "file": "config-server/src/main/resources/offline-repository/reminder.properties",
+   "how": "unresolved_name",
+   "kind": "config_url:admin",
+   "line": 14,
+   "raw": "http://admin:8026,http://localhost:8026",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "reminder"
+   ],
+   "file": "config-server/src/main/resources/offline-repository/reminder.properties",
+   "how": "unresolved_name",
+   "kind": "config_host:generic",
+   "line": 21,
+   "raw": "todo-mail",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "reminder"
+   ],
+   "file": "config-server/src/main/resources/offline-repository/reminder.properties",
+   "how": "unresolved_name",
+   "kind": "config_host:generic",
+   "line": 22,
+   "raw": "todo-mail",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "reminder"
+   ],
+   "file": "docker-compose.yml",
+   "how": "unresolved_name",
+   "kind": "compose_depends_on",
+   "line": 37,
+   "raw": "eureka",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "reminder"
+   ],
+   "file": "docker-compose.yml",
+   "how": "unresolved_name",
+   "kind": "compose_links",
+   "line": 42,
+   "raw": "elk",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "user"
+   ],
+   "file": "docker-compose.yml",
+   "how": "unresolved_name",
+   "kind": "compose_depends_on",
+   "line": 52,
+   "raw": "eureka",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "user"
+   ],
+   "file": "docker-compose.yml",
+   "how": "unresolved_name",
+   "kind": "compose_links",
+   "line": 58,
+   "raw": "elk",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "oauth"
+   ],
+   "file": "docker-compose.yml",
+   "how": "unresolved_name",
+   "kind": "compose_depends_on",
+   "line": 68,
+   "raw": "eureka",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "oauth"
+   ],
+   "file": "docker-compose.yml",
+   "how": "unresolved_name",
+   "kind": "compose_links",
+   "line": 75,
+   "raw": "elk",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "admin"
+   ],
+   "file": "docker-compose.yml",
+   "how": "unresolved_name",
+   "kind": "compose_depends_on",
+   "line": 111,
+   "raw": "eureka",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "admin"
+   ],
+   "file": "docker-compose.yml",
+   "how": "unresolved_name",
+   "kind": "compose_env:config_url:discovery",
+   "line": 118,
+   "raw": "http://eureka:8010",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "admin"
+   ],
+   "file": "docker-compose.yml",
+   "how": "unresolved_name",
+   "kind": "compose_links",
+   "line": 123,
+   "raw": "elk",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "proxy"
+   ],
+   "file": "docker-compose.yml",
+   "how": "unresolved_name",
+   "kind": "compose_depends_on",
+   "line": 160,
+   "raw": "gateway",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "eureka_server"
+   ],
+   "file": "eureka-server/pom.xml",
+   "how": "ambiguous_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 39,
+   "raw": "spring-cloud-starter-config",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "eureka_server"
+   ],
+   "file": "eureka-server/src/main/resources/bootstrap.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://config:8888",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "mailer"
+   ],
+   "file": "mail-service/pom.xml",
+   "how": "ambiguous_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 31,
+   "raw": "spring-cloud-starter-config",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "mailer"
+   ],
+   "file": "mail-service/src/main/java/com/apssouza/mailservice/integration/reminder/EventInput.java",
+   "how": "no_binder_dep",
+   "kind": "stream:EnableBinding",
+   "line": 21,
+   "raw": "@EnableBinding(Sink.class)",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "mailer"
+   ],
+   "file": "mail-service/src/main/java/com/apssouza/mailservice/integration/reminder/EventInput.java",
+   "how": "no_binder_dep",
+   "kind": "stream:StreamListener",
+   "line": 33,
+   "raw": "@StreamListener(",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "mailer"
+   ],
+   "file": "mail-service/src/main/resources/bootstrap.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://config:8888",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "oauth"
+   ],
+   "file": "oauth-server/pom.xml",
+   "how": "ambiguous_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 100,
+   "raw": "spring-cloud-starter-config",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "oauth"
+   ],
+   "file": "oauth-server/src/main/java/com/apssouza/clients/UserClient.java",
+   "how": "unresolved_name",
+   "kind": "feign_name",
+   "line": 15,
+   "raw": "\"user\"",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "oauth"
+   ],
+   "file": "oauth-server/src/main/resources/bootstrap.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://config:8888",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "proxy"
+   ],
+   "file": "proxy/default.conf",
+   "how": "unresolved_name",
+   "kind": "proxy_conf",
+   "line": 28,
+   "raw": "proxy_pass          http://backend;",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "reminder"
+   ],
+   "file": "remainder-service/pom.xml",
+   "how": "ambiguous_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 60,
+   "raw": "spring-cloud-starter-config",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "reminder"
+   ],
+   "file": "remainder-service/src/main/resources/bootstrap.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://config:8888",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "user",
+    "user_service"
+   ],
+   "file": "user-service/pom.xml",
+   "how": "ambiguous_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 91,
+   "raw": "spring-cloud-starter-config",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "user",
+    "user_service"
+   ],
+   "file": "user-service/src/main/resources/bootstrap.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "http://config:8888",
+   "src": "app"
+  }
+ ],
+ "use_config_repo": true
+}

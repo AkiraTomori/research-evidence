@@ -1,0 +1,2311 @@
+{
+ "app": "sqshq_piggymetrics",
+ "config_clients": [
+  "account_service",
+  "auth_service",
+  "gateway",
+  "monitoring",
+  "notification_service",
+  "registry",
+  "statistics_service",
+  "turbine_stream_service"
+ ],
+ "config_repos_used": [],
+ "edges": [
+  {
+   "detail": "",
+   "edge": "account_service->account_mongodb",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "account_service->auth_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "account_service",
+     "file": "account-service/src/main/java/com/piggymetrics/account/client/AuthServiceClient.java",
+     "how": "R1_alias",
+     "kind": "feign_name",
+     "line": 9,
+     "raw": "name = \"auth-service\"",
+     "src": "app",
+     "target": "auth_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "account_service",
+     "file": "config/src/main/resources/shared/account-service.yml",
+     "how": "R1_alias",
+     "kind": "config_url:auth",
+     "line": 6,
+     "raw": "http://auth-service:5000/uaa/oauth/token",
+     "src": "app",
+     "target": "auth_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "account_service",
+     "file": "config/src/main/resources/shared/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:auth",
+     "line": 23,
+     "raw": "http://auth-service:5000/uaa/users/current",
+     "shared": true,
+     "src": "app",
+     "target": "auth_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "account_service",
+     "file": "account-service/src/main/java/com/piggymetrics/account/AccountApplication.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableOAuth2Client",
+     "line": 13,
+     "raw": "@EnableOAuth2Client",
+     "src": "app",
+     "target": "auth_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "account_service",
+     "file": "account-service/src/main/java/com/piggymetrics/account/config/ResourceServerConfig.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 23,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "account_service->config",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "account_service",
+     "file": "account-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://config:8888",
+     "src": "app",
+     "target": "config",
+     "tier": "explicit"
+    },
+    {
+     "caller": "account_service",
+     "file": "account-service/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 29,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config",
+     "tier": "marker"
+    },
+    {
+     "caller": "account_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 89,
+     "raw": "config",
+     "src": "app",
+     "target": "config",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "account_service->rabbitmq",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "account_service",
+     "file": "config/src/main/resources/shared/application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:rabbit",
+     "line": 27,
+     "raw": "rabbitmq",
+     "shared": true,
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "account_service",
+     "file": "account-service/pom.xml",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:bus-amqp",
+     "line": 57,
+     "raw": "spring-cloud-starter-bus-amqp",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "account_service->registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "account_service",
+     "file": "config/src/main/resources/shared/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 18,
+     "raw": "http://registry:8761/eureka/",
+     "shared": true,
+     "src": "app",
+     "target": "registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "account_service",
+     "file": "account-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 41,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "account_service",
+     "file": "account-service/src/main/java/com/piggymetrics/account/AccountApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 12,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "account_service->statistics_service",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "account_service",
+     "file": "account-service/src/main/java/com/piggymetrics/account/client/StatisticsServiceClient.java",
+     "how": "R1_alias",
+     "kind": "feign_name",
+     "line": 10,
+     "raw": "name = \"statistics-service\", fallback = StatisticsServiceClientFallback.class",
+     "src": "app",
+     "target": "statistics_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "auth_service->auth_mongodb",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "auth_service->config",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "auth_service",
+     "file": "auth-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://config:8888",
+     "src": "app",
+     "target": "config",
+     "tier": "explicit"
+    },
+    {
+     "caller": "auth_service",
+     "file": "auth-service/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 25,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config",
+     "tier": "marker"
+    },
+    {
+     "caller": "auth_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 64,
+     "raw": "config",
+     "src": "app",
+     "target": "config",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "auth_service->registry",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "auth_service",
+     "file": "config/src/main/resources/shared/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 18,
+     "raw": "http://registry:8761/eureka/",
+     "shared": true,
+     "src": "app",
+     "target": "registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "auth_service",
+     "file": "auth-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 41,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "auth_service",
+     "file": "auth-service/src/main/java/com/piggymetrics/auth/AuthApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 11,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "gateway->account_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "gateway",
+     "file": "config/src/main/resources/shared/gateway.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_serviceId",
+     "line": 28,
+     "raw": "account-service",
+     "src": "app",
+     "target": "account_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "gateway->auth_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "gateway",
+     "file": "config/src/main/resources/shared/gateway.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_url",
+     "line": 22,
+     "raw": "http://auth-service:5000",
+     "src": "app",
+     "target": "auth_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "gateway->config",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "gateway",
+     "file": "gateway/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://config:8888",
+     "src": "app",
+     "target": "config",
+     "tier": "explicit"
+    },
+    {
+     "caller": "gateway",
+     "file": "gateway/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 25,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config",
+     "tier": "marker"
+    },
+    {
+     "caller": "gateway",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 45,
+     "raw": "config",
+     "src": "app",
+     "target": "config",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "gateway->notification_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "gateway",
+     "file": "config/src/main/resources/shared/gateway.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_serviceId",
+     "line": 40,
+     "raw": "notification-service",
+     "src": "app",
+     "target": "notification_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "gateway->registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "gateway",
+     "file": "config/src/main/resources/shared/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 18,
+     "raw": "http://registry:8761/eureka/",
+     "shared": true,
+     "src": "app",
+     "target": "registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "gateway",
+     "file": "gateway/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 33,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "gateway",
+     "file": "gateway/src/main/java/com/piggymetrics/gateway/GatewayApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 9,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "gateway->statistics_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "gateway",
+     "file": "config/src/main/resources/shared/gateway.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_serviceId",
+     "line": 34,
+     "raw": "statistics-service",
+     "src": "app",
+     "target": "statistics_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "monitoring->config",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "monitoring",
+     "file": "monitoring/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://config:8888",
+     "src": "app",
+     "target": "config",
+     "tier": "explicit"
+    },
+    {
+     "caller": "monitoring",
+     "file": "monitoring/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 21,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config",
+     "tier": "marker"
+    },
+    {
+     "caller": "monitoring",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 163,
+     "raw": "config",
+     "src": "app",
+     "target": "config",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "notification_service->account_service",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "notification_service",
+     "file": "notification-service/src/main/java/com/piggymetrics/notification/client/AccountServiceClient.java",
+     "how": "R1_alias",
+     "kind": "feign_name",
+     "line": 9,
+     "raw": "name = \"account-service\"",
+     "src": "app",
+     "target": "account_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "notification_service->auth_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "notification_service",
+     "file": "config/src/main/resources/shared/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:auth",
+     "line": 23,
+     "raw": "http://auth-service:5000/uaa/users/current",
+     "shared": true,
+     "src": "app",
+     "target": "auth_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "notification_service",
+     "file": "config/src/main/resources/shared/notification-service.yml",
+     "how": "R1_alias",
+     "kind": "config_url:auth",
+     "line": 6,
+     "raw": "http://auth-service:5000/uaa/oauth/token",
+     "src": "app",
+     "target": "auth_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "notification_service",
+     "file": "notification-service/src/main/java/com/piggymetrics/notification/NotificationServiceApplication.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableOAuth2Client",
+     "line": 20,
+     "raw": "@EnableOAuth2Client",
+     "src": "app",
+     "target": "auth_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "notification_service",
+     "file": "notification-service/src/main/java/com/piggymetrics/notification/config/ResourceServerConfig.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 18,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "notification_service->config",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "notification_service",
+     "file": "notification-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://config:8888",
+     "src": "app",
+     "target": "config",
+     "tier": "explicit"
+    },
+    {
+     "caller": "notification_service",
+     "file": "notification-service/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 29,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config",
+     "tier": "marker"
+    },
+    {
+     "caller": "notification_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 140,
+     "raw": "config",
+     "src": "app",
+     "target": "config",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "notification_service->mail_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "mail_server"
+   ]
+  },
+  {
+   "detail": "",
+   "edge": "notification_service->notification_mongodb",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "notification_service->rabbitmq",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "notification_service",
+     "file": "config/src/main/resources/shared/application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:rabbit",
+     "line": 27,
+     "raw": "rabbitmq",
+     "shared": true,
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "notification_service",
+     "file": "notification-service/pom.xml",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:bus-amqp",
+     "line": 57,
+     "raw": "spring-cloud-starter-bus-amqp",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "notification_service->registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "notification_service",
+     "file": "config/src/main/resources/shared/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 18,
+     "raw": "http://registry:8761/eureka/",
+     "shared": true,
+     "src": "app",
+     "target": "registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "notification_service",
+     "file": "notification-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 41,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "notification_service",
+     "file": "notification-service/src/main/java/com/piggymetrics/notification/NotificationServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 19,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "registry->config",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "registry",
+     "file": "registry/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://config:8888",
+     "src": "app",
+     "target": "config",
+     "tier": "explicit"
+    },
+    {
+     "caller": "registry",
+     "file": "registry/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 25,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config",
+     "tier": "marker"
+    },
+    {
+     "caller": "registry",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 30,
+     "raw": "config",
+     "src": "app",
+     "target": "config",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "statistics_service->auth_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "statistics_service",
+     "file": "config/src/main/resources/shared/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:auth",
+     "line": 23,
+     "raw": "http://auth-service:5000/uaa/users/current",
+     "shared": true,
+     "src": "app",
+     "target": "auth_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "statistics_service",
+     "file": "config/src/main/resources/shared/statistics-service.yml",
+     "how": "R1_alias",
+     "kind": "config_url:auth",
+     "line": 6,
+     "raw": "http://auth-service:5000/uaa/oauth/token",
+     "src": "app",
+     "target": "auth_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "statistics_service",
+     "file": "statistics-service/src/main/java/com/piggymetrics/statistics/StatisticsApplication.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableOAuth2Client",
+     "line": 23,
+     "raw": "@EnableOAuth2Client",
+     "src": "app",
+     "target": "auth_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "statistics_service",
+     "file": "statistics-service/src/main/java/com/piggymetrics/statistics/config/ResourceServerConfig.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 15,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_service",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "statistics_service->config",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "statistics_service",
+     "file": "statistics-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://config:8888",
+     "src": "app",
+     "target": "config",
+     "tier": "explicit"
+    },
+    {
+     "caller": "statistics_service",
+     "file": "statistics-service/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 25,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config",
+     "tier": "marker"
+    },
+    {
+     "caller": "statistics_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 115,
+     "raw": "config",
+     "src": "app",
+     "target": "config",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "statistics_service->external_website",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "statistics_service",
+     "file": "config/src/main/resources/shared/statistics-service.yml",
+     "how": "R5_external_host",
+     "kind": "config_url:generic",
+     "line": 25,
+     "raw": "https://api.exchangeratesapi.io",
+     "src": "app",
+     "target": "external_website",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "statistics_service->rabbitmq",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "statistics_service",
+     "file": "config/src/main/resources/shared/application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:rabbit",
+     "line": 27,
+     "raw": "rabbitmq",
+     "shared": true,
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "statistics_service",
+     "file": "statistics-service/pom.xml",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:bus-amqp",
+     "line": 57,
+     "raw": "spring-cloud-starter-bus-amqp",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "statistics_service->registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "statistics_service",
+     "file": "config/src/main/resources/shared/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 18,
+     "raw": "http://registry:8761/eureka/",
+     "shared": true,
+     "src": "app",
+     "target": "registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "statistics_service",
+     "file": "statistics-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 41,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "statistics_service",
+     "file": "statistics-service/src/main/java/com/piggymetrics/statistics/StatisticsApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 22,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "statistics_service->statistics_mongodb",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "turbine_stream_service->config",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "turbine_stream_service",
+     "file": "turbine-stream-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://config:8888",
+     "src": "app",
+     "target": "config",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine_stream_service",
+     "file": "turbine-stream-service/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 22,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config",
+     "tier": "marker"
+    },
+    {
+     "caller": "turbine_stream_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 178,
+     "raw": "config",
+     "src": "app",
+     "target": "config",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "turbine_stream_service->monitoring",
+   "gt_rule": "L6",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "turbine_stream_service->rabbitmq",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "turbine_stream_service",
+     "file": "config/src/main/resources/shared/application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:rabbit",
+     "line": 27,
+     "raw": "rabbitmq",
+     "shared": true,
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine_stream_service",
+     "file": "turbine-stream-service/pom.xml",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:turbine-stream",
+     "line": 6,
+     "raw": "turbine-stream-service",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    },
+    {
+     "caller": "turbine_stream_service",
+     "file": "turbine-stream-service/pom.xml",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:turbine-stream",
+     "line": 30,
+     "raw": "spring-cloud-starter-netflix-turbine-stream",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    },
+    {
+     "caller": "turbine_stream_service",
+     "file": "turbine-stream-service/pom.xml",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:starter-stream-rabbit",
+     "line": 34,
+     "raw": "spring-cloud-starter-stream-rabbit",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "turbine_stream_service->registry",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "turbine_stream_service",
+     "file": "config/src/main/resources/shared/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 18,
+     "raw": "http://registry:8761/eureka/",
+     "shared": true,
+     "src": "app",
+     "target": "registry",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine_stream_service",
+     "file": "turbine-stream-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 26,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "registry",
+     "tier": "marker"
+    },
+    {
+     "caller": "turbine_stream_service",
+     "file": "turbine-stream-service/src/main/java/com/piggymetrics/turbine/TurbineStreamServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 10,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "registry",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->gateway",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "user"
+   ]
+  }
+ ],
+ "extra_code_edges": [
+  {
+   "edge": "notification_service->external_website",
+   "example": "config/src/main/resources/shared/notification-service.yml:37",
+   "kinds": [
+    "config_host:generic"
+   ]
+  }
+ ],
+ "hits": [
+  {
+   "caller": "account_service",
+   "file": "account-service/src/main/java/com/piggymetrics/account/client/AuthServiceClient.java",
+   "how": "R1_alias",
+   "kind": "feign_name",
+   "line": 9,
+   "raw": "name = \"auth-service\"",
+   "src": "app",
+   "target": "auth_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "account_service",
+   "file": "config/src/main/resources/shared/account-service.yml",
+   "how": "R1_alias",
+   "kind": "config_url:auth",
+   "line": 6,
+   "raw": "http://auth-service:5000/uaa/oauth/token",
+   "src": "app",
+   "target": "auth_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "account_service",
+   "file": "config/src/main/resources/shared/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:auth",
+   "line": 23,
+   "raw": "http://auth-service:5000/uaa/users/current",
+   "shared": true,
+   "src": "app",
+   "target": "auth_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "account_service",
+   "file": "account-service/src/main/java/com/piggymetrics/account/AccountApplication.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableOAuth2Client",
+   "line": 13,
+   "raw": "@EnableOAuth2Client",
+   "src": "app",
+   "target": "auth_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "account_service",
+   "file": "account-service/src/main/java/com/piggymetrics/account/config/ResourceServerConfig.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 23,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "account_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 89,
+   "raw": "config",
+   "src": "app",
+   "target": "config",
+   "tier": "compose"
+  },
+  {
+   "caller": "account_service",
+   "file": "account-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://config:8888",
+   "src": "app",
+   "target": "config",
+   "tier": "explicit"
+  },
+  {
+   "caller": "account_service",
+   "file": "account-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 29,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config",
+   "tier": "marker"
+  },
+  {
+   "caller": "account_service",
+   "file": "config/src/main/resources/shared/application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 27,
+   "raw": "rabbitmq",
+   "shared": true,
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "account_service",
+   "file": "account-service/pom.xml",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 57,
+   "raw": "spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "account_service",
+   "file": "config/src/main/resources/shared/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 18,
+   "raw": "http://registry:8761/eureka/",
+   "shared": true,
+   "src": "app",
+   "target": "registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "account_service",
+   "file": "account-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 41,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "account_service",
+   "file": "account-service/src/main/java/com/piggymetrics/account/AccountApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 12,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "account_service",
+   "file": "account-service/src/main/java/com/piggymetrics/account/client/StatisticsServiceClient.java",
+   "how": "R1_alias",
+   "kind": "feign_name",
+   "line": 10,
+   "raw": "name = \"statistics-service\", fallback = StatisticsServiceClientFallback.class",
+   "src": "app",
+   "target": "statistics_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 64,
+   "raw": "config",
+   "src": "app",
+   "target": "config",
+   "tier": "compose"
+  },
+  {
+   "caller": "auth_service",
+   "file": "auth-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://config:8888",
+   "src": "app",
+   "target": "config",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_service",
+   "file": "auth-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 25,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config",
+   "tier": "marker"
+  },
+  {
+   "caller": "auth_service",
+   "file": "config/src/main/resources/shared/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 18,
+   "raw": "http://registry:8761/eureka/",
+   "shared": true,
+   "src": "app",
+   "target": "registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_service",
+   "file": "auth-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 41,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "auth_service",
+   "file": "auth-service/src/main/java/com/piggymetrics/auth/AuthApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 11,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "gateway",
+   "file": "config/src/main/resources/shared/gateway.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_serviceId",
+   "line": 28,
+   "raw": "account-service",
+   "src": "app",
+   "target": "account_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "gateway",
+   "file": "config/src/main/resources/shared/gateway.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_url",
+   "line": 22,
+   "raw": "http://auth-service:5000",
+   "src": "app",
+   "target": "auth_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "gateway",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 45,
+   "raw": "config",
+   "src": "app",
+   "target": "config",
+   "tier": "compose"
+  },
+  {
+   "caller": "gateway",
+   "file": "gateway/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://config:8888",
+   "src": "app",
+   "target": "config",
+   "tier": "explicit"
+  },
+  {
+   "caller": "gateway",
+   "file": "gateway/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 25,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config",
+   "tier": "marker"
+  },
+  {
+   "caller": "gateway",
+   "file": "config/src/main/resources/shared/gateway.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_serviceId",
+   "line": 40,
+   "raw": "notification-service",
+   "src": "app",
+   "target": "notification_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "gateway",
+   "file": "config/src/main/resources/shared/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 18,
+   "raw": "http://registry:8761/eureka/",
+   "shared": true,
+   "src": "app",
+   "target": "registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "gateway",
+   "file": "gateway/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 33,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "gateway",
+   "file": "gateway/src/main/java/com/piggymetrics/gateway/GatewayApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 9,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "gateway",
+   "file": "config/src/main/resources/shared/gateway.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_serviceId",
+   "line": 34,
+   "raw": "statistics-service",
+   "src": "app",
+   "target": "statistics_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "monitoring",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 163,
+   "raw": "config",
+   "src": "app",
+   "target": "config",
+   "tier": "compose"
+  },
+  {
+   "caller": "monitoring",
+   "file": "monitoring/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://config:8888",
+   "src": "app",
+   "target": "config",
+   "tier": "explicit"
+  },
+  {
+   "caller": "monitoring",
+   "file": "monitoring/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 21,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config",
+   "tier": "marker"
+  },
+  {
+   "caller": "notification_service",
+   "file": "notification-service/src/main/java/com/piggymetrics/notification/client/AccountServiceClient.java",
+   "how": "R1_alias",
+   "kind": "feign_name",
+   "line": 9,
+   "raw": "name = \"account-service\"",
+   "src": "app",
+   "target": "account_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "notification_service",
+   "file": "config/src/main/resources/shared/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:auth",
+   "line": 23,
+   "raw": "http://auth-service:5000/uaa/users/current",
+   "shared": true,
+   "src": "app",
+   "target": "auth_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "notification_service",
+   "file": "config/src/main/resources/shared/notification-service.yml",
+   "how": "R1_alias",
+   "kind": "config_url:auth",
+   "line": 6,
+   "raw": "http://auth-service:5000/uaa/oauth/token",
+   "src": "app",
+   "target": "auth_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "notification_service",
+   "file": "notification-service/src/main/java/com/piggymetrics/notification/NotificationServiceApplication.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableOAuth2Client",
+   "line": 20,
+   "raw": "@EnableOAuth2Client",
+   "src": "app",
+   "target": "auth_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "notification_service",
+   "file": "notification-service/src/main/java/com/piggymetrics/notification/config/ResourceServerConfig.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 18,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "notification_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 140,
+   "raw": "config",
+   "src": "app",
+   "target": "config",
+   "tier": "compose"
+  },
+  {
+   "caller": "notification_service",
+   "file": "notification-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://config:8888",
+   "src": "app",
+   "target": "config",
+   "tier": "explicit"
+  },
+  {
+   "caller": "notification_service",
+   "file": "notification-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 29,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config",
+   "tier": "marker"
+  },
+  {
+   "caller": "notification_service",
+   "file": "config/src/main/resources/shared/notification-service.yml",
+   "how": "R5_external_host",
+   "kind": "config_host:generic",
+   "line": 37,
+   "raw": "smtp.gmail.com",
+   "src": "app",
+   "target": "external_website",
+   "tier": "explicit"
+  },
+  {
+   "caller": "notification_service",
+   "file": "config/src/main/resources/shared/application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 27,
+   "raw": "rabbitmq",
+   "shared": true,
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "notification_service",
+   "file": "notification-service/pom.xml",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 57,
+   "raw": "spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "notification_service",
+   "file": "config/src/main/resources/shared/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 18,
+   "raw": "http://registry:8761/eureka/",
+   "shared": true,
+   "src": "app",
+   "target": "registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "notification_service",
+   "file": "notification-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 41,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "notification_service",
+   "file": "notification-service/src/main/java/com/piggymetrics/notification/NotificationServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 19,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "registry",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 30,
+   "raw": "config",
+   "src": "app",
+   "target": "config",
+   "tier": "compose"
+  },
+  {
+   "caller": "registry",
+   "file": "registry/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://config:8888",
+   "src": "app",
+   "target": "config",
+   "tier": "explicit"
+  },
+  {
+   "caller": "registry",
+   "file": "registry/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 25,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config",
+   "tier": "marker"
+  },
+  {
+   "caller": "statistics_service",
+   "file": "config/src/main/resources/shared/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:auth",
+   "line": 23,
+   "raw": "http://auth-service:5000/uaa/users/current",
+   "shared": true,
+   "src": "app",
+   "target": "auth_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "statistics_service",
+   "file": "config/src/main/resources/shared/statistics-service.yml",
+   "how": "R1_alias",
+   "kind": "config_url:auth",
+   "line": 6,
+   "raw": "http://auth-service:5000/uaa/oauth/token",
+   "src": "app",
+   "target": "auth_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "statistics_service",
+   "file": "statistics-service/src/main/java/com/piggymetrics/statistics/StatisticsApplication.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableOAuth2Client",
+   "line": 23,
+   "raw": "@EnableOAuth2Client",
+   "src": "app",
+   "target": "auth_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "statistics_service",
+   "file": "statistics-service/src/main/java/com/piggymetrics/statistics/config/ResourceServerConfig.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 15,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "statistics_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 115,
+   "raw": "config",
+   "src": "app",
+   "target": "config",
+   "tier": "compose"
+  },
+  {
+   "caller": "statistics_service",
+   "file": "statistics-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://config:8888",
+   "src": "app",
+   "target": "config",
+   "tier": "explicit"
+  },
+  {
+   "caller": "statistics_service",
+   "file": "statistics-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 25,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config",
+   "tier": "marker"
+  },
+  {
+   "caller": "statistics_service",
+   "file": "config/src/main/resources/shared/statistics-service.yml",
+   "how": "R5_external_host",
+   "kind": "config_url:generic",
+   "line": 25,
+   "raw": "https://api.exchangeratesapi.io",
+   "src": "app",
+   "target": "external_website",
+   "tier": "explicit"
+  },
+  {
+   "caller": "statistics_service",
+   "file": "config/src/main/resources/shared/application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 27,
+   "raw": "rabbitmq",
+   "shared": true,
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "statistics_service",
+   "file": "statistics-service/pom.xml",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 57,
+   "raw": "spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "statistics_service",
+   "file": "config/src/main/resources/shared/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 18,
+   "raw": "http://registry:8761/eureka/",
+   "shared": true,
+   "src": "app",
+   "target": "registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "statistics_service",
+   "file": "statistics-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 41,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "statistics_service",
+   "file": "statistics-service/src/main/java/com/piggymetrics/statistics/StatisticsApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 22,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "turbine_stream_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 178,
+   "raw": "config",
+   "src": "app",
+   "target": "config",
+   "tier": "compose"
+  },
+  {
+   "caller": "turbine_stream_service",
+   "file": "turbine-stream-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://config:8888",
+   "src": "app",
+   "target": "config",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine_stream_service",
+   "file": "turbine-stream-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 22,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config",
+   "tier": "marker"
+  },
+  {
+   "caller": "turbine_stream_service",
+   "file": "config/src/main/resources/shared/application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 27,
+   "raw": "rabbitmq",
+   "shared": true,
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine_stream_service",
+   "file": "turbine-stream-service/pom.xml",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:turbine-stream",
+   "line": 6,
+   "raw": "turbine-stream-service",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "turbine_stream_service",
+   "file": "turbine-stream-service/pom.xml",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:turbine-stream",
+   "line": 30,
+   "raw": "spring-cloud-starter-netflix-turbine-stream",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "turbine_stream_service",
+   "file": "turbine-stream-service/pom.xml",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:starter-stream-rabbit",
+   "line": 34,
+   "raw": "spring-cloud-starter-stream-rabbit",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "turbine_stream_service",
+   "file": "config/src/main/resources/shared/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 18,
+   "raw": "http://registry:8761/eureka/",
+   "shared": true,
+   "src": "app",
+   "target": "registry",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine_stream_service",
+   "file": "turbine-stream-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 26,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "registry",
+   "tier": "marker"
+  },
+  {
+   "caller": "turbine_stream_service",
+   "file": "turbine-stream-service/src/main/java/com/piggymetrics/turbine/TurbineStreamServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 10,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "registry",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 73,
+ "n_shared_dropped": 9,
+ "n_unresolved": 9,
+ "node_mapping": {
+  "account_mongodb": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:account-mongodb",
+    "mongodb"
+   ],
+   "names": [
+    "account-mongodb",
+    "auth-mongodb",
+    "mongodb",
+    "notification-mongodb",
+    "statistics-mongodb"
+   ],
+   "roles": [
+    "mongo"
+   ]
+  },
+  "account_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "account-service",
+    "compose:account-service"
+   ],
+   "names": [
+    "account-service"
+   ],
+   "roles": []
+  },
+  "auth_mongodb": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:auth-mongodb",
+    "mongodb"
+   ],
+   "names": [
+    "account-mongodb",
+    "auth-mongodb",
+    "mongodb",
+    "notification-mongodb",
+    "statistics-mongodb"
+   ],
+   "roles": [
+    "mongo"
+   ]
+  },
+  "auth_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "auth-service",
+    "compose:auth-service"
+   ],
+   "names": [
+    "auth-service"
+   ],
+   "roles": [
+    "auth"
+   ]
+  },
+  "config": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:config",
+    "config"
+   ],
+   "names": [
+    "config"
+   ],
+   "roles": [
+    "config"
+   ]
+  },
+  "external_website": {
+   "level": "M3_pseudo_target:external",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "gateway": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:gateway",
+    "gateway"
+   ],
+   "names": [
+    "gateway"
+   ],
+   "roles": []
+  },
+  "mail_server": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "monitoring": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:monitoring",
+    "monitoring"
+   ],
+   "names": [
+    "monitoring"
+   ],
+   "roles": [
+    "hystrix_dashboard"
+   ]
+  },
+  "notification_mongodb": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:notification-mongodb",
+    "mongodb"
+   ],
+   "names": [
+    "account-mongodb",
+    "auth-mongodb",
+    "mongodb",
+    "notification-mongodb",
+    "statistics-mongodb"
+   ],
+   "roles": [
+    "mongo"
+   ]
+  },
+  "notification_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:notification-service",
+    "notification-service"
+   ],
+   "names": [
+    "notification-service"
+   ],
+   "roles": []
+  },
+  "rabbitmq": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:rabbitmq"
+   ],
+   "names": [
+    "rabbitmq"
+   ],
+   "roles": [
+    "rabbit"
+   ]
+  },
+  "registry": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:registry",
+    "registry"
+   ],
+   "names": [
+    "registry"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "statistics_mongodb": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:statistics-mongodb",
+    "mongodb"
+   ],
+   "names": [
+    "account-mongodb",
+    "auth-mongodb",
+    "mongodb",
+    "notification-mongodb",
+    "statistics-mongodb"
+   ],
+   "roles": [
+    "mongo"
+   ]
+  },
+  "statistics_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:statistics-service",
+    "statistics-service"
+   ],
+   "names": [
+    "statistics-service"
+   ],
+   "roles": []
+  },
+  "turbine_stream_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:turbine-stream-service",
+    "turbine-stream-service"
+   ],
+   "names": [
+    "turbine-stream-service"
+   ],
+   "roles": [
+    "turbine"
+   ]
+  },
+  "user": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  }
+ },
+ "notes": [],
+ "unowned_hits": 0,
+ "unresolved_sample": [
+  {
+   "callers": [
+    "account_service"
+   ],
+   "file": "account-service/pom.xml",
+   "how": "ambiguous_role:mongo",
+   "kind": "dependency:data-mongodb",
+   "line": 49,
+   "raw": "spring-boot-starter-data-mongodb",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "auth_service"
+   ],
+   "file": "auth-service/pom.xml",
+   "how": "ambiguous_role:mongo",
+   "kind": "dependency:data-mongodb",
+   "line": 21,
+   "raw": "spring-boot-starter-data-mongodb",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "account_service"
+   ],
+   "file": "config/src/main/resources/shared/account-service.yml",
+   "how": "unresolved_name",
+   "kind": "config_host:mongo",
+   "line": 13,
+   "raw": "account-mongodb",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "auth_service"
+   ],
+   "file": "config/src/main/resources/shared/auth-service.yml",
+   "how": "unresolved_name",
+   "kind": "config_host:mongo",
+   "line": 4,
+   "raw": "auth-mongodb",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "notification_service"
+   ],
+   "file": "config/src/main/resources/shared/notification-service.yml",
+   "how": "unresolved_name",
+   "kind": "config_host:mongo",
+   "line": 31,
+   "raw": "notification-mongodb",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "statistics_service"
+   ],
+   "file": "config/src/main/resources/shared/statistics-service.yml",
+   "how": "unresolved_name",
+   "kind": "config_host:mongo",
+   "line": 13,
+   "raw": "statistics-mongodb",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "notification_service"
+   ],
+   "file": "notification-service/pom.xml",
+   "how": "ambiguous_role:mongo",
+   "kind": "dependency:data-mongodb",
+   "line": 49,
+   "raw": "spring-boot-starter-data-mongodb",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "statistics_service"
+   ],
+   "file": "statistics-service/pom.xml",
+   "how": "ambiguous_role:mongo",
+   "kind": "dependency:data-mongodb",
+   "line": 49,
+   "raw": "spring-boot-starter-data-mongodb",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "statistics_service"
+   ],
+   "file": "statistics-service/src/main/java/com/piggymetrics/statistics/client/ExchangeRatesClient.java",
+   "how": "unresolved_name",
+   "kind": "feign_name",
+   "line": 10,
+   "raw": "url = \"${rates.url}\", name = \"rates-client\", fallback = ExchangeRatesClientFallback.class",
+   "src": "app"
+  }
+ ],
+ "use_config_repo": false
+}

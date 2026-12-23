@@ -1,0 +1,1538 @@
+{
+ "app": "spring-petclinic_spring-petclinic-microservices",
+ "config_clients": [
+  "admin_server",
+  "api_gateway",
+  "customers_service",
+  "discovery_server",
+  "vets_service",
+  "visits_service"
+ ],
+ "config_repos_used": [],
+ "edges": [
+  {
+   "detail": "explicit",
+   "edge": "admin_server->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "admin_server",
+     "file": "spring-petclinic-admin-server/src/main/resources/application.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 9,
+     "raw": "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "admin_server",
+     "file": "spring-petclinic-admin-server/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 17,
+     "raw": "configserver:http://config-server:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "admin_server",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 137,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "admin_server->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "admin_server",
+     "file": "spring-petclinic-admin-server/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 35,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "admin_server",
+     "file": "spring-petclinic-admin-server/src/main/java/org/springframework/samples/petclinic/admin/SpringBootAdminApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 25,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "admin_server",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 139,
+     "raw": "discovery-server",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "admin_server->prometheus_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "spring-petclinic-api-gateway/src/main/resources/application.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 55,
+     "raw": "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "spring-petclinic-api-gateway/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 61,
+     "raw": "configserver:http://config-server:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 112,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->customers_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/CustomersServiceClient.java",
+     "how": "R1_alias",
+     "kind": "code_url:http",
+     "line": 37,
+     "raw": "http://customers-service/owners/{ownerId}",
+     "src": "app",
+     "target": "customers_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "spring-petclinic-api-gateway/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "gateway_route_lb",
+     "line": 36,
+     "raw": "lb://customers-service",
+     "src": "app",
+     "target": "customers_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "api_gateway->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "spring-petclinic-api-gateway/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 76,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 43,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 114,
+     "raw": "discovery-server",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "api_gateway->prometheus_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "api_gateway->tracing_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "spring-petclinic-api-gateway/pom.xml",
+     "how": "R3_role:zipkin",
+     "kind": "dependency:starter-zipkin",
+     "line": 62,
+     "raw": "spring-boot-starter-zipkin",
+     "src": "app",
+     "target": "tracing_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->vets_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "spring-petclinic-api-gateway/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "gateway_route_lb",
+     "line": 24,
+     "raw": "lb://vets-service",
+     "src": "app",
+     "target": "vets_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->visits_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java",
+     "how": "R1_alias",
+     "kind": "code_url:http",
+     "line": 34,
+     "raw": "http://visits-service/",
+     "src": "app",
+     "target": "visits_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "spring-petclinic-api-gateway/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "gateway_route_lb",
+     "line": 30,
+     "raw": "lb://visits-service",
+     "src": "app",
+     "target": "visits_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "config_server->customers_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "customers_service",
+     "file": "spring-petclinic-customers-service/src/main/resources/application.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 13,
+     "raw": "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "customers_service",
+     "file": "spring-petclinic-customers-service/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 21,
+     "raw": "configserver:http://config-server:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "customers_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 46,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "config_server->github_repository",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "config_server->tracing_server",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "config_server->vets_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "vets_service",
+     "file": "spring-petclinic-vets-service/src/main/resources/application.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 17,
+     "raw": "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "vets_service",
+     "file": "spring-petclinic-vets-service/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 24,
+     "raw": "configserver:http://config-server:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "vets_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 76,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "config_server->visits_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "visits_service",
+     "file": "spring-petclinic-visits-service/src/main/resources/application.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 13,
+     "raw": "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "visits_service",
+     "file": "spring-petclinic-visits-service/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 21,
+     "raw": "configserver:http://config-server:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "visits_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 61,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "discovery_server->config_server",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "discovery_server",
+     "file": "spring-petclinic-discovery-server/src/main/resources/application.yml",
+     "how": "R2_port:8888",
+     "kind": "config_url:config",
+     "line": 5,
+     "raw": "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "discovery_server",
+     "file": "spring-petclinic-discovery-server/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 20,
+     "raw": "configserver:http://config-server:8888",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "discovery_server",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 33,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "discovery_server->customers_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "customers_service",
+     "file": "spring-petclinic-customers-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 60,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "customers_service",
+     "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/CustomersServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 25,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "customers_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 48,
+     "raw": "discovery-server",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "compose"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "discovery_server->vets_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "vets_service",
+     "file": "spring-petclinic-vets-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 67,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "vets_service",
+     "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/VetsServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 27,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "vets_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 78,
+     "raw": "discovery-server",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "compose"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "discovery_server->visits_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "visits_service",
+     "file": "spring-petclinic-visits-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 58,
+     "raw": "spring-cloud-starter-netflix-eureka-client",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "visits_service",
+     "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/VisitsServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 25,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "visits_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 63,
+     "raw": "discovery-server",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "compose"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "grafana_server->prometheus_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "prometheus_server->customers_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "prometheus_server->vets_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "prometheus_server->visits_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "tracing_server->customers_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "customers_service",
+     "file": "spring-petclinic-customers-service/pom.xml",
+     "how": "R3_role:zipkin",
+     "kind": "dependency:starter-zipkin",
+     "line": 49,
+     "raw": "spring-boot-starter-zipkin",
+     "src": "app",
+     "target": "tracing_server",
+     "tier": "marker"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "tracing_server->discovery_server",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "tracing_server->vets_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "vets_service",
+     "file": "spring-petclinic-vets-service/pom.xml",
+     "how": "R3_role:zipkin",
+     "kind": "dependency:starter-zipkin",
+     "line": 57,
+     "raw": "spring-boot-starter-zipkin",
+     "src": "app",
+     "target": "tracing_server",
+     "tier": "marker"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "tracing_server->visits_service",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [
+    {
+     "caller": "visits_service",
+     "file": "spring-petclinic-visits-service/pom.xml",
+     "how": "R3_role:zipkin",
+     "kind": "dependency:starter-zipkin",
+     "line": 48,
+     "raw": "spring-boot-starter-zipkin",
+     "src": "app",
+     "target": "tracing_server",
+     "tier": "marker"
+    }
+   ],
+   "status": "reverse_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->api_gateway",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "user"
+   ]
+  }
+ ],
+ "extra_code_edges": [
+  {
+   "edge": "api_gateway->admin_server",
+   "example": "spring-petclinic-api-gateway/pom.xml:106",
+   "kinds": [
+    "dependency:spring-boot-admin-starter-client"
+   ]
+  },
+  {
+   "edge": "customers_service->admin_server",
+   "example": "spring-petclinic-customers-service/pom.xml:88",
+   "kinds": [
+    "dependency:spring-boot-admin-starter-client"
+   ]
+  },
+  {
+   "edge": "vets_service->admin_server",
+   "example": "spring-petclinic-vets-service/pom.xml:107",
+   "kinds": [
+    "dependency:spring-boot-admin-starter-client"
+   ]
+  },
+  {
+   "edge": "visits_service->admin_server",
+   "example": "spring-petclinic-visits-service/pom.xml:86",
+   "kinds": [
+    "dependency:spring-boot-admin-starter-client"
+   ]
+  }
+ ],
+ "hits": [
+  {
+   "caller": "admin_server",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 137,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "admin_server",
+   "file": "spring-petclinic-admin-server/src/main/resources/application.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 9,
+   "raw": "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "admin_server",
+   "file": "spring-petclinic-admin-server/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 17,
+   "raw": "configserver:http://config-server:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "admin_server",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 139,
+   "raw": "discovery-server",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "admin_server",
+   "file": "spring-petclinic-admin-server/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 35,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "admin_server",
+   "file": "spring-petclinic-admin-server/src/main/java/org/springframework/samples/petclinic/admin/SpringBootAdminApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 25,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "spring-petclinic-api-gateway/pom.xml",
+   "how": "R3_role:admin",
+   "kind": "dependency:spring-boot-admin-starter-client",
+   "line": 106,
+   "raw": "spring-boot-admin-starter-client",
+   "src": "app",
+   "target": "admin_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 112,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "spring-petclinic-api-gateway/src/main/resources/application.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 55,
+   "raw": "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "spring-petclinic-api-gateway/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 61,
+   "raw": "configserver:http://config-server:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/CustomersServiceClient.java",
+   "how": "R1_alias",
+   "kind": "code_url:http",
+   "line": 37,
+   "raw": "http://customers-service/owners/{ownerId}",
+   "src": "app",
+   "target": "customers_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "spring-petclinic-api-gateway/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "gateway_route_lb",
+   "line": 36,
+   "raw": "lb://customers-service",
+   "src": "app",
+   "target": "customers_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 114,
+   "raw": "discovery-server",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "spring-petclinic-api-gateway/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 76,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 43,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "spring-petclinic-api-gateway/pom.xml",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 62,
+   "raw": "spring-boot-starter-zipkin",
+   "src": "app",
+   "target": "tracing_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "spring-petclinic-api-gateway/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "gateway_route_lb",
+   "line": 24,
+   "raw": "lb://vets-service",
+   "src": "app",
+   "target": "vets_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java",
+   "how": "R1_alias",
+   "kind": "code_url:http",
+   "line": 34,
+   "raw": "http://visits-service/",
+   "src": "app",
+   "target": "visits_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "spring-petclinic-api-gateway/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "gateway_route_lb",
+   "line": 30,
+   "raw": "lb://visits-service",
+   "src": "app",
+   "target": "visits_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "customers_service",
+   "file": "spring-petclinic-customers-service/pom.xml",
+   "how": "R3_role:admin",
+   "kind": "dependency:spring-boot-admin-starter-client",
+   "line": 88,
+   "raw": "spring-boot-admin-starter-client",
+   "src": "app",
+   "target": "admin_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "customers_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 46,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "customers_service",
+   "file": "spring-petclinic-customers-service/src/main/resources/application.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 13,
+   "raw": "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "customers_service",
+   "file": "spring-petclinic-customers-service/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 21,
+   "raw": "configserver:http://config-server:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "customers_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 48,
+   "raw": "discovery-server",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "customers_service",
+   "file": "spring-petclinic-customers-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 60,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "customers_service",
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/CustomersServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 25,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "customers_service",
+   "file": "spring-petclinic-customers-service/pom.xml",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 49,
+   "raw": "spring-boot-starter-zipkin",
+   "src": "app",
+   "target": "tracing_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "discovery_server",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 33,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "discovery_server",
+   "file": "spring-petclinic-discovery-server/src/main/resources/application.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 5,
+   "raw": "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "discovery_server",
+   "file": "spring-petclinic-discovery-server/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 20,
+   "raw": "configserver:http://config-server:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "vets_service",
+   "file": "spring-petclinic-vets-service/pom.xml",
+   "how": "R3_role:admin",
+   "kind": "dependency:spring-boot-admin-starter-client",
+   "line": 107,
+   "raw": "spring-boot-admin-starter-client",
+   "src": "app",
+   "target": "admin_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "vets_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 76,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "vets_service",
+   "file": "spring-petclinic-vets-service/src/main/resources/application.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 17,
+   "raw": "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "vets_service",
+   "file": "spring-petclinic-vets-service/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 24,
+   "raw": "configserver:http://config-server:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "vets_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 78,
+   "raw": "discovery-server",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "vets_service",
+   "file": "spring-petclinic-vets-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 67,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "vets_service",
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/VetsServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 27,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "vets_service",
+   "file": "spring-petclinic-vets-service/pom.xml",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 57,
+   "raw": "spring-boot-starter-zipkin",
+   "src": "app",
+   "target": "tracing_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "visits_service",
+   "file": "spring-petclinic-visits-service/pom.xml",
+   "how": "R3_role:admin",
+   "kind": "dependency:spring-boot-admin-starter-client",
+   "line": 86,
+   "raw": "spring-boot-admin-starter-client",
+   "src": "app",
+   "target": "admin_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "visits_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 61,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "visits_service",
+   "file": "spring-petclinic-visits-service/src/main/resources/application.yml",
+   "how": "R2_port:8888",
+   "kind": "config_url:config",
+   "line": 13,
+   "raw": "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "visits_service",
+   "file": "spring-petclinic-visits-service/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 21,
+   "raw": "configserver:http://config-server:8888",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "visits_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 63,
+   "raw": "discovery-server",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "visits_service",
+   "file": "spring-petclinic-visits-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 58,
+   "raw": "spring-cloud-starter-netflix-eureka-client",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "visits_service",
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/VisitsServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 25,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "visits_service",
+   "file": "spring-petclinic-visits-service/pom.xml",
+   "how": "R3_role:zipkin",
+   "kind": "dependency:starter-zipkin",
+   "line": 48,
+   "raw": "spring-boot-starter-zipkin",
+   "src": "app",
+   "target": "tracing_server",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 46,
+ "n_shared_dropped": 0,
+ "n_unresolved": 10,
+ "node_mapping": {
+  "admin_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:admin-server",
+    "spring-petclinic-admin-server"
+   ],
+   "names": [
+    "admin-server",
+    "spring-petclinic-admin-server"
+   ],
+   "roles": [
+    "admin"
+   ]
+  },
+  "api_gateway": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:api-gateway",
+    "spring-petclinic-api-gateway"
+   ],
+   "names": [
+    "api-gateway",
+    "spring-petclinic-api-gateway"
+   ],
+   "roles": []
+  },
+  "config_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:config-server"
+   ],
+   "names": [
+    "config-server"
+   ],
+   "roles": []
+  },
+  "customers_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:customers-service",
+    "spring-petclinic-customers-service"
+   ],
+   "names": [
+    "customers-service",
+    "spring-petclinic-customers-service"
+   ],
+   "roles": []
+  },
+  "discovery_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:discovery-server",
+    "spring-petclinic-discovery-server"
+   ],
+   "names": [
+    "discovery-server",
+    "spring-petclinic-discovery-server"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "github_repository": {
+   "level": "M3_pseudo_target:github",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "grafana_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "docker/grafana"
+   ],
+   "names": [
+    "grafana",
+    "grafana-server"
+   ],
+   "roles": []
+  },
+  "prometheus_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "docker/prometheus"
+   ],
+   "names": [
+    "prometheus",
+    "prometheus-server"
+   ],
+   "roles": []
+  },
+  "tracing_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:tracing-server"
+   ],
+   "names": [
+    "tracing-server"
+   ],
+   "roles": [
+    "zipkin"
+   ]
+  },
+  "user": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "vets_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:vets-service",
+    "spring-petclinic-vets-service"
+   ],
+   "names": [
+    "spring-petclinic-vets-service",
+    "vets-service"
+   ],
+   "roles": []
+  },
+  "visits_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:visits-service",
+    "spring-petclinic-visits-service"
+   ],
+   "names": [
+    "spring-petclinic-visits-service",
+    "visits-service"
+   ],
+   "roles": []
+  }
+ },
+ "notes": [],
+ "unowned_hits": 14,
+ "unresolved_sample": [
+  {
+   "callers": [
+    "admin_server"
+   ],
+   "file": "spring-petclinic-admin-server/pom.xml",
+   "how": "no_role_node:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 31,
+   "raw": "spring-cloud-starter-config",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "api_gateway"
+   ],
+   "file": "spring-petclinic-api-gateway/pom.xml",
+   "how": "no_role_node:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 72,
+   "raw": "spring-cloud-starter-config",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "api_gateway"
+   ],
+   "file": "spring-petclinic-api-gateway/src/main/resources/application.yml",
+   "how": "unresolved_name",
+   "kind": "gateway_route_lb",
+   "line": 42,
+   "raw": "lb://genai-service",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "customers_service"
+   ],
+   "file": "spring-petclinic-customers-service/pom.xml",
+   "how": "no_role_node:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 56,
+   "raw": "spring-cloud-starter-config",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "customers_service"
+   ],
+   "file": "spring-petclinic-customers-service/pom.xml",
+   "how": "no_role_node:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 66,
+   "raw": "mysql-connector-j",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "discovery_server"
+   ],
+   "file": "spring-petclinic-discovery-server/pom.xml",
+   "how": "no_role_node:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 37,
+   "raw": "spring-cloud-starter-config",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "vets_service"
+   ],
+   "file": "spring-petclinic-vets-service/pom.xml",
+   "how": "no_role_node:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 63,
+   "raw": "spring-cloud-starter-config",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "vets_service"
+   ],
+   "file": "spring-petclinic-vets-service/pom.xml",
+   "how": "no_role_node:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 94,
+   "raw": "mysql-connector-j",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "visits_service"
+   ],
+   "file": "spring-petclinic-visits-service/pom.xml",
+   "how": "no_role_node:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 54,
+   "raw": "spring-cloud-starter-config",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "visits_service"
+   ],
+   "file": "spring-petclinic-visits-service/pom.xml",
+   "how": "no_role_node:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 73,
+   "raw": "mysql-connector-j",
+   "src": "app"
+  }
+ ],
+ "use_config_repo": false
+}

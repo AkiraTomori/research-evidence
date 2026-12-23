@@ -1,0 +1,1654 @@
+{
+ "app": "mudigal-technologies_microservices-sample",
+ "config_clients": [],
+ "config_repos_used": [],
+ "edges": [
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->consul",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:discovery",
+     "line": 40,
+     "raw": "consul",
+     "src": "app",
+     "target": "consul",
+     "tier": "explicit"
+    },
+    {
+     "caller": "api_gateway",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 16,
+     "raw": "consul",
+     "src": "app",
+     "target": "consul",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "api_gateway->scope",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->service_one",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_serviceId",
+     "line": 26,
+     "raw": "Service-One",
+     "src": "app",
+     "target": "service_one",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "api_gateway->service_two",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "api_gateway",
+     "file": "api-gateway/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_serviceId",
+     "line": 29,
+     "raw": "Service-Two",
+     "src": "app",
+     "target": "service_two",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:links",
+   "edge": "consul2->consul",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [
+    {
+     "caller": "consul2",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 170,
+     "raw": "consul",
+     "src": "app",
+     "target": "consul",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:links",
+   "edge": "consul3->consul",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [
+    {
+     "caller": "consul3",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 183,
+     "raw": "consul",
+     "src": "app",
+     "target": "consul",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:links",
+   "edge": "consul3->consul2",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [
+    {
+     "caller": "consul3",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 184,
+     "raw": "consul2",
+     "src": "app",
+     "target": "consul2",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:addr",
+   "edge": "kibana->elasticsearch",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "kibana",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R1_alias",
+     "kind": "compose_env:config_url:elasticsearch",
+     "line": 224,
+     "raw": "http://elasticsearch:9200",
+     "src": "app",
+     "target": "elasticsearch",
+     "tier": "compose"
+    },
+    {
+     "caller": "kibana",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 226,
+     "raw": "elasticsearch",
+     "src": "app",
+     "target": "elasticsearch",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "kibana->scope",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "fwd:links",
+   "edge": "logstash->elasticsearch",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "logstash",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 275,
+     "raw": "elasticsearch",
+     "src": "app",
+     "target": "elasticsearch",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "weak_only",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "scope->consul",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "scope->consul2",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "scope->consul3",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "scope->elasticsearch",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "scope->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "scope->rabbit",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "scope->service_one",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "scope->service_one_db",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "scope->service_two",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "scope->service_two_db",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_one->consul",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_one",
+     "file": "service-one/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:discovery",
+     "line": 51,
+     "raw": "consul",
+     "src": "app",
+     "target": "consul",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_one",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 35,
+     "raw": "consul",
+     "src": "app",
+     "target": "consul",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_one->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_one",
+     "file": "service-one/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:logstash",
+     "line": 67,
+     "raw": "logstash:5001",
+     "src": "app",
+     "target": "logstash",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_one",
+     "file": "service-one/src/main/resources/logback-spring.xml",
+     "how": "R1_alias",
+     "kind": "logback_appender",
+     "line": 22,
+     "raw": "<destination>logstash:5001</destination>",
+     "src": "app",
+     "target": "logstash",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_one",
+     "file": "service-one/pom.xml",
+     "how": "R3_role:logstash",
+     "kind": "dependency:logstash-logback-encoder",
+     "line": 99,
+     "raw": "logstash-logback-encoder",
+     "src": "app",
+     "target": "logstash",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_one",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 36,
+     "raw": "logstash",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_one->rabbit",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_one",
+     "file": "service-one/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:rabbit",
+     "line": 61,
+     "raw": "rabbit",
+     "src": "app",
+     "target": "rabbit",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_one",
+     "file": "service-one/pom.xml",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:starter-amqp",
+     "line": 128,
+     "raw": "spring-boot-starter-amqp",
+     "src": "app",
+     "target": "rabbit",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_one",
+     "file": "service-one/src/main/java/com/mudigal/one/component/queue/ServiceOneRabbitMQBean.java",
+     "how": "R3_role:rabbit",
+     "kind": "api:RabbitTemplate",
+     "line": 48,
+     "raw": "public RabbitTemplate rabbitTemplate(final ConnectionFactory connectionFactory) {",
+     "src": "app",
+     "target": "rabbit",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_one",
+     "file": "service-one/src/main/java/com/mudigal/one/component/queue/ServiceOneRabbitMQBean.java",
+     "how": "R3_role:rabbit",
+     "kind": "api:RabbitTemplate",
+     "line": 49,
+     "raw": "final RabbitTemplate rabbitTemplate = new RabbitTemplate(connectionFactory);",
+     "src": "app",
+     "target": "rabbit",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_one",
+     "file": "service-one/src/main/java/com/mudigal/one/service/impl/ServiceOneRabbitMessageConsumer.java",
+     "how": "R3_role:rabbit",
+     "kind": "annotation:RabbitListener",
+     "line": 37,
+     "raw": "@RabbitListener(queues = ServiceOneRabbitMQBean.queueName)",
+     "src": "app",
+     "target": "rabbit",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_one",
+     "file": "service-one/src/main/java/com/mudigal/one/service/impl/ServiceOneRabbitMessageProducer.java",
+     "how": "R3_role:rabbit",
+     "kind": "api:RabbitTemplate",
+     "line": 28,
+     "raw": "private RabbitTemplate rabbitTemplate;",
+     "src": "app",
+     "target": "rabbit",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_one",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 33,
+     "raw": "rabbit",
+     "src": "app",
+     "target": "rabbit",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_one->service_one_db",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_one",
+     "file": "service-one/src/main/resources/application.yml",
+     "how": "R2_port:27017",
+     "kind": "config_url:mongo",
+     "line": 36,
+     "raw": "mongodb://localhost:27017/service-one",
+     "src": "app",
+     "target": "service_one_db",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_one",
+     "file": "service-one/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_url:mongo",
+     "line": 59,
+     "raw": "mongodb://service-one-db/service-one",
+     "src": "app",
+     "target": "service_one_db",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_one",
+     "file": "service-one/pom.xml",
+     "how": "R3_role:mongo",
+     "kind": "dependency:data-mongodb",
+     "line": 71,
+     "raw": "spring-boot-starter-data-mongodb-reactive",
+     "src": "app",
+     "target": "service_one_db",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_one",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 34,
+     "raw": "service-one-db",
+     "src": "app",
+     "target": "service_one_db",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_two->consul",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_two",
+     "file": "service-two/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:discovery",
+     "line": 62,
+     "raw": "consul",
+     "src": "app",
+     "target": "consul",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_two",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 78,
+     "raw": "consul",
+     "src": "app",
+     "target": "consul",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_two->logstash",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_two",
+     "file": "service-two/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:logstash",
+     "line": 89,
+     "raw": "logstash:5001",
+     "src": "app",
+     "target": "logstash",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_two",
+     "file": "service-two/src/main/resources/logback-spring.xml",
+     "how": "R1_alias",
+     "kind": "logback_appender",
+     "line": 22,
+     "raw": "<destination>logstash:5001</destination>",
+     "src": "app",
+     "target": "logstash",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_two",
+     "file": "service-two/pom.xml",
+     "how": "R3_role:logstash",
+     "kind": "dependency:logstash-logback-encoder",
+     "line": 107,
+     "raw": "logstash-logback-encoder",
+     "src": "app",
+     "target": "logstash",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_two",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 79,
+     "raw": "logstash",
+     "src": "app",
+     "target": "logstash",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_two->rabbit",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_two",
+     "file": "service-two/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "config_host:rabbit",
+     "line": 82,
+     "raw": "rabbit",
+     "src": "app",
+     "target": "rabbit",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_two",
+     "file": "service-two/pom.xml",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:starter-amqp",
+     "line": 149,
+     "raw": "spring-boot-starter-amqp",
+     "src": "app",
+     "target": "rabbit",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_two",
+     "file": "service-two/src/main/java/com/mudigal/two/component/queue/ServiceTwoRabbitMQBean.java",
+     "how": "R3_role:rabbit",
+     "kind": "api:RabbitTemplate",
+     "line": 45,
+     "raw": "public RabbitTemplate rabbitTemplate(final ConnectionFactory connectionFactory) {",
+     "src": "app",
+     "target": "rabbit",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_two",
+     "file": "service-two/src/main/java/com/mudigal/two/component/queue/ServiceTwoRabbitMQBean.java",
+     "how": "R3_role:rabbit",
+     "kind": "api:RabbitTemplate",
+     "line": 46,
+     "raw": "final RabbitTemplate rabbitTemplate = new RabbitTemplate(connectionFactory);",
+     "src": "app",
+     "target": "rabbit",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_two",
+     "file": "service-two/src/main/java/com/mudigal/two/service/impl/ServiceTwoRabbitMessageConsumer.java",
+     "how": "R3_role:rabbit",
+     "kind": "annotation:RabbitListener",
+     "line": 35,
+     "raw": "@RabbitListener(queues = ServiceTwoRabbitMQBean.queueName)",
+     "src": "app",
+     "target": "rabbit",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_two",
+     "file": "service-two/src/main/java/com/mudigal/two/service/impl/ServiceTwoRabbitMessageProducer.java",
+     "how": "R3_role:rabbit",
+     "kind": "api:RabbitTemplate",
+     "line": 24,
+     "raw": "private RabbitTemplate rabbitTemplate;",
+     "src": "app",
+     "target": "rabbit",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_two",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 76,
+     "raw": "rabbit",
+     "src": "app",
+     "target": "rabbit",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "service_two->service_two_db",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "service_two",
+     "file": "service-two/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "jdbc:mysql",
+     "line": 72,
+     "raw": "jdbc:mysql://service-two-db/service-two?createDatabaseIfNotExist=true",
+     "src": "app",
+     "target": "service_two_db",
+     "tier": "explicit"
+    },
+    {
+     "caller": "service_two",
+     "file": "service-two/pom.xml",
+     "how": "R3_role:mysql",
+     "kind": "dependency:mysql-connector",
+     "line": 72,
+     "raw": "mysql-connector-java",
+     "src": "app",
+     "target": "service_two_db",
+     "tier": "marker"
+    },
+    {
+     "caller": "service_two",
+     "file": "build/docker/docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 77,
+     "raw": "service-two-db",
+     "src": "app",
+     "target": "service_two_db",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->api_gateway",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "user"
+   ]
+  },
+  {
+   "detail": "",
+   "edge": "user->web_application",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "user"
+   ]
+  },
+  {
+   "detail": "",
+   "edge": "web_application->api_gateway",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "web_application->scope",
+   "gt_rule": "ambiguous",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  }
+ ],
+ "extra_code_edges": [
+  {
+   "edge": "api_gateway->elasticsearch",
+   "example": "api-gateway/src/main/resources/logstash/logstash.conf:11",
+   "kinds": [
+    "logstash_output"
+   ]
+  },
+  {
+   "edge": "api_gateway->logstash",
+   "example": "api-gateway/src/main/resources/logback.xml:24",
+   "kinds": [
+    "dependency:logstash-logback-encoder",
+    "logback_appender"
+   ]
+  },
+  {
+   "edge": "service_one->elasticsearch",
+   "example": "service-one/src/main/resources/logstash/logstash.conf:11",
+   "kinds": [
+    "logstash_output"
+   ]
+  },
+  {
+   "edge": "service_two->elasticsearch",
+   "example": "service-two/src/main/resources/logstash/logstash.conf:11",
+   "kinds": [
+    "logstash_output"
+   ]
+  }
+ ],
+ "hits": [
+  {
+   "caller": "api_gateway",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 16,
+   "raw": "consul",
+   "src": "app",
+   "target": "consul",
+   "tier": "compose"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:discovery",
+   "line": 40,
+   "raw": "consul",
+   "src": "app",
+   "target": "consul",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/resources/logstash/logstash.conf",
+   "how": "R2_port:9200",
+   "kind": "logstash_output",
+   "line": 11,
+   "raw": "elasticsearch { hosts => [\"127.0.0.1:9200\"] }",
+   "src": "app",
+   "target": "elasticsearch",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 17,
+   "raw": "logstash",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/resources/logback.xml",
+   "how": "R1_alias",
+   "kind": "logback_appender",
+   "line": 24,
+   "raw": "<destination>logstash:5001</destination>",
+   "src": "app",
+   "target": "logstash",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/pom.xml",
+   "how": "R3_role:logstash",
+   "kind": "dependency:logstash-logback-encoder",
+   "line": 80,
+   "raw": "logstash-logback-encoder",
+   "src": "app",
+   "target": "logstash",
+   "tier": "marker"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_serviceId",
+   "line": 26,
+   "raw": "Service-One",
+   "src": "app",
+   "target": "service_one",
+   "tier": "explicit"
+  },
+  {
+   "caller": "api_gateway",
+   "file": "api-gateway/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_serviceId",
+   "line": 29,
+   "raw": "Service-Two",
+   "src": "app",
+   "target": "service_two",
+   "tier": "explicit"
+  },
+  {
+   "caller": "consul2",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 170,
+   "raw": "consul",
+   "src": "app",
+   "target": "consul",
+   "tier": "compose"
+  },
+  {
+   "caller": "consul3",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 183,
+   "raw": "consul",
+   "src": "app",
+   "target": "consul",
+   "tier": "compose"
+  },
+  {
+   "caller": "consul3",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 184,
+   "raw": "consul2",
+   "src": "app",
+   "target": "consul2",
+   "tier": "compose"
+  },
+  {
+   "caller": "kibana",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R1_alias",
+   "kind": "compose_env:config_url:elasticsearch",
+   "line": 224,
+   "raw": "http://elasticsearch:9200",
+   "src": "app",
+   "target": "elasticsearch",
+   "tier": "compose"
+  },
+  {
+   "caller": "kibana",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 226,
+   "raw": "elasticsearch",
+   "src": "app",
+   "target": "elasticsearch",
+   "tier": "compose"
+  },
+  {
+   "caller": "logstash",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 275,
+   "raw": "elasticsearch",
+   "src": "app",
+   "target": "elasticsearch",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_one",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 35,
+   "raw": "consul",
+   "src": "app",
+   "target": "consul",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_one",
+   "file": "service-one/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:discovery",
+   "line": 51,
+   "raw": "consul",
+   "src": "app",
+   "target": "consul",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_one",
+   "file": "service-one/src/main/resources/logstash/logstash.conf",
+   "how": "R2_port:9200",
+   "kind": "logstash_output",
+   "line": 11,
+   "raw": "elasticsearch { hosts => [\"127.0.0.1:9200\"] }",
+   "src": "app",
+   "target": "elasticsearch",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_one",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 36,
+   "raw": "logstash",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_one",
+   "file": "service-one/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:logstash",
+   "line": 67,
+   "raw": "logstash:5001",
+   "src": "app",
+   "target": "logstash",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_one",
+   "file": "service-one/src/main/resources/logback-spring.xml",
+   "how": "R1_alias",
+   "kind": "logback_appender",
+   "line": 22,
+   "raw": "<destination>logstash:5001</destination>",
+   "src": "app",
+   "target": "logstash",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_one",
+   "file": "service-one/pom.xml",
+   "how": "R3_role:logstash",
+   "kind": "dependency:logstash-logback-encoder",
+   "line": 99,
+   "raw": "logstash-logback-encoder",
+   "src": "app",
+   "target": "logstash",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_one",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 33,
+   "raw": "rabbit",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_one",
+   "file": "service-one/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 61,
+   "raw": "rabbit",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_one",
+   "file": "service-one/pom.xml",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:starter-amqp",
+   "line": 128,
+   "raw": "spring-boot-starter-amqp",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_one",
+   "file": "service-one/src/main/java/com/mudigal/one/component/queue/ServiceOneRabbitMQBean.java",
+   "how": "R3_role:rabbit",
+   "kind": "api:RabbitTemplate",
+   "line": 48,
+   "raw": "public RabbitTemplate rabbitTemplate(final ConnectionFactory connectionFactory) {",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_one",
+   "file": "service-one/src/main/java/com/mudigal/one/component/queue/ServiceOneRabbitMQBean.java",
+   "how": "R3_role:rabbit",
+   "kind": "api:RabbitTemplate",
+   "line": 49,
+   "raw": "final RabbitTemplate rabbitTemplate = new RabbitTemplate(connectionFactory);",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_one",
+   "file": "service-one/src/main/java/com/mudigal/one/service/impl/ServiceOneRabbitMessageConsumer.java",
+   "how": "R3_role:rabbit",
+   "kind": "annotation:RabbitListener",
+   "line": 37,
+   "raw": "@RabbitListener(queues = ServiceOneRabbitMQBean.queueName)",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_one",
+   "file": "service-one/src/main/java/com/mudigal/one/service/impl/ServiceOneRabbitMessageProducer.java",
+   "how": "R3_role:rabbit",
+   "kind": "api:RabbitTemplate",
+   "line": 28,
+   "raw": "private RabbitTemplate rabbitTemplate;",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_one",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 34,
+   "raw": "service-one-db",
+   "src": "app",
+   "target": "service_one_db",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_one",
+   "file": "service-one/src/main/resources/application.yml",
+   "how": "R2_port:27017",
+   "kind": "config_url:mongo",
+   "line": 36,
+   "raw": "mongodb://localhost:27017/service-one",
+   "src": "app",
+   "target": "service_one_db",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_one",
+   "file": "service-one/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_url:mongo",
+   "line": 59,
+   "raw": "mongodb://service-one-db/service-one",
+   "src": "app",
+   "target": "service_one_db",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_one",
+   "file": "service-one/pom.xml",
+   "how": "R3_role:mongo",
+   "kind": "dependency:data-mongodb",
+   "line": 71,
+   "raw": "spring-boot-starter-data-mongodb-reactive",
+   "src": "app",
+   "target": "service_one_db",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_two",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 78,
+   "raw": "consul",
+   "src": "app",
+   "target": "consul",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_two",
+   "file": "service-two/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:discovery",
+   "line": 62,
+   "raw": "consul",
+   "src": "app",
+   "target": "consul",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_two",
+   "file": "service-two/src/main/resources/logstash/logstash.conf",
+   "how": "R2_port:9200",
+   "kind": "logstash_output",
+   "line": 11,
+   "raw": "elasticsearch { hosts => [\"127.0.0.1:9200\"] }",
+   "src": "app",
+   "target": "elasticsearch",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_two",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 79,
+   "raw": "logstash",
+   "src": "app",
+   "target": "logstash",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_two",
+   "file": "service-two/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:logstash",
+   "line": 89,
+   "raw": "logstash:5001",
+   "src": "app",
+   "target": "logstash",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_two",
+   "file": "service-two/src/main/resources/logback-spring.xml",
+   "how": "R1_alias",
+   "kind": "logback_appender",
+   "line": 22,
+   "raw": "<destination>logstash:5001</destination>",
+   "src": "app",
+   "target": "logstash",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_two",
+   "file": "service-two/pom.xml",
+   "how": "R3_role:logstash",
+   "kind": "dependency:logstash-logback-encoder",
+   "line": 107,
+   "raw": "logstash-logback-encoder",
+   "src": "app",
+   "target": "logstash",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_two",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 76,
+   "raw": "rabbit",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_two",
+   "file": "service-two/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "config_host:rabbit",
+   "line": 82,
+   "raw": "rabbit",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_two",
+   "file": "service-two/pom.xml",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:starter-amqp",
+   "line": 149,
+   "raw": "spring-boot-starter-amqp",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_two",
+   "file": "service-two/src/main/java/com/mudigal/two/component/queue/ServiceTwoRabbitMQBean.java",
+   "how": "R3_role:rabbit",
+   "kind": "api:RabbitTemplate",
+   "line": 45,
+   "raw": "public RabbitTemplate rabbitTemplate(final ConnectionFactory connectionFactory) {",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_two",
+   "file": "service-two/src/main/java/com/mudigal/two/component/queue/ServiceTwoRabbitMQBean.java",
+   "how": "R3_role:rabbit",
+   "kind": "api:RabbitTemplate",
+   "line": 46,
+   "raw": "final RabbitTemplate rabbitTemplate = new RabbitTemplate(connectionFactory);",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_two",
+   "file": "service-two/src/main/java/com/mudigal/two/service/impl/ServiceTwoRabbitMessageConsumer.java",
+   "how": "R3_role:rabbit",
+   "kind": "annotation:RabbitListener",
+   "line": 35,
+   "raw": "@RabbitListener(queues = ServiceTwoRabbitMQBean.queueName)",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_two",
+   "file": "service-two/src/main/java/com/mudigal/two/service/impl/ServiceTwoRabbitMessageProducer.java",
+   "how": "R3_role:rabbit",
+   "kind": "api:RabbitTemplate",
+   "line": 24,
+   "raw": "private RabbitTemplate rabbitTemplate;",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_two",
+   "file": "service-two/src/main/java/com/mudigal/two/service/impl/ServiceTwoRabbitMessageProducer.java",
+   "how": "R3_role:rabbit",
+   "kind": "api:RabbitTemplate",
+   "line": 28,
+   "raw": "RabbitTemplate rabbitTemplate) {",
+   "src": "app",
+   "target": "rabbit",
+   "tier": "marker"
+  },
+  {
+   "caller": "service_two",
+   "file": "build/docker/docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 77,
+   "raw": "service-two-db",
+   "src": "app",
+   "target": "service_two_db",
+   "tier": "compose"
+  },
+  {
+   "caller": "service_two",
+   "file": "service-two/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "jdbc:mysql",
+   "line": 72,
+   "raw": "jdbc:mysql://service-two-db/service-two?createDatabaseIfNotExist=true",
+   "src": "app",
+   "target": "service_two_db",
+   "tier": "explicit"
+  },
+  {
+   "caller": "service_two",
+   "file": "service-two/pom.xml",
+   "how": "R3_role:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 72,
+   "raw": "mysql-connector-java",
+   "src": "app",
+   "target": "service_two_db",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 50,
+ "n_shared_dropped": 0,
+ "n_unresolved": 9,
+ "node_mapping": {
+  "api_gateway": {
+   "level": "M2a_exact",
+   "modules": [
+    "api-gateway",
+    "api-gateway/target"
+   ],
+   "names": [
+    "api-gateway"
+   ],
+   "roles": []
+  },
+  "consul": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:consul"
+   ],
+   "names": [
+    "consul"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "consul2": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:consul2"
+   ],
+   "names": [
+    "consul-2",
+    "consul2"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "consul3": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:consul3"
+   ],
+   "names": [
+    "consul-3",
+    "consul3"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "elasticsearch": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:elasticsearch"
+   ],
+   "names": [
+    "elasticsearch"
+   ],
+   "roles": [
+    "elasticsearch"
+   ]
+  },
+  "kibana": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:kibana"
+   ],
+   "names": [
+    "kibana"
+   ],
+   "roles": []
+  },
+  "logstash": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:logstash"
+   ],
+   "names": [
+    "log-stash",
+    "logstash"
+   ],
+   "roles": [
+    "logstash"
+   ]
+  },
+  "rabbit": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:rabbit"
+   ],
+   "names": [
+    "rabbit",
+    "rabbit-mq",
+    "rabbitmq"
+   ],
+   "roles": [
+    "rabbit"
+   ]
+  },
+  "scope": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:scope"
+   ],
+   "names": [
+    "scope",
+    "weave-scope"
+   ],
+   "roles": []
+  },
+  "service_one": {
+   "level": "M2a_exact",
+   "modules": [
+    "service-one",
+    "service-one/target"
+   ],
+   "names": [
+    "service-one"
+   ],
+   "roles": []
+  },
+  "service_one_db": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:service-one-db"
+   ],
+   "names": [
+    "service-one-db",
+    "serviceonedb"
+   ],
+   "roles": [
+    "mongo"
+   ]
+  },
+  "service_two": {
+   "level": "M2a_exact",
+   "modules": [
+    "service-two",
+    "service-two/target"
+   ],
+   "names": [
+    "service-two"
+   ],
+   "roles": []
+  },
+  "service_two_db": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:service-two-db"
+   ],
+   "names": [
+    "service-two-db",
+    "servicetwodb"
+   ],
+   "roles": [
+    "mysql"
+   ]
+  },
+  "user": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "web_application": {
+   "level": "M2a_exact",
+   "modules": [
+    "web-application/docker"
+   ],
+   "names": [
+    "docker",
+    "web-application"
+   ],
+   "roles": []
+  }
+ },
+ "notes": [],
+ "unowned_hits": 0,
+ "unresolved_sample": [
+  {
+   "callers": [
+    "api_gateway"
+   ],
+   "file": "api-gateway/pom.xml",
+   "how": "ambiguous_role:discovery",
+   "kind": "dependency:consul-discovery",
+   "line": 43,
+   "raw": "spring-cloud-starter-consul-discovery",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "api_gateway"
+   ],
+   "file": "api-gateway/src/main/resources/application.yml",
+   "how": "unresolved_name",
+   "kind": "zuul_route_serviceId",
+   "line": 32,
+   "raw": "Service-Three",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "service_one"
+   ],
+   "file": "service-one/pom.xml",
+   "how": "ambiguous_role:discovery",
+   "kind": "dependency:consul-discovery",
+   "line": 48,
+   "raw": "spring-cloud-starter-consul-discovery",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "service_one"
+   ],
+   "file": "service-one/src/main/java/com/mudigal/one/ServiceOneApplication.java",
+   "how": "ambiguous_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 22,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "service_one"
+   ],
+   "file": "service-one/src/main/java/com/mudigal/one/config/SwaggerConfig.java",
+   "how": "unresolved_external",
+   "kind": "code_url:https",
+   "line": 38,
+   "raw": "https://www.mudigal.com",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "service_two"
+   ],
+   "file": "service-two/pom.xml",
+   "how": "ambiguous_role:discovery",
+   "kind": "dependency:consul-discovery",
+   "line": 52,
+   "raw": "spring-cloud-starter-consul-discovery",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "service_two"
+   ],
+   "file": "service-two/src/main/java/com/mudigal/two/ServiceTwoApplication.java",
+   "how": "ambiguous_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 16,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "service_two"
+   ],
+   "file": "service-two/src/main/java/com/mudigal/two/config/Swagger3Config.java",
+   "how": "unresolved_external",
+   "kind": "code_url:https",
+   "line": 29,
+   "raw": "https://www.mudigal.com",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "service_two"
+   ],
+   "file": "service-two/src/main/java/com/mudigal/two/config/Swagger3Config.java",
+   "how": "unresolved_external",
+   "kind": "code_url:https",
+   "line": 35,
+   "raw": "https://www.github.com/mudigal-technologies/microservices-sample",
+   "src": "app"
+  }
+ ],
+ "use_config_repo": false
+}

@@ -1,0 +1,2129 @@
+{
+ "app": "fernandoabcampos_spring-netflix-oss-microservices",
+ "config_clients": [
+  "card_service",
+  "card_statement_composite",
+  "discovery_service",
+  "edge_server",
+  "monitor_dashboard",
+  "statement_service",
+  "turbine"
+ ],
+ "config_repos_used": [
+  "fernandoabcampos/microservices-config@bb5da24"
+ ],
+ "edges": [
+  {
+   "detail": "explicit",
+   "edge": "card_service->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "card_service",
+     "file": "card-service/src/main/resources/bootstrap.yml",
+     "how": "R2_port:9090",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:9090",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "card_service",
+     "file": "card-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 12,
+     "raw": "http://config-server:9090",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "card_service",
+     "file": "card-service/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 31,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "card_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 49,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "card_service->discovery_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "card_service",
+     "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/card-service.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 8,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "config_repo",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "card_service",
+     "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/card-service.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 18,
+     "raw": "http://discovery-service:8761/eureka/",
+     "src": "config_repo",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "card_service",
+     "file": "card-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 35,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "card_service",
+     "file": "card-service/src/main/java/com/spring/netflix/oss/microservices/CardServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 8,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "card_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 47,
+     "raw": "discovery-service",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "compose"
+    },
+    {
+     "caller": "card_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 50,
+     "raw": "discovery-service",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "card_statement_composite->card_service",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "card_statement_composite",
+     "file": "card-statement-composite/src/main/java/com/spring/netflix/oss/microservices/service/CardClient.java",
+     "how": "R1_alias",
+     "kind": "feign_name",
+     "line": 5,
+     "raw": "name = \"card-service\"",
+     "src": "app",
+     "target": "card_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "card_statement_composite",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 72,
+     "raw": "card",
+     "src": "app",
+     "target": "card_service",
+     "tier": "compose"
+    },
+    {
+     "caller": "card_statement_composite",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 77,
+     "raw": "card",
+     "src": "app",
+     "target": "card_service",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "card_statement_composite->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "card_statement_composite",
+     "file": "card-statement-composite/src/main/resources/bootstrap.yml",
+     "how": "R2_port:9090",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:9090",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "card_statement_composite",
+     "file": "card-statement-composite/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 12,
+     "raw": "http://config-server:9090",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "card_statement_composite",
+     "file": "card-statement-composite/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 31,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "card_statement_composite",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 75,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "card_statement_composite->discovery_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "card_statement_composite",
+     "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/card-statement-composite.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 7,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "config_repo",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "card_statement_composite",
+     "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/card-statement-composite.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 17,
+     "raw": "http://discovery-service:8761/eureka/",
+     "src": "config_repo",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "card_statement_composite",
+     "file": "card-statement-composite/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 35,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "card_statement_composite",
+     "file": "card-statement-composite/src/main/java/com/spring/netflix/oss/microservices/CardStatementCompositeApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 10,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "card_statement_composite",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 71,
+     "raw": "discovery-service",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "compose"
+    },
+    {
+     "caller": "card_statement_composite",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 76,
+     "raw": "discovery-service",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "card_statement_composite->rabbitmq",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "card_statement_composite",
+     "file": "card-statement-composite/pom.xml",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:bus-amqp",
+     "line": 51,
+     "raw": "spring-cloud-starter-bus-amqp",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "card_statement_composite->statement_service",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "card_statement_composite",
+     "file": "card-statement-composite/src/main/java/com/spring/netflix/oss/microservices/service/StatementClient.java",
+     "how": "R1_alias",
+     "kind": "feign_name",
+     "line": 5,
+     "raw": "name = \"statement-service\"",
+     "src": "app",
+     "target": "statement_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "card_statement_composite",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 73,
+     "raw": "statement",
+     "src": "app",
+     "target": "statement_service",
+     "tier": "compose"
+    },
+    {
+     "caller": "card_statement_composite",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 78,
+     "raw": "statement",
+     "src": "app",
+     "target": "statement_service",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "config_server->github_repository",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "config_server",
+     "file": "config-server/src/main/resources/application.yml",
+     "how": "R3_role:github",
+     "kind": "git_repo_uri",
+     "line": 11,
+     "raw": "https://github.com/fernandoabcampos/microservices-config.git",
+     "src": "app",
+     "target": "github_repository",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "discovery_service->config_server",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "discovery_service",
+     "file": "discovery-service/src/main/resources/bootstrap.yml",
+     "how": "R2_port:9090",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:9090",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "discovery_service",
+     "file": "discovery-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 12,
+     "raw": "http://config-server:9090",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "discovery_service",
+     "file": "discovery-service/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 31,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "discovery_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 21,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    },
+    {
+     "caller": "discovery_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 24,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit+config_repo_only",
+   "edge": "edge_server->card_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "edge_server",
+     "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/edge-server.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_serviceId",
+     "line": 15,
+     "raw": "card-service",
+     "src": "config_repo",
+     "target": "card_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit+config_repo_only",
+   "edge": "edge_server->card_statement_composite",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "edge_server",
+     "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/edge-server.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_serviceId",
+     "line": 23,
+     "raw": "card-statement-composite",
+     "src": "config_repo",
+     "target": "card_statement_composite",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "edge_server->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "edge_server",
+     "file": "edge-server/src/main/resources/bootstrap.yml",
+     "how": "R2_port:9090",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:9090",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "edge_server",
+     "file": "edge-server/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 12,
+     "raw": "http://config-server:9090",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "edge_server",
+     "file": "edge-server/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 31,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "edge_server",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 37,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "edge_server->discovery_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "edge_server",
+     "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/edge-server.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 7,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "config_repo",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "edge_server",
+     "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/edge-server.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 33,
+     "raw": "http://discovery-service:8761/eureka/",
+     "src": "config_repo",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "edge_server",
+     "file": "edge-server/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 35,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "edge_server",
+     "file": "edge-server/src/main/java/com/spring/netflix/oss/microservices/EdgeServerApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 9,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "edge_server",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 35,
+     "raw": "discovery-service",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "compose"
+    },
+    {
+     "caller": "edge_server",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 38,
+     "raw": "discovery-service",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit+config_repo_only",
+   "edge": "edge_server->statement_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "edge_server",
+     "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/edge-server.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_serviceId",
+     "line": 19,
+     "raw": "statement-service",
+     "src": "config_repo",
+     "target": "statement_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "monitor_dashboard->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "monitor_dashboard",
+     "file": "monitor-dashboard/src/main/resources/bootstrap.yml",
+     "how": "R2_port:9090",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:9090",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "monitor_dashboard",
+     "file": "monitor-dashboard/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 39,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "monitor_dashboard",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 101,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "monitor_dashboard->discovery_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "monitor_dashboard",
+     "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/monitor-dashboard.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 11,
+     "raw": "http://discovery-service:8761/eureka/",
+     "src": "config_repo",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "monitor_dashboard",
+     "file": "monitor-dashboard/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 43,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "monitor_dashboard",
+     "file": "monitor-dashboard/src/main/java/com/spring/netflix/oss/microservices/MonitorDashboardApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 12,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "monitor_dashboard",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 98,
+     "raw": "discovery-service",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "compose"
+    },
+    {
+     "caller": "monitor_dashboard",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 102,
+     "raw": "discovery-service",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "statement_service->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "statement_service",
+     "file": "statement-service/src/main/resources/bootstrap.yml",
+     "how": "R2_port:9090",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:9090",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "statement_service",
+     "file": "statement-service/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 12,
+     "raw": "http://config-server:9090",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "statement_service",
+     "file": "statement-service/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 31,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "statement_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 61,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "statement_service->discovery_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "statement_service",
+     "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/statement-service.yml",
+     "how": "R2_port:8761",
+     "kind": "config_url:discovery",
+     "line": 7,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "config_repo",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "statement_service",
+     "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/statement-service.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 17,
+     "raw": "http://discovery-service:8761/eureka/",
+     "src": "config_repo",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "statement_service",
+     "file": "statement-service/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 35,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "statement_service",
+     "file": "statement-service/src/main/java/com/spring/netflix/oss/microservices/StatementServiceApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 8,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "statement_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 59,
+     "raw": "discovery-service",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "compose"
+    },
+    {
+     "caller": "statement_service",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 62,
+     "raw": "discovery-service",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "turbine->config_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "turbine",
+     "file": "turbine/src/main/resources/bootstrap.yml",
+     "how": "R2_port:9090",
+     "kind": "config_url:config",
+     "line": 6,
+     "raw": "http://localhost:9090",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine",
+     "file": "turbine/src/main/resources/bootstrap.yml",
+     "how": "R1_alias",
+     "kind": "config_url:config",
+     "line": 12,
+     "raw": "http://config-server:9090",
+     "src": "app",
+     "target": "config_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine",
+     "file": "turbine/pom.xml",
+     "how": "R3_role:config",
+     "kind": "dependency:spring-cloud-starter-config",
+     "line": 53,
+     "raw": "spring-cloud-starter-config",
+     "src": "app",
+     "target": "config_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "turbine",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 117,
+     "raw": "config-server",
+     "src": "app",
+     "target": "config_server",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "turbine->discovery_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "turbine",
+     "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/turbine.yml",
+     "how": "R1_alias",
+     "kind": "config_url:discovery",
+     "line": 15,
+     "raw": "http://discovery-service:8761/eureka/",
+     "src": "config_repo",
+     "target": "discovery_service",
+     "tier": "explicit"
+    },
+    {
+     "caller": "turbine",
+     "file": "turbine/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 49,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "turbine",
+     "file": "turbine/src/main/java/com/spring/netflix/oss/microservices/TurbineApplication.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableEurekaClient",
+     "line": 10,
+     "raw": "@EnableEurekaClient",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "marker"
+    },
+    {
+     "caller": "turbine",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 114,
+     "raw": "discovery-service",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "compose"
+    },
+    {
+     "caller": "turbine",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 118,
+     "raw": "discovery-service",
+     "src": "app",
+     "target": "discovery_service",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "turbine->monitor_dashboard",
+   "gt_rule": "L6",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "no_evidence",
+   "unmapped": []
+  },
+  {
+   "detail": "marker_only",
+   "edge": "turbine->rabbitmq",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "turbine",
+     "file": "turbine/pom.xml",
+     "how": "R3_role:rabbit",
+     "kind": "dependency:turbine-amqp",
+     "line": 43,
+     "raw": "spring-cloud-netflix-turbine-amqp",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "marker"
+    },
+    {
+     "caller": "turbine",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_depends_on",
+     "line": 115,
+     "raw": "rabbitmq",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "compose"
+    },
+    {
+     "caller": "turbine",
+     "file": "docker-compose.yml",
+     "how": "R0_compose_service",
+     "kind": "compose_links",
+     "line": 119,
+     "raw": "rabbitmq",
+     "src": "app",
+     "target": "rabbitmq",
+     "tier": "compose"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->edge_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "user"
+   ]
+  }
+ ],
+ "extra_code_edges": [
+  {
+   "edge": "monitor_dashboard->rabbitmq",
+   "example": "monitor-dashboard/pom.xml:27",
+   "kinds": [
+    "dependency:bus-amqp",
+    "dependency:starter-amqp"
+   ]
+  }
+ ],
+ "hits": [
+  {
+   "caller": "card_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 49,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "card_service",
+   "file": "card-service/src/main/resources/bootstrap.yml",
+   "how": "R2_port:9090",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:9090",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "card_service",
+   "file": "card-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 12,
+   "raw": "http://config-server:9090",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "card_service",
+   "file": "card-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 31,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "card_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 47,
+   "raw": "discovery-service",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "card_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 50,
+   "raw": "discovery-service",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "card_service",
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/card-service.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 8,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "config_repo",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "card_service",
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/card-service.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 18,
+   "raw": "http://discovery-service:8761/eureka/",
+   "src": "config_repo",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "card_service",
+   "file": "card-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 35,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "card_service",
+   "file": "card-service/src/main/java/com/spring/netflix/oss/microservices/CardServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 8,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 72,
+   "raw": "card",
+   "src": "app",
+   "target": "card_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 77,
+   "raw": "card",
+   "src": "app",
+   "target": "card_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "card-statement-composite/src/main/java/com/spring/netflix/oss/microservices/service/CardClient.java",
+   "how": "R1_alias",
+   "kind": "feign_name",
+   "line": 5,
+   "raw": "name = \"card-service\"",
+   "src": "app",
+   "target": "card_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 75,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "card-statement-composite/src/main/resources/bootstrap.yml",
+   "how": "R2_port:9090",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:9090",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "card-statement-composite/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 12,
+   "raw": "http://config-server:9090",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "card-statement-composite/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 31,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 71,
+   "raw": "discovery-service",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 76,
+   "raw": "discovery-service",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/card-statement-composite.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 7,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "config_repo",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/card-statement-composite.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 17,
+   "raw": "http://discovery-service:8761/eureka/",
+   "src": "config_repo",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "card-statement-composite/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 35,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "card-statement-composite/src/main/java/com/spring/netflix/oss/microservices/CardStatementCompositeApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 10,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "card-statement-composite/pom.xml",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 51,
+   "raw": "spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 73,
+   "raw": "statement",
+   "src": "app",
+   "target": "statement_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 78,
+   "raw": "statement",
+   "src": "app",
+   "target": "statement_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "card_statement_composite",
+   "file": "card-statement-composite/src/main/java/com/spring/netflix/oss/microservices/service/StatementClient.java",
+   "how": "R1_alias",
+   "kind": "feign_name",
+   "line": 5,
+   "raw": "name = \"statement-service\"",
+   "src": "app",
+   "target": "statement_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "config_server",
+   "file": "config-server/src/main/resources/application.yml",
+   "how": "R3_role:github",
+   "kind": "git_repo_uri",
+   "line": 11,
+   "raw": "https://github.com/fernandoabcampos/microservices-config.git",
+   "src": "app",
+   "target": "github_repository",
+   "tier": "explicit"
+  },
+  {
+   "caller": "discovery_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 21,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "discovery_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 24,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "discovery_service",
+   "file": "discovery-service/src/main/resources/bootstrap.yml",
+   "how": "R2_port:9090",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:9090",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "discovery_service",
+   "file": "discovery-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 12,
+   "raw": "http://config-server:9090",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "discovery_service",
+   "file": "discovery-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 31,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "edge_server",
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/edge-server.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_serviceId",
+   "line": 15,
+   "raw": "card-service",
+   "src": "config_repo",
+   "target": "card_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/edge-server.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_serviceId",
+   "line": 23,
+   "raw": "card-statement-composite",
+   "src": "config_repo",
+   "target": "card_statement_composite",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 37,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "edge_server",
+   "file": "edge-server/src/main/resources/bootstrap.yml",
+   "how": "R2_port:9090",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:9090",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "edge-server/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 12,
+   "raw": "http://config-server:9090",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "edge-server/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 31,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "edge_server",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 35,
+   "raw": "discovery-service",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "edge_server",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 38,
+   "raw": "discovery-service",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "edge_server",
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/edge-server.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 7,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "config_repo",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/edge-server.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 33,
+   "raw": "http://discovery-service:8761/eureka/",
+   "src": "config_repo",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "edge_server",
+   "file": "edge-server/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 35,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "edge_server",
+   "file": "edge-server/src/main/java/com/spring/netflix/oss/microservices/EdgeServerApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 9,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "edge_server",
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/edge-server.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_serviceId",
+   "line": 19,
+   "raw": "statement-service",
+   "src": "config_repo",
+   "target": "statement_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 101,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "monitor-dashboard/src/main/resources/bootstrap.yml",
+   "how": "R2_port:9090",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:9090",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "monitor-dashboard/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 39,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 98,
+   "raw": "discovery-service",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 102,
+   "raw": "discovery-service",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/monitor-dashboard.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 11,
+   "raw": "http://discovery-service:8761/eureka/",
+   "src": "config_repo",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "monitor-dashboard/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 43,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "monitor-dashboard/src/main/java/com/spring/netflix/oss/microservices/MonitorDashboardApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 12,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 99,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "compose"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 103,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "compose"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "monitor-dashboard/pom.xml",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:starter-amqp",
+   "line": 27,
+   "raw": "spring-boot-starter-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "monitor_dashboard",
+   "file": "monitor-dashboard/pom.xml",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:bus-amqp",
+   "line": 31,
+   "raw": "spring-cloud-starter-bus-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  },
+  {
+   "caller": "statement_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 61,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "statement_service",
+   "file": "statement-service/src/main/resources/bootstrap.yml",
+   "how": "R2_port:9090",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:9090",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "statement_service",
+   "file": "statement-service/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 12,
+   "raw": "http://config-server:9090",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "statement_service",
+   "file": "statement-service/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 31,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "statement_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 59,
+   "raw": "discovery-service",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "statement_service",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 62,
+   "raw": "discovery-service",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "statement_service",
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/statement-service.yml",
+   "how": "R2_port:8761",
+   "kind": "config_url:discovery",
+   "line": 7,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "config_repo",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "statement_service",
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/statement-service.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 17,
+   "raw": "http://discovery-service:8761/eureka/",
+   "src": "config_repo",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "statement_service",
+   "file": "statement-service/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 35,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "statement_service",
+   "file": "statement-service/src/main/java/com/spring/netflix/oss/microservices/StatementServiceApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 8,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "turbine",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 117,
+   "raw": "config-server",
+   "src": "app",
+   "target": "config_server",
+   "tier": "compose"
+  },
+  {
+   "caller": "turbine",
+   "file": "turbine/src/main/resources/bootstrap.yml",
+   "how": "R2_port:9090",
+   "kind": "config_url:config",
+   "line": 6,
+   "raw": "http://localhost:9090",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine",
+   "file": "turbine/src/main/resources/bootstrap.yml",
+   "how": "R1_alias",
+   "kind": "config_url:config",
+   "line": 12,
+   "raw": "http://config-server:9090",
+   "src": "app",
+   "target": "config_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine",
+   "file": "turbine/pom.xml",
+   "how": "R3_role:config",
+   "kind": "dependency:spring-cloud-starter-config",
+   "line": 53,
+   "raw": "spring-cloud-starter-config",
+   "src": "app",
+   "target": "config_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "turbine",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 114,
+   "raw": "discovery-service",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "turbine",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 118,
+   "raw": "discovery-service",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "compose"
+  },
+  {
+   "caller": "turbine",
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/turbine.yml",
+   "how": "R1_alias",
+   "kind": "config_url:discovery",
+   "line": 15,
+   "raw": "http://discovery-service:8761/eureka/",
+   "src": "config_repo",
+   "target": "discovery_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "turbine",
+   "file": "turbine/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 49,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "turbine",
+   "file": "turbine/src/main/java/com/spring/netflix/oss/microservices/TurbineApplication.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableEurekaClient",
+   "line": 10,
+   "raw": "@EnableEurekaClient",
+   "src": "app",
+   "target": "discovery_service",
+   "tier": "marker"
+  },
+  {
+   "caller": "turbine",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_depends_on",
+   "line": 115,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "compose"
+  },
+  {
+   "caller": "turbine",
+   "file": "docker-compose.yml",
+   "how": "R0_compose_service",
+   "kind": "compose_links",
+   "line": 119,
+   "raw": "rabbitmq",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "compose"
+  },
+  {
+   "caller": "turbine",
+   "file": "turbine/pom.xml",
+   "how": "R3_role:rabbit",
+   "kind": "dependency:turbine-amqp",
+   "line": 43,
+   "raw": "spring-cloud-netflix-turbine-amqp",
+   "src": "app",
+   "target": "rabbitmq",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 80,
+ "n_shared_dropped": 0,
+ "n_unresolved": 2,
+ "node_mapping": {
+  "card_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "card-service"
+   ],
+   "names": [
+    "card",
+    "card-service"
+   ],
+   "roles": []
+  },
+  "card_statement_composite": {
+   "level": "M2a_exact",
+   "modules": [
+    "card-statement-composite"
+   ],
+   "names": [
+    "card-statement",
+    "card-statement-composite"
+   ],
+   "roles": []
+  },
+  "config_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:config-server",
+    "config-server"
+   ],
+   "names": [
+    "config-server"
+   ],
+   "roles": [
+    "config"
+   ]
+  },
+  "discovery_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:discovery-service",
+    "discovery-service"
+   ],
+   "names": [
+    "discovery-service"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "edge_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:edge-server",
+    "edge-server"
+   ],
+   "names": [
+    "edge-server"
+   ],
+   "roles": []
+  },
+  "github_repository": {
+   "level": "M3_pseudo_target:github",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "monitor_dashboard": {
+   "level": "M2a_exact",
+   "modules": [
+    "monitor-dashboard"
+   ],
+   "names": [
+    "monitor",
+    "monitor-dashboard"
+   ],
+   "roles": [
+    "hystrix_dashboard"
+   ]
+  },
+  "rabbitmq": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:rabbitmq",
+    "rabbit-mq-server"
+   ],
+   "names": [
+    "rabbit-mq-server",
+    "rabbitmq"
+   ],
+   "roles": [
+    "rabbit"
+   ]
+  },
+  "statement_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "statement-service"
+   ],
+   "names": [
+    "statement",
+    "statement-service"
+   ],
+   "roles": []
+  },
+  "turbine": {
+   "level": "M2a_exact",
+   "modules": [
+    "compose:turbine",
+    "turbine"
+   ],
+   "names": [
+    "turbine"
+   ],
+   "roles": [
+    "turbine"
+   ]
+  },
+  "user": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  }
+ },
+ "notes": [],
+ "unowned_hits": 0,
+ "unresolved_sample": [
+  {
+   "callers": [
+    "discovery_service"
+   ],
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/discovery-service.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:discovery",
+   "line": 15,
+   "raw": "http://${eureka.instance.hostname}:${server.port}/eureka/",
+   "src": "config_repo"
+  },
+  {
+   "callers": [
+    "discovery_service"
+   ],
+   "file": "fernandoabcampos/microservices-config@bb5da24:MASTER/discovery-service.yml",
+   "how": "unresolved_name",
+   "kind": "config_url:discovery",
+   "line": 28,
+   "raw": "http://${eureka.instance.hostname}:${server.port}/eureka/",
+   "src": "config_repo"
+  }
+ ],
+ "use_config_repo": true
+}

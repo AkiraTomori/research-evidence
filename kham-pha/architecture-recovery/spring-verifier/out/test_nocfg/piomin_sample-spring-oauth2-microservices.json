@@ -1,0 +1,636 @@
+{
+ "app": "piomin_sample-spring-oauth2-microservices",
+ "config_clients": [],
+ "config_repos_used": [],
+ "edges": [
+  {
+   "detail": "explicit",
+   "edge": "account_service->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "account_service",
+     "file": "account/src/main/resources/application.yml",
+     "how": "R4_role_fallback:auth",
+     "kind": "config_url:auth",
+     "line": 19,
+     "raw": "http://localhost:9998/user",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "account_service",
+     "file": "account/src/main/java/pl/piomin/services/account/AccountService.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableResourceServer",
+     "line": 10,
+     "raw": "@EnableResourceServer",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "account_service->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "account_service",
+     "file": "account/src/main/resources/application.yml",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 24,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "account_service",
+     "file": "account/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 23,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "account_service",
+     "file": "account/src/main/java/pl/piomin/services/account/AccountService.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 9,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "auth_server->database_auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "database_auth_server"
+   ]
+  },
+  {
+   "detail": "explicit",
+   "edge": "auth_server->discovery_server",
+   "gt_rule": "L6",
+   "hits_fwd": [
+    {
+     "caller": "auth_server",
+     "file": "auth/src/main/resources/application.yml",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 30,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "auth_server",
+     "file": "auth/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 23,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "auth_server",
+     "file": "auth/src/main/java/pl/piomin/services/auth/AuthServer.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 20,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "customer_service->account_service",
+   "gt_rule": "L6",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "customer_service"
+   ]
+  },
+  {
+   "detail": "",
+   "edge": "customer_service->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "customer_service"
+   ]
+  },
+  {
+   "detail": "",
+   "edge": "customer_service->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "customer_service"
+   ]
+  },
+  {
+   "detail": "explicit",
+   "edge": "gateway_server->account_service",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "gateway_server",
+     "file": "gateway/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_serviceId",
+     "line": 25,
+     "raw": "account-service",
+     "src": "app",
+     "target": "account_service",
+     "tier": "explicit"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "explicit",
+   "edge": "gateway_server->auth_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "gateway_server",
+     "file": "gateway/src/main/resources/application.yml",
+     "how": "R1_alias",
+     "kind": "zuul_route_serviceId",
+     "line": 21,
+     "raw": "auth-server",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "gateway_server",
+     "file": "gateway/src/main/resources/application.yml",
+     "how": "R4_role_fallback:auth",
+     "kind": "config_url:auth",
+     "line": 39,
+     "raw": "http://localhost:8765/uua/oauth/token",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "gateway_server",
+     "file": "gateway/src/main/resources/application.yml",
+     "how": "R4_role_fallback:auth",
+     "kind": "config_url:auth",
+     "line": 40,
+     "raw": "http://localhost:8765/uua/oauth/authorize",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "gateway_server",
+     "file": "gateway/src/main/resources/application.yml",
+     "how": "R4_role_fallback:auth",
+     "kind": "config_url:auth",
+     "line": 43,
+     "raw": "http://localhost:8765/uaa/user",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "gateway_server",
+     "file": "gateway/src/main/java/pl/piomin/services/gateway/GatewayServer.java",
+     "how": "R3_role:auth",
+     "kind": "annotation:EnableOAuth2Sso",
+     "line": 16,
+     "raw": "@EnableOAuth2Sso",
+     "src": "app",
+     "target": "auth_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "gateway_server->database_gateway_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "database_gateway_server"
+   ]
+  },
+  {
+   "detail": "explicit",
+   "edge": "gateway_server->discovery_server",
+   "gt_rule": "L5",
+   "hits_fwd": [
+    {
+     "caller": "gateway_server",
+     "file": "gateway/src/main/resources/application.yml",
+     "how": "R4_role_fallback:discovery",
+     "kind": "config_url:discovery",
+     "line": 31,
+     "raw": "http://localhost:8761/eureka/",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "explicit"
+    },
+    {
+     "caller": "gateway_server",
+     "file": "gateway/pom.xml",
+     "how": "R3_role:discovery",
+     "kind": "dependency:eureka",
+     "line": 19,
+     "raw": "spring-cloud-starter-eureka",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    },
+    {
+     "caller": "gateway_server",
+     "file": "gateway/src/main/java/pl/piomin/services/gateway/GatewayServer.java",
+     "how": "R3_role:discovery",
+     "kind": "annotation:EnableDiscoveryClient",
+     "line": 17,
+     "raw": "@EnableDiscoveryClient",
+     "src": "app",
+     "target": "discovery_server",
+     "tier": "marker"
+    }
+   ],
+   "hits_rev": [],
+   "status": "verified",
+   "unmapped": []
+  },
+  {
+   "detail": "",
+   "edge": "user->gateway_server",
+   "gt_rule": "L5",
+   "hits_fwd": [],
+   "hits_rev": [],
+   "status": "unmapped_node",
+   "unmapped": [
+    "user"
+   ]
+  }
+ ],
+ "extra_code_edges": [],
+ "hits": [
+  {
+   "caller": "account_service",
+   "file": "account/src/main/resources/application.yml",
+   "how": "R4_role_fallback:auth",
+   "kind": "config_url:auth",
+   "line": 19,
+   "raw": "http://localhost:9998/user",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "account_service",
+   "file": "account/src/main/java/pl/piomin/services/account/AccountService.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableResourceServer",
+   "line": 10,
+   "raw": "@EnableResourceServer",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "account_service",
+   "file": "account/src/main/resources/application.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 24,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "account_service",
+   "file": "account/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 23,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "account_service",
+   "file": "account/src/main/java/pl/piomin/services/account/AccountService.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 9,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth/src/main/resources/application.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 30,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 23,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "auth_server",
+   "file": "auth/src/main/java/pl/piomin/services/auth/AuthServer.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 20,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "gateway_server",
+   "file": "gateway/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_serviceId",
+   "line": 25,
+   "raw": "account-service",
+   "src": "app",
+   "target": "account_service",
+   "tier": "explicit"
+  },
+  {
+   "caller": "gateway_server",
+   "file": "gateway/src/main/resources/application.yml",
+   "how": "R1_alias",
+   "kind": "zuul_route_serviceId",
+   "line": 21,
+   "raw": "auth-server",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "gateway_server",
+   "file": "gateway/src/main/resources/application.yml",
+   "how": "R4_role_fallback:auth",
+   "kind": "config_url:auth",
+   "line": 39,
+   "raw": "http://localhost:8765/uua/oauth/token",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "gateway_server",
+   "file": "gateway/src/main/resources/application.yml",
+   "how": "R4_role_fallback:auth",
+   "kind": "config_url:auth",
+   "line": 40,
+   "raw": "http://localhost:8765/uua/oauth/authorize",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "gateway_server",
+   "file": "gateway/src/main/resources/application.yml",
+   "how": "R4_role_fallback:auth",
+   "kind": "config_url:auth",
+   "line": 43,
+   "raw": "http://localhost:8765/uaa/user",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "gateway_server",
+   "file": "gateway/src/main/java/pl/piomin/services/gateway/GatewayServer.java",
+   "how": "R3_role:auth",
+   "kind": "annotation:EnableOAuth2Sso",
+   "line": 16,
+   "raw": "@EnableOAuth2Sso",
+   "src": "app",
+   "target": "auth_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "gateway_server",
+   "file": "gateway/src/main/resources/application.yml",
+   "how": "R4_role_fallback:discovery",
+   "kind": "config_url:discovery",
+   "line": 31,
+   "raw": "http://localhost:8761/eureka/",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "explicit"
+  },
+  {
+   "caller": "gateway_server",
+   "file": "gateway/pom.xml",
+   "how": "R3_role:discovery",
+   "kind": "dependency:eureka",
+   "line": 19,
+   "raw": "spring-cloud-starter-eureka",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  },
+  {
+   "caller": "gateway_server",
+   "file": "gateway/src/main/java/pl/piomin/services/gateway/GatewayServer.java",
+   "how": "R3_role:discovery",
+   "kind": "annotation:EnableDiscoveryClient",
+   "line": 17,
+   "raw": "@EnableDiscoveryClient",
+   "src": "app",
+   "target": "discovery_server",
+   "tier": "marker"
+  }
+ ],
+ "n_hits": 17,
+ "n_shared_dropped": 0,
+ "n_unresolved": 4,
+ "node_mapping": {
+  "account_service": {
+   "level": "M2a_exact",
+   "modules": [
+    "account"
+   ],
+   "names": [
+    "account",
+    "account-service"
+   ],
+   "roles": []
+  },
+  "auth_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "auth"
+   ],
+   "names": [
+    "auth",
+    "auth-server"
+   ],
+   "roles": [
+    "auth"
+   ]
+  },
+  "customer_service": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "database_auth_server": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "database_gateway_server": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  },
+  "discovery_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "discovery"
+   ],
+   "names": [
+    "discovery",
+    "discovery-server"
+   ],
+   "roles": [
+    "discovery"
+   ]
+  },
+  "gateway_server": {
+   "level": "M2a_exact",
+   "modules": [
+    "gateway"
+   ],
+   "names": [
+    "gateway",
+    "gateway-server"
+   ],
+   "roles": []
+  },
+  "user": {
+   "level": "unmapped",
+   "modules": [],
+   "names": [],
+   "roles": []
+  }
+ },
+ "notes": [],
+ "unowned_hits": 0,
+ "unresolved_sample": [
+  {
+   "callers": [
+    "auth_server"
+   ],
+   "file": "auth/pom.xml",
+   "how": "no_role_node:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 39,
+   "raw": "mysql-connector-java",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "auth_server"
+   ],
+   "file": "auth/src/main/resources/application.yml",
+   "how": "unresolved_local",
+   "kind": "jdbc:mysql",
+   "line": 8,
+   "raw": "jdbc:mysql://192.168.99.100:33306/default?useSSL=false",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "gateway_server"
+   ],
+   "file": "gateway/pom.xml",
+   "how": "no_role_node:mysql",
+   "kind": "dependency:mysql-connector",
+   "line": 47,
+   "raw": "mysql-connector-java",
+   "src": "app"
+  },
+  {
+   "callers": [
+    "gateway_server"
+   ],
+   "file": "gateway/src/main/resources/application.yml",
+   "how": "unresolved_local",
+   "kind": "jdbc:mysql",
+   "line": 8,
+   "raw": "jdbc:mysql://192.168.99.100:33306/default?useSSL=false",
+   "src": "app"
+  }
+ ],
+ "use_config_repo": false
+}
