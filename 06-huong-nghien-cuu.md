@@ -36,7 +36,7 @@ Mọi con số dưới đây là **kết quả công bố, nhóm chưa tự ch�
 - **H2:** HerAgent ([arXiv 2611.18443](https://arxiv.org/abs/2611.18443), 11/2026) đạt 90.7% trên SetupBench và 94.0% trên Repo2Run với gpt-5.4 (tính thành công nếu 1 trong 3 lần qua). FDE-Bench (09/2026): 52.9–75.0%; DeployBench (06/2026): 7.8–51.0%. Benchmark cũ đã gần trần; còn chỗ ở triển khai và artifact nghiên cứu, nhưng rất đông bài.
 - **H3:** Claude Code + Opus 4.8 đạt 41.4% trên DepBench (["Update from Hell"](https://arxiv.org/abs/2608.30300), 11/2026); BigBag ([arXiv 2606.24446](https://arxiv.org/abs/2606.24446), 06/2026) sửa được 78.6% lỗi biên dịch trên BUMP.
 
-**Người dùng chọn khảo sát H1 trước (2026-12-24).**
+**Người dùng chọn khảo sát H1 trước (2026-12-24).** Kết quả tự chạy cùng ngày: Claude Code (`claude-sonnet-5-5`) qua 54/55 task của 3 project Web-Bench trong 2 lần thử, $4.61, nên H1 **chạm trần** theo điều kiện dừng. Chi tiết: [kham-pha/agent-web-app/pilot-3task](kham-pha/agent-web-app/pilot-3task/README.md).
 
 ## Kiểm tra 1–2 ngày cho từng ứng viên (chưa chạy)
 

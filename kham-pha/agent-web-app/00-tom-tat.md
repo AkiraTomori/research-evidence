@@ -1,6 +1,6 @@
 # Khảo sát bề nổi: agent xây web app (H1)
 
-[← Các hướng](../../06-huong-nghien-cuu.md) · Tra cứu ngày 2026-12-24 · Trạng thái: `Exploring`, mới đọc abstract và bảng kết quả, **chưa chạy gì**
+[← Các hướng](../../06-huong-nghien-cuu.md) · Tra cứu ngày 2026-12-24 · Trạng thái: **chạm trần theo điều kiện dừng** sau khi tự chạy 3 project Web-Bench (2026-12-24), xem mục 8
 
 Bài toán: agent nhận yêu cầu bằng ngôn ngữ tự nhiên, rồi xây một web app (frontend, backend, database) chạy được và làm đúng chức năng.
 
@@ -63,3 +63,19 @@ Một nghiên cứu thực nghiệm ([arXiv 2608.20903](https://arxiv.org/abs/26
 1. Đọc kỹ repo Web-Bench: cách chạy harness, Docker, cách gắn Claude Code, chi phí ước tính cho một phần nhỏ (ví dụ 2–3 project × 20 task).
 2. Chốt điều kiện dừng trước khi chạy: agent đạt ≥ 85% thì bỏ; ≤ 5% thì bỏ; ở giữa thì đọc tay các ca hỏng, từ một nửa trở lên cùng một kiểu sửa được bằng hệ thống thì mới đi tiếp.
 3. Báo chi phí trước khi chạy.
+
+## 8. Kết quả tự chạy (2026-12-24)
+
+Claude Code (`claude-sonnet-5-5`, chỉ đọc/ghi file) trên 3 project Web-Bench bằng harness gốc: react, expressjs, threejs. Chi tiết, script, SHA-256 và báo cáo gốc: [pilot-3task/](pilot-3task/README.md).
+
+| Project | pass@1 (harness, tính theo chuỗi) | pass@2 (harness) | Qua ngay lần đầu |
+|---|---|---|---|
+| react | 40% | 100% | 19/20 |
+| expressjs | 25% | 100% | 17/20 |
+| threejs | 20% | 65% (dừng ở task-14) | 12/15 |
+
+- Tính theo task: 54/55 task qua trong 2 lần. Lần hỏng hẳn duy nhất (threejs task-14) nằm ở một test có vẻ kiểm cách cài đặt chứ không kiểm hành vi (nhận định của agent, chưa có người thứ hai kiểm).
+- Lỗi lần đầu là hiểu sai đề, ví dụ "dưới" trong không gian 3D là trục nào. Một thông báo lỗi test là đủ để agent tự sửa. Không thấy kiểu lỗi lặp lại để xây hệ thống.
+- So với WatchPoint (Sonnet 4.6, 13.4% pass@1 trên toàn bộ benchmark): model hiện tại tốt hơn nhiều. Số liệu trong paper chậm vài tháng so với model mới nhất.
+- Tổng chi phí: $4.61 theo giá API, khoảng nửa buổi.
+- **Kết luận theo điều kiện dừng đã chốt: H1 chạm trần với model hiện tại.** n = 1, 3/50 project.
