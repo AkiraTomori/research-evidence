@@ -31,7 +31,7 @@
 | [pilot/06-artifact-subscription.md](pilot/06-artifact-subscription.md) | CIAO, ArchView, Code2UML chạy bằng subscription; kiểm lại audit Code2UML (63% "not_found" có dùng trong code); R2ABench: đổi judge làm Edge F1 đổi tới 3 lần; SARIF không trùng kết quả công bố; Code of Theseus (Arcan + LLM) sai wiring MediaStore | Khi bàn baseline và novelty của G-b, G-c |
 | [wp03/01-sua-bo-kiem-va-bbb.md](wp03/01-sua-bo-kiem-va-bbb.md) | Sửa lỗi bộ kiểm (2 cạnh sai, không phải 1), mở rộng Scala/Groovy, GT BigBlueButton (10 verified; gold standard ArDoCo thiếu) | Khi dùng GT BBB |
 | [wp03/00-data-cards.md](wp03/00-data-cards.md) | Data card 14 dự án (commit, license, kích thước, đặc tả, GT) và kích thước so với context: TEAMMATES, JabRef, BBB vượt 1M token (ước lượng) | Khi chọn dataset |
-| [pilot/07-g-r2a-kiem-mu.md](pilot/07-g-r2a-kiem-mu.md) | Kiểm mù bộ kiểm trên 6 repo G-R2A + đo sơ đồ tham chiếu với code: chỉ 14/33 cạnh kiểm được khớp chiều; bộ kiểm lộ 1 lỗi | Khi chọn dataset (WP03) |
+| [pilot/07-g-r2a-kiem-mu.md](pilot/07-g-r2a-kiem-mu.md) | Kiểm mù bộ kiểm trên 6 repo G-R2A + đo sơ đồ tham chiếu với code: chỉ 13/33 cạnh kiểm được khớp chiều (sau sửa lỗi); bộ kiểm lộ 1 lỗi (gây 2 cạnh sai, đã sửa) | Khi chọn dataset (WP03) |
 | [06-khao-sat-multi-agent-diagram.md](06-khao-sat-multi-agent-diagram.md) | Khảo sát multi-agent × sinh sơ đồ theo khung training: ai làm gì, kiểm chứng ra sao, gap G-a…G-f; audit R2ABench, ArchView | Viết chương khảo sát / chọn hướng |
 
 ## Tiến độ theo research brief (Master Prompt), cập nhật 2026-12-23
