@@ -1,0 +1,134 @@
+{
+ "project": "jhipster__1",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "BankAccount->Operation",
+   "status": "verified",
+   "kinds": {
+    "use": 6,
+    "var_use": 2
+   },
+   "n_hits": 8,
+   "examples": [
+    "src/main/java/io/github/jhipster/sample/domain/BankAccount.java:46 (use)",
+    "src/main/java/io/github/jhipster/sample/domain/BankAccount.java:102 (use)",
+    "src/main/java/io/github/jhipster/sample/domain/BankAccount.java:106 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BankAccount->User",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/io/github/jhipster/sample/domain/BankAccount.java:41 (use)",
+    "src/main/java/io/github/jhipster/sample/domain/BankAccount.java:89 (use)",
+    "src/main/java/io/github/jhipster/sample/domain/BankAccount.java:93 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Label->Operation",
+   "status": "verified",
+   "kinds": {
+    "use": 6,
+    "var_use": 2
+   },
+   "n_hits": 8,
+   "examples": [
+    "src/main/java/io/github/jhipster/sample/domain/Label.java:39 (use)",
+    "src/main/java/io/github/jhipster/sample/domain/Label.java:69 (use)",
+    "src/main/java/io/github/jhipster/sample/domain/Label.java:73 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Operation->BankAccount",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "src/main/java/io/github/jhipster/sample/domain/Operation.java:46 (use)",
+    "src/main/java/io/github/jhipster/sample/domain/Operation.java:112 (use)",
+    "src/main/java/io/github/jhipster/sample/domain/Operation.java:116 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Operation->Label",
+   "status": "verified",
+   "kinds": {
+    "use": 6
+   },
+   "n_hits": 6,
+   "examples": [
+    "src/main/java/io/github/jhipster/sample/domain/Operation.java:56 (use)",
+    "src/main/java/io/github/jhipster/sample/domain/Operation.java:125 (use)",
+    "src/main/java/io/github/jhipster/sample/domain/Operation.java:129 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "User->AbstractAuditingEntity",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "src/main/java/io/github/jhipster/sample/domain/User.java:27 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "User->Authority",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "src/main/java/io/github/jhipster/sample/domain/User.java:102 (use)",
+    "src/main/java/io/github/jhipster/sample/domain/User.java:201 (use)",
+    "src/main/java/io/github/jhipster/sample/domain/User.java:205 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "User->NotSortable",
+   "status": "verified",
+   "kinds": {
+    "use": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "src/main/java/io/github/jhipster/sample/domain/User.java:48 (use)",
+    "src/main/java/io/github/jhipster/sample/domain/User.java:74 (use)",
+    "src/main/java/io/github/jhipster/sample/domain/User.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  }
+ ]
+}

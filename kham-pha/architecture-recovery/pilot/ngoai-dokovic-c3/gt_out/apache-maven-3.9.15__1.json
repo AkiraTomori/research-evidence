@@ -1,0 +1,1328 @@
+{
+ "project": "apache-maven-3.9.15__1",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "DefaultDependencyResolutionRequest->DependencyResolutionRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionRequest.java:27 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionRequest.java:56 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionRequest.java:61 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultDependencyResolutionRequest->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionRequest.java:29 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionRequest.java:39 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionRequest.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultDependencyResolutionResult->DependencyResolutionResult",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionResult.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultMavenProjectBuilder->DefaultProjectBuilderConfiguration",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:184 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:215 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:251 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultMavenProjectBuilder->DefaultProjectBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:67 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultMavenProjectBuilder->InvalidProjectModelException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:165 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultMavenProjectBuilder->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 11,
+    "var_use": 1
+   },
+   "n_hits": 12,
+   "examples": [
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:171 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:182 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:191 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultMavenProjectBuilder->MavenProjectBuilder",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:49 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultMavenProjectBuilder->ProjectBuilder",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:54 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:175 (var_use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:203 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultMavenProjectBuilder->ProjectBuilderConfiguration",
+   "status": "verified",
+   "kinds": {
+    "use": 8,
+    "var_use": 12
+   },
+   "n_hits": 20,
+   "examples": [
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:66 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:72 (var_use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:73 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultMavenProjectBuilder->ProjectBuildingException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 16
+   },
+   "n_hits": 16,
+   "examples": [
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:127 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:147 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:163 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultMavenProjectBuilder->ProjectBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 7,
+    "var_use": 25
+   },
+   "n_hits": 32,
+   "examples": [
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:66 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:69 (var_use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java:70 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultMavenProjectHelper->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 6,
+    "var_use": 6
+   },
+   "n_hits": 12,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultMavenProjectHelper.java:43 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultMavenProjectHelper.java:56 (var_use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultMavenProjectHelper.java:64 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultMavenProjectHelper->MavenProjectHelper",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultMavenProjectHelper.java:37 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultMavenProjectHelper.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuildingListener->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 3,
+    "var_use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java:42 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java:53 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java:70 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuildingListener->ProjectBuildingHelper",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java:44 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java:54 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java:79 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuildingListener->ProjectBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java:46 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java:55 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java:61 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuildingListener->ProjectRealmCache",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java:91 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java:94 (var_use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java:95 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->DefaultDependencyResolutionRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:223 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:317 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->DefaultModelBuildingListener",
+   "status": "verified",
+   "kinds": {
+    "use": 6,
+    "var_use": 1
+   },
+   "n_hits": 7,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:166 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:167 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:441 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->DefaultProjectBuildingResult",
+   "status": "verified",
+   "kinds": {
+    "var_use": 30,
+    "use": 6
+   },
+   "n_hits": 36,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:179 (var_use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:186 (var_use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:205 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->DependencyResolutionException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:225 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->DependencyResolutionResult",
+   "status": "verified",
+   "kinds": {
+    "use": 4,
+    "var_use": 2
+   },
+   "n_hits": 6,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:199 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:219 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:220 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 18,
+    "var_use": 50
+   },
+   "n_hits": 68,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:155 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:163 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:164 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->ProjectBuilder",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:84 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:85 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->ProjectBuildingException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 12
+   },
+   "n_hits": 12,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:122 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:138 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:149 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->ProjectBuildingHelper",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:100 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:196 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->ProjectBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 12,
+    "var_use": 34
+   },
+   "n_hits": 46,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:122 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:129 (var_use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:137 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->ProjectBuildingResult",
+   "status": "verified",
+   "kinds": {
+    "use": 11
+   },
+   "n_hits": 11,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:122 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:137 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:148 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->ProjectDependenciesResolver",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:112 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:224 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->ProjectModelResolver",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:269 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->ReactorModelCache",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:363 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilder->ReactorModelPool",
+   "status": "verified",
+   "kinds": {
+    "use": 4,
+    "var_use": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:358 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:590 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java:593 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuilderConfiguration->ProjectBuilderConfiguration",
+   "status": "verified",
+   "kinds": {
+    "use": 6
+   },
+   "n_hits": 6,
+   "examples": [
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultProjectBuilderConfiguration.java:31 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultProjectBuilderConfiguration.java:45 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/DefaultProjectBuilderConfiguration.java:54 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuildingHelper->ExtensionDescriptor",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java:180 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java:185 (var_use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java:186 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuildingHelper->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java:135 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java:250 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java:251 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuildingHelper->ProjectBuildingHelper",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java:62 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java:63 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuildingHelper->ProjectBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 3,
+    "var_use": 5
+   },
+   "n_hits": 8,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java:86 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java:94 (var_use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java:96 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuildingHelper->ProjectRealmCache",
+   "status": "verified",
+   "kinds": {
+    "use": 6,
+    "var_use": 7
+   },
+   "n_hits": 13,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java:75 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java:134 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java:164 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuildingRequest->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingRequest.java:46 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingRequest.java:102 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingRequest.java:106 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuildingRequest->ProjectBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 14,
+    "var_use": 16
+   },
+   "n_hits": 30,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingRequest.java:36 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingRequest.java:69 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingRequest.java:82 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuildingResult->DependencyResolutionResult",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingResult.java:42 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingResult.java:52 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingResult.java:95 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuildingResult->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 3,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingResult.java:38 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingResult.java:52 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingResult.java:54 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectBuildingResult->ProjectBuildingResult",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingResult.java:32 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectDependenciesResolver->DefaultDependencyResolutionResult",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:72 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:152 (var_use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:154 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectDependenciesResolver->DependencyResolutionException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:69 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:157 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:185 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectDependenciesResolver->DependencyResolutionRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:68 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:74 (var_use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:75 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectDependenciesResolver->DependencyResolutionResult",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectDependenciesResolver->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 3,
+    "var_use": 13
+   },
+   "n_hits": 16,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:74 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:94 (var_use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:96 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectDependenciesResolver->ProjectDependenciesResolver",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:56 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:57 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectDependenciesResolver->RepositorySessionDecorator",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:66 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java:86 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectRealmCache->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectRealmCache.java:118 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultProjectRealmCache->ProjectRealmCache",
+   "status": "verified",
+   "kinds": {
+    "use": 10,
+    "var_use": 1
+   },
+   "n_hits": 11,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectRealmCache.java:36 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectRealmCache.java:37 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DefaultProjectRealmCache.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DependencyResolutionException->DependencyResolutionResult",
+   "status": "verified",
+   "kinds": {
+    "use": 4,
+    "var_use": 3
+   },
+   "n_hits": 7,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionException.java:30 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionException.java:33 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionException.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DependencyResolutionRequest->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionRequest.java:36 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionRequest.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DuplicateArtifactAttachmentException->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 4,
+    "var_use": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/DuplicateArtifactAttachmentException.java:38 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DuplicateArtifactAttachmentException.java:40 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/DuplicateArtifactAttachmentException.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ExtensionDescriptorBuilder->ExtensionDescriptor",
+   "status": "verified",
+   "kinds": {
+    "use": 4,
+    "var_use": 2
+   },
+   "n_hits": 6,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptorBuilder.java:57 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptorBuilder.java:58 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptorBuilder.java:86 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InvalidProjectModelException->ProjectBuildingException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-compat/src/main/java/org/apache/maven/project/InvalidProjectModelException.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InvalidProjectVersionException->ProjectBuildingException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/InvalidProjectVersionException.java:28 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MavenProject->DuplicateArtifactAttachmentException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/MavenProject.java:855 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MavenProject->ProjectBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/MavenProject.java:1522 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/MavenProject.java:1929 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/MavenProject.java:1942 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MavenProjectBuilder->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 9
+   },
+   "n_hits": 9,
+   "examples": [
+    "maven-compat/src/main/java/org/apache/maven/project/MavenProjectBuilder.java:37 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/MavenProjectBuilder.java:41 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/MavenProjectBuilder.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MavenProjectBuilder->ProjectBuilderConfiguration",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-compat/src/main/java/org/apache/maven/project/MavenProjectBuilder.java:37 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/MavenProjectBuilder.java:60 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MavenProjectBuilder->ProjectBuildingException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 9
+   },
+   "n_hits": 9,
+   "examples": [
+    "maven-compat/src/main/java/org/apache/maven/project/MavenProjectBuilder.java:37 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/MavenProjectBuilder.java:42 (use)",
+    "maven-compat/src/main/java/org/apache/maven/project/MavenProjectBuilder.java:47 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "MavenProjectHelper->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/MavenProjectHelper.java:36 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/MavenProjectHelper.java:44 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/MavenProjectHelper.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectBuilder->ProjectBuildingException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java:40 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java:51 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java:65 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectBuilder->ProjectBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java:40 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java:50 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java:64 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectBuilder->ProjectBuildingResult",
+   "status": "verified",
+   "kinds": {
+    "use": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java:40 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java:50 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java:64 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectBuildingException->ProjectBuildingResult",
+   "status": "verified",
+   "kinds": {
+    "use": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingException.java:37 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingException.java:67 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingException.java:93 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectBuildingHelper->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingHelper.java:67 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingHelper.java:77 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectBuildingHelper->ProjectBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingHelper.java:54 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingHelper.java:67 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectBuildingHelper->ProjectRealmCache",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingHelper.java:67 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectBuildingRequest->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingRequest.java:82 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingRequest.java:84 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectBuildingResult->DependencyResolutionResult",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingResult.java:70 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectBuildingResult->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingResult.java:55 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectDependenciesResolver->DependencyResolutionException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectDependenciesResolver.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectDependenciesResolver->DependencyResolutionRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectDependenciesResolver.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectDependenciesResolver->DependencyResolutionResult",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectDependenciesResolver.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectModelResolver->ProjectBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectModelResolver.java:79 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectModelResolver.java:87 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectModelResolver.java:134 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectModelResolver->ReactorModelPool",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectModelResolver.java:77 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectModelResolver.java:88 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectModelResolver.java:163 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectRealmCache->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectRealmCache.java:82 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectSorter->DuplicateProjectException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectSorter.java:75 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectSorter.java:90 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ProjectSorter->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 19,
+    "var_use": 11
+   },
+   "n_hits": 30,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/ProjectSorter.java:46 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectSorter.java:48 (use)",
+    "maven-core/src/main/java/org/apache/maven/project/ProjectSorter.java:50 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RepositorySessionDecorator->MavenProject",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-core/src/main/java/org/apache/maven/project/RepositorySessionDecorator.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  }
+ ]
+}

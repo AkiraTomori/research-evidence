@@ -1,0 +1,1340 @@
+{
+ "project": "apache-maven-3.9.15__0",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "AbstractModelBuildingListener->ModelBuildingEvent",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/AbstractModelBuildingListener.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AbstractModelBuildingListener->ModelBuildingListener",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/AbstractModelBuildingListener.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->DefaultModelBuildingEvent",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:1291 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->DefaultModelBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:558 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:1219 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->DefaultModelBuildingResult",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:255 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:562 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->DefaultModelProblemCollector",
+   "status": "verified",
+   "kinds": {
+    "use": 16,
+    "var_use": 2
+   },
+   "n_hits": 18,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:257 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:431 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:506 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->FileModelSource",
+   "status": "verified",
+   "kinds": {
+    "use": 5,
+    "var_use": 1
+   },
+   "n_hits": 6,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:577 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:839 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:844 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->FilterModelBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:1062 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelBuilder",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:98 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelBuildingEvent",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:1291 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelBuildingEventCatapult",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:516 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:1286 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:1293 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelBuildingException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 11
+   },
+   "n_hits": 11,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:247 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:253 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:496 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelBuildingListener",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:1288 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 22,
+    "var_use": 38
+   },
+   "n_hits": 60,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:247 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:252 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:260 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelBuildingResult",
+   "status": "verified",
+   "kinds": {
+    "use": 6,
+    "var_use": 8
+   },
+   "n_hits": 14,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:247 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:252 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:272 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelCache",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:1265 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:1267 (var_use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:1272 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelCacheTag",
+   "status": "verified",
+   "kinds": {
+    "use": 6,
+    "var_use": 3
+   },
+   "n_hits": 9,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:819 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:828 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:1175 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelData",
+   "status": "verified",
+   "kinds": {
+    "use": 15,
+    "var_use": 33
+   },
+   "n_hits": 48,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:285 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:286 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:289 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelProblem",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 27
+   },
+   "n_hits": 29,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:57 (import)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:58 (import)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:365 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelProblemCollector",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:704 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:747 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:766 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelProblemCollectorExt",
+   "status": "verified",
+   "kinds": {
+    "var_use": 47,
+    "use": 2
+   },
+   "n_hits": 49,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:268 (var_use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:283 (var_use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:300 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelProblemCollectorRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 23
+   },
+   "n_hits": 23,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:365 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:460 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:610 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelProblemUtils",
+   "status": "verified",
+   "kinds": {
+    "use": 10
+   },
+   "n_hits": 10,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:621 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:854 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:928 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelProcessor",
+   "status": "verified",
+   "kinds": {
+    "use": 6,
+    "var_use": 2
+   },
+   "n_hits": 8,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:100 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:154 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:589 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelSource",
+   "status": "verified",
+   "kinds": {
+    "use": 8,
+    "var_use": 9
+   },
+   "n_hits": 17,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:571 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:583 (var_use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:594 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->ModelSource2",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:843 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:999 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:1009 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilder->Result",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:90 (import)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:91 (import)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java:557 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilderFactory->DefaultModelBuilder",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 18
+   },
+   "n_hits": 20,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilderFactory.java:201 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilderFactory.java:202 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilderFactory.java:204 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilderFactory->DefaultModelProcessor",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilderFactory.java:81 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilderFactory.java:82 (var_use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilderFactory.java:83 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilderFactory->ModelBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilderFactory.java:230 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilderFactory->ModelProblemCollector",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilderFactory.java:230 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuilderFactory->ModelProcessor",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilderFactory.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuildingEvent->ModelBuildingEvent",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingEvent.java:28 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuildingEvent->ModelBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingEvent.java:32 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingEvent.java:36 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingEvent.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuildingEvent->ModelProblemCollector",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingEvent.java:34 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingEvent.java:36 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingEvent.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuildingRequest->FileModelSource",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java:116 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuildingRequest->ModelBuildingListener",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java:67 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java:307 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java:312 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuildingRequest->ModelBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 6,
+    "var_use": 15
+   },
+   "n_hits": 21,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java:37 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java:83 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java:84 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuildingRequest->ModelCache",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java:69 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java:319 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java:324 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuildingRequest->ModelSource",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java:43 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java:114 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java:122 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuildingResult->ModelBuildingResult",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingResult.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelBuildingResult->ModelProblem",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingResult.java:47 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingResult.java:135 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingResult.java:139 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelProblem->ModelProblem",
+   "status": "verified",
+   "kinds": {
+    "use": 10
+   },
+   "n_hits": 10,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblem.java:30 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblem.java:44 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblem.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelProblem->ModelProblemUtils",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblem.java:72 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblem.java:75 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblem.java:171 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelProblemCollector->DefaultModelBuildingResult",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:167 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:168 (var_use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:169 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelProblemCollector->DefaultModelProblem",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:151 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelProblemCollector->ModelBuildingException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:164 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:176 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelProblemCollector->ModelBuildingResult",
+   "status": "verified",
+   "kinds": {
+    "use": 3,
+    "var_use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:39 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:51 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:53 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelProblemCollector->ModelProblem",
+   "status": "verified",
+   "kinds": {
+    "use": 10,
+    "var_use": 3
+   },
+   "n_hits": 13,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:41 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:49 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:55 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelProblemCollector->ModelProblemCollectorExt",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelProblemCollector->ModelProblemCollectorRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 12
+   },
+   "n_hits": 13,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:125 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:131 (var_use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:132 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelProblemCollector->ModelProblemUtils",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:89 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:95 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java:107 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultModelProcessor->ModelProcessor",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProcessor.java:63 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProcessor.java:64 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FileModelSource->ModelSource2",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/FileModelSource.java:31 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/FileModelSource.java:54 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FilterModelBuildingRequest->ModelBuildingListener",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java:202 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java:207 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FilterModelBuildingRequest->ModelBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 7,
+    "var_use": 34
+   },
+   "n_hits": 41,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java:37 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java:39 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FilterModelBuildingRequest->ModelCache",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java:214 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java:219 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "FilterModelBuildingRequest->ModelSource",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java:58 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java:63 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuilder->ModelBuildingException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuilder.java:39 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuilder.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuilder->ModelBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuilder.java:39 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuilder.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuilder->ModelBuildingResult",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuilder.java:39 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuilder.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuilder->Result",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuilder.java:57 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuildingEvent->ModelBuildingRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEvent.java:42 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuildingEvent->ModelProblemCollector",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEvent.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuildingEventCatapult->ModelBuildingEvent",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEventCatapult.java:35 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEventCatapult.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuildingEventCatapult->ModelBuildingListener",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEventCatapult.java:35 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEventCatapult.java:39 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEventCatapult.java:40 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuildingException->DefaultModelBuildingResult",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java:52 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java:56 (var_use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java:57 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuildingException->ModelBuildingResult",
+   "status": "verified",
+   "kinds": {
+    "use": 4,
+    "var_use": 8
+   },
+   "n_hits": 12,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java:37 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java:70 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuildingException->ModelProblem",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java:48 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java:118 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java:132 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuildingException->ModelProblemUtils",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java:152 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuildingListener->ModelBuildingEvent",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingListener.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuildingRequest->ModelBuildingListener",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingRequest.java:306 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingRequest.java:314 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuildingRequest->ModelCache",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingRequest.java:321 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingRequest.java:330 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuildingRequest->ModelSource",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingRequest.java:84 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingRequest.java:93 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelBuildingResult->ModelProblem",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingResult.java:95 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelCacheTag->ModelData",
+   "status": "verified",
+   "kinds": {
+    "use": 6,
+    "var_use": 3
+   },
+   "n_hits": 9,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCacheTag.java:68 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCacheTag.java:76 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCacheTag.java:77 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelData->ModelSource",
+   "status": "verified",
+   "kinds": {
+    "use": 4
+   },
+   "n_hits": 4,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelData.java:33 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelData.java:52 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelData.java:65 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelProblemCollector->ModelProblemCollectorRequest",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollector.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelProblemCollectorExt->ModelProblem",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorExt.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelProblemCollectorExt->ModelProblemCollector",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorExt.java:27 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelProblemCollectorRequest->ModelProblem",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 5
+   },
+   "n_hits": 7,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorRequest.java:24 (import)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorRequest.java:25 (import)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorRequest.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelProblemUtils->ModelProblem",
+   "status": "verified",
+   "kinds": {
+    "use": 1,
+    "var_use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemUtils.java:122 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemUtils.java:125 (var_use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemUtils.java:126 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ModelSource2->ModelSource",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelSource2.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Result->ModelProblem",
+   "status": "verified",
+   "kinds": {
+    "use": 24
+   },
+   "n_hits": 24,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/Result.java:51 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/Result.java:60 (use)",
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/Result.java:72 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "StringModelSource->ModelSource",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/StringModelSource.java:31 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UrlModelSource->ModelSource",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "maven-model-builder/src/main/java/org/apache/maven/model/building/UrlModelSource.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  }
+ ]
+}

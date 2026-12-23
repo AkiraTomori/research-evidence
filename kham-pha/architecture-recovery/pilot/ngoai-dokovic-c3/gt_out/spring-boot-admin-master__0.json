@@ -1,0 +1,113 @@
+{
+ "project": "spring-boot-admin-master__0",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "Application->Instance",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/Application.java:41 (use)",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/Application.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EventsourcingInstanceRepository->Instance",
+   "status": "verified",
+   "kinds": {
+    "use": 9,
+    "var_use": 1
+   },
+   "n_hits": 10,
+   "examples": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/EventsourcingInstanceRepository.java:55 (use)",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/EventsourcingInstanceRepository.java:56 (var_use)",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/EventsourcingInstanceRepository.java:60 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "EventsourcingInstanceRepository->InstanceRepository",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/EventsourcingInstanceRepository.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "Instance->Application",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/Instance.java:173 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceRepository->Instance",
+   "status": "verified",
+   "kinds": {
+    "use": 6
+   },
+   "n_hits": 6,
+   "examples": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/InstanceRepository.java:38 (use)",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/InstanceRepository.java:43 (use)",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/InstanceRepository.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SnapshottingInstanceRepository->EventsourcingInstanceRepository",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/SnapshottingInstanceRepository.java:43 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SnapshottingInstanceRepository->Instance",
+   "status": "verified",
+   "kinds": {
+    "use": 6,
+    "var_use": 4
+   },
+   "n_hits": 10,
+   "examples": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/SnapshottingInstanceRepository.java:49 (use)",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/SnapshottingInstanceRepository.java:63 (use)",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/SnapshottingInstanceRepository.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  }
+ ]
+}

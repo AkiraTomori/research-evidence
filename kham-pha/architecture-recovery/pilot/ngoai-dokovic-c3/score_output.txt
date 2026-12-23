@@ -1,0 +1,34 @@
+
+## Tổng
+nhóm                                   sơ đồ cạnh chấm verified  weak  no_ev  ngược precision  recall  ngoài
+tất cả                                   540      8165     7007   437    679     42     0.858   0.445  10531
+
+## Theo điều kiện input
+nhóm                                   sơ đồ cạnh chấm verified  weak  no_ev  ngược precision  recall  ngoài
+code_only                                180      1524     1075    61    371     17     0.705   0.205   2851
+combined                                 180      2667     2239   159    248     21     0.840   0.426   3582
+sa_only                                  180      3974     3693   217     60      4     0.929   0.703   4098
+
+## Theo dự án × điều kiện
+nhóm                                   sơ đồ cạnh chấm verified  weak  no_ev  ngược precision  recall  ngoài
+('apache-maven-3.9.1', 'code_only')       60      1115      823    61    219     12     0.738   0.177   1808
+('apache-maven-3.9.1', 'combined')        60      2296     1902   159    219     16     0.828   0.409   1974
+('apache-maven-3.9.1', 'sa_only')         60      3603     3342   217     40      4     0.928   0.719   2820
+('jhipster', 'code_only')                 60       148      140     0      5      3     0.946   0.389    633
+('jhipster', 'combined')                  60       179      174     0      0      5     0.972   0.483    845
+('jhipster', 'sa_only')                   60       178      171     0      7      0     0.961   0.475    720
+('spring-boot-admin-', 'code_only')       60       261      112     0    147      2     0.429   0.467    410
+('spring-boot-admin-', 'combined')        60       192      163     0     29      0     0.849   0.679    763
+('spring-boot-admin-', 'sa_only')         60       193      180     0     13      0     0.933   0.750    558
+
+## Theo model × điều kiện
+nhóm                                   sơ đồ cạnh chấm verified  weak  no_ev  ngược precision  recall  ngoài
+('gemini-2.5-flash', 'code_only')         60       791      589    29    170      3     0.745   0.337   1203
+('gemini-2.5-flash', 'combined')          60      1387     1279    80     28      0     0.922   0.731    840
+('gemini-2.5-flash', 'sa_only')           60      1662     1562    74     26      0     0.940   0.893    530
+('gpt-4.1-mini', 'code_only')             60       615      466    32    106     11     0.758   0.266   1567
+('gpt-4.1-mini', 'combined')              60       991      769    79    135      8     0.776   0.439   2166
+('gpt-4.1-mini', 'sa_only')               60      1488     1377    90     19      2     0.925   0.787   2258
+('gpt-4.1-nano', 'code_only')             60       118       20     0     95      3     0.169   0.011     81
+('gpt-4.1-nano', 'combined')              60       289      191     0     85     13     0.661   0.109    576
+('gpt-4.1-nano', 'sa_only')               60       824      754    53     15      2     0.915   0.431   1310
