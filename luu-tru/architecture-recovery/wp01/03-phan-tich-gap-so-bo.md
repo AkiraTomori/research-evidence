@@ -2,7 +2,7 @@
 
 [← Tóm tắt WP01](../00-tom-tat.md)
 
-> Viết ở WP01; trạng thái từng gap cập nhật theo kết quả WP02–WP05 (2026-12-23). Tóm tắt ngắn ở [06](../../../06-huong-nghien-cuu.md). Đây vẫn là gap **ứng viên**: "chưa tìm thấy paper nào làm X" không có nghĩa là X là gap.
+> Viết ở WP01; trạng thái từng gap cập nhật theo kết quả WP02–WP05 (2026-12-23). Tóm tắt ngắn ở [06](../06-huong-nghien-cuu.md). Đây vẫn là gap **ứng viên**: "chưa tìm thấy paper nào làm X" không có nghĩa là X là gap.
 
 ## Phần 1. Quan sát có bằng chứng
 
@@ -27,7 +27,7 @@ Mỗi ứng viên theo [mẫu thẻ ý tưởng](../../../tham-khao/mau/the-y-tu
 
 | Mục | Nội dung |
 |---|---|
-| Trạng thái | `Exploring`. **Kill criterion không bị kích hoạt:** ở mức class, khoảng 30% quan hệ LLM sinh từ code không có căn cứ (540 sơ đồ Dokovic, ngưỡng loại là < 5%); static analysis thuần (Code2DFD) đạt P 0.97 nhưng R 0.78 trên microSecEnD, chưa thay được. Ở mức service, baseline gần đúng hết (apollo, mall). Nền của hướng B và C ở [06](../../../06-huong-nghien-cuu.md) |
+| Trạng thái | `Exploring`. **Kill criterion không bị kích hoạt:** ở mức class, khoảng 30% quan hệ LLM sinh từ code không có căn cứ (540 sơ đồ Dokovic, ngưỡng loại là < 5%); static analysis thuần (Code2DFD) đạt P 0.97 nhưng R 0.78 trên microSecEnD, chưa thay được. Ở mức service, baseline gần đúng hết (apollo, mall). Nền của hướng B và C ở [06](../06-huong-nghien-cuu.md) |
 | Problem | Sơ đồ kiến trúc do LLM sinh có thể chứa quan hệ không có căn cứ trong code. Metric hiện có không phát hiện được loại lỗi này (O1, O2, O3). |
 | Câu hỏi nghiên cứu (nháp) | (1) Trong sơ đồ do các hệ thống hiện có sinh ra, bao nhiêu % cạnh **không có** bằng chứng static (import, call, config, message channel)? (2) Có phân loại được nguyên nhân không? (3) Kiểm chứng deterministic + sửa có giảm tỉ lệ đó mà không làm giảm recall không? |
 | Existing work | Code2UML (kiểm đầu mút), R2ABench (edge hallucination so với tham chiếu, input là yêu cầu), ToCS (code tổng hợp), Code2DFD (rule-based, không có LLM) |
@@ -57,7 +57,7 @@ Mỗi ứng viên theo [mẫu thẻ ý tưởng](../../../tham-khao/mau/the-y-tu
 | Existing work | ArDoCo/TransArC/ExArch: truy vết và mâu thuẫn **ở mức thành phần**. **Đã đọc A13 (C4, 2026-12-23):** ArDoCo 2023 chỉ phát hiện UME/MME (phần tử), giữa SAD và SAM (không phải code), và tự ghi việc truy vết quan hệ là hướng tương lai. Chưa thấy bài sau nào của KIT làm mức quan hệ (C2), nhưng chưa đọc hết. |
 | Rủi ro trùng lặp | **Trung bình** (trước là Cao). Mức quan hệ + đối chiếu trực tiếp với code chưa thấy ai làm. Nhưng KIT hoạt động mạnh và liên tục, có thể đang làm; phải so với ArDoCo ở mức phần tử. |
 | Ghi chú | Nếu đi hướng này, benchmark ArDoCo (5 dự án, MIT) là điểm xuất phát tự nhiên |
-| Bằng chứng (2026-12-23) | Lệch ở mức quan hệ có thật ở mọi nguồn đã kiểm: PCM của ArDoCo lệch code ở 4/4 dự án, chỉ đạt recall 0.14–0.73 so với đáp án có bằng chứng ([02-ardoco](../pilot/02-ardoco.md), [04-gt-kiem-chung](../pilot/04-gt-kiem-chung.md)); JabRef: code vi phạm 6/9 quy tắc cấm trong SAD, LLM bắt 5/6 ([05](../pilot/05-jabref-kiem-mu.md)); sơ đồ chủ repo apollo và mall lệch code. Khi được đưa mô hình và code, LLM (B1/B2) phát hiện lệch tốt, không gắn cờ nhầm ([03-phat-hien-lech](../pilot/03-phat-hien-lech.md)). Vì vậy G3 dưới dạng "LLM không làm được" yếu; phần còn mở là đáp án đáng tin và kiểm chứng nội dung bằng chứng. Gộp vào hướng B ở [06](../../../06-huong-nghien-cuu.md) |
+| Bằng chứng (2026-12-23) | Lệch ở mức quan hệ có thật ở mọi nguồn đã kiểm: PCM của ArDoCo lệch code ở 4/4 dự án, chỉ đạt recall 0.14–0.73 so với đáp án có bằng chứng ([02-ardoco](../pilot/02-ardoco.md), [04-gt-kiem-chung](../pilot/04-gt-kiem-chung.md)); JabRef: code vi phạm 6/9 quy tắc cấm trong SAD, LLM bắt 5/6 ([05](../pilot/05-jabref-kiem-mu.md)); sơ đồ chủ repo apollo và mall lệch code. Khi được đưa mô hình và code, LLM (B1/B2) phát hiện lệch tốt, không gắn cờ nhầm ([03-phat-hien-lech](../pilot/03-phat-hien-lech.md)). Vì vậy G3 dưới dạng "LLM không làm được" yếu; phần còn mở là đáp án đáng tin và kiểm chứng nội dung bằng chứng. Gộp vào hướng B ở [06](../06-huong-nghien-cuu.md) |
 
 ### G4. Mức trừu tượng (granularity) của sơ đồ sinh tự động
 

@@ -3,32 +3,29 @@
 > **Mục đích:** lưu bối cảnh, khung đánh giá và các quyết định nghiên cứu cho **Graduation Project Internship** (Thực tập dự án tốt nghiệp) và **Undergraduate Thesis** (khóa luận tốt nghiệp), để các phiên làm việc hoặc Coding Agent sau này tiếp tục được mà không cần đọc lại hội thoại.
 > Đây không phải tài liệu giới thiệu repository hay tài liệu triển khai phần mềm.
 
-**File này là điểm bắt đầu cho agent. Người đọc nhanh: xem [TOM-TAT-NHANH.md](TOM-TAT-NHANH.md) (một trang).**
+**File này là điểm bắt đầu cho agent.**
 
 ## Trạng thái hiện tại
 
 | | |
 |---|---|
 | Ngày tạo | 2026-12-11 |
-| Cập nhật lần cuối | 2026-12-23 |
-| Đề tài | **Đã đăng ký** (2026-11-05): "Hệ thống đa tác tử có kiểm chứng bằng bằng chứng để sinh và đánh giá sơ đồ kiến trúc phần mềm từ mã nguồn và đặc tả ngôn ngữ tự nhiên". Trọng tâm bên trong đề tài **chưa chốt** (ba hướng ở [06](06-huong-nghien-cuu.md)). Xem [01](01-boi-canh-va-uu-tien.md) |
-| Baseline đã chạy | Code2DFD tái lập một phần (17 app microSecEnD); B1, B2, CIAO, ArchView, Code of Theseus, Code2UML chạy bằng subscription trên MediaStore, TeaStore, microSecEnD (3 app), apollo, mall; chấm lại 540 sơ đồ của luận văn Dokovic. Phần lớn n = 1, chưa phải `Reproduced` |
-| Giai đoạn | Tìm chỗ gãy (WP05) **đã có đủ bằng chứng**; chưa bắt đầu xây giải pháp (WP06 trở đi). Gate 1, Gate 2: GO. WP03: Conditional (nợ người thứ hai duyệt). Tóm tắt: [TOM-TAT-NHANH](TOM-TAT-NHANH.md) |
-| Nguồn thông tin | Khung làm việc ở `tham-khao/` lấy từ [training của giảng viên trên Notion](https://app.notion.com/p/tdquang7/Training-l-c-b-t-u-n-kh-a-lu-n-4238139672a080aca969fd05a0176cab) (truy cập 2026-12-11). Kết quả chạy thật trong `kham-pha/architecture-recovery/`; dữ liệu tải về ở `artifacts/` (không commit) |
+| Cập nhật lần cuối | 2026-12-24 |
+| Đề tài | **Đã đăng ký** (2026-11-05): "Hệ thống đa tác tử có kiểm chứng bằng bằng chứng để sinh và đánh giá sơ đồ kiến trúc phần mềm từ mã nguồn và đặc tả ngôn ngữ tự nhiên". Domain này **đã khép lại** (2026-12-24, người dùng quyết định) vì agent kiểm sơ đồ đúng 97–99%. Đề tài đã đăng ký tạm gác lại. Xem [01](01-boi-canh-va-uu-tien.md) |
+| Baseline đã chạy | Của domain sơ đồ (đã lưu trữ): [báo cáo baseline](luu-tru/architecture-recovery/bao-cao-baseline-architecture-recovery-2026-12-23.md). Hướng mới: chưa chạy gì |
+| Giai đoạn | Tìm hướng mới. Ứng viên và cách kiểm tra nhanh: [06](06-huong-nghien-cuu.md) |
+| Nguồn thông tin | Khung làm việc ở `tham-khao/` lấy từ [training của giảng viên trên Notion](https://app.notion.com/p/tdquang7/Training-l-c-b-t-u-n-kh-a-lu-n-4238139672a080aca969fd05a0176cab) (truy cập 2026-12-11). Kết quả chạy của các domain đã khép nằm trong `luu-tru/`; dữ liệu tải về ở `artifacts/` (không commit) |
 
 ## Bản đồ tài liệu
 
 | File | Nội dung | Tần suất thay đổi |
 |---|---|---|
-| [TOM-TAT-NHANH.md](TOM-TAT-NHANH.md) | Hiện trạng: lời dặn của giảng viên, phát hiện kèm số liệu, công cụ đang có | Khi có thay đổi lớn |
-| [bao-cao-baseline-architecture-recovery-2026-12-23.md](bao-cao-baseline-architecture-recovery-2026-12-23.md) | Báo cáo đầy đủ số liệu baseline, GT, bộ kiểm | Theo checkpoint |
 | [01-boi-canh-va-uu-tien.md](01-boi-canh-va-uu-tien.md) | Bối cảnh, quy tắc đã quyết định (D1–D9), đề tài đã đăng ký, thông tin còn thiếu | Khi có thông tin mới |
-| [06-huong-nghien-cuu.md](06-huong-nghien-cuu.md) | Ba hướng (agent, bộ kiểm, kết hợp) và trạng thái gap G1–G4 | Khi có bằng chứng mới |
+| [06-huong-nghien-cuu.md](06-huong-nghien-cuu.md) | Bài học từ domain sơ đồ, ứng viên hướng mới (H1–H3) kèm số liệu công bố | Khi có bằng chứng mới |
 | [07-nhat-ky-quyet-dinh.md](07-nhat-ky-quyet-dinh.md) | Nhật ký quyết định (Research Decision Log) | **Thường xuyên** |
 | [08-cau-hoi-mo-va-buoc-tiep.md](08-cau-hoi-mo-va-buoc-tiep.md) | Quyết định còn mở, câu hỏi kỹ thuật, bước tiếp theo | **Thường xuyên** |
-| [kham-pha/architecture-recovery/](kham-pha/architecture-recovery/00-tom-tat.md) | Domain đang làm. File 00 có bảng tiến độ; `wp01/` khảo sát tài liệu, `wp02/` audit, `wp03/` dữ liệu, `pilot/` các lượt chạy, `proto-huong3/` prototype, `spring-verifier/` bộ kiểm Spring | Khi làm thêm |
 | [tham-khao/](tham-khao/05-danh-gia-khoa-luan.md) | Khung training của giảng viên (file 02–05: năng lực, quy trình chọn đề tài, tiêu chí paper/baseline, đánh giá khóa luận) và mẫu trong `tham-khao/mau/` | Hiếm |
-| [luu-tru/](luu-tru/repository-understanding/00-tom-tat.md) | Đã khép lại, không cập nhật: khảo sát Repository Understanding, báo cáo checkpoint cũ, bản tiếng Anh cũ của file này | Không |
+| [luu-tru/](luu-tru/architecture-recovery/00-tom-tat.md) | Đã khép lại, không cập nhật: domain sơ đồ kiến trúc (`architecture-recovery/`, gồm tóm tắt nhanh, báo cáo baseline, hướng và câu hỏi mở cũ), khảo sát Repository Understanding, báo cáo checkpoint cũ, bản tiếng Anh cũ của file này | Không |
 | [CLAUDE.md](CLAUDE.md) | Hướng dẫn ngắn, Claude Code tự nạp khi mở phiên | Hiếm |
 
 ## Cách đọc

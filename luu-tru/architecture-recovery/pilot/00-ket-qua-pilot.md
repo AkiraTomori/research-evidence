@@ -40,6 +40,6 @@ Trạng thái: **khám phá**, mỗi cấu hình chạy 1 lần. Đây không ph
 
 ## Ý nghĩa với đề tài
 
-- Với repo nhỏ và vừa, LLM sinh trực tiếp đã khá mạnh. Hai repo lớn chạy sau đó (apollo, mall) cho kết quả tương tự ở mức service; chỗ gãy nằm ở khâu đưa repo vào và ở quan hệ gián tiếp ([TOM-TAT-NHANH, mục 4](../../../TOM-TAT-NHANH.md)).
+- Với repo nhỏ và vừa, LLM sinh trực tiếp đã khá mạnh. Hai repo lớn chạy sau đó (apollo, mall) cho kết quả tương tự ở mức service; chỗ gãy nằm ở khâu đưa repo vào và ở quan hệ gián tiếp ([TOM-TAT-NHANH, mục 4](../TOM-TAT-NHANH.md)).
 - Đóng góp có thể kiểm chứng khách quan nằm ở **kiểm chứng nội dung evidence** và **phân loại quan hệ** (có bằng chứng trực tiếp / gián tiếp / mâu thuẫn), hơn là ở P/R thuần.
 - Mỗi cấu hình chạy n = 1 trên 3 app; chưa chạy lặp.

@@ -3,7 +3,7 @@
 [← Tổng quan khám phá](00-tom-tat.md) · [← Trang chính](../../RESEARCH_CONTEXT.md)
 
 > **Do agent đề xuất ngày 2026-12-11, người dùng chưa phê duyệt.** Thứ tự ưu tiên dựa trên nguyên tắc feasibility-first (D1 ở [01](../../01-boi-canh-va-uu-tien.md)): làm thí nghiệm rẻ, có tiêu chí loại bỏ, trước khi đầu tư sâu.
-> Lộ trình này cụ thể hóa các bước 3–7 trong [08](../../08-cau-hoi-mo-va-buoc-tiep.md) cho domain Repository Understanding.
+> Lộ trình này cụ thể hóa các bước 3–7 trong [08](../architecture-recovery/08-cau-hoi-mo-va-buoc-tiep.md) cho domain Repository Understanding.
 
 ## Bước 0: việc của người dùng (chặn mọi bước sau)
 

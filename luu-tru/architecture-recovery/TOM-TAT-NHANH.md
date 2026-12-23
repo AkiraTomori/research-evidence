@@ -34,11 +34,11 @@ Thuật ngữ: một **quan hệ phụ thuộc** A → B nghĩa là thành phầ
 
 | Giai đoạn | Việc chính | Chi tiết |
 |---|---|---|
-| Đọc tài liệu | Ma trận 34 công trình, phần lớn 2025–2026; dò đồ thị trích dẫn kiểu Connected Papers (590 bài) | [ma trận](kham-pha/architecture-recovery/wp01/01-ma-tran-tai-lieu.md), [khảo sát multi-agent](kham-pha/architecture-recovery/wp01/06-khao-sat-multi-agent-diagram.md) |
-| Kiểm tra công cụ có sẵn | Tải và chạy lại 12 artifact: Code2DFD, CIAO, ArchView, Code2UML, Code of Theseus, R2ABench, SARIF | [WP02](kham-pha/architecture-recovery/wp02/00-bao-cao-wp02.md), [chạy bằng subscription](kham-pha/architecture-recovery/pilot/06-artifact-subscription.md) |
-| Dữ liệu và đáp án | Làm sạch microSecEnD; dựng đáp án có bằng chứng code cho 5 dự án ArDoCo; dựng bộ kiểm | [WP03](kham-pha/architecture-recovery/wp03/00-data-cards.md), [đáp án](kham-pha/architecture-recovery/pilot/04-gt-kiem-chung.md) |
-| Tìm chỗ gãy | Chạy baseline trên repo nhỏ, 2 repo lớn (apollo, mall), chấm lại 540 sơ đồ của luận văn khác | [pilot](kham-pha/architecture-recovery/pilot/00-ket-qua-pilot.md), [apollo](kham-pha/architecture-recovery/pilot/runs-dev-large/apollo/README.md), [mall](kham-pha/architecture-recovery/pilot/runs-dev-large/mall/README.md), [Dokovic](kham-pha/architecture-recovery/pilot/ngoai-dokovic-c3/README.md) |
-| Thử giải pháp | Prototype: agent đề xuất quan hệ, bộ kiểm duyệt, agent sửa | [proto-huong3](kham-pha/architecture-recovery/proto-huong3/README.md) |
+| Đọc tài liệu | Ma trận 34 công trình, phần lớn 2025–2026; dò đồ thị trích dẫn kiểu Connected Papers (590 bài) | [ma trận](wp01/01-ma-tran-tai-lieu.md), [khảo sát multi-agent](wp01/06-khao-sat-multi-agent-diagram.md) |
+| Kiểm tra công cụ có sẵn | Tải và chạy lại 12 artifact: Code2DFD, CIAO, ArchView, Code2UML, Code of Theseus, R2ABench, SARIF | [WP02](wp02/00-bao-cao-wp02.md), [chạy bằng subscription](pilot/06-artifact-subscription.md) |
+| Dữ liệu và đáp án | Làm sạch microSecEnD; dựng đáp án có bằng chứng code cho 5 dự án ArDoCo; dựng bộ kiểm | [WP03](wp03/00-data-cards.md), [đáp án](pilot/04-gt-kiem-chung.md) |
+| Tìm chỗ gãy | Chạy baseline trên repo nhỏ, 2 repo lớn (apollo, mall), chấm lại 540 sơ đồ của luận văn khác | [pilot](pilot/00-ket-qua-pilot.md), [apollo](pilot/runs-dev-large/apollo/README.md), [mall](pilot/runs-dev-large/mall/README.md), [Dokovic](pilot/ngoai-dokovic-c3/README.md) |
+| Thử giải pháp | Prototype: agent đề xuất quan hệ, bộ kiểm duyệt, agent sửa | [proto-huong3](proto-huong3/README.md) |
 
 LLM chạy bằng subscription (`claude -p`, Sonnet). Chi phí ghi là "USD quy đổi" do CLI báo, không phải tiền đã trả.
 
@@ -71,7 +71,7 @@ Nguồn: 540 sơ đồ C3 công khai của luận văn Dokovic & Rakocevic (Mäl
 - GPT-4.1 nano: precision 0.169 trong khi luận văn báo độ ổn định cao, tức là ổn định không có nghĩa là đúng.
 - Đưa kết quả phân tích code vào giúp độ đúng tăng rõ, trái với kết luận "không giúp" của luận văn (vì luận văn đo độ ổn định).
 
-Trên apollo, CIAO (đọc toàn bộ code) đạt precision 0.91, recall 0.60 ở mức class; phần thiếu chủ yếu là phụ thuộc vào class cấu hình. Không thấy quan hệ vẽ thêm. **Tự động, kiểm tay 13 trường hợp.** [Chi tiết](kham-pha/architecture-recovery/pilot/runs-dev-large/apollo/cham-ciao-module-class/README.md)
+Trên apollo, CIAO (đọc toàn bộ code) đạt precision 0.91, recall 0.60 ở mức class; phần thiếu chủ yếu là phụ thuộc vào class cấu hình. Không thấy quan hệ vẽ thêm. **Tự động, kiểm tay 13 trường hợp.** [Chi tiết](pilot/runs-dev-large/apollo/cham-ciao-module-class/README.md)
 
 ### 4.3. Công cụ gãy ở khâu đưa repo vào, không ở khâu vẽ
 
@@ -82,7 +82,7 @@ Trên apollo, CIAO (đọc toàn bộ code) đạt precision 0.91, recall 0.60 �
 
 ### 4.4. Bằng chứng LLM đưa ra không chứng minh được điều nó nói
 
-- Kiểm 328 trích dẫn của LLM qua 16 lượt: 100% đúng file và dòng có thật, nhưng 6.7% nói về sai thành phần và 2.7% không có dấu hiệu phụ thuộc. Nếu chỉ kiểm vị trí thì không thấy lỗi nào. **Tự động.** [Chi tiết](kham-pha/architecture-recovery/pilot/04-gt-kiem-chung.md)
+- Kiểm 328 trích dẫn của LLM qua 16 lượt: 100% đúng file và dòng có thật, nhưng 6.7% nói về sai thành phần và 2.7% không có dấu hiệu phụ thuộc. Nếu chỉ kiểm vị trí thì không thấy lỗi nào. **Tự động.** [Chi tiết](pilot/04-gt-kiem-chung.md)
 - B2 trên apollo dẫn dòng `spring.datasource.url = ${spring_datasource_url}` làm bằng chứng nối DB; dòng này không cho biết DB nào. **Kiểm tay.**
 - ArchView và Code of Theseus trên MediaStore: bước tóm tắt trung gian làm mất wiring trong `ejbconfig.xml`, LLM tự điền một cấu hình trông hợp lý nhưng sai. **Kiểm tay.**
 
@@ -118,17 +118,17 @@ Ví dụ: gọi service khác qua URL (apollo Portal → Admin Service qua `/ser
 
 | Thứ | Làm được gì | Giới hạn |
 |---|---|---|
-| Bộ kiểm `build_gt.py` | Nhận code và danh sách thành phần, trả từng quan hệ có bằng chứng hay không kèm file:dòng; chạy dưới 1 giây, không dùng LLM. Java, Scala, Groovy, JS (Meteor) | Cần ánh xạ thành phần → thư mục; chỉ thấy quan hệ qua import, dùng kiểu, gọi hàm, marker kênh khai báo tay. [Code](kham-pha/architecture-recovery/pilot/gt/build_gt.py) |
-| Bộ kiểm Spring Cloud | Đọc thêm cấu hình Spring và repo cấu hình riêng; trên 14 app microSecEnD xác nhận 196/326 quan hệ | Mẫu kiểm: 15/15 kết luận "có bằng chứng" đúng; 5/10 kết luận "không có" là sót. [README](kham-pha/architecture-recovery/spring-verifier/README.md) |
+| Bộ kiểm `build_gt.py` | Nhận code và danh sách thành phần, trả từng quan hệ có bằng chứng hay không kèm file:dòng; chạy dưới 1 giây, không dùng LLM. Java, Scala, Groovy, JS (Meteor) | Cần ánh xạ thành phần → thư mục; chỉ thấy quan hệ qua import, dùng kiểu, gọi hàm, marker kênh khai báo tay. [Code](pilot/gt/build_gt.py) |
+| Bộ kiểm Spring Cloud | Đọc thêm cấu hình Spring và repo cấu hình riêng; trên 14 app microSecEnD xác nhận 196/326 quan hệ | Mẫu kiểm: 15/15 kết luận "có bằng chứng" đúng; 5/10 kết luận "không có" là sót. [README](spring-verifier/README.md) |
 | Prototype agent + bộ kiểm | Sửa được 5/5 quan hệ có bằng chứng sai | Không tìm được quan hệ bị thiếu (TeaStore đứng ở recall 0.76); tự chấm, n = 1 |
 | Đáp án | 5 dự án ArDoCo; microSecEnD đã làm sạch (385 cặp); G-R2A (65 quan hệ); apollo (6), mall (12); quy ước chấm R1–R8 | Chưa có người thứ hai duyệt; phiếu gán nhãn 48 quan hệ MediaStore chưa ai gán |
-| Script chấm | Đọc PlantUML, ghép nhãn với class, chấm theo bộ kiểm | [ngoai-dokovic-c3](kham-pha/architecture-recovery/pilot/ngoai-dokovic-c3/README.md) |
+| Script chấm | Đọc PlantUML, ghép nhãn với class, chấm theo bộ kiểm | [ngoai-dokovic-c3](pilot/ngoai-dokovic-c3/README.md) |
 
 ## 6. Chưa có, chưa chốt, bước tiếp theo
 
 Chưa có: giải pháp cho chỗ gãy; MVP; người kiểm thứ hai và chuyên gia; toàn văn bài gần nhất (El Outmani et al., ICSA-C 2026, DOI 10.1109/ICSA-C68850.2026.00097); lặp lại (gần như mọi lượt là n = 1).
 
-Đã chốt: quan hệ A → B nghĩa là A gọi hoặc phụ thuộc B, DB chỉ nhận X → DB; baseline chính thức B1, B2, CIAO (thêm Code2DFD trên microSecEnD); báo điểm chặt và điểm theo quy ước R1–R8; tập dev MediaStore, TeaStore, apollo, mall; tập test TEAMMATES, JabRef, BigBlueButton; chạy LLM bằng subscription. Chi tiết theo ngày: [nhật ký](07-nhat-ky-quyet-dinh.md).
+Đã chốt: quan hệ A → B nghĩa là A gọi hoặc phụ thuộc B, DB chỉ nhận X → DB; baseline chính thức B1, B2, CIAO (thêm Code2DFD trên microSecEnD); báo điểm chặt và điểm theo quy ước R1–R8; tập dev MediaStore, TeaStore, apollo, mall; tập test TEAMMATES, JabRef, BigBlueButton; chạy LLM bằng subscription. Chi tiết theo ngày: [nhật ký](../../07-nhat-ky-quyet-dinh.md).
 
 Chưa chốt và bước tiếp theo: [08](08-cau-hoi-mo-va-buoc-tiep.md). Việc đầu tiên: hỏi giảng viên về chữ "đa tác tử", rồi xây MVP.
 
@@ -140,7 +140,7 @@ Chưa chốt và bước tiếp theo: [08](08-cau-hoi-mo-va-buoc-tiep.md). Việ
 | Ba hướng và gap | [06-huong-nghien-cuu.md](06-huong-nghien-cuu.md) |
 | Câu hỏi mở, bước tiếp theo | [08-cau-hoi-mo-va-buoc-tiep.md](08-cau-hoi-mo-va-buoc-tiep.md) |
 | Số liệu đầy đủ của mọi lượt chạy | [bao-cao-baseline-architecture-recovery-2026-12-23.md](bao-cao-baseline-architecture-recovery-2026-12-23.md) |
-| Bối cảnh, quy tắc làm việc | [01-boi-canh-va-uu-tien.md](01-boi-canh-va-uu-tien.md) |
-| Quyết định theo ngày | [07-nhat-ky-quyet-dinh.md](07-nhat-ky-quyet-dinh.md) |
-| Bằng chứng gốc, script | [kham-pha/architecture-recovery/](kham-pha/architecture-recovery/00-tom-tat.md) |
-| Khung training của giảng viên | [tham-khao/](tham-khao/05-danh-gia-khoa-luan.md) |
+| Bối cảnh, quy tắc làm việc | [01-boi-canh-va-uu-tien.md](../../01-boi-canh-va-uu-tien.md) |
+| Quyết định theo ngày | [07-nhat-ky-quyet-dinh.md](../../07-nhat-ky-quyet-dinh.md) |
+| Bằng chứng gốc, script | [kham-pha/architecture-recovery/](00-tom-tat.md) |
+| Khung training của giảng viên | [tham-khao/](../../tham-khao/05-danh-gia-khoa-luan.md) |

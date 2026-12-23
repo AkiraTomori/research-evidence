@@ -1,6 +1,6 @@
 # Kiểm sơ đồ chủ repo bằng 3 cách: V0 (nhờ agent), V1 (chỉ import), V2 (bộ kiểm Spring của nhóm)
 
-[← Tóm tắt nhanh](../../../../TOM-TAT-NHANH.md) · Chạy ngày 2026-12-23 · Trạng thái: thăm dò, n = 1, 28 quan hệ
+[← Tóm tắt nhanh](../../TOM-TAT-NHANH.md) · Chạy ngày 2026-12-23 · Trạng thái: thăm dò, n = 1, 28 quan hệ
 
 ## Câu hỏi
 

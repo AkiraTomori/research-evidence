@@ -26,7 +26,7 @@ Chỉ dùng bối cảnh này để đánh giá tính khả thi khi cần. Đây
 | D8 | Không nhầm lẫn giữa xây dựng sản phẩm và nghiên cứu khoa học. |
 | D9 | **Không có chuyên gia đánh giá** (2026-12-23): research claim chỉ giới hạn ở thuộc tính kiểm chứng được độc lập (khớp với evidence trong code, khớp với ground truth có sẵn). Không claim về "chất lượng kiến trúc" hay "mức trừu tượng đúng". Đánh giá bằng sinh viên/người dùng thường chỉ là exploratory, không dùng làm bằng chứng chính. |
 
-**Đề tài đã đăng ký** (giảng viên đăng ký ngày 2026-11-05 theo đề xuất của nhóm): "Hệ thống đa tác tử có kiểm chứng bằng bằng chứng để sinh và đánh giá sơ đồ kiến trúc phần mềm từ mã nguồn và đặc tả ngôn ngữ tự nhiên" (CLC, Kỹ thuật phần mềm, 6 sinh viên). Abstract đăng ký yêu cầu so sánh với sinh trực tiếp bằng LLM và tác tử đơn, kèm ablation cơ chế đa tác tử và kiểm chứng. Hệ quả cho baseline và dataset: [05-pham-vi-baseline-theo-de-tai](kham-pha/architecture-recovery/wp01/05-pham-vi-baseline-theo-de-tai.md). Người dùng làm phần **Thực tập dự án tốt nghiệp** (6 tín chỉ, hướng sản phẩm). Tên đề tài có thể được điều chỉnh sau (người dùng, 2026-12-23).
+**Đề tài đã đăng ký** (giảng viên đăng ký ngày 2026-11-05 theo đề xuất của nhóm): "Hệ thống đa tác tử có kiểm chứng bằng bằng chứng để sinh và đánh giá sơ đồ kiến trúc phần mềm từ mã nguồn và đặc tả ngôn ngữ tự nhiên" (CLC, Kỹ thuật phần mềm, 6 sinh viên). Abstract đăng ký yêu cầu so sánh với sinh trực tiếp bằng LLM và tác tử đơn, kèm ablation cơ chế đa tác tử và kiểm chứng. Hệ quả cho baseline và dataset: [05-pham-vi-baseline-theo-de-tai](luu-tru/architecture-recovery/wp01/05-pham-vi-baseline-theo-de-tai.md). Người dùng làm phần **Thực tập dự án tốt nghiệp** (6 tín chỉ, hướng sản phẩm). Tên đề tài có thể được điều chỉnh sau (người dùng, 2026-12-23). Ngày 2026-12-24 người dùng khép domain sơ đồ và tìm hướng khác; đổi đề tài cần giảng viên đồng ý.
 
 ## Thông tin dự án
 
@@ -36,7 +36,7 @@ Chỉ dùng bối cảnh này để đánh giá tính khả thi khi cần. Đây
 | Mốc thời gian | Khoảng 6 tháng cho toàn bộ. Bảo vệ dự kiến tháng 7–8/2027 (theo thông báo giáo vụ trong chat nhóm). Mốc trung gian: `TBD` |
 | Phần cứng | `TBD`. Giảng viên dặn không mua GPU; dùng Colab, Kaggle, ckey.vn khi cần |
 | Chạy LLM | Subscription Claude (`claude -p`, Sonnet). Nguồn miễn phí giảng viên gợi ý: freellmapi, ckey.vn (NVIDIA), NVIDIA NIM, OpenRouter, Colab |
-| Giảng viên hướng dẫn | Thầy Trần Duy Quang. Các lời dặn của thầy và mức nhóm đã đáp ứng: [TOM-TAT-NHANH, mục 2](TOM-TAT-NHANH.md) |
+| Giảng viên hướng dẫn | Thầy Trần Duy Quang. Các lời dặn của thầy và mức nhóm đã đáp ứng: [TOM-TAT-NHANH, mục 2](luu-tru/architecture-recovery/TOM-TAT-NHANH.md) |
 | Chuyên gia đánh giá | Nhóm **không có** (D9). Giảng viên lưu ý ngày 2026-10-30 rằng đánh giá phải dùng chuyên gia, không nhờ người thường. Mâu thuẫn này chưa giải quyết |
 | Internship và Thesis có dùng chung đề tài không | `TBD`, cần hỏi giảng viên hoặc giáo vụ |
-| Domain | Software Architecture Recovery & sinh sơ đồ kiến trúc từ source code và đặc tả NL. Khảo sát Repository Understanding trước đó (2026-12-11) đã khép lại, nằm ở `luu-tru/` |
+| Domain | Đang tìm hướng mới ([06](06-huong-nghien-cuu.md)). Đã khép: Repository Understanding (2026-12-11), sơ đồ kiến trúc (2026-12-24), cả hai nằm ở `luu-tru/` |

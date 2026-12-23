@@ -86,4 +86,4 @@ Với mỗi artifact quan trọng, trả lời: **có tồn tại không, chạy
 1. Gate 1: GO sau khi xong điều kiện C1–C4.
 2. Ngân sách: chạy bằng subscription thay cho API trả phí.
 3. TransArC (khoảng 50 GB): hoãn.
-4. G3: giữ, nay gộp vào hướng B ở [06](../../../06-huong-nghien-cuu.md).
+4. G3: giữ, nay gộp vào hướng B ở [06](../06-huong-nghien-cuu.md).
