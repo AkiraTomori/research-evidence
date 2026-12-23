@@ -1,0 +1,446 @@
+{
+ "seed": 20261223,
+ "n_components": 14,
+ "n_pairs": 182,
+ "owned_components": [
+  "AudioWatermarking",
+  "Cache",
+  "DB",
+  "Facade",
+  "MediaAccess",
+  "MediaManagement",
+  "Packaging",
+  "Reencoding",
+  "TagWatermarking",
+  "UserDBAdapter",
+  "UserManagement"
+ ],
+ "n_owned_pairs": 110,
+ "n_proposed": 28,
+ "n_unproposed_owned": 83,
+ "n_random": 20,
+ "rows": [
+  {
+   "edge": "AudioWatermarking->MediaAccess",
+   "stratum": "proposed",
+   "sources": [
+    "ArchView",
+    "CIAO",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad",
+    "verifier:verified"
+   ]
+  },
+  {
+   "edge": "Cache->MediaAccess",
+   "stratum": "proposed",
+   "sources": [
+    "CIAO",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad",
+    "verifier:verified"
+   ]
+  },
+  {
+   "edge": "Cache->Reencoding",
+   "stratum": "proposed",
+   "sources": [
+    "ArchView"
+   ]
+  },
+  {
+   "edge": "DB->MediaAccess",
+   "stratum": "proposed",
+   "sources": [
+    "chi_code_scan",
+    "verifier:excluded_convention_sink"
+   ]
+  },
+  {
+   "edge": "DB->UserDBAdapter",
+   "stratum": "proposed",
+   "sources": [
+    "chi_code_scan",
+    "verifier:excluded_convention_sink"
+   ]
+  },
+  {
+   "edge": "Facade->AudioWatermarking",
+   "stratum": "proposed",
+   "sources": [
+    "Theseus"
+   ]
+  },
+  {
+   "edge": "Facade->Cache",
+   "stratum": "proposed",
+   "sources": [
+    "Theseus"
+   ]
+  },
+  {
+   "edge": "Facade->DB",
+   "stratum": "proposed",
+   "sources": [
+    "chi_code_scan",
+    "verifier:weak_exception_only"
+   ]
+  },
+  {
+   "edge": "Facade->MediaAccess",
+   "stratum": "proposed",
+   "sources": [
+    "Theseus"
+   ]
+  },
+  {
+   "edge": "Facade->MediaManagement",
+   "stratum": "proposed",
+   "sources": [
+    "ArchView",
+    "CIAO",
+    "PCM",
+    "Theseus",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad",
+    "verifier:verified"
+   ]
+  },
+  {
+   "edge": "Facade->Packaging",
+   "stratum": "proposed",
+   "sources": [
+    "Theseus"
+   ]
+  },
+  {
+   "edge": "Facade->Reencoding",
+   "stratum": "proposed",
+   "sources": [
+    "Theseus"
+   ]
+  },
+  {
+   "edge": "Facade->TagWatermarking",
+   "stratum": "proposed",
+   "sources": [
+    "Theseus"
+   ]
+  },
+  {
+   "edge": "Facade->UserManagement",
+   "stratum": "proposed",
+   "sources": [
+    "ArchView",
+    "CIAO",
+    "PCM",
+    "Theseus",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad",
+    "verifier:verified"
+   ]
+  },
+  {
+   "edge": "MediaAccess->DB",
+   "stratum": "proposed",
+   "sources": [
+    "ArchView",
+    "CIAO",
+    "PCM",
+    "Theseus",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "verifier:verified"
+   ]
+  },
+  {
+   "edge": "MediaAccess->FileStorage",
+   "stratum": "proposed",
+   "sources": [
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "verifier:no_code_owner"
+   ]
+  },
+  {
+   "edge": "MediaManagement->Cache",
+   "stratum": "proposed",
+   "sources": [
+    "ArchView"
+   ]
+  },
+  {
+   "edge": "MediaManagement->MediaAccess",
+   "stratum": "proposed",
+   "sources": [
+    "ArchView",
+    "CIAO",
+    "PCM",
+    "Theseus",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad",
+    "verifier:verified"
+   ]
+  },
+  {
+   "edge": "MediaManagement->Packaging",
+   "stratum": "proposed",
+   "sources": [
+    "ArchView",
+    "CIAO",
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad",
+    "verifier:verified"
+   ]
+  },
+  {
+   "edge": "MediaManagement->TagWatermarking",
+   "stratum": "proposed",
+   "sources": [
+    "PCM",
+    "key_cu",
+    "verifier:no_evidence"
+   ]
+  },
+  {
+   "edge": "Reencoding->MediaAccess",
+   "stratum": "proposed",
+   "sources": [
+    "CIAO",
+    "PCM",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad",
+    "verifier:verified"
+   ]
+  },
+  {
+   "edge": "Reencoding->TagWatermarking",
+   "stratum": "proposed",
+   "sources": [
+    "ArchView"
+   ]
+  },
+  {
+   "edge": "TagWatermarking->AudioWatermarking",
+   "stratum": "proposed",
+   "sources": [
+    "ArchView"
+   ]
+  },
+  {
+   "edge": "TagWatermarking->MediaAccess",
+   "stratum": "proposed",
+   "sources": [
+    "CIAO",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad",
+    "verifier:verified"
+   ]
+  },
+  {
+   "edge": "TagWatermarking->Reencoding",
+   "stratum": "proposed",
+   "sources": [
+    "PCM",
+    "key_cu",
+    "verifier:no_evidence"
+   ]
+  },
+  {
+   "edge": "UserDBAdapter->DB",
+   "stratum": "proposed",
+   "sources": [
+    "ArchView",
+    "CIAO",
+    "PCM",
+    "Theseus",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "verifier:verified"
+   ]
+  },
+  {
+   "edge": "UserManagement->DB",
+   "stratum": "proposed",
+   "sources": [
+    "chi_code_scan",
+    "verifier:weak_exception_only"
+   ]
+  },
+  {
+   "edge": "UserManagement->UserDBAdapter",
+   "stratum": "proposed",
+   "sources": [
+    "ArchView",
+    "CIAO",
+    "PCM",
+    "Theseus",
+    "drift:B1",
+    "drift:B2-r1",
+    "drift:B2-r2",
+    "key_cu",
+    "recov:B1-code",
+    "recov:B1-sad",
+    "recov:B2-code",
+    "recov:B2-sad",
+    "verifier:verified"
+   ]
+  },
+  {
+   "edge": "AudioWatermarking->MediaManagement",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "AudioWatermarking->Packaging",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "AudioWatermarking->Reencoding",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "AudioWatermarking->UserManagement",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "Cache->AudioWatermarking",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "Cache->MediaManagement",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "Cache->Packaging",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "Cache->UserDBAdapter",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "DB->Packaging",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "MediaManagement->AudioWatermarking",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "MediaManagement->Reencoding",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "Packaging->DB",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "TagWatermarking->MediaManagement",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "TagWatermarking->UserDBAdapter",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "TagWatermarking->UserManagement",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "UserDBAdapter->MediaAccess",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "UserDBAdapter->MediaManagement",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "UserDBAdapter->Packaging",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "UserDBAdapter->Reencoding",
+   "stratum": "random",
+   "sources": []
+  },
+  {
+   "edge": "UserManagement->TagWatermarking",
+   "stratum": "random",
+   "sources": []
+  }
+ ]
+}
