@@ -47,7 +47,7 @@ Ký hiệu cột "Dùng cho": **E** = đánh giá sinh mũi tên (có GT kiểm 
 | TeaStore | `bdc4902`; Apache-2.0 (file LICENSE) | SAD 2020 | PCM 2020/2022 | 21 verified, 3 không bằng chứng | Không | E, S, D | Giao tiếp REST qua client library; marker kênh thêm sau khi nhìn evidence LLM |
 | TEAMMATES | `b24519a`; GPL-2.0 (GitHub) | SAD 2021 | PCM 2021/2023 | 20 verified, 2 chỉ exception, 1 không bằng chứng | Không | E, S, D | **Vượt 1M token.** SAD 2021, code 2023: lệch thời gian |
 | JabRef | `6269698`; MIT (GitHub); sparse clone | SAD 2021 | PCM 2021/2023 | 25 verified, 3 không bằng chứng; 9 quy tắc cấm rút từ SAD | **Có** (chốt SHA-256 trước khi chạy) | E, S, D | **Vượt 1M token.** Code vi phạm 6/9 quy tắc SAD; test ArchUnit tương ứng đang tắt |
-| BigBlueButton | `8fa2507`; LGPL-3.0 (GitHub) | SAD 2021 | PCM 2021/2023 | **10 verified** (v2: gold standard + `ownership_extra` do agent thêm); 2 cạnh HTML5 chưa kiểm được (JS); 2 không có code | Không | E, S, D | Vượt 1M token; Java/Scala/Groovy/JS; giao tiếp qua Redis pub/sub. Gold standard ArDoCo thiếu code Scala và `api/`, `api2/`. Xem [01](01-sua-bo-kiem-va-bbb.md) |
+| BigBlueButton | `8fa2507`; LGPL-3.0 (GitHub) | SAD 2021 | PCM 2021/2023 | **12 verified** (v2: gold standard + `ownership_extra` do agent thêm; thêm 2 cạnh HTML5 từ kiểm JS, [02](02-js-bbb-va-lam-sach-microsecend.md)); 2 không có code | Không | E, S, D | Vượt 1M token; Java/Scala/Groovy/JS; giao tiếp qua Redis pub/sub. Gold standard ArDoCo thiếu code Scala và `api/`, `api2/`. Xem [01](01-sua-bo-kiem-va-bbb.md) |
 
 ### 2b. R2ABench G-R2A (nguồn: gói R2ABench người dùng tải tay, SHA-256 `b4b8ccc6…0575a6`; code clone theo `source_ref`)
 
@@ -69,20 +69,22 @@ Ký hiệu cột "Dùng cho": **E** = đánh giá sinh mũi tên (có GT kiểm 
 | shopping-cart | `30fcead`, Apache-2.0 (file LICENSE) | Code2UML (generation + audit) | — | Không có đặc tả; GT là audit của Code2UML (yếu) |
 | Mindustry | `837aa17`, GPL-3.0 | Audit Code2UML | — | Chỉ checkout `.java` |
 | debezium | `1d381a8`, Apache-2.0 | Audit Code2UML | — | Chỉ checkout `.java` |
-| microSecEnD (17 app) | xem [wp02](../wp02/00-bao-cao-wp02.md) | Code2DFD | — | Không có đặc tả NL; GT cần làm sạch; chiều DFD là luồng dữ liệu |
+| microSecEnD (17 app) | xem [wp02](../wp02/00-bao-cao-wp02.md) | Code2DFD | — | Không có đặc tả NL. Đã làm sạch và định chiều lại theo quy ước bằng luật (162/385 cặp đảo chiều), chưa qua bộ kiểm code; tập phụ ([02](02-js-bbb-va-lam-sach-microsecend.md)) |
 
 ## 3. Tổng hợp so với tiêu chí hoàn thành WP03 (đề xuất trước đó)
 
 | Tiêu chí | Hiện trạng |
 |---|---|
-| ≥ 5–6 dự án có đủ code + đặc tả + GT mũi tên kiểm chứng | **5 dự án ArDoCo** (MediaStore, TeaStore, TEAMMATES, JabRef, BigBlueButton; BBB có 2/10 cạnh PCM có code chưa kiểm được). Có thể thêm jseats, QAPM, gpslogger (G-R2A) nhưng GT dựa trên ánh xạ do agent đặt và đặc tả do LLM sinh |
+| ≥ 5–6 dự án có đủ code + đặc tả + GT mũi tên kiểm chứng | **5 dự án ArDoCo** (MediaStore, TeaStore, TEAMMATES, JabRef, BigBlueButton; mọi cạnh PCM có code của BBB đã kiểm được). Có thể thêm jseats, QAPM, gpslogger (G-R2A) nhưng GT dựa trên ánh xạ do agent đặt và đặc tả do LLM sinh |
 | ≥ 2 dự án kiểm mù | JabRef + 6 repo G-R2A (lần kiểm mù G-R2A lộ 1 lỗi bộ kiểm gây 2 cạnh sai; đã sửa, [01](01-sua-bo-kiem-va-bbb.md)) |
 | ≥ 1 dự án vượt context, có GT | **TEAMMATES, JabRef, BigBlueButton** (ước lượng) |
 | Mỗi dự án có data card | ✅ (file này) |
-| Người thứ hai kiểm một mẫu GT | ❌ Chưa |
+| Người thứ hai kiểm một mẫu GT | ❌ Chưa. Người dùng cho WP03 **Conditional** (2026-12-23): coi như xong với điều kiện còn nợ việc này |
+| Chia tập dev/test | ✅ Người dùng chốt: dev MediaStore, TeaStore; test TEAMMATES, JabRef, BBB; phụ G-R2A, microSecEnD ([02 §3](02-js-bbb-va-lam-sach-microsecend.md#3-tập-dữ-liệu-chính-thức-người-dùng-chốt)) |
 
 ## Giới hạn
 
 - Hệ số ×1.7 rút từ 2 điểm (cùng loại nội dung: repo Java làm phẳng); với nội dung khác (JS, XML) hệ số có thể khác.
+- Mục 1 và bảng BBB ở trên ghi trạng thái trước khi kiểm JS; số mới nằm ở [02](02-js-bbb-va-lam-sach-microsecend.md).
 - License "không ghi" nghĩa là GitHub API không trả về license và thư mục gốc không có file LICENSE; khi công bố dữ liệu cần kiểm lại.
 - Số GT của G-R2A phụ thuộc ánh xạ node → code do agent đặt; chưa có người thứ hai duyệt.

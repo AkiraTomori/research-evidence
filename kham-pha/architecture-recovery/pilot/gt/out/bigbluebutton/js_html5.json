@@ -1,0 +1,58 @@
+{
+ "note": "Kiểm tất định phần HTML5 (JS/TS, Meteor) của BigBlueButton. 2026-12-23.",
+ "n_files": 1104,
+ "owned": {
+  "null": 54,
+  "HTML5 Server": 460,
+  "HTML5 Client": 590
+ },
+ "edges": [
+  {
+   "edge": "HTML5 Client->HTML5 Server",
+   "status": "verified",
+   "kinds": {
+    "meteor_rpc": 124
+   },
+   "n_hits": 124,
+   "examples": [
+    "bigbluebutton-html5/imports/startup/client/base.jsx:245 (meteor_rpc)",
+    "bigbluebutton-html5/imports/ui/components/actions-bar/quick-poll-dropdown/container.jsx:17 (meteor_rpc)",
+    "bigbluebutton-html5/imports/ui/components/actions-bar/service.js:36 (meteor_rpc)"
+   ]
+  },
+  {
+   "edge": "HTML5 Server->HTML5 Client",
+   "status": "verified",
+   "kinds": {
+    "import": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "bigbluebutton-html5/imports/api/meetings/server/modifiers/addMeeting.js:18 (import)",
+    "bigbluebutton-html5/imports/api/meetings/server/modifiers/changeLayout.js:4 (import)"
+   ]
+  },
+  {
+   "edge": "HTML5 Server->Redis PubSub",
+   "status": "verified",
+   "kinds": {
+    "npm_redis": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "bigbluebutton-html5/imports/startup/server/redis.js:1 (npm_redis)"
+   ]
+  }
+ ],
+ "rpc_names_called": 90,
+ "rpc_names_unresolved": [
+  "changeCurrentSlide"
+ ],
+ "markers_no_rule": {
+  "HTML5 Client|bbb-webrtc-sfu": 18,
+  "HTML5 Client|kurento": 59,
+  "HTML5 Client|sip.js": 9,
+  "HTML5 Client|verto": 32,
+  "HTML5 Server|kurento": 1
+ }
+}

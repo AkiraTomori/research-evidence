@@ -1,0 +1,914 @@
+{
+ "app": "apssouza22_java-microservice",
+ "nodes": {
+  "admin": {
+   "level": 1,
+   "stereotypes": [
+    "administration_server",
+    "infrastructural",
+    "local_logging"
+   ]
+  },
+  "api_gateway": {
+   "level": 1,
+   "stereotypes": [
+    "gateway",
+    "circuit_breaker",
+    "resource_server",
+    "infrastructural",
+    "csrf_disabled",
+    "local_logging",
+    "entrypoint",
+    "authorization",
+    "authentication"
+   ]
+  },
+  "config_server": {
+   "level": 3,
+   "stereotypes": [
+    "configuration_server",
+    "infrastructural",
+    "local_logging"
+   ]
+  },
+  "eureka_server": {
+   "level": 3,
+   "stereotypes": [
+    "service_discovery",
+    "infrastructural",
+    "local_logging"
+   ]
+  },
+  "jmx_monitoring": {
+   "level": 2,
+   "stereotypes": [
+    "internal"
+   ]
+  },
+  "kafka": {
+   "level": 3,
+   "stereotypes": [
+    "message_broker",
+    "infrastructural"
+   ]
+  },
+  "logstash": {
+   "level": 3,
+   "stereotypes": [
+    "logging_server"
+   ]
+  },
+  "mailer": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "local_logging"
+   ]
+  },
+  "oauth": {
+   "level": 3,
+   "stereotypes": [
+    "authorization_server",
+    "tokenstore",
+    "infrastructural",
+    "circuit_breaker",
+    "local_logging",
+    "authorization",
+    "authentication",
+    "entrypoint"
+   ]
+  },
+  "proxy": {
+   "level": 2,
+   "stereotypes": [
+    "web_application",
+    "infrastructural",
+    "local_logging"
+   ]
+  },
+  "reminder": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "local_logging"
+   ]
+  },
+  "todo_infra": {
+   "level": 2,
+   "stereotypes": [
+    "internal"
+   ]
+  },
+  "user": {
+   "level": 0,
+   "stereotypes": [
+    "user_stereotype"
+   ]
+  },
+  "user_service": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "local_logging"
+   ]
+  },
+  "zookeeper": {
+   "level": 3,
+   "stereotypes": [
+    "configuration_server",
+    "infrastructural"
+   ]
+  }
+ },
+ "edges": [
+  {
+   "edge": "admin->api_gateway",
+   "rule": "ambiguous",
+   "vs_original": "kept",
+   "original": [
+    "admin->api_gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "config-server/src/main/resources/offline-repository/api-gateway.properties"
+   ]
+  },
+  {
+   "edge": "admin->config_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "admin->config_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "admin-server/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "admin->eureka_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "eureka_server->admin"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "admin-server/src/main/java/de/codecentric/boot/admin/SpringBootAdminApplication.java"
+   ]
+  },
+  {
+   "edge": "admin->logstash",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "admin->logstash"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "admin-server/src/main/resources/docker/filebeat.yml"
+   ]
+  },
+  {
+   "edge": "admin->mailer",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "admin->mailer"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "config-server/src/main/resources/offline-repository/mailer.properties"
+   ]
+  },
+  {
+   "edge": "admin->oauth",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "admin->oauth"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "config-server/src/main/resources/offline-repository/oauth.properties"
+   ]
+  },
+  {
+   "edge": "admin->reminder",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "admin->reminder"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "config-server/src/main/resources/offline-repository/reminder.properties"
+   ]
+  },
+  {
+   "edge": "user->admin",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "admin->user"
+   ],
+   "sources": [
+    "trace"
+   ],
+   "flow_stereotypes": [],
+   "trace_files": [
+    "config-server/src/main/resources/offline-repository/user.properties"
+   ]
+  },
+  {
+   "edge": "admin->user_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "admin->user_service"
+   ],
+   "sources": [
+    "dfd"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "admin->zookeeper",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "zookeeper->admin"
+   ],
+   "sources": [
+    "trace"
+   ],
+   "flow_stereotypes": [],
+   "trace_files": [
+    "admin-server/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "api_gateway->config_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "config_server->api_gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "api_gateway->eureka_server",
+   "rule": "L5",
+   "vs_original": "both_dirs",
+   "original": [
+    "api_gateway->eureka_server",
+    "eureka_server->api_gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "master/config-server/src/main/resources/offline-repository/api-gateway.properties"
+   ]
+  },
+  {
+   "edge": "api_gateway->logstash",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "api_gateway->logstash"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway/src/main/resources/docker/filebeat.yml"
+   ]
+  },
+  {
+   "edge": "api_gateway->proxy",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "proxy->api_gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "proxy/default.conf"
+   ]
+  },
+  {
+   "edge": "user->api_gateway",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "api_gateway->user"
+   ],
+   "sources": [
+    "trace"
+   ],
+   "flow_stereotypes": [],
+   "trace_files": [
+    "api-gateway/src/main/java/com/apssouza/clients/UserClient.java"
+   ]
+  },
+  {
+   "edge": "api_gateway->user_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "api_gateway->user_service"
+   ],
+   "sources": [
+    "dfd"
+   ],
+   "flow_stereotypes": [
+    "feign_connection",
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "api_gateway->zookeeper",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "zookeeper->api_gateway"
+   ],
+   "sources": [
+    "trace"
+   ],
+   "flow_stereotypes": [],
+   "trace_files": [
+    "api-gateway/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "eureka_server->config_server",
+   "rule": "L6",
+   "vs_original": "flipped",
+   "original": [
+    "config_server->eureka_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "eureka-server/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "config_server->logstash",
+   "rule": "L6",
+   "vs_original": "kept",
+   "original": [
+    "config_server->logstash"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "config-server/src/main/resources/docker/filebeat.yml"
+   ]
+  },
+  {
+   "edge": "mailer->config_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "config_server->mailer"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "mail-service/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "oauth->config_server",
+   "rule": "L6",
+   "vs_original": "flipped",
+   "original": [
+    "config_server->oauth"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "oauth-server/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "reminder->config_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "config_server->reminder"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "remainder-service/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "user->config_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "config_server->user"
+   ],
+   "sources": [
+    "trace"
+   ],
+   "flow_stereotypes": [],
+   "trace_files": [
+    "user-service/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "user_service->config_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "config_server->user_service"
+   ],
+   "sources": [
+    "dfd"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "eureka_server->logstash",
+   "rule": "L6",
+   "vs_original": "kept",
+   "original": [
+    "eureka_server->logstash"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "eureka-server/src/main/resources/docker/filebeat.yml"
+   ]
+  },
+  {
+   "edge": "mailer->eureka_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "mailer->eureka_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "config-server/src/main/resources/offline-repository/mailer.properties"
+   ]
+  },
+  {
+   "edge": "oauth->eureka_server",
+   "rule": "ambiguous",
+   "vs_original": "kept",
+   "original": [
+    "oauth->eureka_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "config-server/src/main/resources/offline-repository/oauth.properties"
+   ]
+  },
+  {
+   "edge": "reminder->eureka_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "reminder->eureka_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "remainder-service/src/main/java/com/apssouza/configuration/ServiceDiscoveryConfiguration.java"
+   ]
+  },
+  {
+   "edge": "user->eureka_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "user->eureka_server"
+   ],
+   "sources": [
+    "trace"
+   ],
+   "flow_stereotypes": [],
+   "trace_files": [
+    "config-server/src/main/resources/offline-repository/user.properties"
+   ]
+  },
+  {
+   "edge": "eureka_server->zookeeper",
+   "rule": "L6",
+   "vs_original": "flipped",
+   "original": [
+    "zookeeper->eureka_server"
+   ],
+   "sources": [
+    "trace"
+   ],
+   "flow_stereotypes": [],
+   "trace_files": [
+    "eureka-server/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "mailer->kafka",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "kafka->mailer"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "message_consumer_kafka",
+    "restful_http"
+   ],
+   "trace_files": [
+    "mail-service/src/main/java/com/apssouza/mailservice/integration/reminder/EventInput.java"
+   ]
+  },
+  {
+   "edge": "reminder->kafka",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "reminder->kafka"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "message_producer_kafka",
+    "restful_http"
+   ],
+   "trace_files": [
+    "remainder-service/src/main/java/com/apssouza/integrations/socket/TodoSocketController.java"
+   ]
+  },
+  {
+   "edge": "zookeeper->kafka",
+   "rule": "ambiguous",
+   "vs_original": "kept",
+   "original": [
+    "zookeeper->kafka"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "mailer->logstash",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "mailer->logstash"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "mail-service/src/main/resources/docker/filebeat.yml"
+   ]
+  },
+  {
+   "edge": "oauth->logstash",
+   "rule": "L6",
+   "vs_original": "kept",
+   "original": [
+    "oauth->logstash"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "oauth-server/src/main/resources/docker/filebeat.yml"
+   ]
+  },
+  {
+   "edge": "proxy->logstash",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "proxy->logstash"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "reminder->logstash",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "reminder->logstash"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "remainder-service/src/main/resources/docker/filebeat.yml"
+   ]
+  },
+  {
+   "edge": "user->logstash",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "user->logstash"
+   ],
+   "sources": [
+    "trace"
+   ],
+   "flow_stereotypes": [],
+   "trace_files": [
+    "user-service/src/main/resources/docker/filebeat.yml"
+   ]
+  },
+  {
+   "edge": "user_service->logstash",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "user_service->logstash"
+   ],
+   "sources": [
+    "dfd"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "mailer->zookeeper",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "zookeeper->mailer"
+   ],
+   "sources": [
+    "trace"
+   ],
+   "flow_stereotypes": [],
+   "trace_files": [
+    "mail-service/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "user->oauth",
+   "rule": "L5",
+   "vs_original": "both_dirs",
+   "original": [
+    "oauth->user",
+    "user->oauth"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "oauth-server/src/main/java/com/apssouza/clients/UserClient.java"
+   ]
+  },
+  {
+   "edge": "user_service->oauth",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "oauth->user_service"
+   ],
+   "sources": [
+    "dfd"
+   ],
+   "flow_stereotypes": [
+    "auth_provider",
+    "feign_connection",
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "oauth->zookeeper",
+   "rule": "L6",
+   "vs_original": "flipped",
+   "original": [
+    "zookeeper->oauth"
+   ],
+   "sources": [
+    "trace"
+   ],
+   "flow_stereotypes": [],
+   "trace_files": [
+    "oauth-server/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "user->proxy",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "user->proxy"
+   ],
+   "sources": [
+    "dfd"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "reminder->zookeeper",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "zookeeper->reminder"
+   ],
+   "sources": [
+    "trace"
+   ],
+   "flow_stereotypes": [],
+   "trace_files": [
+    "remainder-service/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "user->zookeeper",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "zookeeper->user"
+   ],
+   "sources": [
+    "trace"
+   ],
+   "flow_stereotypes": [],
+   "trace_files": [
+    "user-service/src/main/resources/bootstrap.yml"
+   ]
+  }
+ ],
+ "changelog": [
+  "L2 tên trace 'github-repository' không khớp node nào: bỏ cạnh"
+ ],
+ "rules": "Luật ghi ra trước khi chạy (agent đặt, chưa có người duyệt):\n L1 chuẩn hóa tên: lower, '-' -> '_', strip.\n L2 sửa chính tả: tên trong trace không có trong tập node DFD -> difflib close match (cutoff 0.8) với node DFD; ghi lại mỗi lần sửa.\n L3 bỏ cạnh tự trỏ.\n L4 tập cạnh = DFD ∪ trace (ghi nguồn). Cặp A-B và B-A gộp thành một cặp không hướng trước khi định chiều.\n L5 định chiều theo vai trò (stereotype), bên cấp thấp hơn là bên gọi:\n    cấp 0 user; cấp 1 gateway / entrypoint / web_server / monitoring_dashboard / monitoring_server / administration_server\n    (dashboard, turbine, admin kéo dữ liệu từ service); cấp 2 service còn lại; cấp 3 hạ tầng bị gọi: database, external_database,\n    in_memory_data_store, configuration_server, service_discovery, message_broker, logging_server, tracing_server,\n    search_engine, mail_server, authorization_server, authentication_server, token_server, github_repository, external_website.\n    Cạnh tới message_broker: cả producer và consumer đều -> broker.\n L6 hai đầu cùng cấp: bên gọi là bên sở hữu file trace của cạnh (file nằm dưới thư mục của node, lấy từ trace node).\n    Không xác định được, hoặc hai node có cùng thư mục dài nhất -> 'ambiguous', giữ chiều DFD."
+}

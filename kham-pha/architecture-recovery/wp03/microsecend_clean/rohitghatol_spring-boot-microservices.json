@@ -1,0 +1,628 @@
+{
+ "app": "rohitghatol_spring-boot-microservices",
+ "nodes": {
+  "api_gateway": {
+   "level": 1,
+   "stereotypes": [
+    "gateway",
+    "infrastructural",
+    "authentication_scope_all_requests",
+    "load_balancer",
+    "entrypoint",
+    "circuit_breaker",
+    "authentication",
+    "authorization"
+   ]
+  },
+  "auth_server": {
+   "level": 3,
+   "stereotypes": [
+    "authorization_server",
+    "authentication_server",
+    "infrastructural",
+    "encryption",
+    "tokenstore",
+    "plaintext_credentials",
+    "resource_server",
+    "authorization_scope_all_requests",
+    "authentication",
+    "authorization",
+    "entrypoint"
+   ]
+  },
+  "comments_webservice": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "resource_server",
+    "authentication_scope_all_requests",
+    "authentication",
+    "authorization"
+   ]
+  },
+  "configserver": {
+   "level": 3,
+   "stereotypes": [
+    "configuration_server",
+    "infrastructural"
+   ]
+  },
+  "database_auth_server": {
+   "level": 4,
+   "stereotypes": [
+    "external_database",
+    "plaintext_credentials"
+   ]
+  },
+  "github_repository": {
+   "level": 4,
+   "stereotypes": [
+    "github_repository"
+   ]
+  },
+  "task_webservice": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "circuit_breaker",
+    "resource_server",
+    "authentication_scope_all_requests",
+    "authentication",
+    "authorization"
+   ]
+  },
+  "user": {
+   "level": 0,
+   "stereotypes": [
+    "user_stereotype"
+   ]
+  },
+  "user_webservice": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "resource_server",
+    "authentication_scope_all_requests",
+    "authentication",
+    "authorization"
+   ]
+  },
+  "web_portal": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "local_logging"
+   ]
+  },
+  "webservice_registry": {
+   "level": 3,
+   "stereotypes": [
+    "service_discovery",
+    "infrastructural"
+   ]
+  }
+ },
+ "edges": [
+  {
+   "edge": "api_gateway->auth_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "api_gateway->auth_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "auth_provider",
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway.yml"
+   ]
+  },
+  {
+   "edge": "api_gateway->configserver",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->api_gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "api_gateway->database_auth_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "database_auth_server->api_gateway"
+   ],
+   "sources": [
+    "dfd"
+   ],
+   "flow_stereotypes": [
+    "jdbc",
+    "plaintext_credentials_link"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "api_gateway->task_webservice",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "api_gateway->task_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway.yml"
+   ]
+  },
+  {
+   "edge": "user->api_gateway",
+   "rule": "L5",
+   "vs_original": "both_dirs",
+   "original": [
+    "api_gateway->user",
+    "user->api_gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authenticated_request",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "api_gateway->user_webservice",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "api_gateway->user_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway.yml"
+   ]
+  },
+  {
+   "edge": "api_gateway->web_portal",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "api_gateway->web_portal"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway.yml"
+   ]
+  },
+  {
+   "edge": "api_gateway->webservice_registry",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "webservice_registry->api_gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway.yml"
+   ]
+  },
+  {
+   "edge": "comments_webservice->auth_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "auth_server->comments_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "auth_provider",
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "comments-webservice.yml"
+   ]
+  },
+  {
+   "edge": "auth_server->configserver",
+   "rule": "L6",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->auth_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "auth-server/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "auth_server->database_auth_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "database_auth_server->auth_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "jdbc",
+    "plaintext_credentials_link"
+   ],
+   "trace_files": [
+    "auth-server.yml"
+   ]
+  },
+  {
+   "edge": "task_webservice->auth_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "auth_server->task_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "auth_provider",
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "task-webservice/src/main/java/com/rohitghatol/microservices/task/config/OAuthClientConfiguration.java"
+   ]
+  },
+  {
+   "edge": "user->auth_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "user->auth_server"
+   ],
+   "sources": [
+    "dfd"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "user_webservice->auth_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "auth_server->user_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "auth_provider",
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "user-webservice.yml"
+   ]
+  },
+  {
+   "edge": "auth_server->webservice_registry",
+   "rule": "ambiguous",
+   "vs_original": "kept",
+   "original": [
+    "auth_server->webservice_registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "auth_provider",
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "auth-server.yml"
+   ]
+  },
+  {
+   "edge": "comments_webservice->configserver",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->comments_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "comments-webservice/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "task_webservice->comments_webservice",
+   "rule": "L6",
+   "vs_original": "kept",
+   "original": [
+    "task_webservice->comments_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "circuit_breaker_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "task-webservice/src/main/java/com/rohitghatol/microservices/task/apis/CommentsService.java"
+   ]
+  },
+  {
+   "edge": "comments_webservice->webservice_registry",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "comments_webservice->webservice_registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "comments-webservice.yml"
+   ]
+  },
+  {
+   "edge": "configserver->github_repository",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "github_repository->configserver"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "config-server/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "task_webservice->configserver",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->task_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "task-webservice/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "user_webservice->configserver",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->user_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "user-webservice/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "web_portal->configserver",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->web_portal"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "web-portal/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "webservice_registry->configserver",
+   "rule": "L6",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->webservice_registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "webservice-registry/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "task_webservice->webservice_registry",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "task_webservice->webservice_registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "circuit_breaker_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "task-webservice/src/main/java/com/rohitghatol/microservices/task/Application.java"
+   ]
+  },
+  {
+   "edge": "user_webservice->webservice_registry",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "user_webservice->webservice_registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "user-webservice.yml"
+   ]
+  },
+  {
+   "edge": "web_portal->webservice_registry",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "web_portal->webservice_registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "web-portal.yml"
+   ]
+  }
+ ],
+ "changelog": [
+  "L2 tên trace 'database-api-gateway' không khớp node nào: bỏ cạnh"
+ ],
+ "rules": "Luật ghi ra trước khi chạy (agent đặt, chưa có người duyệt):\n L1 chuẩn hóa tên: lower, '-' -> '_', strip.\n L2 sửa chính tả: tên trong trace không có trong tập node DFD -> difflib close match (cutoff 0.8) với node DFD; ghi lại mỗi lần sửa.\n L3 bỏ cạnh tự trỏ.\n L4 tập cạnh = DFD ∪ trace (ghi nguồn). Cặp A-B và B-A gộp thành một cặp không hướng trước khi định chiều.\n L5 định chiều theo vai trò (stereotype), bên cấp thấp hơn là bên gọi:\n    cấp 0 user; cấp 1 gateway / entrypoint / web_server / monitoring_dashboard / monitoring_server / administration_server\n    (dashboard, turbine, admin kéo dữ liệu từ service); cấp 2 service còn lại; cấp 3 hạ tầng bị gọi: database, external_database,\n    in_memory_data_store, configuration_server, service_discovery, message_broker, logging_server, tracing_server,\n    search_engine, mail_server, authorization_server, authentication_server, token_server, github_repository, external_website.\n    Cạnh tới message_broker: cả producer và consumer đều -> broker.\n L6 hai đầu cùng cấp: bên gọi là bên sở hữu file trace của cạnh (file nằm dưới thư mục của node, lấy từ trace node).\n    Không xác định được, hoặc hai node có cùng thư mục dài nhất -> 'ambiguous', giữ chiều DFD."
+}

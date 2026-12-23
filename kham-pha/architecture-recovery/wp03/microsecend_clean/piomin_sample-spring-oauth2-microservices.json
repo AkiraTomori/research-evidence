@@ -1,0 +1,323 @@
+{
+ "app": "piomin_sample-spring-oauth2-microservices",
+ "nodes": {
+  "account_service": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "pre_authorized_endpoints",
+    "resource_server"
+   ]
+  },
+  "auth_server": {
+   "level": 3,
+   "stereotypes": [
+    "authorization_server",
+    "authentication_server",
+    "encryption",
+    "infrastructural",
+    "resource_server",
+    "token_server",
+    "local_logging",
+    "authentication",
+    "authorization"
+   ]
+  },
+  "customer_service": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "pre_authorized_endpoints",
+    "resource_server",
+    "local_logging"
+   ]
+  },
+  "database_auth_server": {
+   "level": 4,
+   "stereotypes": [
+    "external_database",
+    "plaintext_credentials",
+    "tokenstore"
+   ]
+  },
+  "database_gateway_server": {
+   "level": 4,
+   "stereotypes": [
+    "external_database",
+    "plaintext_credentials"
+   ]
+  },
+  "discovery_server": {
+   "level": 3,
+   "stereotypes": [
+    "service_discovery",
+    "infrastructural"
+   ]
+  },
+  "gateway_server": {
+   "level": 1,
+   "stereotypes": [
+    "gateway",
+    "in_memory_authentication",
+    "plaintext_credentials",
+    "infrastructural",
+    "authentication_scope_all_requests",
+    "load_balancer",
+    "authentication",
+    "entrypoint",
+    "circuit_breaker",
+    "authorization",
+    "authentication"
+   ]
+  },
+  "user": {
+   "level": 0,
+   "stereotypes": [
+    "user_stereotype"
+   ]
+  }
+ },
+ "edges": [
+  {
+   "edge": "account_service->auth_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "auth_server->account_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "auth_provider",
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "account/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "customer_service->account_service",
+   "rule": "L6",
+   "vs_original": "kept",
+   "original": [
+    "customer_service->account_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authenticated_request",
+    "authorized",
+    "feign_connection",
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "customer/src/main/java/pl/piomin/services/customer/client/AccountClient.java"
+   ]
+  },
+  {
+   "edge": "account_service->discovery_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "account_service->discovery_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "account/src/main/java/pl/piomin/services/account/AccountService.java"
+   ]
+  },
+  {
+   "edge": "gateway_server->account_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "gateway_server->account_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "gateway/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "customer_service->auth_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "auth_server->customer_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "auth_provider",
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "customer/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "auth_server->database_auth_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "database_auth_server->auth_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "jdbc",
+    "plaintext_credentials_link"
+   ],
+   "trace_files": [
+    "auth/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "auth_server->discovery_server",
+   "rule": "L6",
+   "vs_original": "kept",
+   "original": [
+    "auth_server->discovery_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "auth/src/main/java/pl/piomin/services/auth/AuthServer.java"
+   ]
+  },
+  {
+   "edge": "gateway_server->auth_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "gateway_server->auth_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "auth_provider",
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "gateway/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "customer_service->discovery_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "customer_service->discovery_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "customer/src/main/java/pl/piomin/services/customer/CustomerApplication.java"
+   ]
+  },
+  {
+   "edge": "gateway_server->database_gateway_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "database_gateway_server->gateway_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "jdbc",
+    "plaintext_credentials_link"
+   ],
+   "trace_files": [
+    "gateway/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "gateway_server->discovery_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "discovery_server->gateway_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "gateway/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "user->gateway_server",
+   "rule": "L5",
+   "vs_original": "both_dirs",
+   "original": [
+    "gateway_server->user",
+    "user->gateway_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authenticated_request",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": []
+  }
+ ],
+ "changelog": [
+  "L2 sửa tên trace 'account-server' -> 'account_service'",
+  "L3 bỏ cạnh tự trỏ trace gateway-server -> gateway-server"
+ ],
+ "rules": "Luật ghi ra trước khi chạy (agent đặt, chưa có người duyệt):\n L1 chuẩn hóa tên: lower, '-' -> '_', strip.\n L2 sửa chính tả: tên trong trace không có trong tập node DFD -> difflib close match (cutoff 0.8) với node DFD; ghi lại mỗi lần sửa.\n L3 bỏ cạnh tự trỏ.\n L4 tập cạnh = DFD ∪ trace (ghi nguồn). Cặp A-B và B-A gộp thành một cặp không hướng trước khi định chiều.\n L5 định chiều theo vai trò (stereotype), bên cấp thấp hơn là bên gọi:\n    cấp 0 user; cấp 1 gateway / entrypoint / web_server / monitoring_dashboard / monitoring_server / administration_server\n    (dashboard, turbine, admin kéo dữ liệu từ service); cấp 2 service còn lại; cấp 3 hạ tầng bị gọi: database, external_database,\n    in_memory_data_store, configuration_server, service_discovery, message_broker, logging_server, tracing_server,\n    search_engine, mail_server, authorization_server, authentication_server, token_server, github_repository, external_website.\n    Cạnh tới message_broker: cả producer và consumer đều -> broker.\n L6 hai đầu cùng cấp: bên gọi là bên sở hữu file trace của cạnh (file nằm dưới thư mục của node, lấy từ trace node).\n    Không xác định được, hoặc hai node có cùng thư mục dài nhất -> 'ambiguous', giữ chiều DFD."
+}

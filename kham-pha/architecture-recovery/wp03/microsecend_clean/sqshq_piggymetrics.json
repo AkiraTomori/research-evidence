@@ -1,0 +1,896 @@
+{
+ "app": "sqshq_piggymetrics",
+ "nodes": {
+  "account_mongodb": {
+   "level": 4,
+   "stereotypes": [
+    "database",
+    "plaintext_credentials"
+   ]
+  },
+  "account_service": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "pre_authorized_endpoints",
+    "local_logging",
+    "resource_server",
+    "circuit_breaker",
+    "authentication",
+    "authorization"
+   ]
+  },
+  "auth_mongodb": {
+   "level": 4,
+   "stereotypes": [
+    "database",
+    "plaintext_credentials"
+   ]
+  },
+  "auth_service": {
+   "level": 3,
+   "stereotypes": [
+    "authorization_server",
+    "authentication_server",
+    "pre_authorized_endpoints",
+    "infrastructural",
+    "token_server",
+    "encryption",
+    "local_logging",
+    "resource_server",
+    "csrf_disabled",
+    "authentication_scope_all_requests",
+    "authorization",
+    "authentication"
+   ]
+  },
+  "config": {
+   "level": 3,
+   "stereotypes": [
+    "configuration_server",
+    "plaintext_credentials",
+    "infrastructural",
+    "csrf_disabled",
+    "basic_authentication",
+    "authentication"
+   ]
+  },
+  "external_website": {
+   "level": 4,
+   "stereotypes": [
+    "external_website"
+   ]
+  },
+  "gateway": {
+   "level": 1,
+   "stereotypes": [
+    "gateway",
+    "infrastructural",
+    "load_balancer",
+    "entrypoint",
+    "circuit_breaker"
+   ]
+  },
+  "mail_server": {
+   "level": 4,
+   "stereotypes": [
+    "mail_server",
+    "plaintext_credentials"
+   ]
+  },
+  "monitoring": {
+   "level": 1,
+   "stereotypes": [
+    "monitoring_dashboard",
+    "infrastructural"
+   ]
+  },
+  "notification_mongodb": {
+   "level": 4,
+   "stereotypes": [
+    "database",
+    "plaintext_credentials"
+   ]
+  },
+  "notification_service": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "local_logging",
+    "resource_server"
+   ]
+  },
+  "rabbitmq": {
+   "level": 3,
+   "stereotypes": [
+    "message_broker",
+    "infrastructural"
+   ]
+  },
+  "registry": {
+   "level": 3,
+   "stereotypes": [
+    "service_discovery",
+    "plaintext_credentials",
+    "infrastructural"
+   ]
+  },
+  "statistics_mongodb": {
+   "level": 4,
+   "stereotypes": [
+    "database",
+    "plaintext_credentials"
+   ]
+  },
+  "statistics_service": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "local_logging",
+    "pre_authorized_endpoints",
+    "resource_server",
+    "authentication",
+    "authorization"
+   ]
+  },
+  "turbine_stream_service": {
+   "level": 1,
+   "stereotypes": [
+    "monitoring_server",
+    "infrastructural"
+   ]
+  },
+  "user": {
+   "level": 0,
+   "stereotypes": [
+    "user_stereotype"
+   ]
+  }
+ },
+ "edges": [
+  {
+   "edge": "account_service->account_mongodb",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "account_mongodb->account_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "jdbc",
+    "plaintext_credentials_link"
+   ],
+   "trace_files": [
+    "config/src/main/resources/shared/account-service.yml"
+   ]
+  },
+  {
+   "edge": "account_service->auth_service",
+   "rule": "L5",
+   "vs_original": "both_dirs",
+   "original": [
+    "account_service->auth_service",
+    "auth_service->account_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "auth_provider",
+    "authenticated",
+    "authentication_with_plaintext_credentials",
+    "authorized",
+    "feign_connection",
+    "load_balanced_link",
+    "plaintext_credentials_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "account-service/src/main/java/com/piggymetrics/account/client/AuthServiceClient.java",
+    "config/src/main/resources/shared/account-service.yml"
+   ]
+  },
+  {
+   "edge": "account_service->config",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "config->account_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "plaintext_credentials_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "account-service/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "gateway->account_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "gateway->account_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "circuit_breaker_link",
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "config/src/main/resources/shared/gateway.yml"
+   ]
+  },
+  {
+   "edge": "notification_service->account_service",
+   "rule": "L6",
+   "vs_original": "kept",
+   "original": [
+    "notification_service->account_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "feign_connection",
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "notification-service/src/main/java/com/piggymetrics/notification/client/AccountServiceClient.java"
+   ]
+  },
+  {
+   "edge": "account_service->rabbitmq",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "account_service->rabbitmq"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "circuit_breaker_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "turbine-stream-service/src/main/java/com/piggymetrics/turbine/TurbineStreamServiceApplication.java"
+   ]
+  },
+  {
+   "edge": "account_service->registry",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "account_service->registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "circuit_breaker_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "account-service/pom.xml"
+   ]
+  },
+  {
+   "edge": "account_service->statistics_service",
+   "rule": "L6",
+   "vs_original": "kept",
+   "original": [
+    "account_service->statistics_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "circuit_breaker_link",
+    "feign_connection",
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "account-service/src/main/java/com/piggymetrics/account/client/StatisticsServiceClient.java"
+   ]
+  },
+  {
+   "edge": "auth_service->auth_mongodb",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "auth_mongodb->auth_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "jdbc",
+    "plaintext_credentials_link"
+   ],
+   "trace_files": [
+    "config/src/main/resources/shared/auth-service.yml"
+   ]
+  },
+  {
+   "edge": "auth_service->config",
+   "rule": "L6",
+   "vs_original": "flipped",
+   "original": [
+    "config->auth_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "plaintext_credentials_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "auth-service/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "gateway->auth_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "gateway->auth_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "auth_provider",
+    "authenticated",
+    "authorized",
+    "circuit_breaker_link",
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "config/src/main/resources/shared/gateway.yml"
+   ]
+  },
+  {
+   "edge": "notification_service->auth_service",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "auth_service->notification_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "auth_provider",
+    "authenticated",
+    "authentication_with_plaintext_credentials",
+    "authorized",
+    "plaintext_credentials_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "config/src/main/resources/shared/notification-service.yml"
+   ]
+  },
+  {
+   "edge": "auth_service->registry",
+   "rule": "L6",
+   "vs_original": "kept",
+   "original": [
+    "auth_service->registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "auth-service/src/main/java/com/piggymetrics/auth/AuthApplication.java"
+   ]
+  },
+  {
+   "edge": "statistics_service->auth_service",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "auth_service->statistics_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "auth_provider",
+    "authenticated",
+    "authentication_with_plaintext_credentials",
+    "authorized",
+    "plaintext_credentials_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "config/src/main/resources/shared/statistics-service.yml"
+   ]
+  },
+  {
+   "edge": "gateway->config",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "config->gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "plaintext_credentials_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "gateway/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "monitoring->config",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "config->monitoring"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "plaintext_credentials_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "monitoring/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "notification_service->config",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "config->notification_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "plaintext_credentials_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "notification-service/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "registry->config",
+   "rule": "L6",
+   "vs_original": "both_dirs",
+   "original": [
+    "config->registry",
+    "registry->config"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "plaintext_credentials_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "registry/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "statistics_service->config",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "config->statistics_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "plaintext_credentials_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "statistics-service/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "turbine_stream_service->config",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "config->turbine_stream_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "plaintext_credentials_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "turbine-stream-service/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "statistics_service->external_website",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "external_website->statistics_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "config/src/main/resources/shared/statistics-service.yml"
+   ]
+  },
+  {
+   "edge": "gateway->notification_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "gateway->notification_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "circuit_breaker_link",
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "config/src/main/resources/shared/gateway.yml"
+   ]
+  },
+  {
+   "edge": "gateway->registry",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "registry->gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "gateway/pom.xml"
+   ]
+  },
+  {
+   "edge": "gateway->statistics_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "gateway->statistics_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "circuit_breaker_link",
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "config/src/main/resources/shared/gateway.yml"
+   ]
+  },
+  {
+   "edge": "user->gateway",
+   "rule": "L5",
+   "vs_original": "both_dirs",
+   "original": [
+    "gateway->user",
+    "user->gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "notification_service->mail_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "notification_service->mail_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "plaintext_credentials_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "config/src/main/resources/shared/notification-service.yml"
+   ]
+  },
+  {
+   "edge": "turbine_stream_service->monitoring",
+   "rule": "L6",
+   "vs_original": "kept",
+   "original": [
+    "turbine_stream_service->monitoring"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "turbine-stream-service/src/main/java/com/piggymetrics/turbine/TurbineStreamServiceApplication.java"
+   ]
+  },
+  {
+   "edge": "notification_service->notification_mongodb",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "notification_mongodb->notification_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "jdbc",
+    "plaintext_credentials_link"
+   ],
+   "trace_files": [
+    "config/src/main/resources/shared/notification-service.yml"
+   ]
+  },
+  {
+   "edge": "notification_service->rabbitmq",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "notification_service->rabbitmq"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "turbine-stream-service/src/main/java/com/piggymetrics/turbine/TurbineStreamServiceApplication.java"
+   ]
+  },
+  {
+   "edge": "notification_service->registry",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "notification_service->registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "notification-service/src/main/java/com/piggymetrics/notification/NotificationServiceApplication 2.java"
+   ]
+  },
+  {
+   "edge": "statistics_service->rabbitmq",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "statistics_service->rabbitmq"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "turbine-stream-service/src/main/java/com/piggymetrics/turbine/TurbineStreamServiceApplication.java"
+   ]
+  },
+  {
+   "edge": "turbine_stream_service->rabbitmq",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "rabbitmq->turbine_stream_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "turbine-stream-service/src/main/java/com/piggymetrics/turbine/TurbineStreamServiceApplication.java"
+   ]
+  },
+  {
+   "edge": "statistics_service->registry",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "statistics_service->registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "statistics-service/pom.xml"
+   ]
+  },
+  {
+   "edge": "turbine_stream_service->registry",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "turbine_stream_service->registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "turbine-stream-service/pom 2.xml"
+   ]
+  },
+  {
+   "edge": "statistics_service->statistics_mongodb",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "statistics_mongodb->statistics_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "jdbc",
+    "plaintext_credentials_link"
+   ],
+   "trace_files": [
+    "config/src/main/resources/shared/statistics-service.yml"
+   ]
+  }
+ ],
+ "changelog": [],
+ "rules": "Luật ghi ra trước khi chạy (agent đặt, chưa có người duyệt):\n L1 chuẩn hóa tên: lower, '-' -> '_', strip.\n L2 sửa chính tả: tên trong trace không có trong tập node DFD -> difflib close match (cutoff 0.8) với node DFD; ghi lại mỗi lần sửa.\n L3 bỏ cạnh tự trỏ.\n L4 tập cạnh = DFD ∪ trace (ghi nguồn). Cặp A-B và B-A gộp thành một cặp không hướng trước khi định chiều.\n L5 định chiều theo vai trò (stereotype), bên cấp thấp hơn là bên gọi:\n    cấp 0 user; cấp 1 gateway / entrypoint / web_server / monitoring_dashboard / monitoring_server / administration_server\n    (dashboard, turbine, admin kéo dữ liệu từ service); cấp 2 service còn lại; cấp 3 hạ tầng bị gọi: database, external_database,\n    in_memory_data_store, configuration_server, service_discovery, message_broker, logging_server, tracing_server,\n    search_engine, mail_server, authorization_server, authentication_server, token_server, github_repository, external_website.\n    Cạnh tới message_broker: cả producer và consumer đều -> broker.\n L6 hai đầu cùng cấp: bên gọi là bên sở hữu file trace của cạnh (file nằm dưới thư mục của node, lấy từ trace node).\n    Không xác định được, hoặc hai node có cùng thư mục dài nhất -> 'ambiguous', giữ chiều DFD."
+}

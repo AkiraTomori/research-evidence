@@ -94,7 +94,7 @@ Nếu bỏ các cạnh chưa kiểm được ra khỏi mẫu số, cả hai lư�
 ## Giới hạn
 
 - `ownership_extra` của BBB do agent thêm **sau khi** xem kết quả v1; ghi rõ trong `config.json`, chưa có người duyệt.
-- JS (HTML5, khoảng 1,100 file) chưa được quét, nên 2/10 cạnh PCM có code không kiểm được.
+- JS (HTML5, khoảng 1,100 file) chưa được quét, nên 2/10 cạnh PCM có code không kiểm được. *Cập nhật: đã kiểm JS, cả 2 cạnh verified; B2 P = 1.00, xem [02](02-js-bbb-va-lam-sach-microsecend.md).*
 - Giao tiếp qua Redis được kiểm qua việc import thư viện pub/sub, không kiểm tên kênh. "A dùng thư viện PubSub" chưa chứng minh A gửi tới đúng thành phần nhận.
 - Trong `pilot/gt_r2a/`: `analysis.txt` giữ số của lượt kiểm mù; `analysis_after_fix.txt` và `summary.json` là số sau khi sửa.
 - Các lượt B2 trên BBB là lượt cũ của thí nghiệm phát hiện lệch (n = 2), không chạy mới.

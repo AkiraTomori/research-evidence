@@ -1,0 +1,130 @@
+{
+ "app": "georgwittberger_apache-spring-boot-microservice-example",
+ "nodes": {
+  "apache_server": {
+   "level": 1,
+   "stereotypes": [
+    "web_server",
+    "infrastructural",
+    "entrypoint"
+   ]
+  },
+  "cart_service": {
+   "level": 2,
+   "stereotypes": [
+    "internal"
+   ]
+  },
+  "content_service": {
+   "level": 2,
+   "stereotypes": [
+    "internal"
+   ]
+  },
+  "product_service": {
+   "level": 2,
+   "stereotypes": [
+    "internal"
+   ]
+  },
+  "user": {
+   "level": 0,
+   "stereotypes": [
+    "user_stereotype"
+   ]
+  }
+ },
+ "edges": [
+  {
+   "edge": "apache_server->cart_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "apache_server->cart_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "apache-configuration/httpd-microservice-example.conf"
+   ]
+  },
+  {
+   "edge": "apache_server->content_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "apache_server->content_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "apache-configuration/httpd-microservice-example.conf"
+   ]
+  },
+  {
+   "edge": "apache_server->product_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "apache_server->product_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "apache-configuration/httpd-microservice-example.conf"
+   ]
+  },
+  {
+   "edge": "user->apache_server",
+   "rule": "L5",
+   "vs_original": "both_dirs",
+   "original": [
+    "apache_server->user",
+    "user->apache_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "cart_service->product_service",
+   "rule": "L6",
+   "vs_original": "kept",
+   "original": [
+    "cart_service->product_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "cart-service/src/main/java/io/github/georgwittberger/microserviceexample/cartservice/cart/CartService.java"
+   ]
+  }
+ ],
+ "changelog": [],
+ "rules": "Luật ghi ra trước khi chạy (agent đặt, chưa có người duyệt):\n L1 chuẩn hóa tên: lower, '-' -> '_', strip.\n L2 sửa chính tả: tên trong trace không có trong tập node DFD -> difflib close match (cutoff 0.8) với node DFD; ghi lại mỗi lần sửa.\n L3 bỏ cạnh tự trỏ.\n L4 tập cạnh = DFD ∪ trace (ghi nguồn). Cặp A-B và B-A gộp thành một cặp không hướng trước khi định chiều.\n L5 định chiều theo vai trò (stereotype), bên cấp thấp hơn là bên gọi:\n    cấp 0 user; cấp 1 gateway / entrypoint / web_server / monitoring_dashboard / monitoring_server / administration_server\n    (dashboard, turbine, admin kéo dữ liệu từ service); cấp 2 service còn lại; cấp 3 hạ tầng bị gọi: database, external_database,\n    in_memory_data_store, configuration_server, service_discovery, message_broker, logging_server, tracing_server,\n    search_engine, mail_server, authorization_server, authentication_server, token_server, github_repository, external_website.\n    Cạnh tới message_broker: cả producer và consumer đều -> broker.\n L6 hai đầu cùng cấp: bên gọi là bên sở hữu file trace của cạnh (file nằm dưới thư mục của node, lấy từ trace node).\n    Không xác định được, hoặc hai node có cùng thư mục dài nhất -> 'ambiguous', giữ chiều DFD."
+}

@@ -1,0 +1,693 @@
+{
+ "app": "anilallewar_microservices-basics-spring-boot",
+ "nodes": {
+  "api_gateway": {
+   "level": 1,
+   "stereotypes": [
+    "infrastructural",
+    "gateway",
+    "load_balancer",
+    "circuit_breaker",
+    "csrf_disabled",
+    "entrypoint",
+    "authorization",
+    "authentication"
+   ]
+  },
+  "auth_server": {
+   "level": 3,
+   "stereotypes": [
+    "infrastructural",
+    "authorization_server",
+    "resource_server",
+    "authentication_scope_all_requests",
+    "plaintext_credentials",
+    "authorization",
+    "authentication",
+    "entrypoint"
+   ]
+  },
+  "comments_webservice": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "local_logging",
+    "resource_server"
+   ]
+  },
+  "configserver": {
+   "level": 3,
+   "stereotypes": [
+    "infrastructural",
+    "configuration_server"
+   ]
+  },
+  "github_repository": {
+   "level": 4,
+   "stereotypes": [
+    "github_repository"
+   ]
+  },
+  "mysqldb": {
+   "level": 4,
+   "stereotypes": [
+    "database",
+    "plaintext_credentials"
+   ]
+  },
+  "task_webservice": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "local_logging",
+    "authentication_scope_all_requests",
+    "resource_server",
+    "circuit_breaker",
+    "load_balancer",
+    "authentication"
+   ]
+  },
+  "user": {
+   "level": 0,
+   "stereotypes": [
+    "user_stereotype"
+   ]
+  },
+  "user_webservice": {
+   "level": 2,
+   "stereotypes": [
+    "internal",
+    "local_logging",
+    "resource_server",
+    "authentication_scope_all_requests"
+   ]
+  },
+  "web_portal": {
+   "level": 1,
+   "stereotypes": [
+    "infrastructural",
+    "monitoring_dashboard",
+    "monitoring_server",
+    "authentication_scope_all_requests",
+    "local_logging"
+   ]
+  },
+  "webservice_registry": {
+   "level": 3,
+   "stereotypes": [
+    "infrastructural",
+    "service_discovery"
+   ]
+  },
+  "zipkin_tracing": {
+   "level": 3,
+   "stereotypes": [
+    "infrastructural",
+    "tracing_server"
+   ]
+  }
+ },
+ "edges": [
+  {
+   "edge": "api_gateway->auth_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "auth_server->api_gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway.yml"
+   ]
+  },
+  {
+   "edge": "api_gateway->configserver",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->api_gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "api_gateway->task_webservice",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "api_gateway->task_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "circuit_breaker_link",
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway.yml"
+   ]
+  },
+  {
+   "edge": "user->api_gateway",
+   "rule": "L5",
+   "vs_original": "both_dirs",
+   "original": [
+    "api_gateway->user",
+    "user->api_gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "api_gateway->user_webservice",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "api_gateway->user_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "circuit_breaker_link",
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway.yml"
+   ]
+  },
+  {
+   "edge": "api_gateway->webservice_registry",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "webservice_registry->api_gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway/src/main/java/com/anilallewar/microservices/gateway/GatewayApplication.java"
+   ]
+  },
+  {
+   "edge": "api_gateway->zipkin_tracing",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "api_gateway->zipkin_tracing"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway.yml"
+   ]
+  },
+  {
+   "edge": "auth_server->configserver",
+   "rule": "L6",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->auth_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "auth-server/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "auth_server->mysqldb",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "mysqldb->auth_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "plaintext_credentials_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "auth-server.yml"
+   ]
+  },
+  {
+   "edge": "task_webservice->auth_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "auth_server->task_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "task-webservice/src/main/java/com/anilallewar/microservices/task/TaskApplication.java"
+   ]
+  },
+  {
+   "edge": "user->auth_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "user->auth_server"
+   ],
+   "sources": [
+    "dfd"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "user_webservice->auth_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "auth_server->user_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java"
+   ]
+  },
+  {
+   "edge": "auth_server->webservice_registry",
+   "rule": "L6",
+   "vs_original": "kept",
+   "original": [
+    "auth_server->webservice_registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "auth-server/src/main/java/com/anilallewar/microservices/auth/AuthServerApplication.java"
+   ]
+  },
+  {
+   "edge": "comments_webservice->configserver",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->comments_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "comments-webservice/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "task_webservice->comments_webservice",
+   "rule": "L6",
+   "vs_original": "kept",
+   "original": [
+    "task_webservice->comments_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "circuit_breaker_link",
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "task-webservice/src/main/java/com/anilallewar/microservices/task/apis/CommentsService.java"
+   ]
+  },
+  {
+   "edge": "comments_webservice->webservice_registry",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "comments_webservice->webservice_registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "comments-webservice/src/main/java/com/anilallewar/microservices/comments/CommentsApplication.java"
+   ]
+  },
+  {
+   "edge": "comments_webservice->zipkin_tracing",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "comments_webservice->zipkin_tracing"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "comments-webservice.yml"
+   ]
+  },
+  {
+   "edge": "configserver->github_repository",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "github_repository->configserver"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "config-server/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "task_webservice->configserver",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->task_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "task-webservice/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "user_webservice->configserver",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->user_webservice"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "user-webservice/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "web_portal->configserver",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->web_portal"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "web-portal/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "webservice_registry->configserver",
+   "rule": "L6",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->webservice_registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "webservice-registry/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "zipkin_tracing->configserver",
+   "rule": "L6",
+   "vs_original": "flipped",
+   "original": [
+    "configserver->zipkin_tracing"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "zipkin-server/src/main/resources/bootstrap.yml"
+   ]
+  },
+  {
+   "edge": "web_portal->task_webservice",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "task_webservice->web_portal"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "task-webservice/src/main/java/com/anilallewar/microservices/task/apis/CommentsService.java"
+   ]
+  },
+  {
+   "edge": "task_webservice->webservice_registry",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "task_webservice->webservice_registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "task-webservice/src/main/java/com/anilallewar/microservices/task/TaskApplication.java"
+   ]
+  },
+  {
+   "edge": "task_webservice->zipkin_tracing",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "task_webservice->zipkin_tracing"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "task-webservice.yml"
+   ]
+  },
+  {
+   "edge": "user_webservice->webservice_registry",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "user_webservice->webservice_registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java"
+   ]
+  },
+  {
+   "edge": "user_webservice->zipkin_tracing",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "user_webservice->zipkin_tracing"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "user-webservice.yml"
+   ]
+  },
+  {
+   "edge": "web_portal->webservice_registry",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "web_portal->webservice_registry"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "authenticated",
+    "authorized",
+    "restful_http"
+   ],
+   "trace_files": [
+    "web-portal.yml"
+   ]
+  }
+ ],
+ "changelog": [],
+ "rules": "Luật ghi ra trước khi chạy (agent đặt, chưa có người duyệt):\n L1 chuẩn hóa tên: lower, '-' -> '_', strip.\n L2 sửa chính tả: tên trong trace không có trong tập node DFD -> difflib close match (cutoff 0.8) với node DFD; ghi lại mỗi lần sửa.\n L3 bỏ cạnh tự trỏ.\n L4 tập cạnh = DFD ∪ trace (ghi nguồn). Cặp A-B và B-A gộp thành một cặp không hướng trước khi định chiều.\n L5 định chiều theo vai trò (stereotype), bên cấp thấp hơn là bên gọi:\n    cấp 0 user; cấp 1 gateway / entrypoint / web_server / monitoring_dashboard / monitoring_server / administration_server\n    (dashboard, turbine, admin kéo dữ liệu từ service); cấp 2 service còn lại; cấp 3 hạ tầng bị gọi: database, external_database,\n    in_memory_data_store, configuration_server, service_discovery, message_broker, logging_server, tracing_server,\n    search_engine, mail_server, authorization_server, authentication_server, token_server, github_repository, external_website.\n    Cạnh tới message_broker: cả producer và consumer đều -> broker.\n L6 hai đầu cùng cấp: bên gọi là bên sở hữu file trace của cạnh (file nằm dưới thư mục của node, lấy từ trace node).\n    Không xác định được, hoặc hai node có cùng thư mục dài nhất -> 'ambiguous', giữ chiều DFD."
+}

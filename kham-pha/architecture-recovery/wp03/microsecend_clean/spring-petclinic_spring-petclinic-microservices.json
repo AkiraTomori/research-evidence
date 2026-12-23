@@ -1,0 +1,602 @@
+{
+ "app": "spring-petclinic_spring-petclinic-microservices",
+ "nodes": {
+  "admin_server": {
+   "level": 1,
+   "stereotypes": [
+    "administration_server",
+    "infrastructural"
+   ]
+  },
+  "api_gateway": {
+   "level": 1,
+   "stereotypes": [
+    "gateway",
+    "infrastructural",
+    "load_balancer",
+    "entrypoint",
+    "circuit_breaker"
+   ]
+  },
+  "config_server": {
+   "level": 3,
+   "stereotypes": [
+    "configuration_server",
+    "infrastructural"
+   ]
+  },
+  "customers_service": {
+   "level": 4,
+   "stereotypes": [
+    "in_memory_data_store",
+    "local_logging",
+    "internal"
+   ]
+  },
+  "discovery_server": {
+   "level": 3,
+   "stereotypes": [
+    "service_discovery",
+    "infrastructural"
+   ]
+  },
+  "github_repository": {
+   "level": 4,
+   "stereotypes": [
+    "github_repository"
+   ]
+  },
+  "grafana_server": {
+   "level": 1,
+   "stereotypes": [
+    "monitoring_dashboard",
+    "infrastructural"
+   ]
+  },
+  "prometheus_server": {
+   "level": 2,
+   "stereotypes": [
+    "metrics_server",
+    "infrastructural"
+   ]
+  },
+  "tracing_server": {
+   "level": 3,
+   "stereotypes": [
+    "tracing_server",
+    "infrastructural"
+   ]
+  },
+  "user": {
+   "level": 0,
+   "stereotypes": [
+    "user_stereotype"
+   ]
+  },
+  "vets_service": {
+   "level": 4,
+   "stereotypes": [
+    "in_memory_data_store",
+    "internal"
+   ]
+  },
+  "visits_service": {
+   "level": 4,
+   "stereotypes": [
+    "in_memory_data_store",
+    "local_logging",
+    "internal"
+   ]
+  }
+ },
+ "edges": [
+  {
+   "edge": "admin_server->config_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "config_server->admin_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "spring-petclinic-admin-server/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "admin_server->discovery_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "admin_server->discovery_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "admin-server.yml"
+   ]
+  },
+  {
+   "edge": "admin_server->prometheus_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "admin_server->prometheus_server"
+   ],
+   "sources": [
+    "trace"
+   ],
+   "flow_stereotypes": [],
+   "trace_files": [
+    "docker/prometheus/Dockerfile"
+   ]
+  },
+  {
+   "edge": "api_gateway->config_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "config_server->api_gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "spring-petclinic-api-gateway/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "api_gateway->customers_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "api_gateway->customers_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "circuit_breaker_link",
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "spring-petclinic-api-gateway/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "api_gateway->discovery_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "discovery_server->api_gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java"
+   ]
+  },
+  {
+   "edge": "api_gateway->prometheus_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "api_gateway->prometheus_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "docker/prometheus/Dockerfile"
+   ]
+  },
+  {
+   "edge": "api_gateway->tracing_server",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "api_gateway->tracing_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "api-gateway.yml"
+   ]
+  },
+  {
+   "edge": "user->api_gateway",
+   "rule": "L5",
+   "vs_original": "both_dirs",
+   "original": [
+    "api_gateway->user",
+    "user->api_gateway"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": []
+  },
+  {
+   "edge": "api_gateway->vets_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "api_gateway->vets_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "spring-petclinic-api-gateway/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "api_gateway->visits_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "api_gateway->visits_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "load_balanced_link",
+    "restful_http"
+   ],
+   "trace_files": [
+    "spring-petclinic-api-gateway/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "config_server->customers_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "config_server->customers_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "spring-petclinic-customers-service/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "discovery_server->config_server",
+   "rule": "L6",
+   "vs_original": "flipped",
+   "original": [
+    "config_server->discovery_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "spring-petclinic-discovery-server/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "config_server->github_repository",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "github_repository->config_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "spring-petclinic-config-server/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "config_server->tracing_server",
+   "rule": "ambiguous",
+   "vs_original": "kept",
+   "original": [
+    "config_server->tracing_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "tracing-server.yml"
+   ]
+  },
+  {
+   "edge": "config_server->vets_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "config_server->vets_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "vets-service.yml"
+   ]
+  },
+  {
+   "edge": "config_server->visits_service",
+   "rule": "L5",
+   "vs_original": "kept",
+   "original": [
+    "config_server->visits_service"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "spring-petclinic-visits-service/src/main/resources/application.yml"
+   ]
+  },
+  {
+   "edge": "discovery_server->customers_service",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "customers_service->discovery_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/CustomersServiceApplication.java"
+   ]
+  },
+  {
+   "edge": "prometheus_server->customers_service",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "customers_service->prometheus_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "docker/prometheus/Dockerfile"
+   ]
+  },
+  {
+   "edge": "tracing_server->customers_service",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "customers_service->tracing_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "customers-service.yml"
+   ]
+  },
+  {
+   "edge": "tracing_server->discovery_server",
+   "rule": "ambiguous",
+   "vs_original": "kept",
+   "original": [
+    "tracing_server->discovery_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "tracing-server.yml"
+   ]
+  },
+  {
+   "edge": "discovery_server->vets_service",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "vets_service->discovery_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "spring-petclinic-vets-service/pom.xml"
+   ]
+  },
+  {
+   "edge": "discovery_server->visits_service",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "visits_service->discovery_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/VisitsServiceApplication.java"
+   ]
+  },
+  {
+   "edge": "grafana_server->prometheus_server",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "prometheus_server->grafana_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "docker/grafana/provisioning/datasources/all.yml"
+   ]
+  },
+  {
+   "edge": "prometheus_server->vets_service",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "vets_service->prometheus_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "docker/prometheus/Dockerfile"
+   ]
+  },
+  {
+   "edge": "prometheus_server->visits_service",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "visits_service->prometheus_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "docker/prometheus/Dockerfile"
+   ]
+  },
+  {
+   "edge": "tracing_server->vets_service",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "vets_service->tracing_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "vets-service.yml"
+   ]
+  },
+  {
+   "edge": "tracing_server->visits_service",
+   "rule": "L5",
+   "vs_original": "flipped",
+   "original": [
+    "visits_service->tracing_server"
+   ],
+   "sources": [
+    "dfd",
+    "trace"
+   ],
+   "flow_stereotypes": [
+    "restful_http"
+   ],
+   "trace_files": [
+    "visits-service.yml"
+   ]
+  }
+ ],
+ "changelog": [],
+ "rules": "Luật ghi ra trước khi chạy (agent đặt, chưa có người duyệt):\n L1 chuẩn hóa tên: lower, '-' -> '_', strip.\n L2 sửa chính tả: tên trong trace không có trong tập node DFD -> difflib close match (cutoff 0.8) với node DFD; ghi lại mỗi lần sửa.\n L3 bỏ cạnh tự trỏ.\n L4 tập cạnh = DFD ∪ trace (ghi nguồn). Cặp A-B và B-A gộp thành một cặp không hướng trước khi định chiều.\n L5 định chiều theo vai trò (stereotype), bên cấp thấp hơn là bên gọi:\n    cấp 0 user; cấp 1 gateway / entrypoint / web_server / monitoring_dashboard / monitoring_server / administration_server\n    (dashboard, turbine, admin kéo dữ liệu từ service); cấp 2 service còn lại; cấp 3 hạ tầng bị gọi: database, external_database,\n    in_memory_data_store, configuration_server, service_discovery, message_broker, logging_server, tracing_server,\n    search_engine, mail_server, authorization_server, authentication_server, token_server, github_repository, external_website.\n    Cạnh tới message_broker: cả producer và consumer đều -> broker.\n L6 hai đầu cùng cấp: bên gọi là bên sở hữu file trace của cạnh (file nằm dưới thư mục của node, lấy từ trace node).\n    Không xác định được, hoặc hai node có cùng thư mục dài nhất -> 'ambiguous', giữ chiều DFD."
+}

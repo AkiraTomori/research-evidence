@@ -175,7 +175,7 @@ Nguồn: `release/audits/` trong [uml-study-data](https://github.com/alingabriel
 - Commit gốc của ground truth microSecEnD chưa biết chắc; dùng commit snapshot theo `pushed_at`.
 - ~~Code2DFD chạy với thư viện mới hơn bản ghim~~ → đã kiểm tra lại bằng môi trường ghim trong Docker, kết quả giống hệt.
 - Heuristic "dòng có nhắc tên service" chỉ là sàng lọc thô; mẫu 12 dòng do mình đọc, **chưa có người thứ hai kiểm tra**.
-- Số liệu audit của Code2UML lấy từ file JSON của họ; mình **chưa chạy lại** script của họ.
+- Số liệu audit của Code2UML lấy từ file JSON của họ; mình **chưa chạy lại** script của họ. *Cập nhật 2026-12-23: script gốc không chạy được (thiếu module `independent_verification`); đã kiểm lại trực tiếp trên mã nguồn, xem [pilot/06](../pilot/06-artifact-subscription.md).*
 
 ## 9. Đề xuất cho bước tiếp theo
 
