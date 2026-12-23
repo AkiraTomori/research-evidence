@@ -21,11 +21,20 @@ for f in ("main.py", "prompt.json", "repomix.config.json"):
     shutil.copy(ciao_dir / f, work / f)
 cfg = json.loads((work / "repomix.config.json").read_text())
 cfg["include"] = cfg["include"] + ["**/*.java"]
+# Thêm 2026-12-23 (bản CIAO-adapted cho repo lớn, ghi vào meta.json): CIAO_INCLUDE thay danh sách include,
+# CIAO_TOKEN_LIMIT thay ngưỡng TOKEN_LIMIT=400_000 của CIAO. Không đặt hai biến này thì hành vi như cũ.
+if os.environ.get("CIAO_INCLUDE"):
+    cfg["include"] = os.environ["CIAO_INCLUDE"].split(",")
+if os.environ.get("CIAO_IGNORE_EXTRA"):  # vd. "**/src/test/**": mẫu gốc chỉ bỏ tests/** và **/Test/**
+    cfg["ignore"]["customPatterns"] = cfg["ignore"]["customPatterns"] + os.environ["CIAO_IGNORE_EXTRA"].split(",")
 (work / "repomix.config.json").write_text(json.dumps(cfg, indent=2))
 
 os.environ.setdefault("OPENAI_API_KEY", "unused-subscription-run")
 spec = importlib.util.spec_from_file_location("ciao_main", work / "main.py")
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+orig_limit = m.TOKEN_LIMIT
+if os.environ.get("CIAO_TOKEN_LIMIT"):
+    m.TOKEN_LIMIT = int(os.environ["CIAO_TOKEN_LIMIT"])
 
 calls = []
 
@@ -66,6 +75,7 @@ async def run():
         "repo": str(repo), "sections": sections, "flattened_chars": len(code),
         "flattened_tokens_cl100k": m.prompt_token_count(code), "model": "claude sonnet via claude -p",
         "original_model": m.MODEL_NAME, "repomix": "1.19.0", "include": cfg["include"],
+        "token_limit": m.TOKEN_LIMIT, "token_limit_original": orig_limit, "ignore_custom": cfg["ignore"]["customPatterns"],
         "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "claude_version": subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip(),
         "calls": calls}, indent=1))

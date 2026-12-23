@@ -1,0 +1,85 @@
+{
+ "project": "apolloconfig/apollo",
+ "commit": "3e4d152",
+ "built": "2026-12-23",
+ "source": "Sơ đồ chủ repo doc/images/overall-architecture.png (sửa lần cuối 2018-07-28, commit b106e977), đối chiếu với code bằng grep; không dùng LLM",
+ "level": "service/DB (deployable units). Gộp theo R7: Meta Server và Eureka server chạy trong apollo-configservice. R4: apollo-biz, apollo-common là thư viện dùng chung, không phải component. R2: DB chỉ nhận X -> DB.",
+ "components": {
+  "Portal": "apollo-portal/",
+  "ConfigService": "apollo-configservice/ (gồm metaservice/ và Eureka server nhúng)",
+  "AdminService": "apollo-adminservice/",
+  "PortalDB": "scripts/sql/profiles/mysql-default/apolloportaldb.sql",
+  "ConfigDB": "scripts/sql/profiles/mysql-default/apolloconfigdb.sql",
+  "Client": "KHÔNG có trong repo (apolloconfig/apollo-java)"
+ },
+ "edges": [
+  {
+   "edge": "Portal->ConfigService",
+   "owner_diagram": "Portal -> Meta Server: findAdminServices",
+   "status": "verified",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:47 (\"/services/admin\")",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/controller/ServiceController.java:29,54 (@RequestMapping /services, /admin)",
+    "scripts/build.sh:51 (META_SERVERS_OPTS cho portal)"
+   ]
+  },
+  {
+   "edge": "Portal->AdminService",
+   "owner_diagram": "Portal -> Admin Service: remoteCallAPI",
+   "status": "verified",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/AdminServiceAPI.java:51,59,64 (restTemplate.get/post)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java:73"
+   ]
+  },
+  {
+   "edge": "Portal->PortalDB",
+   "owner_diagram": "Portal -> PortalDB",
+   "status": "verified",
+   "evidence": [
+    "scripts/build.sh:51 (portal dùng apollo_portal_db_url)",
+    "scripts/build.sh:24 (jdbc .../ApolloPortalDB)"
+   ]
+  },
+  {
+   "edge": "ConfigService->ConfigDB",
+   "owner_diagram": "Config Service -> ConfigDB: read/write",
+   "status": "verified",
+   "evidence": [
+    "scripts/build.sh:45 (configservice dùng apollo_config_db_url)",
+    "scripts/build.sh:19 (jdbc .../ApolloConfigDB)",
+    "apollo-configservice/pom.xml:35 (apollo-biz: JPA repositories)"
+   ]
+  },
+  {
+   "edge": "AdminService->ConfigDB",
+   "owner_diagram": "Admin Service -> ConfigDB: read/write",
+   "status": "verified",
+   "evidence": [
+    "scripts/build.sh:45 (adminservice dùng apollo_config_db_url)",
+    "apollo-adminservice/pom.xml:35 (apollo-biz)"
+   ]
+  },
+  {
+   "edge": "AdminService->ConfigService",
+   "owner_diagram": "Admin Service -> Eureka: register (Eureka nhúng trong configservice)",
+   "status": "verified_chi_che_do_eureka",
+   "evidence": [
+    "apollo-adminservice/src/main/resources/application.yml:51 (defaultZone http://...:8080/eureka/)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServerEurekaServerConfigure.java:39-41 (@EnableEurekaServer, matchIfMissing=true)"
+   ],
+   "note": "Bản build mặc định từ 2026-03-21 (PR #5580) dùng profile database-discovery: apollo.eureka.server.enabled=false, eureka.client.enabled=false; khi đó Admin đăng ký vào ConfigDB (đã có cạnh AdminService->ConfigDB)."
+  }
+ ],
+ "excluded": [
+  "Client -> Meta Server, Client -> Config Service: code Client không nằm trong repo (no_code_owner)",
+  "Config Service -> Eureka, Meta Server -> Eureka: cùng tiến trình apollo-configservice, thành self-loop sau khi gộp (R7, R8)",
+  "Load Balancer: thành phần triển khai, không có code",
+  "Eureka <-> Eureka replicate: self-loop"
+ ],
+ "drift_findings": [
+  "Sơ đồ chỉ vẽ Eureka; code hỗ trợ 6 cơ chế discovery (eureka, consul, nacos, zookeeper, kubernetes, database), xem apollo-configservice/src/main/resources/application-*-discovery.properties",
+  "scripts/build.sh:45 build mặc định với profile github,database-discovery (đổi ngày 2026-03-21, PR #5580); sơ đồ cập nhật lần cuối 2018-07-28",
+  "Meta Server trên sơ đồ là tiến trình riêng; trong code là package metaservice/ bên trong apollo-configservice"
+ ]
+}
