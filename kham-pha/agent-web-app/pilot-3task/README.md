@@ -63,3 +63,19 @@ Chi phí lượt 3: $2.92 theo giá API, 41 lượt gọi. Báo cáo gốc: [rep
 - Theo chỉ số của harness: pass@2 là 100%, 100%, 65%; pass@1 (tính theo chuỗi) là 40%, 25%, 20%.
 - Tổng chi phí cả ba lượt: $4.61 theo giá API.
 - **So với điều kiện dừng đã chốt (từ 85% trở lên thì bỏ):** tính theo task, agent đạt 98% khi có một lần phản hồi lỗi. Không thấy kiểu lỗi nào lặp lại để một hệ thống có thể sửa. Theo tiêu chí đó, H1 chạm trần với model hiện tại (`claude-sonnet-5-5`).
+
+## Lượt 4: 5 project khác loại, dừng giữa chừng (2026-12-24)
+
+Chọn trước khi chạy 5 project khác loại, nhiều task khó: angular, nosql, svg, grid, draw ([config_r4_5proj.json5](config_r4_5proj.json5), SHA-256 và kiểm lời giải mẫu: [prereg_r4_sha256.txt](prereg_r4_sha256.txt)). Lời giải mẫu của `draw` hỏng test cảm ứng ở task-20 cả 3/3 lần chạy (1–2 test mỗi lần), tức task này không qua ổn định ngay cả với lời giải mẫu trên máy này.
+
+**Người dùng cho dừng khi đang chạy grid** (đánh giá đã chạm trần). Kết quả tới lúc dừng:
+
+| Project | Kết quả | Hỏng hẳn |
+|---|---|---|
+| angular | dừng ở task-8 (7/20 qua) | task-8 (nút Delete; test báo chữ "Travel" còn ở 3 chỗ sau khi xoá hết) |
+| nosql | dừng ở task-15 (14/20 qua); task 6, 8, 13, 14 hỏng lần đầu, qua lần 2 | task-15 |
+| svg | **20/20 qua**; task 6, 9 hỏng lần đầu, qua lần 2 | không |
+| grid | đang chạy khi dừng (qua init, task-1) | |
+| draw | chưa chạy | |
+
+Chi phí lượt 4 đến lúc dừng: $3.33 theo giá API, 55 lượt gọi ([calls_r4_5proj_partial.jsonl](calls_r4_5proj_partial.jsonl)). Tổng cả 4 lượt: $7.94. Ba ca hỏng hẳn (threejs task-14, angular task-8, nosql task-15) **chưa được đọc code để phân loại** lỗi do agent hay do test.

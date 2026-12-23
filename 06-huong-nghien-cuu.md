@@ -38,6 +38,20 @@ Mọi con số dưới đây là **kết quả công bố, nhóm chưa tự ch�
 
 **Người dùng chọn khảo sát H1 trước (2026-12-24).** Kết quả tự chạy cùng ngày: Claude Code (`claude-sonnet-5-5`) qua 54/55 task của 3 project Web-Bench trong 2 lần thử, $4.61, nên H1 **chạm trần** theo điều kiện dừng. Chi tiết: [kham-pha/agent-web-app/pilot-3task](kham-pha/agent-web-app/pilot-3task/README.md).
 
+## Lookahead Table cho H1–H3 và domain sơ đồ (2026-12-24)
+
+Theo mẫu MAP của [training](tham-khao/03-quy-trinh-chon-de-tai.md): thang 1–5, sơ bộ, để nhóm chấm lại. Điểm do agent đề xuất dựa trên bằng chứng ở cột cuối; **chưa phải điểm của nhóm**.
+
+| Hướng | Có ích? | Có mới? | Có làm được? | Có dữ liệu? | Mình hiểu đến đâu? | Căn cứ |
+|---|---|---|---|---|---|---|
+| H1. Agent xây web app | 4 | **1** | 5 | 5 | 4 | Tự chạy 3 project Web-Bench: Claude Code qua 54/55 task trong 2 lần, $4.61. Hướng "agent tự kiểm app" đã đông bài (WatchPoint, FullStack-Agent, Asuka-Bench). Harness đã dựng xong |
+| H1b. Kiểm chất lượng test của benchmark web | 3 | 2 | 4 | 4 | 2 | OpenAI (02/2026) đã làm cho SWE-bench: 59.4% task model hay hỏng có test lỗi. Chưa thấy ai làm cho benchmark web. Ở Web-Bench mới thấy 2 dấu hiệu (threejs task-14, lời giải mẫu `draw` hỏng test cảm ứng). Đang chờ kết quả 5 project |
+| H2. Agent dựng môi trường cho repo | 4 | 2 | 3 | 4 | 2 | HerAgent (11/2026): 90.7% SetupBench, 94.0% Repo2Run; benchmark mới khó hơn (DeployBench 7.8–51.0%, FDE-Bench 52.9–75.0%) nhưng rất đông bài trong 2026. Cần Docker, tải nhiều. Mới đọc abstract và bảng, chưa chạy |
+| H3. Agent sửa lỗi khi nâng cấp thư viện Java | 4 | 2 | 3 | 4 | 1 | BigBag (06/2026) sửa được 78.6% lỗi biên dịch trên BUMP; phần lỗi ẩn (DepBench, 11/2026) Claude Code + Opus 4.8 đạt 41.4%, tốt nhất 49.3%. Java/Maven, image Docker nặng. Mới đọc abstract và bảng, chưa chạy |
+| *Đã khép:* Sơ đồ kiến trúc (sinh và kiểm sơ đồ từ code) | 4 | **1** | 5 | 4 | 5 | Nhu cầu có thật (khảo sát ICSA 2024: 64% coi tài liệu lỗi thời là vấn đề lớn; sơ đồ chủ repo apollo, mall đều cũ). Agent Claude Code kiểm sơ đồ đúng 97–99% trên 6 repo, tới 1013 quan hệ; baseline sinh sơ đồ mức service gần trần; multi-agent không tốt hơn một agent. Dữ liệu có (ArDoCo, microSecEnD) nhưng tham chiếu lệch code, nhóm phải tự dựng đáp án. Làm nhiều tuần, đủ công cụ. [Lưu trữ](luu-tru/architecture-recovery/00-tom-tat.md) |
+
+Đọc nhanh: H1 và domain sơ đồ có cùng một dạng: có ích, làm được, nhóm hiểu rõ, nhưng điểm "có mới" chỉ 1 vì agent hiện tại đã làm gần hết. H2, H3 còn chỗ ở phần khó hơn nhưng đông người làm và nhóm chưa tự chạy, nên cột "Mình hiểu đến đâu" thấp (theo training, điểm thấp ở cột này nghĩa là chưa biết đủ để đánh giá, không có nghĩa hướng xấu). H1b phụ thuộc kết quả 5 project đang chạy.
+
 ## Kiểm tra 1–2 ngày cho từng ứng viên (chưa chạy)
 
 Cho mỗi hướng nhóm muốn xét: lấy 10–20 task, chạy Claude Code (`claude -p`, Sonnet) đúng một lần, ghi tỉ lệ đạt và chi phí, rồi đọc tay các ca hỏng xem lỗi có lặp lại theo kiểu nào không. Báo chi phí ước tính trước khi chạy.
