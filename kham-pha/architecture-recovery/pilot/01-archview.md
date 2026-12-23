@@ -24,7 +24,13 @@ Mình chạy lại `statistics/statistics_paper.py` trên `final_combined_all_mo
 
 Không tìm thấy script nào trong gói tạo ra bảng đi kèm. Hai script `evaluation/indepth/*` phục vụ RQ2/RQ3. Ngoài ra, script đi kèm dùng `fillna(0)`, nghĩa là rating bị thiếu (23–39 repo mỗi cách làm) được tính là "Không đạt".
 
-**Nhận định (giả thuyết):** bảng trong paper có thể dựng từ một phiên bản phân tích khác (chẳng hạn Cliff's δ, có hiệu chỉnh). Chưa đối chiếu với PDF.
+~~**Nhận định (giả thuyết):** bảng trong paper có thể dựng từ một phiên bản phân tích khác. Chưa đối chiếu với PDF.~~
+
+**Đính chính (2026-12-23, sau khi đối chiếu paper arXiv [2603.21178](https://arxiv.org/abs/2603.21178) bản HTML v1):** script chạy lại **khớp với paper**:
+- Friedman Q = 196.44 / 49.37 / 17.98.
+- Rank-biserial r: Clarity vs GPA 0.829, vs Few-Shot 0.370; Consistency vs GPA 0.596, vs One-Shot 0.571; Completeness vs Few-Shot −0.421.
+
+Chỗ "không khớp" ở trên là so với `p_values_paper_table.csv`. File này dùng Cliff's δ và so với đối thủ khác, và không xuất hiện trong paper. Kết luận: **RQ1 tái hiện được**. Còn mở: cách `fillna(0)` xử lý rating thiếu, vì paper không nói rõ.
 
 ## Ý nghĩa với đề tài
 

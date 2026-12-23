@@ -44,7 +44,7 @@
 | Chạy CIAO / Code2UML generation / ArchView | ⛔ Bị chặn | Cần ngân sách API |
 | Tải ArchView replication (820 MB) | ⏸ Chưa làm | Chờ duyệt (lớn hơn mức "gói nhỏ") |
 | Tải và chạy TransArC (~50 GB) | ⛔ Bị chặn | Chờ duyệt |
-| R2ABench (figshare) | ❌ Chưa làm | Hết thời gian phiên này |
+| R2ABench (figshare) | ⛔ Bị chặn (2026-12-23) | figshare trả 403/chống bot; audit qua paper ở [06 §3](../06-khao-sat-multi-agent-diagram.md#3-audit-artifact-r2abench-và-archview-2026-12-23) |
 | Docker | ✅ | Ban đầu daemon tắt nên dùng venv; sau khi người dùng bật Docker, đã chạy lại Code2DFD bằng môi trường ghim: kết quả giống hệt (mục 5) |
 
 ## 3. Bảng audit artifact

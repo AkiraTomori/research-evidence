@@ -251,7 +251,7 @@ Schneider, Bakhtin, Li, Soldani, Brogi, Cerny, Scandariato, Taibi. arXiv [2403.0
 | Dataset | 68 dự án (17 giáo dục, 51 GitHub), mỗi dự án có sơ đồ tham chiếu được người kiểm tra |
 | Đánh giá | Ba tầng: L0 render được; L1 so với tham chiếu (NodeCov, Edge F1, GED...), ghép tên node bằng GPT-5.4-mini; L2 LLM judge, hiệu chỉnh với 3 người trên 272 view (72.77% điểm lệch ≤ 1, MAE 0.53) |
 | Kết quả | Abstract: nhận diện component tốt hơn hẳn khôi phục cạnh; **edge hallucination là lỗi cấu trúc chính**. `[đối chiếu PDF 2026-12-23]`: Edge F1 không quá 0.1758 (OpenHands), NodeCov 0.6694–0.8490; edge hallucination 39.1% lỗi (23,820), node hallucination 30.2%; trong 233 cạnh thiếu được gán nhãn, 27.9% không suy ra được từ SRS. |
-| Artifact | [figshare](https://figshare.com/s/01f0a5fb6243a6a60f23) |
+| Artifact | [figshare](https://figshare.com/s/01f0a5fb6243a6a60f23). *2026-12-23: bị chặn (403/chống bot), cả link v1; không thấy URL repo script. Xem [06 §3](06-khao-sat-multi-agent-diagram.md#3-audit-artifact-r2abench-và-archview-2026-12-23)* |
 | Ý nghĩa | Khung đánh giá nhiều tầng có thể tham khảo; nhưng input là yêu cầu, không phải code |
 
 ### A21. text2uml
@@ -299,6 +299,8 @@ Nguồn: Semantic Scholar API (bài trích dẫn TransArC: 24; ArchView: 4; CIAO
 | Collaborative LLM Agents for C4 (arXiv [2510.22787](https://arxiv.org/abs/2510.22787)) | Multi-agent sinh C4; kiểm tra tất định cú pháp và luật C4 | Input là yêu cầu, không phải code; 5 bài |
 | RADIANT (arXiv [2607.16708](https://arxiv.org/abs/2607.16708)) | Multi-agent sinh model có trace link mức phần tử và kiểm chứng hình thức | Từ yêu cầu, hệ thống safety-critical |
 | AEGIS (arXiv [2611.30093](https://arxiv.org/abs/2611.30093)), BTAE (arXiv [2611.40640](https://arxiv.org/abs/2611.40640)), ARDoCo Tool Landscape (arXiv 2606.28064) | Trích TransArC; traceability requirement→code, governance cho coding agent, công cụ ArDoCo | Không sinh sơ đồ kiến trúc |
+
+*Nguồn bổ sung về multi-agent × sơ đồ (luận văn BTH, MAAD, Grabowski, NOMAD, Capability Equalizer, ArchBench, MAS-ProVe) được ghi tại [06-khao-sat-multi-agent-diagram](06-khao-sat-multi-agent-diagram.md), không lặp lại ở đây.*
 
 **Kết luận C2:** chưa thấy công trình nào làm đủ bộ "sinh sơ đồ kiến trúc từ code + đặc tả NL, gắn evidence từng cạnh, kiểm chứng tất định, so với single-agent". Phát hiện 1 trong [00](00-tom-tat.md) được giữ nguyên, độ tin cậy tăng nhẹ. Giới hạn: Semantic Scholar chưa index đủ bài tháng 11–12/2026, và luận văn hoặc tool trong ngành có thể chưa lên arXiv.
 
