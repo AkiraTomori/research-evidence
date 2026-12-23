@@ -373,6 +373,10 @@ GitDiagram và Swark (đề xuất ngày 30/10, nhóm công cụ bên ngoài): t
   2. Java/Spring.
   3. Đánh giá có số liệu trên nhiều repo.
 - Khi viết đóng góp phải trích Arrowproof và archproof, rồi nêu khác biệt theo ba điểm trên.
+- **Đối thủ thứ hai là chính coding agent.** Thí nghiệm cùng ngày ([kiem-so-do](../pilot/kiem-so-do/README.md), [class](../pilot/kiem-so-do/class/README.md)) cho thấy:
+  - Mức service, sơ đồ chủ repo apollo và mall: nhờ Claude Code kiểm (V0) đúng 27/28; bộ kiểm chỉ import kiểu Arrowproof 14/28; bộ kiểm Spring của nhóm 15/28.
+  - Cấp class, 4 sơ đồ Dokovic: V0 và `build_gt.py` cùng 118/125 theo nhãn Spoon; 7 chỗ V0 lệch nhãn đều là lệch quy ước.
+  - Vậy điểm khác biệt (1)–(3) đứng được khi so với Arrowproof, nhưng **không đứng được khi so với "nhờ agent kiểm"** ở cỡ sơ đồ đã thử (đến 48 quan hệ, n = 1). Chỗ agent còn hở: không biết bản build mặc định (quan hệ Eureka ở apollo), chưa đo độ ổn định, chưa thử sơ đồ lớn.
 
 ### Ngoài phạm vi nhưng có liên quan
 
