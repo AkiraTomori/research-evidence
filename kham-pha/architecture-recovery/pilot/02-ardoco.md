@@ -37,6 +37,44 @@ Bốn cấu hình cho điểm cấu trúc **giống hệt nhau**. Thêm SAD khô
 1. **Không dùng được PCM của ArDoCo làm ground truth mũi tên** mà không kiểm chứng lại với code. Muốn đánh giá đề tài khách quan thì cần GT mũi tên có bằng chứng trong code.
 2. Chính sự lệch "mô hình/tài liệu ↔ code ở mức quan hệ" là loại mâu thuẫn mà ArDoCo **chưa phát hiện** (chỉ làm mức phần tử, xem [A13](../01-ma-tran-tai-lieu.md)). Ở đây có 2 trường hợp thật, kiểm chứng được tất định. Đây là ứng viên gap mạnh nhất tìm được đến giờ, củng cố cho G3.
 
+## Kiểm tra mở rộng: BigBlueButton và TEAMMATES (chỉ đối chiếu PCM với code, không chạy LLM)
+
+Hai dự án này không có file `.system`, nên mũi tên PCM được suy từ interface (A cần interface do B cung cấp). Code lấy bằng sparse checkout đúng commit của benchmark (TEAMMATES `b24519a`, BBB `8fa2507`).
+
+**TEAMMATES** (Java). Phụ thuộc lấy tất định từ câu `import` ([scripts/teammates_code_deps.py](scripts/teammates_code_deps.py), [kết quả](runs-ardoco/teammates/gt_code_imports.json)):
+- 9/10 mũi tên PCM có import hỗ trợ. `E2E → UI` không có import: test E2E gọi UI qua trình duyệt/HTTP, tức là cạnh lúc chạy, không xác định được bằng phân tích tĩnh.
+- Có **13 phụ thuộc trong code mà PCM không vẽ**. Đáng chú ý:
+  - `Logic → UI`: `logic/api/TaskQueuer.java:16-17` import DTO của tầng UI. Đây là **vi phạm phân tầng thật**.
+  - `UI → GAE Datastore`: chỉ import `DatastoreException` (`ui/servlets/WebApiServlet.java:11`), tức là phụ thuộc yếu.
+  - Phần còn lại là Client/E2E/Test Driver dùng nhiều tầng, hợp lý với code tiện ích và code test.
+
+**BigBlueButton** (đa ngôn ngữ, giao tiếp qua Redis). Kiểm từng cạnh bằng regex trong code của component nguồn ([scripts/bbb_edge_markers.py](scripts/bbb_edge_markers.py), [kết quả](runs-ardoco/bigbluebutton/edge_markers.json)). Đây là heuristic thô: hai lần bắt nhầm (`redistribute`, `successfully`) đã được sửa.
+- 8/12 mũi tên PCM có dấu hiệu trong code. Một số dấu hiệu khá yếu, ví dụ chỉ là logger `io.lettuce` trong `logback.xml`.
+- 4 mũi tên **không kiểm được**:
+  - `WebRTC-SFU`, `kurento`: code không nằm trong repo (chỉ có file placeholder).
+  - `Presentation Conversion → Redis PubSub`: chỉ đi gián tiếp qua `IBbbWebApiGWApp`.
+  - `Recording Service → Redis DB`: thư mục mà gold standard ánh xạ (`bbb-recording-imex`) không dùng Redis.
+- Mũi tên có trong code mà PCM không vẽ:
+  - `HTML5 Client → WebRTC-SFU`: client mở websocket tới `SFU_URL` (`video-provider/service.js:239`).
+  - `BBB web → Redis DB`: `bbb-redis-messaging.xml:31` dùng `RedisStorageService`.
+  - (`Apps → FreeSWITCH` chỉ thấy đường dẫn trong config và comment, không tính là cạnh trực tiếp.)
+- Gold standard ánh xạ `HTML5 Client` và `HTML5 Server` vào **cùng thư mục** `bigbluebutton-html5/`, và `FreeSWITCH` vào thư mục con của `FSESL`. Vì vậy ánh xạ component→code theo thư mục không tách được các cặp này.
+
+### Tổng hợp 4 dự án
+
+| Dự án | Mũi tên PCM có bằng chứng trong code | Mũi tên trong code mà PCM thiếu | Kiểu lệch |
+|---|---|---|---|
+| MediaStore | 6/11 | 3 | PCM mô tả một cấu hình triển khai khác code |
+| TeaStore | 0/6 (theo lời gọi `Service.X`) | 7 | PCM vẽ Registry làm trung tâm, code gọi thẳng |
+| TEAMMATES | 9/10 | 13 (1 vi phạm phân tầng, 1 yếu) | PCM là kiến trúc dự định; code có lối tắt |
+| BigBlueButton | 8/12 (4 không kiểm được) | 2 | Thiếu kênh client↔SFU; một phần code nằm ngoài repo |
+
+**Nhận định (giả thuyết):** cả 4 dự án đều lệch PCM↔code ở mức mũi tên, nhưng theo 4 kiểu khác nhau: cấu hình khác, trừu tượng hóa, vi phạm phân tầng, thiếu kênh. Hiện tượng này **không phải ngoại lệ**. Có hai hệ quả cho đề tài:
+1. Mọi đánh giá "sơ đồ sinh ra so với mô hình tham chiếu" ở mức mũi tên đều phải xử lý chuyện tham chiếu có thể sai so với code.
+2. Phân loại mũi tên thành "có bằng chứng trực tiếp / gián tiếp / lúc chạy / không có trong code" là việc làm tất định được, và chưa thấy ai làm trên benchmark này.
+
+Giới hạn: heuristic import và regex chưa được người thứ hai kiểm tra; n = 4 dự án.
+
 ## Điểm gãy khác
 
 - **Điều kiện code + SAD không giúp gì cho cấu trúc.** `spec_conflicts` sinh ra (MediaStore: 1–8, TeaStore: 0–7) phần lớn là `unclear`. **Chưa có cách chấm khách quan**, vì gold standard UME/MME của ArDoCo ở mức phần tử và MME là mâu thuẫn nhân tạo.
@@ -47,5 +85,5 @@ Bốn cấu hình cho điểm cấu trúc **giống hệt nhau**. Thêm SAD khô
 ## Việc tiếp theo nên làm (đề xuất)
 
 1. Dựng GT mũi tên từ code cho TeaStore (`Service.X` trong mỗi module), rồi chấm lại.
-2. Xem các dự án ArDoCo còn lại (BigBlueButton, TEAMMATES) có lệch PCM↔code tương tự không, để biết hiện tượng này phổ biến hay chỉ là ngoại lệ.
+2. ~~Kiểm BigBlueButton, TEAMMATES~~: đã làm, cả 4 dự án đều lệch (mục trên).
 3. Thử xem LLM có tự phát hiện được mâu thuẫn mức quan hệ khi đưa cả PCM/SAD lẫn code vào không. Đây là cheap experiment cho G3.

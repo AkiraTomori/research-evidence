@@ -1,0 +1,107 @@
+[
+ {
+  "edge": "Apps -> Redis PubSub",
+  "in_pcm": true,
+  "files_with_marker": 12,
+  "example": "akka-bbb-apps/src/universal/conf/logback.xml:23",
+  "code_available": true
+ },
+ {
+  "edge": "Apps -> Redis DB",
+  "in_pcm": true,
+  "files_with_marker": 12,
+  "example": "akka-bbb-apps/src/universal/conf/logback.xml:23",
+  "code_available": true
+ },
+ {
+  "edge": "BBB web -> Redis PubSub",
+  "in_pcm": true,
+  "files_with_marker": 7,
+  "example": "bigbluebutton-web/grails-app/conf/logback.xml:26",
+  "code_available": true
+ },
+ {
+  "edge": "FSESL -> Redis PubSub",
+  "in_pcm": true,
+  "files_with_marker": 9,
+  "example": "akka-bbb-fsesl/src/universal/conf/logback.xml:24",
+  "code_available": true
+ },
+ {
+  "edge": "FSESL -> FreeSWITCH",
+  "in_pcm": true,
+  "files_with_marker": 50,
+  "example": "akka-bbb-fsesl/src/debian/DEBIAN/preinst:14",
+  "code_available": true
+ },
+ {
+  "edge": "HTML5 Client -> HTML5 Server",
+  "in_pcm": true,
+  "files_with_marker": 47,
+  "example": "bigbluebutton-html5/imports/ui/components/captions/service.js:34",
+  "code_available": true
+ },
+ {
+  "edge": "HTML5 Server -> Redis PubSub",
+  "in_pcm": true,
+  "files_with_marker": 110,
+  "example": "bigbluebutton-html5/imports/startup/server/metrics.js:12",
+  "code_available": true
+ },
+ {
+  "edge": "Presentation Conversion -> BBB web",
+  "in_pcm": true,
+  "files_with_marker": 6,
+  "example": "bbb-common-web/src/main/java/org/bigbluebutton/presentation/OfficeToPdfConversionSuccessFilter.java:25",
+  "code_available": true
+ },
+ {
+  "edge": "Presentation Conversion -> Redis PubSub",
+  "in_pcm": true,
+  "files_with_marker": 0,
+  "example": null,
+  "code_available": true
+ },
+ {
+  "edge": "Recording Service -> Redis DB",
+  "in_pcm": true,
+  "files_with_marker": 0,
+  "example": null,
+  "code_available": true
+ },
+ {
+  "edge": "WebRTC-SFU -> Redis PubSub",
+  "in_pcm": true,
+  "files_with_marker": 0,
+  "example": null,
+  "code_available": false
+ },
+ {
+  "edge": "kurento -> WebRTC-SFU",
+  "in_pcm": true,
+  "files_with_marker": 0,
+  "example": null,
+  "code_available": false
+ },
+ {
+  "edge": "BBB web -> Redis DB",
+  "in_pcm": false,
+  "files_with_marker": 2,
+  "example": "bigbluebutton-web/grails-app/conf/spring/bbb-redis-messaging.xml:31",
+  "code_available": true
+ },
+ {
+  "edge": "HTML5 Client -> WebRTC-SFU",
+  "in_pcm": false,
+  "files_with_marker": 9,
+  "example": "bigbluebutton-html5/imports/ui/components/screenshare/component.jsx:29",
+  "code_available": true
+ },
+ {
+  "edge": "Apps -> FreeSWITCH",
+  "in_pcm": false,
+  "files_with_marker": 66,
+  "example": "akka-bbb-apps/src/universal/conf/application.conf:95",
+  "code_available": true
+ }
+]

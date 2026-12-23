@@ -1,0 +1,55 @@
+{
+ "components": [
+  "Client",
+  "Common",
+  "E2E",
+  "GAE Datastore",
+  "Logic",
+  "Storage",
+  "Test Driver",
+  "UI"
+ ],
+ "edges_system": [],
+ "edges_interface": [
+  [
+   "Client",
+   "GAE Datastore"
+  ],
+  [
+   "Common",
+   "Storage"
+  ],
+  [
+   "E2E",
+   "UI"
+  ],
+  [
+   "Logic",
+   "Common"
+  ],
+  [
+   "Logic",
+   "Storage"
+  ],
+  [
+   "Storage",
+   "Common"
+  ],
+  [
+   "Storage",
+   "GAE Datastore"
+  ],
+  [
+   "Test Driver",
+   "UI"
+  ],
+  [
+   "UI",
+   "Common"
+  ],
+  [
+   "UI",
+   "Logic"
+  ]
+ ]
+}

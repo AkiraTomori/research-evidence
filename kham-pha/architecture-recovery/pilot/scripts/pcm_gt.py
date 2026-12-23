@@ -1,7 +1,7 @@
 """Dựng ground truth component + edge từ mô hình PCM (ArDoCo benchmark).
 Edge A -> B = A cần (required role) một interface mà B cung cấp, lấy theo AssemblyConnector trong file .system
 (đúng cách nối thực tế), kèm phương án phụ theo interface trong .repository.
-Dùng: python3 -I pcm_gt.py <file.repository> <file.system>  -> in JSON {components, edges_system, edges_interface}"""
+Dùng: python3 -I pcm_gt.py <file.repository> <file.system | -  (không có .system)>  -> in JSON {components, edges_system, edges_interface}"""
 import sys, json, xml.etree.ElementTree as ET
 rep, sysf = sys.argv[1:3]
 R = ET.parse(rep).getroot(); comps = {}; prov = {}; req = {}
@@ -14,13 +14,13 @@ for c in R.iter():
             if r.tag.endswith('requiredRoles_InterfaceRequiringEntity') and r.get('requiredInterface__OperationRequiredRole'):
                 req.setdefault(name, set()).add(r.get('requiredInterface__OperationRequiredRole'))
 e_if = sorted({(a, b) for a, ifs in req.items() for i in ifs for b in prov.get(i, ()) if a != b})
-S = ET.parse(sysf).getroot(); ctx = {}
+ctx = {}; e_sys = set()
+S = ET.parse(sysf).getroot() if sysf != '-' else ET.Element('x')
 for a in S.iter():
     if a.tag.endswith('assemblyContexts__ComposedStructure'):
         enc = a.find('encapsulatedComponent__AssemblyContext')
         href = enc.get('href') if enc is not None else a.get('encapsulatedComponent__AssemblyContext')
         ctx[a.get('id')] = comps.get(href.split('#')[-1], href) if href else None
-e_sys = set()
 for c in S.iter():
     if c.tag.endswith('connectors__ComposedStructure') and 'AssemblyConnector' in (c.get('{http://www.w3.org/2001/XMLSchema-instance}type') or ''):
         rq = c.get('requiringAssemblyContext_AssemblyConnector'); pv = c.get('providingAssemblyContext_AssemblyConnector')

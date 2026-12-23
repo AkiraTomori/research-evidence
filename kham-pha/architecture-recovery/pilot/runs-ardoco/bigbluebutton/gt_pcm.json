@@ -1,0 +1,67 @@
+{
+ "components": [
+  "Apps",
+  "BBB web",
+  "FSESL",
+  "FreeSWITCH",
+  "HTML5 Client",
+  "HTML5 Server",
+  "Presentation Conversion",
+  "Recording Service",
+  "Redis DB",
+  "Redis PubSub",
+  "WebRTC-SFU",
+  "kurento"
+ ],
+ "edges_system": [],
+ "edges_interface": [
+  [
+   "Apps",
+   "Redis DB"
+  ],
+  [
+   "Apps",
+   "Redis PubSub"
+  ],
+  [
+   "BBB web",
+   "Redis PubSub"
+  ],
+  [
+   "FSESL",
+   "FreeSWITCH"
+  ],
+  [
+   "FSESL",
+   "Redis PubSub"
+  ],
+  [
+   "HTML5 Client",
+   "HTML5 Server"
+  ],
+  [
+   "HTML5 Server",
+   "Redis PubSub"
+  ],
+  [
+   "Presentation Conversion",
+   "BBB web"
+  ],
+  [
+   "Presentation Conversion",
+   "Redis PubSub"
+  ],
+  [
+   "Recording Service",
+   "Redis DB"
+  ],
+  [
+   "WebRTC-SFU",
+   "Redis PubSub"
+  ],
+  [
+   "kurento",
+   "WebRTC-SFU"
+  ]
+ ]
+}
