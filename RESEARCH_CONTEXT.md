@@ -13,7 +13,7 @@
 | Cập nhật lần cuối | 2026-12-24 |
 | Đề tài | **Đã đăng ký** (2026-11-05): "Hệ thống đa tác tử có kiểm chứng bằng bằng chứng để sinh và đánh giá sơ đồ kiến trúc phần mềm từ mã nguồn và đặc tả ngôn ngữ tự nhiên". Domain này **đã khép lại** (2026-12-24, người dùng quyết định) vì agent kiểm sơ đồ đúng 97–99%. Đề tài đã đăng ký tạm gác lại. Xem [01](01-boi-canh-va-uu-tien.md) |
 | Baseline đã chạy | Của domain sơ đồ (đã lưu trữ): [báo cáo baseline](luu-tru/architecture-recovery/bao-cao-baseline-architecture-recovery-2026-12-23.md). Hướng mới: chưa chạy gì |
-| Giai đoạn | Tìm hướng mới. Ứng viên và cách kiểm tra nhanh: [06](06-huong-nghien-cuu.md) |
+| Giai đoạn | Tìm hướng mới. Đang khảo sát bề nổi H1 (agent xây web app): [kham-pha/agent-web-app](kham-pha/agent-web-app/00-tom-tat.md). Ứng viên khác: [06](06-huong-nghien-cuu.md) |
 | Nguồn thông tin | Khung làm việc ở `tham-khao/` lấy từ [training của giảng viên trên Notion](https://app.notion.com/p/tdquang7/Training-l-c-b-t-u-n-kh-a-lu-n-4238139672a080aca969fd05a0176cab) (truy cập 2026-12-11). Kết quả chạy của các domain đã khép nằm trong `luu-tru/`; dữ liệu tải về ở `artifacts/` (không commit) |
 
 ## Bản đồ tài liệu
@@ -24,6 +24,7 @@
 | [06-huong-nghien-cuu.md](06-huong-nghien-cuu.md) | Bài học từ domain sơ đồ, ứng viên hướng mới (H1–H3) kèm số liệu công bố | Khi có bằng chứng mới |
 | [07-nhat-ky-quyet-dinh.md](07-nhat-ky-quyet-dinh.md) | Nhật ký quyết định (Research Decision Log) | **Thường xuyên** |
 | [08-cau-hoi-mo-va-buoc-tiep.md](08-cau-hoi-mo-va-buoc-tiep.md) | Quyết định còn mở, câu hỏi kỹ thuật, bước tiếp theo | **Thường xuyên** |
+| [kham-pha/agent-web-app/](kham-pha/agent-web-app/00-tom-tat.md) | Khảo sát bề nổi H1 (agent xây web app): benchmark, giải pháp đã có, lỗi thường gặp | Khi làm thêm |
 | [tham-khao/](tham-khao/05-danh-gia-khoa-luan.md) | Khung training của giảng viên (file 02–05: năng lực, quy trình chọn đề tài, tiêu chí paper/baseline, đánh giá khóa luận) và mẫu trong `tham-khao/mau/` | Hiếm |
 | [luu-tru/](luu-tru/architecture-recovery/00-tom-tat.md) | Đã khép lại, không cập nhật: domain sơ đồ kiến trúc (`architecture-recovery/`, gồm tóm tắt nhanh, báo cáo baseline, hướng và câu hỏi mở cũ), khảo sát Repository Understanding, báo cáo checkpoint cũ, bản tiếng Anh cũ của file này | Không |
 | [CLAUDE.md](CLAUDE.md) | Hướng dẫn ngắn, Claude Code tự nạp khi mở phiên | Hiếm |
