@@ -56,6 +56,14 @@ Truy cập tất cả nguồn ngày **2026-12-23**, trừ khi ghi khác.
 | A24 | Theory of Code Space (ToCS) | B | 2026, arXiv 2603.00601 | `Preprint` (WIP) | Một phần |
 | A25 | Does the Agent's Map Match the Territory? | C | 2026, arXiv 2611.29916 | `Preprint` | Workspace (P25) |
 | A26 | LLM phát hiện vi phạm architectural decision (ADR) | C | 2026, ICSA 2026 (arXiv 2602.07609) | `Peer-reviewed?` | Abstract |
+| A27 | Knowledge-Guided Architecture Documentation Recovery with Evidence Grounding and Traceability (registered report Stage 1) | G | 2026, ICSA-C 2026 | `Peer-reviewed?` | Abstract |
+| A28 | Automated C4 Diagram Generation from Source Code: Static-Analysis Grounding and the Consistency of LLM Output | G | Không rõ năm (sau 11/2025), không rõ venue | Chưa rõ | Abstract (1 câu) |
+| A29 | SemArc (Software Architecture Recovery Augmented With Semantics) | R | 2026, TSE | `Peer-reviewed?` | Abstract |
+| A30 | Deductive Software Architecture Recovery via Chain-of-thought Prompting | R | 2024, ICSE-NIER 2024 | `Peer-reviewed?` | Abstract |
+| A31 | When Does the Dependency Graph Help Code-to-Architecture Mapping? | R | 2026, arXiv 2610.19769 | `Preprint` | Abstract |
+| A32 | Hierarchical structural architectures của ROS 2 bằng LLM agents | G+S | 2026, ICSA-C 2026 (arXiv 2602.18644) | `Peer-reviewed?` | Abstract |
+| A33 | Automatic Rule Checking for Microservices (Schneider et al.) | C | 2025, TOSEM | `Peer-reviewed?` | Abstract |
+| A34 | CATMA: Conformance Analysis Tool for Microservice Applications | C | 2024, ICSE 2024 Companion (arXiv 2401.09838) | `Peer-reviewed?` | Abstract |
 
 ---
 
@@ -303,6 +311,25 @@ Nguồn: Semantic Scholar API (bài trích dẫn TransArC: 24; ArchView: 4; CIAO
 *Nguồn bổ sung về multi-agent × sơ đồ (luận văn BTH, MAAD, Grabowski, NOMAD, Capability Equalizer, ArchBench, MAS-ProVe) được ghi tại [06-khao-sat-multi-agent-diagram](06-khao-sat-multi-agent-diagram.md), không lặp lại ở đây.*
 
 **Kết luận C2:** chưa thấy công trình nào làm đủ bộ "sinh sơ đồ kiến trúc từ code + đặc tả NL, gắn evidence từng cạnh, kiểm chứng tất định, so với single-agent". Phát hiện 1 trong [00](../00-tom-tat.md) được giữ nguyên, độ tin cậy tăng nhẹ. Giới hạn: Semantic Scholar chưa index đủ bài tháng 11–12/2026, và luận văn hoặc tool trong ngành có thể chưa lên arXiv.
+
+### Bổ sung đợt 2 từ citation graph (C2b, 2026-12-23)
+
+Nguồn: Semantic Scholar API. Hạt giống là 35 mã arXiv trong file này và file 06. Lấy cả bài được trích lẫn bài trích dẫn, xếp hạng theo số hạt giống nối tới, lọc từ khóa còn 590 bài. Cách làm theo kiểu Connected Papers; trang Connected Papers không đọc được bằng công cụ. Chỉ đọc abstract. Venue và DOI lấy từ metadata Semantic Scholar, chưa mở trang nhà xuất bản nên ghi `Peer-reviewed?`.
+
+| ID | Công trình | Liên quan | Khác đề tài ở đâu |
+|---|---|---|---|
+| A27 | El Outmani, Hatahet, Osterholz et al., ICSA-C 2026, DOI 10.1109/ICSA-C68850.2026.00097 | **Gần nhất về mục tiêu:** sinh gói tài liệu kiểu C4/arc42 từ repo, component và quan hệ có trace link về bằng chứng trong repo. So 4 mức đưa kiến thức vào: T0 chỉ artifact, T1 thư viện kiến thức chung, T2 dữ kiện riêng của dự án, T3 tương tác có giới hạn với chuyên gia. Baseline đăng ký trước: SARIF (A15), SemArc (A29) | Stage 1, **chưa có kết quả**. Abstract không nêu bộ kiểm tất định trong vòng sinh, không so multi-agent với single-agent; biến được nghiên cứu là kiến thức, không phải kiểm chứng. Cùng nhóm tác giả với A05 (Hatahet). Cần theo dõi bản Stage 2 |
+| A28 | Dokovic, Rakocevic, Cicchetti; chưa rõ venue và năm (trích arXiv 2511.05165 nên ra sau 11/2025). Semantic Scholar CorpusId 295636284 | Sinh sơ đồ C4 từ code, có và không có static analysis grounding | Abstract chỉ có 1 câu: thêm static analysis **không làm output ổn định hơn một cách đáng tin cậy**; độ nhất quán cao ở mọi điều kiện; khác biệt giữa các lần chạy nằm ở cấu trúc, không ở tên. Đo độ ổn định, không đo độ đúng so với GT. Kết quả trái chiều với giả thuyết "grounding giúp ích", cần đọc full text |
+| A29 | SemArc: Zhao, Jin, Zhang et al., TSE 2026, DOI 10.1109/TSE.2025.3620670 | LLM hiểu ngữ nghĩa code và kiến trúc, dùng pattern kiến trúc làm kho tri thức, thêm dependency ngầm, clustering lấy component làm neo. 15 hệ thống C/C++, Java, Python; hơn 7 baseline trung bình 32 điểm phần trăm | Recovery dạng clustering (module), không sinh mũi tên có evidence. Ứng viên baseline mới cho phần module |
+| A30 | Rukmono, Ochoa, Chaudron, ICSE-NIER 2024, DOI 10.1145/3639476.3639776 | Recovery từ trên xuống: định nghĩa reference architecture rồi phân loại đơn vị code bằng chain-of-thought | Proof of concept với GPT-4, không có GT lớn |
+| A31 | Jabeen, Ericsson, Nordqvist, arXiv 2610.19769 | Ánh xạ file → module là node classification bán giám sát trên đồ thị dependency đa quan hệ (GCN, GAT), tự huấn luyện từ ít nhãn | Cần nhãn ban đầu; không sinh quan hệ giữa component |
+| A32 | Benchat, Briechle, Chanchad et al., ICSA-C 2026, arXiv 2602.18644 | Pipeline recovery theo blueprint, dùng LLM agents, dựng kiến trúc phân cấp của ROS 2 từ code và launch file | Cùng nhóm với A09. Chỉ ROS 2 |
+| A33 | Schneider, Quéval, Milánkovich et al., TOSEM 2025, DOI 10.1145/3771275 | Kiểm tra luật bảo mật kiến trúc trên mô hình microservice; mỗi phán quyết kèm **bằng chứng từng bước** truy về artifact trong code. Cùng nhóm Code2DFD (A18) | Kiểm luật bảo mật trên mô hình có sẵn, không kiểm sơ đồ do LLM sinh. Gần với bộ kiểm của nhóm về cách trả bằng chứng |
+| A34 | Cao, Schneider, Díaz Ferreyra et al., ICSE 2024 Companion, arXiv 2401.09838 | Phát hiện chỗ deployment và implementation của microservice không khớp nhau, hiển thị và gợi ý cách giải thích | Tool demo; so deployment với code, không so sơ đồ |
+
+**Tổng quan nên trích ở related work:** Esposito et al., "Generative AI for Software Architecture" (JSS, arXiv [2503.13310](https://arxiv.org/abs/2503.13310)); Schmid, Hey et al., "Software Architecture Meets LLMs: A Systematic Literature Review" (arXiv [2505.16697](https://arxiv.org/abs/2505.16697), 18 bài). Bổ sung cho A17: Lutellier et al. có bản hội nghị ICSE 2015 (DOI 10.1109/ICSE.2015.136), dùng dependency chính xác để so kỹ thuật recovery.
+
+**Cập nhật kết luận C2:** A27 thu hẹp khoảng trống. Đã có người đăng ký nghiên cứu sinh tài liệu kiến trúc từ repo có evidence grounding và traceability. Theo abstract, A27 chưa có kiểm chứng tất định từng cạnh trong vòng sinh và chưa so multi-agent với single-agent, nên phần đó vẫn chưa thấy ai làm. Khi viết đóng góp phải trích A27 và nêu khác biệt. A28 là bằng chứng ngược chiều cần đọc trước khi khẳng định grounding giúp ích.
 
 ### Ngoài phạm vi nhưng có liên quan
 
