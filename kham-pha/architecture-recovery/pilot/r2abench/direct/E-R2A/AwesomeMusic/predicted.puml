@@ -1,0 +1,85 @@
+@startuml
+title AwesomeMusic System Architecture
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor "Music Enthusiast\n(User)" as User
+
+node "Client" {
+  component "Web Browser\n(HTML/CSS/JS, Bootstrap)" as Browser
+}
+
+node "Gateway Layer (VM)" {
+  component "Nginx 1.19.8\nGateway / Load Balancer\n(HTTPS, network isolation)" as Nginx
+}
+
+node "Web Backend (Golang + Gin)" {
+  component "Account Service\n(register, login)" as Account
+  component "Score Service\n(upload, download, search,\nfavorite)" as Score
+  component "Social Service\n(follow, model favorites)" as Social
+  component "Recommendation & Hot Chart Service\n(playlist, hot songs/creators)" as Rec
+  component "Generation Request Service\n(submit generation, show result)" as GenReq
+  component "Scheduler Module\n(02:00 daily training/classify/recommend,\non-demand generation,\nstatus polling, retry, logging)" as Scheduler
+}
+
+node "Messaging & Coordination" {
+  queue "RabbitMQ 3.8.14\nTask Queue" as MQ
+  component "etcd 3.4.15\n(coordination / config)" as Etcd
+}
+
+node "Algorithm Service" {
+  component "Online Generation Service\n(midi→abc, 5 track seeds,\nGPT-2 generate, abc→midi,\nretry)" as OnlineGen
+  component "Offline Model Iteration Service" as Offline {
+    component "User Model Training\n(GPT-2 fine-tuning)" as Train
+    component "Score Classification\n(LSTM representation)" as Classify
+    component "Song Recommendation\n(cosine similarity, user similarity)" as Recommend
+  }
+}
+
+node "Data Storage" {
+  database "Relational Database\n(users, favorites, follows,\nscores, hot-chart data,\ntask metadata, status & logs)" as DB
+  database "Apache Hadoop 3.2.2 HDFS\n(3 replicas: midi, abc scores,\nGPT-2 model parameters,\nscore representations, labels)" as HDFS
+}
+
+User --> Browser
+Browser --> Nginx : HTTPS
+Nginx --> Account
+Nginx --> Score
+Nginx --> Social
+Nginx --> Rec
+Nginx --> GenReq
+
+Account --> DB
+Score --> DB
+Score --> HDFS
+Social --> DB
+Rec --> DB
+GenReq --> Scheduler : submit generation task
+GenReq --> DB
+
+Scheduler --> MQ : serialize & push task metadata
+Scheduler --> MQ : poll task status
+Scheduler --> DB : task metadata, status, logs
+Scheduler ..> Etcd : service coordination
+
+MQ --> OnlineGen : generation tasks (when idle)
+MQ --> Train : daily training tasks
+MQ --> Classify : classification tasks
+MQ --> Recommend : recommendation tasks
+
+OnlineGen --> HDFS : read user model params,\nwrite midi/abc
+Train --> HDFS : read playlist,\nsave model params
+Classify --> HDFS : read scores,\nsave labels
+Recommend --> HDFS : read representations
+Classify --> DB : score labels
+Recommend --> DB : recommendation lists
+
+OnlineGen ..> Scheduler : exception notification\n(restore model params)
+Train ..> Scheduler : exception notification
+Classify ..> Scheduler : exception notification
+
+Etcd ..> OnlineGen
+Etcd ..> Offline
+
+@enduml

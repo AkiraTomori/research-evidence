@@ -1,0 +1,517 @@
+{
+  "reference_node_coverage": [
+    {
+      "gt_node": "Global::Internet",
+      "covered": false,
+      "covering_predicted_nodes": []
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Internet\\nGateway",
+      "covered": false,
+      "covering_predicted_nodes": []
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::NAT\\nGateway",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::NAT Gateway\\n(private node outbound)\\n[FR-010, CON-003]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 1\\n(Public/Regional)::Load Balancer\\n(primary)",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Private-Network Access Layer\\n[CON-003, NFR-005]::Load Balancer\\n(public entry point)\\n[FR-012, CON-003]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 1\\n(Public/Regional)::Load Balancer\\n(standby)",
+      "covered": false,
+      "covering_predicted_nodes": []
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 1\\n(Public/Regional)::Route Table",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Route Table /\\nDHCP Options /\\nSecurity Lists\\n[FR-009, CON-002]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 1\\n(Public/Regional)::Security List",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Route Table /\\nDHCP Options /\\nSecurity Lists\\n[FR-009, CON-002]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 2\\n(Public/Regional)::Bastion\\nHost",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Private-Network Access Layer\\n[CON-003, NFR-005]::Bastion Host\\n(bastion_host, bastion_user,\\nbastion_private_key)\\n[FR-011, CI-003, CON-006]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 2\\n(Public/Regional)::Route Table",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Route Table /\\nDHCP Options /\\nSecurity Lists\\n[FR-009, CON-002]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 2\\n(Public/Regional)::Security List",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Route Table /\\nDHCP Options /\\nSecurity Lists\\n[FR-009, CON-002]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 3\\n(Private/Regional)::Healthcheck",
+      "covered": false,
+      "covering_predicted_nodes": []
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 3\\n(Private/Regional)::Jenkins\\nController",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Master Instance\\n(master_shape, master_image_id,\\nmaster_ad)\\n[FR-005, FR-007]",
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Master Instance\\n(master_shape, master_image_id,\\nmaster_ad)\\n[FR-005, FR-007]::Jenkins Master Service\\n(http_port, jnlp_port)\\n[FR-004, CI-002]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 3\\n(Private/Regional)::Route Table",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Route Table /\\nDHCP Options /\\nSecurity Lists\\n[FR-009, CON-002]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 3\\n(Private/Regional)::Security List",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Route Table /\\nDHCP Options /\\nSecurity Lists\\n[FR-009, CON-002]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 4\\n(Private/Regional)::Agent Node\\n(Fault Domain X)",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Slave/Agent Instance(s)\\n(slave_shape, slave_image_id,\\nslave_ads) x slave_count\\n[FR-006, FR-007]",
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Slave/Agent Instance(s)\\n(slave_shape, slave_image_id,\\nslave_ads) x slave_count\\n[FR-006, FR-007]::Jenkins Agent\\n(JNLP / jnlp_port)\\n[CI-002, FR-004]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 4\\n(Private/Regional)::Route Table",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Route Table /\\nDHCP Options /\\nSecurity Lists\\n[FR-009, CON-002]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 4\\n(Private/Regional)::Security List",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Route Table /\\nDHCP Options /\\nSecurity Lists\\n[FR-009, CON-002]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 5\\n(Private/Regional)::Agent Node\\n(Fault Domain Y)",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Slave/Agent Instance(s)\\n(slave_shape, slave_image_id,\\nslave_ads) x slave_count\\n[FR-006, FR-007]",
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Slave/Agent Instance(s)\\n(slave_shape, slave_image_id,\\nslave_ads) x slave_count\\n[FR-006, FR-007]::Jenkins Agent\\n(JNLP / jnlp_port)\\n[CI-002, FR-004]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 5\\n(Private/Regional)::Route Table",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Route Table /\\nDHCP Options /\\nSecurity Lists\\n[FR-009, CON-002]"
+      ]
+    },
+    {
+      "gt_node": "Oracle Cloud Infrastructure (Region)::VCN::Subnet 5\\n(Private/Regional)::Security List",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Route Table /\\nDHCP Options /\\nSecurity Lists\\n[FR-009, CON-002]"
+      ]
+    }
+  ],
+  "predicted_node_grounding": [
+    {
+      "predicted_node": "Global::Deployment Operator\\n/ DevOps Engineer",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Global::Infrastructure\\nAdministrator",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Global::Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Configuration Layer",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Configuration Layer::JSON Input Files\\n[DI-001]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Configuration Layer::SSH Key Material\\n(public + private)\\n[DR-002, FR-002]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Configuration Layer::terraform.tfvars\\n/ Variable Files\\n[DI-002, DR-007]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]::Bastion Access Config\\n(bastion_host, bastion_user,\\nbastion_private_key)\\n[DR-006, FR-011, CON-006]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]::Cloud-Init Data\\n(base64-encoded master_user_data\\n& slave_user_data)\\n[DR-008, DI-003, CON-005]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]::Jenkins Cluster Config\\n(label_prefix, jenkins_version,\\njenkins_password, http_port,\\njnlp_port, plugins)\\n[DR-003, FR-004]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]::Jenkins Master Config\\n(master_ad, master_subnet_id,\\nmaster_display_name,\\nmaster_image_id, master_shape,\\nmaster_user_data)\\n[DR-004, FR-005]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]::Jenkins Slave/Agent Config\\n(slave_count, slave_ads,\\nslave_subnet_ids,\\nslave_display_name,\\nslave_image_id, slave_shape,\\nslave_user_data)\\n[DR-005, FR-006]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]::OCI Access Config\\n(tenancy_ocid, compartment_ocid,\\nuser_ocid, region, fingerprint,\\nprivate_key_path)\\n[DR-001, FR-001]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]::SSH Access Config\\n(ssh_authorized_keys,\\nssh_private_key)\\n[DR-002, FR-002]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Terraform Execution Engine\\n[CON-004, FR-013]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Terraform Execution Engine\\n[CON-004, FR-013]::terraform apply\\n[FR-013]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Terraform Execution Engine\\n[CON-004, FR-013]::terraform init\\n[FR-013]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Terraform Execution Engine\\n[CON-004, FR-013]::terraform plan\\n[FR-013]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Terraform Modules",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Terraform Modules::Jenkins Master Module\\n[FR-005, FR-007]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Local Workstation / CI Host::Terraform Modules::Jenkins Slave/Agent Module\\n[FR-006, FR-007]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Master Instance\\n(master_shape, master_image_id,\\nmaster_ad)\\n[FR-005, FR-007]",
+      "grounded": true,
+      "reference_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 3\\n(Private/Regional)::Jenkins\\nController"
+      ]
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Master Instance\\n(master_shape, master_image_id,\\nmaster_ad)\\n[FR-005, FR-007]::Cloud-Init / SSH\\nAuthorized Keys\\n[FR-003, DI-003]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Master Instance\\n(master_shape, master_image_id,\\nmaster_ad)\\n[FR-005, FR-007]::Jenkins Master Service\\n(http_port, jnlp_port)\\n[FR-004, CI-002]",
+      "grounded": true,
+      "reference_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 3\\n(Private/Regional)::Jenkins\\nController"
+      ]
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Slave/Agent Instance(s)\\n(slave_shape, slave_image_id,\\nslave_ads) x slave_count\\n[FR-006, FR-007]",
+      "grounded": true,
+      "reference_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 4\\n(Private/Regional)::Agent Node\\n(Fault Domain X)",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 5\\n(Private/Regional)::Agent Node\\n(Fault Domain Y)"
+      ]
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Slave/Agent Instance(s)\\n(slave_shape, slave_image_id,\\nslave_ads) x slave_count\\n[FR-006, FR-007]::Cloud-Init / SSH\\nAuthorized Keys\\n[FR-003, DI-003]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Slave/Agent Instance(s)\\n(slave_shape, slave_image_id,\\nslave_ads) x slave_count\\n[FR-006, FR-007]::Jenkins Agent\\n(JNLP / jnlp_port)\\n[CI-002, FR-004]",
+      "grounded": true,
+      "reference_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 4\\n(Private/Regional)::Agent Node\\n(Fault Domain X)",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 5\\n(Private/Regional)::Agent Node\\n(Fault Domain Y)"
+      ]
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Identity & Access\\n[FR-001, DR-001]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Identity & Access\\n[FR-001, DR-001]::OCI API Endpoint\\n(region, fingerprint,\\nprivate_key_path)",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Identity & Access\\n[FR-001, DR-001]::Tenancy / Compartment\\n(tenancy_ocid,\\ncompartment_ocid)",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]",
+      "grounded": true,
+      "reference_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 1\\n(Public/Regional)::Route Table",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 2\\n(Public/Regional)::Route Table"
+      ]
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::NAT Gateway\\n(private node outbound)\\n[FR-010, CON-003]",
+      "grounded": true,
+      "reference_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::NAT\\nGateway"
+      ]
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Private Subnet(s)\\n(Jenkins Slave/Agent)\\n[FR-010, NFR-005]",
+      "grounded": true,
+      "reference_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 4\\n(Private/Regional)::Agent Node\\n(Fault Domain X)",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 5\\n(Private/Regional)::Agent Node\\n(Fault Domain Y)"
+      ]
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Public Subnet\\n(Jenkins Master)\\n[FR-005]",
+      "grounded": true,
+      "reference_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 3\\n(Private/Regional)::Jenkins\\nController"
+      ]
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Route Table /\\nDHCP Options /\\nSecurity Lists\\n[FR-009, CON-002]",
+      "grounded": true,
+      "reference_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 1\\n(Public/Regional)::Route Table",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 1\\n(Public/Regional)::Security List",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 2\\n(Public/Regional)::Route Table",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 2\\n(Public/Regional)::Security List",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 3\\n(Private/Regional)::Route Table",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 3\\n(Private/Regional)::Security List",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 4\\n(Private/Regional)::Route Table",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 4\\n(Private/Regional)::Security List",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 5\\n(Private/Regional)::Route Table",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 5\\n(Private/Regional)::Security List"
+      ]
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::VCN\\n[CON-001]",
+      "grounded": true,
+      "reference_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Internet\\nGateway"
+      ]
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::VNIC-based\\nInstance Networking\\n[CI-004, CON-001]",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Private-Network Access Layer\\n[CON-003, NFR-005]",
+      "grounded": true,
+      "reference_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 1\\n(Public/Regional)::Load Balancer\\n(primary)",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 2\\n(Public/Regional)::Bastion\\nHost"
+      ]
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Private-Network Access Layer\\n[CON-003, NFR-005]::Bastion Host\\n(bastion_host, bastion_user,\\nbastion_private_key)\\n[FR-011, CI-003, CON-006]",
+      "grounded": true,
+      "reference_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 2\\n(Public/Regional)::Bastion\\nHost"
+      ]
+    },
+    {
+      "predicted_node": "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Private-Network Access Layer\\n[CON-003, NFR-005]::Load Balancer\\n(public entry point)\\n[FR-012, CON-003]",
+      "grounded": true,
+      "reference_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 1\\n(Public/Regional)::Load Balancer\\n(primary)"
+      ]
+    }
+  ],
+  "matched_pairs": [
+    {
+      "predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::NAT Gateway\\n(private node outbound)\\n[FR-010, CON-003]"
+      ],
+      "is_boundary_correct": true,
+      "gt_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::NAT\\nGateway"
+      ],
+      "match_type": "1:1"
+    },
+    {
+      "predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Private-Network Access Layer\\n[CON-003, NFR-005]::Load Balancer\\n(public entry point)\\n[FR-012, CON-003]"
+      ],
+      "is_boundary_correct": true,
+      "gt_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 1\\n(Public/Regional)::Load Balancer\\n(primary)"
+      ],
+      "match_type": "1:1"
+    },
+    {
+      "predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Private-Network Access Layer\\n[CON-003, NFR-005]::Bastion Host\\n(bastion_host, bastion_user,\\nbastion_private_key)\\n[FR-011, CI-003, CON-006]"
+      ],
+      "is_boundary_correct": true,
+      "gt_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 2\\n(Public/Regional)::Bastion\\nHost"
+      ],
+      "match_type": "1:1"
+    },
+    {
+      "predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Master Instance\\n(master_shape, master_image_id,\\nmaster_ad)\\n[FR-005, FR-007]"
+      ],
+      "is_boundary_correct": true,
+      "gt_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 3\\n(Private/Regional)::Jenkins\\nController"
+      ],
+      "match_type": "1:1"
+    },
+    {
+      "predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Slave/Agent Instance(s)\\n(slave_shape, slave_image_id,\\nslave_ads) x slave_count\\n[FR-006, FR-007]"
+      ],
+      "is_boundary_correct": true,
+      "gt_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 4\\n(Private/Regional)::Agent Node\\n(Fault Domain X)"
+      ],
+      "match_type": "1:1"
+    },
+    {
+      "gt_nodes": [
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 1\\n(Public/Regional)::Route Table",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 1\\n(Public/Regional)::Security List",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 2\\n(Public/Regional)::Route Table",
+        "Oracle Cloud Infrastructure (Region)::VCN::Subnet 2\\n(Public/Regional)::Security List"
+      ],
+      "is_boundary_correct": true,
+      "predicted_nodes": [
+        "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Route Table /\\nDHCP Options /\\nSecurity Lists\\n[FR-009, CON-002]"
+      ],
+      "match_type": "N:1"
+    }
+  ],
+  "_response_metadata": {
+    "model": "claude-sonnet-via-cli",
+    "usage": null
+  },
+  "unmatched_gt_nodes": [
+    "Global::Internet",
+    "Oracle Cloud Infrastructure (Region)::VCN::Internet\\nGateway",
+    "Oracle Cloud Infrastructure (Region)::VCN::Subnet 1\\n(Public/Regional)::Load Balancer\\n(standby)",
+    "Oracle Cloud Infrastructure (Region)::VCN::Subnet 3\\n(Private/Regional)::Healthcheck",
+    "Oracle Cloud Infrastructure (Region)::VCN::Subnet 3\\n(Private/Regional)::Route Table",
+    "Oracle Cloud Infrastructure (Region)::VCN::Subnet 3\\n(Private/Regional)::Security List",
+    "Oracle Cloud Infrastructure (Region)::VCN::Subnet 4\\n(Private/Regional)::Route Table",
+    "Oracle Cloud Infrastructure (Region)::VCN::Subnet 4\\n(Private/Regional)::Security List",
+    "Oracle Cloud Infrastructure (Region)::VCN::Subnet 5\\n(Private/Regional)::Agent Node\\n(Fault Domain Y)",
+    "Oracle Cloud Infrastructure (Region)::VCN::Subnet 5\\n(Private/Regional)::Route Table",
+    "Oracle Cloud Infrastructure (Region)::VCN::Subnet 5\\n(Private/Regional)::Security List"
+  ],
+  "unmatched_predicted_nodes": [
+    "Global::Deployment Operator\\n/ DevOps Engineer",
+    "Global::Infrastructure\\nAdministrator",
+    "Global::Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]",
+    "Local Workstation / CI Host::Configuration Layer",
+    "Local Workstation / CI Host::Configuration Layer::JSON Input Files\\n[DI-001]",
+    "Local Workstation / CI Host::Configuration Layer::SSH Key Material\\n(public + private)\\n[DR-002, FR-002]",
+    "Local Workstation / CI Host::Configuration Layer::terraform.tfvars\\n/ Variable Files\\n[DI-002, DR-007]",
+    "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]",
+    "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]::Bastion Access Config\\n(bastion_host, bastion_user,\\nbastion_private_key)\\n[DR-006, FR-011, CON-006]",
+    "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]::Cloud-Init Data\\n(base64-encoded master_user_data\\n& slave_user_data)\\n[DR-008, DI-003, CON-005]",
+    "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]::Jenkins Cluster Config\\n(label_prefix, jenkins_version,\\njenkins_password, http_port,\\njnlp_port, plugins)\\n[DR-003, FR-004]",
+    "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]::Jenkins Master Config\\n(master_ad, master_subnet_id,\\nmaster_display_name,\\nmaster_image_id, master_shape,\\nmaster_user_data)\\n[DR-004, FR-005]",
+    "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]::Jenkins Slave/Agent Config\\n(slave_count, slave_ads,\\nslave_subnet_ids,\\nslave_display_name,\\nslave_image_id, slave_shape,\\nslave_user_data)\\n[DR-005, FR-006]",
+    "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]::OCI Access Config\\n(tenancy_ocid, compartment_ocid,\\nuser_ocid, region, fingerprint,\\nprivate_key_path)\\n[DR-001, FR-001]",
+    "Local Workstation / CI Host::Input Variable Aggregator\\n[SI-003, FR-001..FR-006]::SSH Access Config\\n(ssh_authorized_keys,\\nssh_private_key)\\n[DR-002, FR-002]",
+    "Local Workstation / CI Host::Terraform Execution Engine\\n[CON-004, FR-013]",
+    "Local Workstation / CI Host::Terraform Execution Engine\\n[CON-004, FR-013]::terraform apply\\n[FR-013]",
+    "Local Workstation / CI Host::Terraform Execution Engine\\n[CON-004, FR-013]::terraform init\\n[FR-013]",
+    "Local Workstation / CI Host::Terraform Execution Engine\\n[CON-004, FR-013]::terraform plan\\n[FR-013]",
+    "Local Workstation / CI Host::Terraform Modules",
+    "Local Workstation / CI Host::Terraform Modules::Jenkins Master Module\\n[FR-005, FR-007]",
+    "Local Workstation / CI Host::Terraform Modules::Jenkins Slave/Agent Module\\n[FR-006, FR-007]",
+    "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]",
+    "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Master Instance\\n(master_shape, master_image_id,\\nmaster_ad)\\n[FR-005, FR-007]::Cloud-Init / SSH\\nAuthorized Keys\\n[FR-003, DI-003]",
+    "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Master Instance\\n(master_shape, master_image_id,\\nmaster_ad)\\n[FR-005, FR-007]::Jenkins Master Service\\n(http_port, jnlp_port)\\n[FR-004, CI-002]",
+    "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Slave/Agent Instance(s)\\n(slave_shape, slave_image_id,\\nslave_ads) x slave_count\\n[FR-006, FR-007]::Cloud-Init / SSH\\nAuthorized Keys\\n[FR-003, DI-003]",
+    "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Compute Instances\\n[FR-007]::Jenkins Slave/Agent Instance(s)\\n(slave_shape, slave_image_id,\\nslave_ads) x slave_count\\n[FR-006, FR-007]::Jenkins Agent\\n(JNLP / jnlp_port)\\n[CI-002, FR-004]",
+    "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Identity & Access\\n[FR-001, DR-001]",
+    "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Identity & Access\\n[FR-001, DR-001]::OCI API Endpoint\\n(region, fingerprint,\\nprivate_key_path)",
+    "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Identity & Access\\n[FR-001, DR-001]::Tenancy / Compartment\\n(tenancy_ocid,\\ncompartment_ocid)",
+    "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]",
+    "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Private Subnet(s)\\n(Jenkins Slave/Agent)\\n[FR-010, NFR-005]",
+    "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::Public Subnet\\n(Jenkins Master)\\n[FR-005]",
+    "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::VCN\\n[CON-001]",
+    "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::OCI Networking (Pre-existing)\\n[FR-009, CON-002]::VNIC-based\\nInstance Networking\\n[CI-004, CON-001]",
+    "Oracle Cloud Infrastructure (OCI)\\n[CON-001, NFR-001]::Private-Network Access Layer\\n[CON-003, NFR-005]"
+  ],
+  "_provenance": {
+    "fingerprint": "bd374978c9fa47bf53b3afa506202f9c21ba652abe62bcc046df831eac29c46a",
+    "model": "claude-sonnet-via-cli",
+    "metric_version": "l1-correspondence-v2",
+    "validation_attempts": 1
+  }
+}

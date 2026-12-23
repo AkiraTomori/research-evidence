@@ -1,5 +1,6 @@
 import csv,re,sys,pathlib,collections
 rows_csv,repo,project=sys.argv[1],pathlib.Path(sys.argv[2]),sys.argv[3]
+corpus=sys.argv[4] if len(sys.argv)>4 else None
 files={}
 for p in repo.rglob('*.java'):
     if '/test/' in str(p): continue
@@ -10,7 +11,11 @@ def strip(s):
 out=collections.Counter(); ex=[]
 for x in csv.DictReader(open(rows_csv)):
     if x['project']!=project or x['kind']!='assoc' or x['status']!='not_found': continue
+    if corpus and x['corpus']!=corpus: continue
     a,b=x['source_class'],x['to_class']
+    a=re.sub(r'<.*','',a).split('.')[-1]; b=re.sub(r'<.*','',b).split('.')[-1]
+    if not re.fullmatch(r'[A-Z]\w*',b) or not re.fullmatch(r'[A-Z]\w*',a): out['parse_artifact']+=1; continue
+    if a==b: out['self_or_nested']+=1; continue
     fs=files.get(a)
     if not fs: out['source_file_missing']+=1; continue
     hits=[]

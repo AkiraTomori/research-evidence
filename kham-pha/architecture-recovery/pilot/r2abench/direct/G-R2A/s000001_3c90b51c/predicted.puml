@@ -1,0 +1,97 @@
+@startuml
+title JSeats System Architecture
+
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+
+actor "Operator / Analyst" as Operator
+actor "Application Integrator" as Integrator
+node "Calling Application" as CallingApp
+
+package "File System" {
+  artifact "XML Tally Files" as XmlIn
+  artifact "Configuration Files" as CfgIn
+  artifact "Output Files\n(Tally XML, Results, Settings)" as OutFiles
+}
+
+node "Java Runtime" {
+  package "JSeats" {
+
+    package "Interface Layer" {
+      component "Command-Line Interface" as CLI
+      component "Application API" as API
+    }
+
+    package "Application Layer" {
+      component "Allocation Controller" as Controller
+      component "Input Validator" as Validator
+      component "Failure Handler" as Failure
+    }
+
+    package "Domain Layer" {
+      component "Tally Data Manager" as Tally
+      component "Settings Manager\n(tally & result processing options)" as Settings
+      component "Method Registry" as Registry
+      component "Allocation Engine" as Engine
+      component "Result Manager" as Result
+
+      package "Electoral Methods" {
+        component "Majority\n(simple, qualified, absolute)" as Majority
+        component "Ranking by Votes" as Ranking
+        component "Equal Proportions\n(Huntington-Hill)" as EqProp
+        component "Largest Remainder\n(Hare, Droop, Imperiali)" as LargestRem
+        component "Highest Averages\n(D'Hondt, Sainte-Lague/Webster,\nImperiali, Danish)" as HighestAvg
+      }
+    }
+
+    package "Persistence / I/O Layer" {
+      component "XML Tally Importer" as Importer
+      component "Configuration Loader" as CfgLoader
+      component "Output Writer\n(XML and other formats)" as Writer
+    }
+  }
+}
+
+Operator --> CLI : enter data, select method,\nset options, run, view result
+Integrator --> CallingApp
+CallingApp --> API : tally, method, settings\n<<returns result or failure>>
+
+CLI --> Controller
+API --> Controller
+
+Controller --> Validator
+Controller --> Tally
+Controller --> Settings
+Controller --> Registry
+Controller --> Engine
+Controller --> Result
+Controller --> Failure
+
+Registry --> Majority
+Registry --> Ranking
+Registry --> EqProp
+Registry --> LargestRem
+Registry --> HighestAvg
+
+Engine ..> Registry : resolve selected method
+Engine --> Tally : read votes
+Engine --> Settings : apply settings
+Engine --> Result : produce outcome
+Engine ..> Failure : allocation cannot complete
+
+Failure ..> CLI : failure feedback
+Failure ..> API : failure feedback
+Result ..> CLI : display result
+Result ..> API : return result
+
+Tally --> Importer
+Settings --> CfgLoader
+Importer --> XmlIn : read
+CfgLoader --> CfgIn : read
+
+Tally --> Writer : save tally
+Settings --> Writer : save settings
+Result --> Writer : save result
+Writer --> OutFiles : write
+
+@enduml

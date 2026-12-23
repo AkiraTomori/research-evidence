@@ -1,0 +1,448 @@
+{
+  "reference_node_coverage": [
+    {
+      "gt_node": "Backend Layer::Flask: Backend Framework",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Back-End Layer::Business Service Modules",
+        "Back-End Layer::Business Service Modules::Account Service\\n(Register / Login / Logout\\nPassword Modify / Permission Apply)",
+        "Back-End Layer::Business Service Modules::Evolution Service\\n(Add / Delete / Modify\\nEvolution Relationships\\nLayer Reuse Relationships\\nDataset & Trained Model Records)",
+        "Back-End Layer::Business Service Modules::Model Service\\n(Upload ONNX / Upload PyTorch\\nOnline Edit / Profile Modify\\nModel Delete / Search / View)",
+        "Back-End Layer::Business Service Modules::User Management Service\\n(Manage Users / Delete Users\\nPermission Review)",
+        "Back-End Layer::Business Service Modules::Visualization Service\\n(Topology Graph Generation\\nEvolution Detail Graphs\\nPerformance Metrics Display)"
+      ]
+    },
+    {
+      "gt_node": "Backend Layer::Netron: Model Conversion & Parsing",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Back-End Layer::Algorithm Support Module::Model Parser\\n(ONNX / PyTorch Structure Analysis)"
+      ]
+    },
+    {
+      "gt_node": "Backend Layer::SQLAlchemy: ORM Framework",
+      "covered": false,
+      "covering_predicted_nodes": []
+    },
+    {
+      "gt_node": "Data Presentation Layer::Netron: Graph Representation Language",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Back-End Layer::Algorithm Support Module::Graph Layout Engine\\n(Evolution Topology Computation)",
+        "Back-End Layer::Business Service Modules::Visualization Service\\n(Topology Graph Generation\\nEvolution Detail Graphs\\nPerformance Metrics Display)"
+      ]
+    },
+    {
+      "gt_node": "Data Presentation Layer::RESTful API Design",
+      "covered": false,
+      "covering_predicted_nodes": [
+        "External Interfaces & Protocols::Communication Protocols\\nHTTP / HTTPS / TCP / IP\\nFTP / SMTP / UDP"
+      ]
+    },
+    {
+      "gt_node": "Frontend Layer::Netron: Node Drawing Features",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Client Layer\\n(Browser)::UI Modules::Model Search & Viewing UI\\n(Search / Basic Info / Evolution Graph\\nEvolution Detail Topology)",
+        "Client Layer\\n(Browser)::UI Modules::Evolution Relationship Edit UI\\n(Add / Delete / Modify Relationships\\nLayer Reuse Edit)"
+      ]
+    },
+    {
+      "gt_node": "Frontend Layer::React Framework",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Client Layer\\n(Browser)::UI Modules",
+        "Client Layer\\n(Browser)::UI Modules::Account Management UI\\n(Register / Login / Logout\\nPassword / Permission Apply)",
+        "Client Layer\\n(Browser)::UI Modules::Evolution Relationship Edit UI\\n(Add / Delete / Modify Relationships\\nLayer Reuse Edit)",
+        "Client Layer\\n(Browser)::UI Modules::Model Contribution & Edit UI\\n(ONNX Upload / PyTorch Upload\\nOnline Editor / Profile Edit\\nModel Delete)",
+        "Client Layer\\n(Browser)::UI Modules::Model Search & Viewing UI\\n(Search / Basic Info / Evolution Graph\\nEvolution Detail Topology)",
+        "Client Layer\\n(Browser)::UI Modules::User Management UI\\n(Manage Users / Delete Users\\nPermission Review)"
+      ]
+    },
+    {
+      "gt_node": "Frontend Layer::React-Router: Page Navigation",
+      "covered": false,
+      "covering_predicted_nodes": [
+        "Client Layer\\n(Browser)::UI Modules"
+      ]
+    },
+    {
+      "gt_node": "Storage / Database Layer::MySQL: Relational Database",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Data Layer::MySQL\\n(Relational Data)\\n- Users & Roles\\n- Permissions & Applications\\n- Model Basic Attributes\\n- Performance Metrics\\n- Dataset Info\\n- Trained Model Records"
+      ]
+    },
+    {
+      "gt_node": "Storage / Database Layer::Neo4j: Graph Database",
+      "covered": true,
+      "covering_predicted_nodes": [
+        "Data Layer::Neo4j\\n(Graph Data)\\n- Model Evolution Relationships\\n- Evolution Method / Details\\n- Operator / Layer Connections\\n- Computational Layer Reuse\\n- Topology Graph Data"
+      ]
+    }
+  ],
+  "predicted_node_grounding": [
+    {
+      "predicted_node": "Back-End Layer::API Gateway / Security Layer",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Back-End Layer::API Gateway / Security Layer::OAuth 2.0 / Two-Factor Auth\\nTLS Encryption (PCI DSS)\\nAccess Control & Privilege Control\\nSpoofing / Tamper Protection",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Back-End Layer::Algorithm Support Module",
+      "grounded": true,
+      "reference_nodes": [
+        "Backend Layer::Netron: Model Conversion & Parsing"
+      ]
+    },
+    {
+      "predicted_node": "Back-End Layer::Algorithm Support Module::Encryption Module\\n(AES / DES Symmetric Encryption\\nModel Data Encryption)",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Back-End Layer::Algorithm Support Module::Graph Layout Engine\\n(Evolution Topology Computation)",
+      "grounded": true,
+      "reference_nodes": [
+        "Data Presentation Layer::Netron: Graph Representation Language"
+      ]
+    },
+    {
+      "predicted_node": "Back-End Layer::Algorithm Support Module::Model Parser\\n(ONNX / PyTorch Structure Analysis)",
+      "grounded": true,
+      "reference_nodes": [
+        "Backend Layer::Netron: Model Conversion & Parsing"
+      ]
+    },
+    {
+      "predicted_node": "Back-End Layer::Algorithm Support Module::Performance Analyzer\\n(Execution Time / Accuracy Metrics)",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Back-End Layer::Business Service Modules",
+      "grounded": true,
+      "reference_nodes": [
+        "Backend Layer::Flask: Backend Framework"
+      ]
+    },
+    {
+      "predicted_node": "Back-End Layer::Business Service Modules::Account Service\\n(Register / Login / Logout\\nPassword Modify / Permission Apply)",
+      "grounded": true,
+      "reference_nodes": [
+        "Backend Layer::Flask: Backend Framework"
+      ]
+    },
+    {
+      "predicted_node": "Back-End Layer::Business Service Modules::Evolution Service\\n(Add / Delete / Modify\\nEvolution Relationships\\nLayer Reuse Relationships\\nDataset & Trained Model Records)",
+      "grounded": true,
+      "reference_nodes": [
+        "Backend Layer::Flask: Backend Framework"
+      ]
+    },
+    {
+      "predicted_node": "Back-End Layer::Business Service Modules::Model Service\\n(Upload ONNX / Upload PyTorch\\nOnline Edit / Profile Modify\\nModel Delete / Search / View)",
+      "grounded": true,
+      "reference_nodes": [
+        "Backend Layer::Flask: Backend Framework"
+      ]
+    },
+    {
+      "predicted_node": "Back-End Layer::Business Service Modules::User Management Service\\n(Manage Users / Delete Users\\nPermission Review)",
+      "grounded": true,
+      "reference_nodes": [
+        "Backend Layer::Flask: Backend Framework"
+      ]
+    },
+    {
+      "predicted_node": "Back-End Layer::Business Service Modules::Visualization Service\\n(Topology Graph Generation\\nEvolution Detail Graphs\\nPerformance Metrics Display)",
+      "grounded": true,
+      "reference_nodes": [
+        "Backend Layer::Flask: Backend Framework",
+        "Data Presentation Layer::Netron: Graph Representation Language"
+      ]
+    },
+    {
+      "predicted_node": "Client Layer\\n(Browser)::Firefox / Chrome / 360 Browser\\n(Responsive Web UI)",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Client Layer\\n(Browser)::UI Modules",
+      "grounded": true,
+      "reference_nodes": [
+        "Frontend Layer::React Framework",
+        "Frontend Layer::React-Router: Page Navigation"
+      ]
+    },
+    {
+      "predicted_node": "Client Layer\\n(Browser)::UI Modules::Account Management UI\\n(Register / Login / Logout\\nPassword / Permission Apply)",
+      "grounded": true,
+      "reference_nodes": [
+        "Frontend Layer::React Framework"
+      ]
+    },
+    {
+      "predicted_node": "Client Layer\\n(Browser)::UI Modules::Evolution Relationship Edit UI\\n(Add / Delete / Modify Relationships\\nLayer Reuse Edit)",
+      "grounded": true,
+      "reference_nodes": [
+        "Frontend Layer::React Framework",
+        "Frontend Layer::Netron: Node Drawing Features"
+      ]
+    },
+    {
+      "predicted_node": "Client Layer\\n(Browser)::UI Modules::Model Contribution & Edit UI\\n(ONNX Upload / PyTorch Upload\\nOnline Editor / Profile Edit\\nModel Delete)",
+      "grounded": true,
+      "reference_nodes": [
+        "Frontend Layer::React Framework"
+      ]
+    },
+    {
+      "predicted_node": "Client Layer\\n(Browser)::UI Modules::Model Search & Viewing UI\\n(Search / Basic Info / Evolution Graph\\nEvolution Detail Topology)",
+      "grounded": true,
+      "reference_nodes": [
+        "Frontend Layer::Netron: Node Drawing Features",
+        "Frontend Layer::React Framework"
+      ]
+    },
+    {
+      "predicted_node": "Client Layer\\n(Browser)::UI Modules::User Management UI\\n(Manage Users / Delete Users\\nPermission Review)",
+      "grounded": true,
+      "reference_nodes": [
+        "Frontend Layer::React Framework"
+      ]
+    },
+    {
+      "predicted_node": "Cross-Cutting Concerns::Availability & Failover\\n(7x24 uptime / <30h downtime/yr\\nFailover <0.5h / MTBF>=4000h)",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Cross-Cutting Concerns::Concurrency & Load Manager\\n(50 concurrent users\\n10 modify req/s / 50 query req/s)",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Cross-Cutting Concerns::Logging & Maintainability\\n(Fault location / MTTR<=0.5h\\nCode consistency / HTML+CSS separation)",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Cross-Cutting Concerns::Privacy & Compliance\\n(Privacy Policy / User Consent\\nOpen-Source License Compliance\\nPCI DSS / Local Regulations)",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Data Layer::File / Object Storage\\n- ONNX Files (Encrypted)\\n- PyTorch Source Code\\n- Model Files (AES/DES Encrypted)",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Data Layer::MySQL\\n(Relational Data)\\n- Users & Roles\\n- Permissions & Applications\\n- Model Basic Attributes\\n- Performance Metrics\\n- Dataset Info\\n- Trained Model Records",
+      "grounded": true,
+      "reference_nodes": [
+        "Storage / Database Layer::MySQL: Relational Database"
+      ]
+    },
+    {
+      "predicted_node": "Data Layer::Neo4j\\n(Graph Data)\\n- Model Evolution Relationships\\n- Evolution Method / Details\\n- Operator / Layer Connections\\n- Computational Layer Reuse\\n- Topology Graph Data",
+      "grounded": true,
+      "reference_nodes": [
+        "Storage / Database Layer::Neo4j: Graph Database"
+      ]
+    },
+    {
+      "predicted_node": "External Interfaces & Protocols::Browser Console\\n(Debug / Monitoring)",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "External Interfaces & Protocols::Communication Protocols\\nHTTP / HTTPS / TCP / IP\\nFTP / SMTP / UDP",
+      "grounded": true,
+      "reference_nodes": [
+        "Data Presentation Layer::RESTful API Design"
+      ]
+    },
+    {
+      "predicted_node": "External Interfaces & Protocols::Python Libraries\\n(Algorithm / ML Support)",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Global::Administrator",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Global::Back-End Layer",
+      "grounded": true,
+      "reference_nodes": [
+        "Backend Layer::Flask: Backend Framework"
+      ]
+    },
+    {
+      "predicted_node": "Global::Client Layer\\n(Browser)",
+      "grounded": true,
+      "reference_nodes": [
+        "Frontend Layer::React Framework"
+      ]
+    },
+    {
+      "predicted_node": "Global::Cross-Cutting Concerns",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Global::Data Layer",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Global::External Interfaces & Protocols",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Global::Learner",
+      "grounded": false,
+      "reference_nodes": []
+    },
+    {
+      "predicted_node": "Global::Model Contributor",
+      "grounded": false,
+      "reference_nodes": []
+    }
+  ],
+  "matched_pairs": [
+    {
+      "predicted_nodes": [
+        "Back-End Layer::Business Service Modules",
+        "Back-End Layer::Business Service Modules::Account Service\\n(Register / Login / Logout\\nPassword Modify / Permission Apply)",
+        "Back-End Layer::Business Service Modules::Evolution Service\\n(Add / Delete / Modify\\nEvolution Relationships\\nLayer Reuse Relationships\\nDataset & Trained Model Records)",
+        "Back-End Layer::Business Service Modules::Model Service\\n(Upload ONNX / Upload PyTorch\\nOnline Edit / Profile Modify\\nModel Delete / Search / View)",
+        "Back-End Layer::Business Service Modules::User Management Service\\n(Manage Users / Delete Users\\nPermission Review)"
+      ],
+      "is_boundary_correct": true,
+      "gt_nodes": [
+        "Backend Layer::Flask: Backend Framework"
+      ],
+      "match_type": "1:N"
+    },
+    {
+      "predicted_nodes": [
+        "Back-End Layer::Algorithm Support Module::Model Parser\\n(ONNX / PyTorch Structure Analysis)"
+      ],
+      "is_boundary_correct": true,
+      "gt_nodes": [
+        "Backend Layer::Netron: Model Conversion & Parsing"
+      ],
+      "match_type": "1:1"
+    },
+    {
+      "predicted_nodes": [
+        "Back-End Layer::Algorithm Support Module::Graph Layout Engine\\n(Evolution Topology Computation)"
+      ],
+      "is_boundary_correct": true,
+      "gt_nodes": [
+        "Data Presentation Layer::Netron: Graph Representation Language"
+      ],
+      "match_type": "1:1"
+    },
+    {
+      "predicted_nodes": [
+        "External Interfaces & Protocols::Communication Protocols\\nHTTP / HTTPS / TCP / IP\\nFTP / SMTP / UDP"
+      ],
+      "is_boundary_correct": false,
+      "gt_nodes": [
+        "Data Presentation Layer::RESTful API Design"
+      ],
+      "match_type": "1:1"
+    },
+    {
+      "predicted_nodes": [
+        "Client Layer\\n(Browser)::UI Modules::Model Search & Viewing UI\\n(Search / Basic Info / Evolution Graph\\nEvolution Detail Topology)"
+      ],
+      "is_boundary_correct": true,
+      "gt_nodes": [
+        "Frontend Layer::Netron: Node Drawing Features"
+      ],
+      "match_type": "1:1"
+    },
+    {
+      "predicted_nodes": [
+        "Client Layer\\n(Browser)::UI Modules",
+        "Client Layer\\n(Browser)::UI Modules::Account Management UI\\n(Register / Login / Logout\\nPassword / Permission Apply)",
+        "Client Layer\\n(Browser)::UI Modules::Evolution Relationship Edit UI\\n(Add / Delete / Modify Relationships\\nLayer Reuse Edit)",
+        "Client Layer\\n(Browser)::UI Modules::Model Contribution & Edit UI\\n(ONNX Upload / PyTorch Upload\\nOnline Editor / Profile Edit\\nModel Delete)",
+        "Client Layer\\n(Browser)::UI Modules::User Management UI\\n(Manage Users / Delete Users\\nPermission Review)"
+      ],
+      "is_boundary_correct": true,
+      "gt_nodes": [
+        "Frontend Layer::React Framework"
+      ],
+      "match_type": "1:N"
+    },
+    {
+      "predicted_nodes": [
+        "Data Layer::MySQL\\n(Relational Data)\\n- Users & Roles\\n- Permissions & Applications\\n- Model Basic Attributes\\n- Performance Metrics\\n- Dataset Info\\n- Trained Model Records"
+      ],
+      "is_boundary_correct": true,
+      "gt_nodes": [
+        "Storage / Database Layer::MySQL: Relational Database"
+      ],
+      "match_type": "1:1"
+    },
+    {
+      "predicted_nodes": [
+        "Data Layer::Neo4j\\n(Graph Data)\\n- Model Evolution Relationships\\n- Evolution Method / Details\\n- Operator / Layer Connections\\n- Computational Layer Reuse\\n- Topology Graph Data"
+      ],
+      "is_boundary_correct": true,
+      "gt_nodes": [
+        "Storage / Database Layer::Neo4j: Graph Database"
+      ],
+      "match_type": "1:1"
+    }
+  ],
+  "_response_metadata": {
+    "model": "claude-sonnet-via-cli",
+    "usage": null
+  },
+  "unmatched_gt_nodes": [
+    "Backend Layer::SQLAlchemy: ORM Framework",
+    "Frontend Layer::React-Router: Page Navigation"
+  ],
+  "unmatched_predicted_nodes": [
+    "Back-End Layer::API Gateway / Security Layer",
+    "Back-End Layer::API Gateway / Security Layer::OAuth 2.0 / Two-Factor Auth\\nTLS Encryption (PCI DSS)\\nAccess Control & Privilege Control\\nSpoofing / Tamper Protection",
+    "Back-End Layer::Algorithm Support Module",
+    "Back-End Layer::Algorithm Support Module::Encryption Module\\n(AES / DES Symmetric Encryption\\nModel Data Encryption)",
+    "Back-End Layer::Algorithm Support Module::Performance Analyzer\\n(Execution Time / Accuracy Metrics)",
+    "Back-End Layer::Business Service Modules::Visualization Service\\n(Topology Graph Generation\\nEvolution Detail Graphs\\nPerformance Metrics Display)",
+    "Client Layer\\n(Browser)::Firefox / Chrome / 360 Browser\\n(Responsive Web UI)",
+    "Cross-Cutting Concerns::Availability & Failover\\n(7x24 uptime / <30h downtime/yr\\nFailover <0.5h / MTBF>=4000h)",
+    "Cross-Cutting Concerns::Concurrency & Load Manager\\n(50 concurrent users\\n10 modify req/s / 50 query req/s)",
+    "Cross-Cutting Concerns::Logging & Maintainability\\n(Fault location / MTTR<=0.5h\\nCode consistency / HTML+CSS separation)",
+    "Cross-Cutting Concerns::Privacy & Compliance\\n(Privacy Policy / User Consent\\nOpen-Source License Compliance\\nPCI DSS / Local Regulations)",
+    "Data Layer::File / Object Storage\\n- ONNX Files (Encrypted)\\n- PyTorch Source Code\\n- Model Files (AES/DES Encrypted)",
+    "External Interfaces & Protocols::Browser Console\\n(Debug / Monitoring)",
+    "External Interfaces & Protocols::Python Libraries\\n(Algorithm / ML Support)",
+    "Global::Administrator",
+    "Global::Back-End Layer",
+    "Global::Client Layer\\n(Browser)",
+    "Global::Cross-Cutting Concerns",
+    "Global::Data Layer",
+    "Global::External Interfaces & Protocols",
+    "Global::Learner",
+    "Global::Model Contributor"
+  ],
+  "_provenance": {
+    "fingerprint": "d7c4d6d5b4675930d50c23773ecb567d48ce727dcc0879c9012c27591b8d1dfd",
+    "model": "claude-sonnet-via-cli",
+    "metric_version": "l1-correspondence-v2",
+    "validation_attempts": 1
+  }
+}

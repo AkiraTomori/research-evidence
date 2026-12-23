@@ -1,0 +1,16 @@
+# Code2UML audit recheck debezium / archived, 2026-12-23
+{'used_in_body': 113, 'parse_artifact': 20, 'no_use': 8, 'source_file_missing': 9} 150
+('no_use', 'BinlogDatabaseSchema', 'AntlrDdlParser', '')
+('no_use', 'EngineSourceConnector', 'EngineSourceConnectorContext', '')
+('no_use', 'EngineSourceTask', 'EngineSourceTaskContext', '')
+('no_use', 'ChangeEventQueue', 'DataChangeEvent', '')
+('no_use', 'JdbcConnection', 'CancellableResultSet', '')
+('no_use', 'LogMinerEventRow', 'OracleConnectorConfig', '')
+('no_use', 'LogMinerStreamingChangeEventSourceMetrics', 'MaxLongValueMetric', '')
+('no_use', 'ExtractNewRecordState', 'ExtractNewRecordStateConfigDefinition', '')
+('used_in_body', 'EventDispatcher', 'IncrementalSnapshotChangeRecordReceiver', ('EventDispatcher.java', 'return new IncrementalSnapshotChangeRecordReceiver(dataListener);'))
+('used_in_body', 'HistorizedRelationalDatabaseSchema', 'DdlParser', ('HistorizedRelationalDatabaseSchema.java', 'protected abstract DdlParser getDdlParser();'))
+('used_in_body', 'TokenStream', 'CaseSensitiveTokenFactory', ('TokenStream.java', 'TokenFactory tokenFactory = caseSensitive ? new CaseSensitiveTokenFactory() : new CaseInse'))
+('used_in_body', 'TokenStream', 'CharacterStream', ('TokenStream.java', 'CharacterStream characterStream = new CharacterArrayStream(inputContent);'))
+('used_in_body', 'Strings', 'Justify', ('Strings.java', 'public enum Justify {'))
+('used_in_body', 'HistorizedRelationalDatabaseSchema', 'DdlParser', ('HistorizedRelationalDatabaseSchema.java', 'protected abstract DdlParser getDdlParser();'))

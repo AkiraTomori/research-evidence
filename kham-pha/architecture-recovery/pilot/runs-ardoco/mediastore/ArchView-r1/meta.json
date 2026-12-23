@@ -1,0 +1,199 @@
+{
+ "repo": "/Users/thaiminhhuy/docs/Research/artifacts/ardoco_code/MediaStore3",
+ "name": "MediaStore",
+ "date": "2026-12-23T08:02:20Z",
+ "model": "claude sonnet via claude -p",
+ "original_models": [
+  "gemini-2.0-flash",
+  "claude-3-5-sonnet-20241022"
+ ],
+ "metadata_fixed": {
+  "Repository Name": "MediaStore",
+  "Concern": "Show the main components of the system and the dependencies between them",
+  "Behavior": "Static structure: which component calls or depends on which other component",
+  "Granularity": "component",
+  "Components Nature": "components / services / modules",
+  "Connectors Nature": "method calls, interface dependencies, REST calls",
+  "QAs": "maintainability",
+  "Architecture Scope": "entire system",
+  "Architectural Notation": "boxes_and_arrows",
+  "Architectural Styles": "as implemented in the repository",
+  "Shapes": "rectangles",
+  "Colored?": "no",
+  "Connectors Direction": "unidirectional",
+  "Legend?": "no",
+  "Nested Components?": "no",
+  "Explicit Ports/Interfaces?": "no",
+  "Explicit Connectors?": "yes"
+ },
+ "failed_after_3": false,
+ "render_attempts": [
+  {
+   "ok": true,
+   "stderr": "Warning: Orthogonal edges do not currently handle edge labels. Try using xlabels.\n"
+  }
+ ],
+ "calls": [
+  {
+   "rc": 0,
+   "seconds": 25.4,
+   "cost_usd_equiv": 1.8541579,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 405892,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 2844,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 405892,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2844,
+      "cache_read_input_tokens": 649,
+      "cache_creation_input_tokens": 405892,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 405892
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "is_error": false
+  },
+  {
+   "rc": 0,
+   "seconds": 19.8,
+   "cost_usd_equiv": 0.2109191,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 44941,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 2673,
+    "output_tokens_details": {
+     "thinking_tokens": 636
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 44941,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 2673,
+      "cache_read_input_tokens": 649,
+      "cache_creation_input_tokens": 44941,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 44941
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "is_error": false
+  },
+  {
+   "rc": 0,
+   "seconds": 22.6,
+   "cost_usd_equiv": 0.065066,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5807,
+    "cache_read_input_tokens": 2418,
+    "output_tokens": 4097,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 5807,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 4097,
+      "cache_read_input_tokens": 2418,
+      "cache_creation_input_tokens": 5807,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 5807
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "is_error": false
+  },
+  {
+   "rc": 0,
+   "seconds": 9.6,
+   "cost_usd_equiv": 0.1791355,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 41433,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1327,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 41433,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 1327,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 41433,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 41433
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "is_error": false
+  }
+ ],
+ "claude_version": "2.1.348 (Claude Code)"
+}

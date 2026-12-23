@@ -41,10 +41,10 @@
 | Chạy baseline Config-Aware của ToCS (3 seed) | ✅ | Mục 3 |
 | Đọc kỹ replication package Code2UML | ✅ | Mục 6 |
 | Kiểm tra nội dung CIAO, ArchAgent benchmark, ArDoCo benchmark, SARIF, Code of Theseus | ✅ | Mục 3 |
-| Chạy CIAO / Code2UML generation / ArchView | ✅ CIAO, Code2UML (2026-12-23) · ArchView: chưa | CIAO và Code2UML chạy bằng subscription, không cần API ([pilot/06](../pilot/06-artifact-subscription.md)). ArchView generation chưa thử |
+| Chạy CIAO / Code2UML generation / ArchView | ✅ (2026-12-23) | CIAO, Code2UML và pipeline sinh của ArchView chạy bằng subscription, không cần API ([pilot/06](../pilot/06-artifact-subscription.md)) |
 | Tải ArchView replication (820 MB) | ✅ (2026-12-23) | Người dùng cho tải; RQ1 tái hiện được ([pilot/01](../pilot/01-archview.md)) |
 | Tải và chạy TransArC (~50 GB) | ⏸ Hoãn | Người dùng: "từ từ" (2026-12-23) |
-| R2ABench (figshare) | ✅ (2026-12-23) | Agent bị chặn (403); người dùng tải tay. Thống kê tái lập được ([pilot/06 §4](../pilot/06-artifact-subscription.md#4-r2abench-bản-người-dùng-tải-tay)) |
+| R2ABench (figshare) | ✅ (2026-12-23) | Agent bị chặn (403); người dùng tải tay. Thống kê tái lập được ([pilot/06 §4](../pilot/06-artifact-subscription.md#5-r2abench)) |
 | Docker | ✅ | Ban đầu daemon tắt nên dùng venv; sau khi người dùng bật Docker, đã chạy lại Code2DFD bằng môi trường ghim: kết quả giống hệt (mục 5) |
 
 ## 3. Bảng audit artifact
@@ -59,9 +59,9 @@
 | **ArchAgent** benchmark | ✅ commit `288ed94` | CC0-1.0 | — | ❌ Không | Ground truth chỉ là **ảnh và PDF**, không ghi commit → không chấm tự động được. Supplement chỉ có 4 prompt, không có code |
 | **ToCS** | ✅ commit `e617928` | MIT | ✅ Có, nhưng `pip install -e .` **bị lỗi**; phải cài thủ công | ✅ Có (theo cấu trúc generator) | Config-Aware F1 trung bình 0.615 so với 0.577 trong paper → tái lập **gần đúng** |
 | **ArDoCo benchmark** | ✅ commit `e60ddb2` | MIT | — | ✅ Có (SAD↔SAM↔code) | Có gold standard **UME** (thành phần có trong model nhưng không có trong tài liệu): đúng loại mâu thuẫn mà G3 nhắm tới |
-| **SARIF** | ✅ repo ẩn danh vẫn còn, commit `4d28be2` | **Không có license** | Chưa thử | ✅ Có (9 hệ thống) | Thực tế nặng 1.5 GB (GitHub báo 286 MB) |
+| **SARIF** | ✅ repo ẩn danh vẫn còn, commit `4d28be2` | **Không có license** | Chưa thử | ✅ Có (9 hệ thống) | Thực tế nặng 1.5 GB (GitHub báo 286 MB) *2026-12-23: binary demo (LFS) chạy được trong Docker Ubuntu 22.04, tất định nhưng không trùng kết quả công bố (17 vs 15 cụm); output không có mũi tên ([pilot/06 §6](../pilot/06-artifact-subscription.md#6-sarif))* |
 | **SemRef** | ⚠️ | CC-BY-4.0 | ❌ | ❌ | **Bản ghi Zenodo 16150876 chỉ có một file placeholder 0 MB** → artifact chưa thực sự công bố |
-| **Code of Theseus** | ✅ commit `d6ed1be` | MIT | Chưa thử (cần LLM) | ❌ (dùng LLM judge) | Dùng static analysis (Arcan) để dựng dependency graph |
+| **Code of Theseus** | ✅ commit `d6ed1be` | MIT | Chưa thử (cần LLM) | ❌ (dùng LLM judge) | Dùng static analysis (Arcan) để dựng dependency graph *2026-12-23: chưa chạy, cần image Arcan trial ~1.2 GB, chờ duyệt ([pilot/06 §7](../pilot/06-artifact-subscription.md#7-code-of-theseus-chưa-chạy))* |
 | **TransArC** | ✅ (đã kiểm tra trong WP01) | MIT | Chưa thử | ✅ | ~50 GB, chờ duyệt |
 
 ## 4. Audit chất lượng ground truth microSecEnD
@@ -185,7 +185,7 @@ Nguồn: `release/audits/` trong [uml-study-data](https://github.com/alingabriel
 |---|---|---|---|
 | 1 | Làm sạch microSecEnD: chuẩn hóa tên, gộp cạnh DFD ∪ trace, ghi danh sách sửa đổi; chọn tập con app có commit rõ ràng | WP03 | CPU, khoảng 1 ngày người |
 | 2 | **Chạy CIAO trên 3–5 app microSecEnD**, trích cạnh, so với GT đã làm sạch và với Code2DFD. Đây là cheap experiment quyết định của G1a | WP04 | **Khoảng $5–15 API** (CIAO trung bình $1.19/repo cho repo lớn hơn) |
-| 3 | Chạy lại script audit của Code2UML; lấy một mẫu cạnh association "not_found" và kiểm tra bằng cách đọc code (2 người độc lập) để biết tỉ lệ thật | WP05 (G1b) | Không tốn API. *2026-12-23: script gốc không chạy được (thiếu module); kiểm lại shopping-cart: 55/66 "not_found" có dùng trong code; chưa có người thứ hai ([pilot/06 §3](../pilot/06-artifact-subscription.md#3-kiểm-lại-cạnh-not_found-trong-audit-của-code2uml))* |
+| 3 | Chạy lại script audit của Code2UML; lấy một mẫu cạnh association "not_found" và kiểm tra bằng cách đọc code (2 người độc lập) để biết tỉ lệ thật | WP05 (G1b) | Không tốn API. *2026-12-23: script gốc không chạy được (thiếu module); kiểm lại cả 4 corpus (697 cạnh): 438 (63%, cận dưới) có dùng trong code; chưa có người thứ hai ([pilot/06 §3](../pilot/06-artifact-subscription.md#4-kiểm-lại-cạnh-not_found-trong-audit-của-code2uml))* |
 | 4 | Phân loại nguyên nhân 91–102 cạnh Code2DFD bỏ sót | WP05–WP06 | CPU |
 | 5 | Tìm xem nhóm Code2UML đã đăng bản sửa (v2) chưa | WP01 bổ sung | Nhỏ. *2026-12-23: arXiv vẫn chỉ có v1 (23/05/2026); nội dung sửa chỉ có trong gói replication* |
 

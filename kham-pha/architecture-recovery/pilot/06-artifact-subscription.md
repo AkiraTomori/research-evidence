@@ -1,17 +1,20 @@
-# Chạy lại artifact bằng subscription: CIAO, Code2UML, R2ABench (2026-12-23)
+# Chạy lại artifact bằng subscription: CIAO, Code2UML, ArchView, R2ABench, SARIF (2026-12-23)
 
 [← Tóm tắt domain](../00-tom-tat.md) · Trạng thái: `Exploring` · Người làm: agent (Claude), theo yêu cầu người dùng 2026-12-23
 
-Ba việc WP02 trước đây ghi là "bị chặn vì cần API" hoặc "chưa làm". Tất cả đều chạy bằng subscription (`claude -p` / Claude Agent SDK đăng nhập CLI), không dùng API trả phí. Chi phí ghi bên dưới là số "USD quy đổi" do CLI báo, không phải tiền thật đã trả.
+Các việc WP02 trước đây ghi là "bị chặn vì cần API" hoặc "chưa làm". Các bước gọi LLM đều chạy bằng subscription (`claude -p`, Claude Agent SDK đăng nhập CLI, hoặc proxy cục bộ chuyển request OpenAI sang `claude -p`), không dùng API trả phí. Chi phí ghi bên dưới là "USD quy đổi" do CLI báo, không phải tiền đã trả. Code do LLM sinh (ArchView) và binary tải về (SARIF) đều chạy trong Docker, `--network none`.
 
 ## Tóm tắt
 
 | Việc | Kết quả | Ý nghĩa cho đề tài |
 |---|---|---|
-| CIAO chạy bằng `claude -p` (2 section × 2 dự án) | Chạy được. Mũi tên mức component: MediaStore P 1.00 / R 0.85, TeaStore P 1.00 / R 1.00 (so với GT verified, phạm vi alias) | Giống B1: dự án nhỏ, đưa cả repo vào context là gần trần |
-| Code2UML generation (multi-agent "full") trên shopping-cart | Chạy được qua Agent SDK; kết quả gần như trùng lượt của tác giả | Tái lập được hệ multi-agent của người khác bằng subscription |
-| Kiểm lại cạnh association "not_found" của Code2UML | 55/66 (83%) cạnh "not_found" ở shopping-cart **thật ra có dùng trong code**. Bộ kiểm của họ chỉ xét kiểu của field | Bộ kiểm tất định của họ yếu theo chiều âm tính giả; tỉ lệ "21.5% xác nhận" đánh giá thấp LLM |
-| R2ABench (người dùng tải tay) | Phân tích thống kê tái lập được (165 phép kiểm, sai lệch ≤ 7e-15); 110 test qua | G-R2A có 51 repo GitHub **ghim commit + SRS + sơ đồ tham chiếu**: một nguồn dữ liệu đúng loại đề tài cần |
+| CIAO (2 section × 2 dự án) | MediaStore P 1.00 / R 0.85, TeaStore P 1.00 / R 1.00 so với GT verified | Gọi LLM trực tiếp trên repo nhỏ là gần trần, giống B1 |
+| ArchView (pipeline đầy đủ: tóm tắt → sinh code → render, sửa ≤ 3 lần) | MediaStore P 0.67 / R 0.62, TeaStore P 1.00 / R 0.58 | **Case fail mới:** bước tóm tắt trung gian làm mất cấu hình thật, bước sinh tự "điền" một cấu hình hợp lý nhưng sai |
+| Code2UML generation (multi-agent "full") | Chạy được; gần trùng lượt của tác giả; 5/5 sơ đồ compile | Tái lập được hệ multi-agent của người khác |
+| Kiểm lại "not_found" của audit Code2UML (4 corpus, 697 cạnh) | **438 cạnh (63%; 78% trong số kiểm được) có dùng trong code** | Bộ kiểm tất định của họ âm tính giả nhiều; "21.5% xác nhận" đánh giá thấp LLM |
+| R2ABench | Thống kê tái lập được; sinh view chạy được qua proxy; **đổi judge ghép node làm Edge F1 đổi tới 3 lần** trên cùng sơ đồ | Điểm mũi tên của benchmark phụ thuộc judge LLM: lý lẽ cho GT tất định (G-c) |
+| SARIF (binary Linux) | Chạy được, tất định giữa 2 lượt, nhưng **không trùng kết quả công bố** (17 vs 15 cụm) | Output là cụm file, không có mũi tên: không dùng làm baseline cho đề tài |
+| Code of Theseus | Chưa chạy: cần image Arcan trial ~1.2 GB (amd64) | Chờ người dùng duyệt tải |
 
 ## 1. CIAO bằng subscription
 
@@ -30,11 +33,31 @@ Ba việc WP02 trước đây ghi là "bị chặn vì cần API" hoặc "chưa 
 | MediaStore | 38K | 160 s, $0.29 | 11 | 1.00 | 0.85 | 2 FN là `DB->MediaAccess`, `DB->UserDBAdapter`: chiều ngược do cách ánh xạ DB (artifact đã ghi ở [04](04-gt-kiem-chung.md)) |
 | TeaStore | 270K | 225 s, $4.09 | 12 | 1.00 | 1.00 | CIAO chỉ vẽ 6 service; 9 cạnh GT giữa các thuật toán recommender nằm ngoài mức chi tiết này (không tính) |
 
-Bằng chứng: `runs-ardoco/{mediastore,teastore}/CIAO-r1/` (documentation.md, meta.json, score.txt).
+Sơ đồ PlantUML của CIAO đều compile (MediaStore 4/4, TeaStore 9/9; [kết quả](code2uml/plantuml_syntax_check.txt)). Bằng chứng: `runs-ardoco/{mediastore,teastore}/CIAO-r1/`.
 
-**Đọc kết quả:** CIAO về bản chất là "gọi LLM trực tiếp trên repo đã làm phẳng" với prompt arc42, tức cùng loại với B1. Trên dự án nhỏ, cả hai đều gần trần. CIAO không gắn evidence file/dòng cho mũi tên.
+**Đọc kết quả:** CIAO về bản chất là "gọi LLM trực tiếp trên repo đã làm phẳng" với prompt arc42, cùng loại với B1. Trên dự án nhỏ, cả hai đều gần trần. CIAO không gắn evidence file/dòng cho mũi tên.
 
-## 2. Code2UML generation bằng subscription
+## 2. ArchView bằng subscription
+
+**Cách làm** ([script](scripts/run_archview_subscription.py)): nạp nguyên `Summary_extraction.py` và `viewGeneration.py` (cấu hình `ArchView/Claude_3.5_Sonnet`). Giữ hàm đọc repo, chia chunk, 2 prompt tóm tắt, `prompt_builder` và vòng sửa lỗi tối đa 3 lần.
+
+**Khác bản gốc (ghi trong `meta.json`):**
+- Gemini 2.0 Flash (tóm tắt) và Claude 3.5 Sonnet (sinh view) → `claude -p --model sonnet`; không đặt được temperature 0.7 / max_tokens 1024.
+- Metadata của view (Concern, Granularity, Notation…) trong paper lấy từ chú thích ảnh GT; MediaStore/TeaStore không có, nên dùng **một bộ metadata cố định** "component view, boxes_and_arrows" cho cả hai.
+- Code Python do LLM sinh chạy trong Docker ([Dockerfile](scripts/docker/archview-render/Dockerfile)) thay vì chạy trực tiếp trên máy.
+
+**Kết quả** ([chấm điểm](scripts/score_archview.py), chấm chặt, không tính bắc cầu qua node trung gian):
+
+| Dự án | Lượt gọi, thời gian, chi phí quy đổi | Render | Pred | P | R | FP / FN chính |
+|---|---|---|---|---|---|---|
+| MediaStore | 4, 77 s, $2.31 | Lần 1 thành công | 12 | 0.67 | 0.62 | FP: chuỗi `MediaManagement→Cache→Reencoding→TagWatermarking→AudioWatermarking`. FN: `Cache/Reencoding/TagWatermarking→MediaAccess` (+ 2 FN chiều DB như CIAO) |
+| TeaStore | 8, 192 s, $6.16 | Lần 1 lỗi, lần 2 thành công | 7 | 1.00 | 0.58 | FN: 5 cạnh `X→Registry`; ArchView vẽ các service đi qua node thư viện `registryclient` rồi mới tới Registry |
+
+**Case fail ở MediaStore:** bản tóm tắt viết đúng rằng "Cache, Reencoder, TagWatermarking, AudioWatermarking đều implement `IDownload`… thứ tự đặt hoàn toàn trong `ejbconfig.xml`". Bước sinh view (chỉ thấy bản tóm tắt, không thấy code) đã **tự chọn một thứ tự nối chuỗi**. Còn `ejbconfig.xml` thật (file duy nhất trong repo) nối từng bean thẳng vào MediaAccess. CIAO đọc code trực tiếp nên vẽ đúng và còn ghi chú điều này. Đây là lỗi do thông tin bị mất khi qua bản tóm tắt trung gian, không phải do LLM "bịa" tên component.
+
+Bằng chứng: `runs-ardoco/{mediastore,teastore}/ArchView-r1/` (summary.md, view.py, ảnh, meta.json, score.txt).
+
+## 3. Code2UML generation bằng subscription
 
 **Cách làm** ([wrapper](scripts/run_code2uml_subscription.py)): gọi `_generate_one` của `experiments/run_experiment.py`, đặt `APP_USE_BEDROCK=false`, không đặt `ANTHROPIC_API_KEY`. Agent SDK dùng đăng nhập của `claude` CLI. Model ghim theo gói: `claude-sonnet-4-6`.
 
@@ -42,61 +65,111 @@ Bằng chứng: `runs-ardoco/{mediastore,teastore}/CIAO-r1/` (documentation.md, 
 |---|---|---|---|
 | Sơ đồ / phiên agent | 5 / 11 | 5 | 1 |
 | Thời gian, chi phí | 259 s, $2.95 quy đổi | — | — |
+| Compile (PlantUML 1.2026.8, `-syntax` như validator của họ) | 5/5 | 5/5 | — |
 | Cạnh có hai đầu mút trong repo | 69 | 68 | 12 |
 | Có căn cứ trong code ([kiểm](scripts/check_puml_edges.py)) | 60 (54 assoc + 6 inherit) | 59 | 12 |
 | Không có căn cứ | 9 | 9 (đúng 9 cạnh đó) | 0 |
 
-- 9 cạnh không có căn cứ đều là quan hệ "khái niệm" giữa các bean (ví dụ `CartBean → UserBean`): trong code, `CartBean` chỉ giữ `String userId`, không tham chiếu kiểu `UserBean`. Đây là liên kết miền suy từ tên field, không phải phụ thuộc trong code.
-- Không kiểm compile vì máy chưa cài PlantUML (manifest ghi `partial`, `checked: 0`).
-- Bằng chứng: [code2uml/](code2uml/) (puml, run_manifest.json, edge_check_shopping-cart.txt).
+- 9 cạnh không có căn cứ đều là quan hệ "khái niệm" giữa các bean (ví dụ `CartBean → UserBean`): trong code, `CartBean` chỉ giữ `String userId`. Đây là liên kết miền suy từ tên field, không phải phụ thuộc trong code.
+- Bằng chứng: [code2uml/](code2uml/) (puml, run_manifest.json, edge_check_shopping-cart.txt, plantuml_syntax_check.txt).
 
 **Phát hiện phụ khi đọc gói replication (commit `fac9fa8`, 2026-10-30), chưa có trong arXiv v1:**
 - Có so sánh multi-agent ("full", 8 case) với single-agent ("single_view"): entity recall 0.571 vs 0.365, relationship precision (IR) **0.35 vs 0.671**, chi phí **$2.70 vs $0.15 mỗi case** (khoảng 18 lần), 16.5 vs 1 phiên agent (`experiments/results/tables/revised_full.csv`).
 - Có thêm baseline plain LLM (cả IR, 1M context) và reverse engineering tất định.
-- Như vậy dòng "Code2UML không so với single-agent" trong [06](../06-khao-sat-multi-agent-diagram.md) chỉ đúng với paper v1. Bản sửa: multi-agent tăng recall nhưng giảm precision quan hệ, và đắt hơn nhiều.
 
-## 3. Kiểm lại cạnh "not_found" trong audit của Code2UML
+## 4. Kiểm lại cạnh "not_found" trong audit của Code2UML
 
-Script audit gốc (`release/audits/audit_relations.py`) **không chạy nguyên trạng được**: nó import module `independent_verification` không có trong gói, và trỏ vào thư mục Desktop của tác giả. Vì vậy mình kiểm lại trực tiếp trên source ghim commit.
+Script audit gốc (`release/audits/audit_relations.py`) **không chạy nguyên trạng được**: nó import module `independent_verification` không có trong gói, và trỏ vào thư mục Desktop của tác giả. Mình kiểm lại trực tiếp trên source.
 
-**Cách làm** ([script](scripts/recheck_code2uml_notfound.py)): với mỗi cạnh association `not_found` của shopping-cart (commit `30fcead`, đúng pin của họ), tìm tên kiểu đích trong thân file nguồn (bỏ comment, import, package). Đây là cùng loại hit `use` trong bộ kiểm của nhóm ([04](04-gt-kiem-chung.md)).
+**Source:** đúng commit "archival cutoff" trong `pinned_revisions.csv`, là commit mà thư mục `corpus/repos` của audit được ghim tới: shopping-cart `30fcead`, Debezium `1d381a8`, Mindustry `837aa17`. Debezium và Mindustry clone kiểu partial, chỉ lấy file `.java` (67 MB tổng). Corpus `mindustry-block` cũng được kiểm trên `837aa17`; gói còn ghi một commit khác (`a4178e4`) trong `corpus_resolved.json`, chưa rõ block này sinh ở commit nào.
 
-| Kết quả | Số cạnh |
-|---|---|
-| Có dùng trong thân class nguồn (biến cục bộ, `new`, gọi static, tham số) | **55 / 66** |
-| Không dùng: 10 cạnh bean qua ID kiểu String + `OrderServiceImpl → IDUtil` | 11 / 66 |
+**Cách làm** ([script](scripts/recheck_code2uml_notfound.py)): với mỗi cạnh association `not_found`, chuẩn hóa tên (bỏ generic, lấy phần sau dấu chấm), rồi tìm tên kiểu đích trong thân file nguồn (bỏ comment, import, package). Đây là cùng loại hit `use` trong bộ kiểm của nhóm ([04](04-gt-kiem-chung.md)).
 
-Ví dụ cạnh bị đánh "not_found" nhưng có thật: `ShipmentServlet → OrderServiceImpl` (`new OrderServiceImpl().shipNow(...)`), `UserServiceImpl → DBUtil` (`DBUtil.provideConnection()`). Bằng chứng: [code2uml/recheck_notfound_shopping-cart.txt](code2uml/recheck_notfound_shopping-cart.txt).
+| Corpus | Tổng | Có dùng trong code | Không dùng | Lỗi parse của audit gốc (`0..*`, `1`, `many`…) | Không thấy file nguồn | Khác |
+|---|---|---|---|---|---|---|
+| shopping-cart | 66 | 55 | 11 | 0 | 0 | 0 |
+| Debezium | 150 | 113 | 8 | 20 | 9 | 0 |
+| Mindustry (archived) | 111 | 56 | 12 | 24 | 15 | 4 |
+| Mindustry (block) | 370 | 214 | 89 | 22 | 37 | 8 |
+| **Tổng** | **697** | **438 (63%)** | 120 | 66 | 61 | 12 |
+
+"Khác" gồm chỉ có chiều ngược (6) và tự trỏ / lớp lồng (6). Trong 564 cạnh kiểm được (có dùng + không dùng + chiều ngược), **78% có dùng trong code**.
+
+Nhóm "không dùng" vẫn còn phụ thuộc thật mà kiểm theo tên kiểu không thấy:
+- `NetClient → Net`: dùng qua field static `Vars.net` (`import static mindustry.Vars.*`), tên kiểu `Net` không xuất hiện.
+- 58/101 cạnh "không dùng" của Mindustry là `XComp → YComp` theo quy ước annotation của Mindustry (ví dụ `HealthComp implements Posc`, `Posc` là interface sinh từ `PosComp`).
+
+Vậy 63% là **cận dưới**. Bằng chứng: [code2uml/recheck_notfound_*.txt](code2uml/).
 
 **Ý nghĩa:**
-- Code2UML **có** một bộ kiểm quan hệ tất định trên code, nhưng chạy sau (audit), không nằm trong vòng sinh, và chỉ xét field. Phần adjudication của họ chỉ xử lý inheritance (97.7% xác nhận); association vẫn chưa phân xử.
-- Trên shopping-cart, "not_found" chủ yếu là âm tính giả của bộ kiểm, không phải LLM bịa. Điều này **thu hẹp** gap G-b: không thể nói "không ai kiểm tất định quan hệ trên code". Phần vẫn còn trống là kiểm *nội dung evidence* từng mũi tên và đưa kết quả kiểm vào vòng sinh.
-- Giới hạn: mới 1 dự án nhỏ (66 cạnh). Debezium (150 cạnh) và Mindustry (111 + 370) chưa kiểm vì repo lớn; cần báo dung lượng trước khi tải.
+- Code2UML **có** một bộ kiểm quan hệ tất định trên code, nhưng chạy sau (audit), không nằm trong vòng sinh, chỉ xét field, và parse nhầm nhãn bội số thành tên lớp. Adjudication của họ chỉ xử lý inheritance (97.7% xác nhận).
+- "not_found" chủ yếu là âm tính giả của bộ kiểm. Điều này **thu hẹp** gap G-b: không thể nói "không ai kiểm tất định quan hệ trên code". Phần còn trống là kiểm *nội dung evidence* từng mũi tên và đưa kết quả kiểm vào vòng sinh.
 
-## 4. R2ABench (bản người dùng tải tay)
+## 5. R2ABench
 
-**File:** `artifacts/r2abench/R2ABench.zip` (52.8 MB, SHA-256 `b4b8ccc6…0575a6`). File ban đầu nằm ở gốc repo và không bị `.gitignore` nên mình chuyển vào `artifacts/` (đã ignore).
+**File:** `artifacts/r2abench/R2ABench.zip` (52.8 MB, SHA-256 `b4b8ccc6…0575a6`), người dùng tải tay. File ban đầu nằm ở gốc repo và không bị `.gitignore` nên mình chuyển vào `artifacts/` (đã ignore).
 
-**Tái lập:**
-- `analysis/paired_tests/analyze.py` chạy lại (Python 3.14, numpy 2.5, pandas 3.1, scipy 1.18, statsmodels 0.15; bản ghim 1.26.4 không cài được trên Python 3.14): 165 phép kiểm khớp file phát hành, chênh lệch số lớn nhất 7.1e-15, không đổi kết luận nào.
+### 5a. Tái lập phần offline
+
+- `analysis/paired_tests/analyze.py` (Python 3.14, numpy 2.5, pandas 3.1, scipy 1.18, statsmodels 0.15; bản ghim 1.26.4 không cài được trên Python 3.14): 165 phép kiểm khớp file phát hành, chênh lệch số lớn nhất 7.1e-15, không đổi kết luận nào.
 - `unittest` trong `evaluation_script/tests`: 110 test qua.
-- Các bước sinh view và ghép node L1 cần API (OpenAI-compatible), chưa chạy.
 
-**Những điểm đọc được từ dữ liệu:**
+### 5b. Sinh view và chấm L1 bằng subscription
+
+Code của họ gọi endpoint OpenAI-compatible qua HTTP. Mình dựng một [proxy cục bộ](scripts/openai_compat_claude_proxy.py) chuyển request sang `claude -p` (system message → `--system-prompt`, `response_format` → `--json-schema`), nên **không sửa code R2ABench**. Proxy bỏ qua temperature; mọi request ghi vào [proxy_calls.jsonl](r2abench/proxy_calls.jsonl). Tổng 8 lượt gọi, $0.70 quy đổi, 0 lỗi.
+
+- **Sinh view (`generation/direct.py`)** cho `AwesomeMusic` (E-R2A) và `s000001` jseats (G-R2A): cả hai qua kiểm cú pháp PlantUML. Bằng chứng: [r2abench/direct/](r2abench/direct/).
+- **Độ nhạy theo judge ghép node** ([script](scripts/r2abench_judge_sensitivity.py), seed 7): lấy view đã phát hành (`claude-sonnet-4-6`, `direct`), chấm L1 protocol v2 hai lần trên **cùng cặp sơ đồ**: (1) cache `gpt-5.4-mini` đã phát hành; (2) judge Claude Sonnet mới. Chỉ giữ case có cạnh tham chiếu so được; **8 case bị loại vì sơ đồ tham chiếu không có cạnh có hướng nào** (Edge F1 khi đó bằng 0 một cách hiển nhiên).
+
+| Case | Node coverage (GPT → Claude) | Edge F1 (GPT → Claude) |
+|---|---|---|
+| E-R2A modelevolution | 1.00 → 0.70 | 0.075 → 0.074 |
+| E-R2A prompthub | 1.00 → 0.96 | 0.000 → 0.000 |
+| E-R2A asp | 0.96 → **0.52** | 0.140 → **0.235** |
+| G-R2A s000024 | 1.00 → 0.80 | 0.047 → 0.071 |
+| G-R2A s000058 | 0.60 → 0.50 | 0.133 → 0.129 |
+| G-R2A s000002 | 1.00 → 1.00 | 0.121 → **0.381** |
+
+Bằng chứng: [r2abench/judge_sensitivity/](r2abench/judge_sensitivity/) (summary.json, cache alignment mới, output từng lượt).
+
+**Đọc kết quả:** cùng một sơ đồ, chỉ đổi judge ghép node, Edge F1 có case tăng hơn 3 lần (0.12 → 0.38) và node coverage có case giảm gần một nửa. n = 6 nên không đủ để kết luận chiều lệch, nhưng đủ cho thấy điểm mũi tên của R2ABench **không tách được khỏi judge LLM**. Đây là bằng chứng cụ thể cho G-c (cần GT mũi tên tất định). Lưu ý: so sánh dùng protocol v2, không phải metric hierarchy-aware trong bảng phát hành.
+
+### 5c. Những điểm đọc được từ dữ liệu
 
 | Điểm | Chi tiết |
 |---|---|
 | Quy mô | 68 dự án (17 E-R2A + 51 G-R2A), 5 model × 4 cách chạy = 1,360 case; 1,128 view hợp lệ |
-| Edge F1 | Bản phát hành dùng metric "hierarchy-aware": gộp lại 0.20; theo cấu hình 0.12–0.27. Con số "≤ 0.176" trong [06](../06-khao-sat-multi-agent-diagram.md) là theo bản paper đã đọc, khác metric phát hành |
-| Ghép node L1 | Do LLM (`gpt-5.4-mini`) làm. Người duyệt 100 câu hỏi: chấp nhận 86% (matched 92.8%, unmatched 52.9%) |
-| G-R2A | 51 repo GitHub, **mỗi repo có commit SHA** (`candidate_scores.csv`). SRS do LLM sinh từ "evidence pack" của repo rồi người duyệt. Sơ đồ tham chiếu vẽ lại từ ảnh kiến trúc có sẵn trong repo |
+| Edge F1 | Bản phát hành dùng metric "hierarchy-aware": gộp lại 0.20; theo cấu hình 0.12–0.27. Con số "≤ 0.176" trong [06](../06-khao-sat-multi-agent-diagram.md) là theo bản paper đã đọc |
+| Ghép node L1 | Do LLM (`gpt-5.4-mini`). Người duyệt 100 câu hỏi: chấp nhận 86% (matched 92.8%, unmatched 52.9%) |
+| G-R2A | 51 repo GitHub, mỗi repo có commit SHA (`candidate_scores.csv`). SRS do LLM sinh từ "evidence pack" rồi người duyệt. Sơ đồ tham chiếu vẽ lại từ ảnh kiến trúc có sẵn trong repo. `jseats` có mặt cả trong ArchView |
 | Ngôn ngữ G-R2A (ước lượng theo đuôi file trong evidence pack) | JS 8, Java 7, Python 7, Go 6, TS 4, Kotlin 1, C# 1; 17 repo evidence không có file code |
 
-**Ý nghĩa:** G-R2A là nguồn có đủ ba thứ đề tài cần (code ghim commit, đặc tả NL, sơ đồ tham chiếu), nhưng: (a) đặc tả do LLM sinh từ chính repo; (b) sơ đồ tham chiếu là sơ đồ tác giả repo tự vẽ, chưa ai kiểm nó khớp code; (c) chỉ ~7 repo Java, nên bộ kiểm hiện tại (chỉ Java) chỉ dùng được cho phần nhỏ. Chưa chọn dùng; đây là ứng viên dataset cho WP03.
+**Ý nghĩa:** G-R2A có đủ ba thứ đề tài cần (code ghim commit, đặc tả NL, sơ đồ tham chiếu), nhưng: (a) đặc tả do LLM sinh từ chính repo; (b) sơ đồ tham chiếu chưa ai kiểm với code; (c) chỉ ~7 repo Java. Ứng viên dataset cho WP03, chưa chọn.
+
+## 6. SARIF
+
+- Binary trong repo chỉ là con trỏ Git LFS. Tải bản thật (109 MB) qua LFS batch API của GitHub; SHA-256 khớp con trỏ (`98efcbf6…a8dfa`).
+- README ghi chạy trên Ubuntu 18.04, nhưng binary đòi **GLIBC 2.35** nên phải dùng Ubuntu 22.04 ([Dockerfile](scripts/docker/sarif/Dockerfile)). `ctags` đi kèm mất bit thực thi khi clone, phải `chmod +x`.
+- Chạy demo Distributed Camera (C/C++, khoảng 25 s mỗi lượt, giả lập amd64), 2 lượt:
+
+| | Lượt 1 | Lượt 2 | Công bố (`Data/…/SARIF Default/distributed_camera`) |
+|---|---|---|---|
+| Số cụm | 17 | 17 (cùng phân hoạch) | 15 |
+| MoJoFM | 0.909 | 0.909 | 0.904 |
+| a2a | 0.907 | 0.907 | 0.902 |
+| c2c_cvg | 0.00 | 0.00 | 0.33 |
+
+- Tất định giữa các lượt của mình nhưng **không trùng kết quả công bố**, trái với README ("should be identical"). Chưa rõ nguyên nhân: môi trường khác, hoặc binary khác bản dùng cho paper.
+- SARIF cho ra **cụm file** (module view), không có mũi tên giữa thành phần, nên không chấm được bằng GT mũi tên của nhóm. Bằng chứng: [sarif/](sarif/).
+
+## 7. Code of Theseus: chưa chạy
+
+Pipeline cần: (1) Arcan, phân tích tĩnh qua image `ghcr.io/arcan-tech/arcan-2-cli-trial` (~1.2 GB, chỉ có amd64, sẽ chạy giả lập trên Apple Silicon, bản "trial"); (2) sinh tài liệu C4 bằng LiteLLM, có thể trỏ vào proxy ở mục 5b. Chưa tải image vì vượt mức "gói nhỏ"; chờ người dùng duyệt.
 
 ## Giới hạn
 
-- n = 1 lượt cho mỗi cấu hình; chưa đo dao động.
-- Ánh xạ alias CIAO → component GT do mình viết tay (trong `score_ciao.py`).
-- Kiểm "có dùng tên kiểu" là kiểm mức file, có thể dương tính giả (ví dụ tên chỉ xuất hiện trong chuỗi), chưa có người thứ hai đọc lại.
-- Chạy bằng subscription đổi model của CIAO (GPT-5 → Sonnet), nên đây không phải tái lập số liệu paper CIAO.
+- n = 1 lượt cho mỗi cấu hình sinh (CIAO, ArchView, Code2UML); chưa đo dao động.
+- Ánh xạ tên component → GT do mình viết tay (`score_ciao.py`, `score_archview.py`).
+- Metadata view của ArchView là bộ cố định do mình đặt, không phải metadata từ GT như trong paper.
+- Kiểm "có dùng tên kiểu" là kiểm mức file, có thể dương tính giả (tên chỉ xuất hiện trong chuỗi) và âm tính giả (dùng qua field static, quy ước annotation); chưa có người thứ hai đọc lại.
+- Chạy bằng subscription đổi model của CIAO và ArchView, nên đây không phải tái lập số liệu của paper.
