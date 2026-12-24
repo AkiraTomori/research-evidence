@@ -26,6 +26,7 @@ Thuật ngữ: quan hệ A → B nghĩa là A gọi, dùng hoặc đọc/ghi B. 
 | 2026-12-24 | Đi sâu failure case F1, F2 (20 lần chạy) và đo cơ chế chặn | F1: 2/20 lần đi tắt; F2: lặp lại có hệ thống ở apollo; cơ chế chặn: 94.39% → 97.61%, +9.5% chi phí, tập dev ([di-sau-f1-f2](di-sau-f1-f2/README.md)) |
 | 2026-12-24 | Tập test cho cơ chế chặn F1, F2, F5 (dữ liệu mới, luật chốt trước) | Baseline hỏng 10/20 lần; cơ chế 83.58% → 97.20%, cứu 9/10; F5 đạt. Theo luật: thu hẹp claim ([tap-test](tap-test/README.md)) |
 | 2026-12-24 | Mở rộng phép kiểm chỉ qua import | Mức class 77.7–79.8%, sót 381/422 quan hệ cùng package; giữa service 0/137 ([kiem-qua-import](kiem-qua-import/README.md)) |
+| 2026-12-24 | Tập test F3 (8 app mới, config tách ra) | F3 tái lập; cơ chế tải config và unknown đều không đạt luật ([tap-test-f3](tap-test-f3/README.md)) |
 
 ## 3. Đã tìm ra gì
 
@@ -78,7 +79,7 @@ Nguồn: [TOM-TAT-NHANH, mục 4.5](../luu-tru/architecture-recovery/TOM-TAT-NHA
 |---|---|---|---|
 | F1 | Đi tắt ở sơ đồ lớn, hai kiểu: (a) kết luận theo import mà không đọc, ghi "not verified" nhưng vẫn kết luận "not_supported"; (b) bỏ dở, chỉ trả lời một phần sơ đồ mà không báo | 2/20 lần chạy trên 4 sơ đồ lớn: apollo r4 sót 16 quan hệ có tham chiếu trực tiếp; mall r5 chỉ trả lời 10/250. Cả hai lần đều rẻ bất thường ($0.63, $0.16). Trước đó: maven 1/3 lần sót 9 | Tái lập được, hiếm (10%). Cơ chế chặn (quét trước + chạy lại có chọn lọc) đưa cả hai lần về mức bình thường, +9.5% chi phí (tập dev). **Tập test** (4 sơ đồ mới × 5 lần): hỏng 10/20 lần; cơ chế đóng băng đưa 83.58% → 97.20% (+15.7% chi phí), cứu 9/10 lần hỏng; lần còn lại thiếu 3 quan hệ vì lần chạy lại cũng đi tắt ([tap-test](tap-test/README.md)) |
 | F2 | Sót quan hệ cùng package vì kết luận "No import" | apollo: sót cùng package 19/135 (14.1%) so với khác package 14/615 (2.3%); cùng quan hệ bị sót lặp lại (`SystemRoleManagerService->RoleInitializationService` 4/5 lần); cả 19 đều là quan hệ build_gt xác nhận được. JabRef, maven: không khác biệt | Có hệ thống, phụ thuộc repo. Quét trước chặn hết (tập dev). Tập test: không lặp lại rõ ngoài các lần hỏng của F1; sau quét trước còn 0–15 quan hệ cùng package bị sót ([tap-test](tap-test/README.md)) |
-| F3 | Suy luận từ hành vi mặc định của framework thay cho bằng chứng, khi bằng chứng ở ngoài repo | 5 lần × 5 app: không có repo config thì nhận sai 4/75 cạnh giả, cả 4 là cùng `api_gateway->comments_webservice`; có repo config thì 0/75. 59/65 cạnh cần config được nói "có" mà không trích được bằng chứng trực tiếp ([di-sau-f3-f5](di-sau-f3-f5/README.md)) | Có hệ thống, cùng cạnh 4/5 lần. Cơ chế chặn (tập dev): tải repo config → 0/75 cạnh giả; kết luận `unknown` → 0/75 nhưng 10% cạnh khác thành unknown ([chan-f3-f5](chan-f3-f5/README.md)) |
+| F3 | Suy luận từ hành vi mặc định của framework thay cho bằng chứng, khi bằng chứng ở ngoài repo | 5 lần × 5 app: không có repo config thì nhận sai 4/75 cạnh giả, cả 4 là cùng `api_gateway->comments_webservice`; có repo config thì 0/75. 59/65 cạnh cần config được nói "có" mà không trích được bằng chứng trực tiếp ([di-sau-f3-f5](di-sau-f3-f5/README.md)) | Có hệ thống, cùng cạnh 4/5 lần. Cơ chế chặn (tập dev): tải repo config → 0/75 cạnh giả; kết luận `unknown` → 0/75 nhưng 10% cạnh khác thành unknown ([chan-f3-f5](chan-f3-f5/README.md)). **Tập test** (8 app mới, config tách ra, 5 lần): F3 tái lập (`zuul->service_b` 5/5, cũng là gateway); **cả hai cơ chế không đạt luật**: tải config 16 → 14 lần nhận cạnh giả, unknown 16 → 11; bỏ 2 cạnh nghi lỗi đáp án thì 6 → 4 và 6 → 1. Tải config tăng tỉ lệ cạnh cfg có trích file config từ 12% lên 84% ([tap-test-f3](tap-test-f3/README.md)) |
 | F4 | Quan hệ có điều kiện theo profile/chế độ build không được ghi "conditional" | apollo `AdminService->ConfigService`: 0/10 lần "conditional"; prompt gốc đổi qua lại (3 "có", 2 "không"). Kiểu bật bằng cờ cấu hình (mall Logstash): đúng 30/30 | Có hệ thống, nhưng mới 1 quan hệ kiểu profile. Cơ chế gợi ý điều kiện **không cải thiện**: bộ quét sót `-Dapollo_profile=` trong script build, và "mặc định" (trong code hay theo script build) chưa được định nghĩa |
 | F5 | Thêm quan hệ "theo khái niệm" khi vẽ sơ đồ cho tài liệu | 5 lần × 4 package: 74/1205 (6.1%) quan hệ không có tham chiếu trực tiếp; cùng quan hệ lặp lại ≥ 3/5 lần; kiểm tay 6 quan hệ: file nguồn không nhắc class đích lần nào | Có hệ thống, phụ thuộc repo (apollo 0%, maven `project` khoảng 12%). Cơ chế chặn (tập dev): V0 kiểm lại sau khi sinh → còn 1/74, không gỡ nhầm; đồ thị tĩnh → 0/74 nhưng gỡ nhầm 72. **Tập test** (4 package mới × 5 lần): 85/864 (9.8%) không tham chiếu; G2 còn 4/85, gỡ nhầm 2/779; đạt luật đã chốt ([tap-test](tap-test/README.md)) |
 
@@ -140,7 +141,8 @@ Người dùng, nhóm và giảng viên quyết định. Dưới đây là phạ
 ## 6. Chưa có, chưa chốt
 
 - Cơ chế chặn F1–F5 mới đo trên tập dev (cơ chế viết sau khi thấy failure case); F4 chưa có cơ chế hiệu quả. Chi tiết F1, F2 (cơ chế viết sau khi thấy output): 94.39% → 97.61%, +9.5% chi phí.
-- Tập test 2026-12-24 ([tap-test](tap-test/README.md)), theo luật đã chốt: **thu hẹp claim**. F5 đạt; F1/F2 cứu 9/10 lần hỏng (83.58% → 97.20%). Claim phải nói "cứu 9/10 lần hỏng", không nói "mọi lần". Lần chạy lại cũng có thể đi tắt; cách sửa (gắn cờ lại lần chạy lại) chưa đo. F3 chưa có tập test.
+- Tập test 2026-12-24 ([tap-test](tap-test/README.md)), theo luật đã chốt: **thu hẹp claim**. F5 đạt; F1/F2 cứu 9/10 lần hỏng (83.58% → 97.20%). Claim phải nói "cứu 9/10 lần hỏng", không nói "mọi lần". Lần chạy lại cũng có thể đi tắt; cách sửa (gắn cờ lại lần chạy lại) chưa đo.
+- Tập test F3 ([tap-test-f3](tap-test-f3/README.md)): F3 tái lập, cả hai cơ chế không đạt luật. Claim F3 viết lại: failure case có thật, cơ chế hiện có chỉ giảm một phần (unknown 5/5 → 1/5 trên cạnh gateway), chưa chặn được.
 - Người kiểm thứ hai cho đáp án và các phát hiện; chuyên gia (D9).
 - Toàn văn bài El Outmani (ICSA-C 2026).
 - MVP nối các thành phần thành một hệ thống chưa có.
@@ -187,7 +189,8 @@ Theo sáu hướng tạo chiều sâu của training, đề tài nằm ở bốn
 |---|---|
 | Mạnh: tập test, chốt trước, 5 lần | F1 hỏng 10/20; cơ chế 83.6% → 97.2%, cứu 9/10; F5 bịa 9.8%, G2 gỡ 95.3%, gỡ nhầm 0.3% |
 | Khá: deterministic, dữ liệu lớn | Kiểm qua import sót 381/422 quan hệ cùng package; 0/137 giữa service |
-| Vừa: tập dev, 5 lần | F2, F3 và cơ chế F3 |
+| Vừa: tập dev, 5 lần | F2 |
+| Âm trên tập test | Cơ chế chặn F3: tải config và unknown đều không đạt luật; F3 vẫn tái lập ([tap-test-f3](tap-test-f3/README.md)) |
 | Yếu: n = 1 hoặc chưa giải được | Ngách cập nhật theo commit (37/37); F4 (1 quan hệ, cơ chế không cải thiện) |
 
 Giới hạn chung: chỉ Java, chỉ sonnet; nhãn Spoon là phân tích tĩnh; sơ đồ cài lỗi, không phải sơ đồ người vẽ; chưa có người kiểm thứ hai; tỉ lệ hỏng khác mạnh theo repo (0/5 đến 4/5).
@@ -209,4 +212,4 @@ Hai khoảng tỉ lệ hỏng chỉ chạm nhau ở mép. Các lần chạy cùn
 1. MVP nối các khối (câu hỏi 4), phần chính của Thực tập.
 2. Phân tích thống kê chính thức (câu hỏi 5), theo sơ đồ.
 3. Người kiểm thứ hai cho nhãn và các phát hiện kiểm tay.
-4. F3 chạy tập test; F4 ghi vào giới hạn hoặc chốt định nghĩa rồi đo lại.
+4. F3 đã chạy tập test (cơ chế không đạt); cần cơ chế mới cho kiểu "gateway suy từ mặc định" và thêm app có gateway. F4 ghi vào giới hạn hoặc chốt định nghĩa rồi đo lại.

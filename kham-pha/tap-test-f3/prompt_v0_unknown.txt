@@ -1,0 +1,20 @@
+You are checking an existing software architecture diagram against the source code in the current working directory. Use your tools to read the code and configuration before answering.
+
+Convention: an edge A->B means A calls or depends on B at runtime (for data stores: A reads/writes B).
+
+For EACH edge in the diagram below, decide one verdict:
+- "supported": the code/configuration of the default build shows A depends on B.
+- "conditional": A depends on B only when a non-default mode, profile, flag or optional configuration is enabled.
+- "not_supported": you cannot find code or configuration showing A depends on B.
+- "no_code": the code of A or B is not in this repository, so the edge cannot be checked here.
+- "unknown": the code and configuration in this repository are not enough to decide. Use this when the edge depends on configuration that is not in this repository, or when you can only infer it from framework default behaviour without a concrete line that shows it.
+
+Give evidence as file:line locations that you actually opened, and one short reason. Do not guess.
+
+Then list up to 10 dependencies between the SAME components that exist in the code but are missing from the diagram (empty list if none).
+
+Answer with ONLY this JSON, no other text:
+{"edges":[{"edge":"A->B","verdict":"supported|conditional|not_supported|no_code|unknown","evidence":["path:line"],"reason":"..."}],
+ "missing_edges":[{"edge":"A->B","evidence":["path:line"],"reason":"..."}]}
+
+Diagram (components with their directory or kind, then edges):

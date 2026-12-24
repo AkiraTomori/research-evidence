@@ -15,7 +15,7 @@ Toàn bộ kết quả của domain sơ đồ: [tổng hợp](kham-pha/00-tong-h
 
 1. Lần chạy lại cũng đi tắt (maven r3 ở [tập test](kham-pha/tap-test/README.md)): gắn cờ lại lần chạy lại, tối đa 2 vòng, có cứu được không, tốn thêm bao nhiêu? Cần dữ liệu mới để đo, vì tập test hiện tại đã thành dev cho câu này. (Tập test 2026-12-24: cơ chế F1/F2 cứu 9/10 lần hỏng, 83.58% → 97.20%, +15.7% chi phí; F5 đạt.)
 2. Vì sao F2 xảy ra ở apollo (tập dev) mà không ở JabRef, maven, và không lặp lại rõ trên tập test?
-3. Cơ chế chặn F3 có tác dụng trên tập dev ([chan-f3-f5](kham-pha/chan-f3-f5/README.md)); chưa có tập test. F5 đã đạt trên tập test.
+3. Cơ chế chặn F3 có tác dụng trên tập dev ([chan-f3-f5](kham-pha/chan-f3-f5/README.md)) nhưng **không đạt trên [tập test](kham-pha/tap-test-f3/README.md)**: kiểu "gateway suy route từ mặc định" (`zuul->service_b`) không bị config chặn. Cơ chế nào chặn được: unknown bắt buộc khi kết luận chỉ dựa vào hành vi mặc định? Cần thêm app có gateway để đo. F5 đã đạt trên tập test.
 5. Vì sao tỉ lệ đi tắt trên tập test (10/20) cao hơn nhiều tập dev (2/20), và khác mạnh theo repo (spring-boot-admin 0/5, apollo và JabRef 4/5)?
 4. F4: "mặc định" nghĩa là mặc định trong code hay theo script build chính thức? Cần chốt định nghĩa, rồi gom thêm quan hệ kiểu profile/build ở repo khác trước khi thử cơ chế mới.
 

@@ -1,0 +1,577 @@
+{
+ "apssouza22_java-microservice": {
+  "app_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/apssouza22_java-microservice/app",
+  "config_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/apssouza22_java-microservice/config",
+  "components": {
+   "admin": {
+    "dir": "app/admin-server"
+   },
+   "api_gateway": {
+    "dir": "app/api-gateway"
+   },
+   "config_server": {
+    "dir": "app/config-server"
+   },
+   "eureka_server": {
+    "dir": "app/eureka-server"
+   },
+   "jmx_monitoring": {
+    "dir": "app/jmx-monitoring"
+   },
+   "kafka": {
+    "kind": "message_broker, infrastructural"
+   },
+   "logstash": {
+    "kind": "logging_server"
+   },
+   "mailer": {
+    "dir": "app/config-server"
+   },
+   "oauth": {
+    "dir": "app/config-server"
+   },
+   "proxy": {
+    "dir": "app/proxy"
+   },
+   "reminder": {
+    "dir": "app/remainder-service"
+   },
+   "todo_infra": {
+    "dir": "app/todo-infra"
+   },
+   "user": {
+    "dir": "app/config-server"
+   },
+   "user_service": {
+    "dir": "app/user-service"
+   },
+   "zookeeper": {
+    "kind": "configuration_server, infrastructural"
+   }
+  },
+  "edges": [
+   "oauth->logstash",
+   "user->admin",
+   "config_server->todo_infra",
+   "admin->api_gateway",
+   "oauth->zookeeper",
+   "api_gateway->zookeeper",
+   "user->proxy",
+   "api_gateway->logstash",
+   "api_gateway->config_server",
+   "jmx_monitoring->mailer",
+   "zookeeper->kafka",
+   "admin->eureka_server",
+   "mailer->user_service",
+   "proxy->logstash",
+   "admin->user_service",
+   "admin->reminder",
+   "admin->config_server",
+   "reminder->mailer",
+   "admin->zookeeper",
+   "reminder->logstash",
+   "api_gateway->user_service",
+   "user->config_server",
+   "reminder->eureka_server",
+   "user->logstash",
+   "admin->logstash",
+   "user->oauth",
+   "user_service->config_server",
+   "mailer->eureka_server",
+   "user_service->logstash",
+   "user->api_gateway",
+   "admin->oauth",
+   "mailer->kafka",
+   "user->eureka_server",
+   "reminder->config_server",
+   "user_service->oauth",
+   "eureka_server->config_server",
+   "eureka_server->zookeeper",
+   "oauth->eureka_server",
+   "config_server->logstash",
+   "oauth->config_server",
+   "mailer->config_server",
+   "mailer->logstash",
+   "reminder->kafka",
+   "api_gateway->proxy",
+   "eureka_server->logstash",
+   "reminder->zookeeper",
+   "user->zookeeper",
+   "mailer->zookeeper",
+   "admin->mailer"
+  ]
+ },
+ "jferrater_Tap-And-Eat-MicroServices": {
+  "app_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/jferrater_Tap-And-Eat-MicroServices/app",
+  "config_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/jferrater_Tap-And-Eat-MicroServices/config",
+  "components": {
+   "account_service": {
+    "dir": "app/AccountService"
+   },
+   "config_service": {
+    "dir": "app/ConfigService"
+   },
+   "customer_service": {
+    "dir": "app/CustomerService"
+   },
+   "discovery_service": {
+    "dir": "app/DiscoveryService"
+   },
+   "foodtray_service": {
+    "dir": "app/FoodTrayService"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "item_service": {
+    "dir": "app/ItemService"
+   },
+   "price_service": {
+    "dir": "app/PriceService"
+   },
+   "store_service": {
+    "dir": "app/StoreService"
+   }
+  },
+  "edges": [
+   "account_service->config_service",
+   "price_service->store_service",
+   "foodtray_service->item_service",
+   "item_service->config_service",
+   "customer_service->discovery_service",
+   "account_service->discovery_service",
+   "store_service->discovery_service",
+   "foodtray_service->config_service",
+   "price_service->discovery_service",
+   "customer_service->store_service",
+   "customer_service->account_service",
+   "config_service->github_repository",
+   "foodtray_service->price_service",
+   "config_service->discovery_service",
+   "customer_service->config_service",
+   "store_service->config_service",
+   "account_service->item_service",
+   "price_service->config_service",
+   "foodtray_service->discovery_service",
+   "item_service->discovery_service"
+  ]
+ },
+ "mudigal-technologies_microservices-sample": {
+  "app_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/mudigal-technologies_microservices-sample/app",
+  "config_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/mudigal-technologies_microservices-sample/config",
+  "components": {
+   "api_gateway": {
+    "dir": "app/api-gateway"
+   },
+   "consul": {
+    "kind": "service_discovery, infrastructural"
+   },
+   "consul2": {
+    "kind": "service_discovery, infrastructural"
+   },
+   "consul3": {
+    "kind": "service_discovery, infrastructural"
+   },
+   "elasticsearch": {
+    "kind": "search_engine, infrastructural"
+   },
+   "kibana": {
+    "kind": "monitoring_dashboard, infrastructural"
+   },
+   "logstash": {
+    "kind": "logging_server, infrastructural"
+   },
+   "rabbit": {
+    "kind": "message_broker, plaintext_credentials"
+   },
+   "scope": {
+    "kind": "monitoring_dashboard, infrastructural"
+   },
+   "service_one": {
+    "dir": "app/service-one"
+   },
+   "service_one_db": {
+    "kind": "database, plaintext_credentials"
+   },
+   "service_two": {
+    "dir": "app/service-two"
+   },
+   "service_two_db": {
+    "kind": "database, plaintext_credentials"
+   },
+   "user": {
+    "kind": "user_stereotype"
+   },
+   "web_application": {
+    "dir": "app/web-application/docker"
+   }
+  },
+  "edges": [
+   "api_gateway->scope",
+   "api_gateway->service_one",
+   "kibana->scope",
+   "service_two->web_application",
+   "service_two->logstash",
+   "user->api_gateway",
+   "scope->rabbit",
+   "api_gateway->consul",
+   "user->web_application",
+   "consul3->consul",
+   "scope->consul2",
+   "service_two->service_one",
+   "logstash->elasticsearch",
+   "api_gateway->service_two",
+   "web_application->scope",
+   "scope->elasticsearch",
+   "kibana->elasticsearch",
+   "scope->service_one",
+   "web_application->api_gateway",
+   "service_one->logstash",
+   "scope->logstash",
+   "web_application->service_two",
+   "scope->service_two",
+   "scope->service_two_db",
+   "service_one->service_one_db",
+   "web_application->service_one",
+   "scope->consul3",
+   "scope->consul",
+   "scope->service_one_db",
+   "consul2->consul",
+   "service_one->consul",
+   "service_two->service_two_db",
+   "consul3->consul2",
+   "service_two->consul"
+  ]
+ },
+ "piomin_sample-spring-oauth2-microservices": {
+  "app_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/piomin_sample-spring-oauth2-microservices/app",
+  "config_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/piomin_sample-spring-oauth2-microservices/config",
+  "components": {
+   "account_service": {
+    "dir": "app/account"
+   },
+   "auth_server": {
+    "dir": "app/auth"
+   },
+   "customer_service": {
+    "kind": "internal, pre_authorized_endpoints"
+   },
+   "database_auth_server": {
+    "kind": "external_database, plaintext_credentials"
+   },
+   "database_gateway_server": {
+    "kind": "external_database, plaintext_credentials"
+   },
+   "discovery_server": {
+    "dir": "app/discovery"
+   },
+   "gateway_server": {
+    "dir": "app/gateway"
+   },
+   "user": {
+    "kind": "user_stereotype"
+   }
+  },
+  "edges": [
+   "user->gateway_server",
+   "account_service->auth_server",
+   "gateway_server->auth_server",
+   "gateway_server->account_service",
+   "auth_server->database_auth_server",
+   "gateway_server->discovery_server",
+   "auth_server->discovery_server",
+   "account_service->discovery_server",
+   "gateway_server->database_gateway_server"
+  ]
+ },
+ "shabbirdwd53_Springboot-Microservice": {
+  "app_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/shabbirdwd53_Springboot-Microservice/app",
+  "config_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/shabbirdwd53_Springboot-Microservice/config",
+  "components": {
+   "api_gateway": {
+    "dir": "app/cloud-gateway"
+   },
+   "config_server": {
+    "dir": "app/cloud-config-server"
+   },
+   "department_service": {
+    "dir": "app/department-service"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "hystrix_dashboard": {
+    "dir": "app/hystrix-dashboard"
+   },
+   "service_registry": {
+    "dir": "app/service-registry"
+   },
+   "user": {
+    "dir": "app/user-service"
+   },
+   "user_service": {
+    "dir": "app/user-service"
+   },
+   "zipkin_server": {
+    "kind": "infrastructural, tracing_server"
+   }
+  },
+  "edges": [
+   "user_service->service_registry",
+   "config_server->github_repository",
+   "user_service->zipkin_server",
+   "api_gateway->user_service",
+   "department_service->zipkin_server",
+   "config_server->service_registry",
+   "user->service_registry",
+   "user_service->department_service",
+   "api_gateway->department_service",
+   "api_gateway->hystrix_dashboard",
+   "hystrix_dashboard->config_server",
+   "hystrix_dashboard->user",
+   "department_service->config_server",
+   "user->api_gateway",
+   "api_gateway->service_registry",
+   "hystrix_dashboard->service_registry",
+   "hystrix_dashboard->user_service",
+   "hystrix_dashboard->zipkin_server",
+   "department_service->service_registry",
+   "api_gateway->config_server",
+   "user_service->config_server"
+  ]
+ },
+ "spring-petclinic_spring-petclinic-microservices": {
+  "app_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/spring-petclinic_spring-petclinic-microservices/app",
+  "config_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/spring-petclinic_spring-petclinic-microservices/config",
+  "components": {
+   "admin_server": {
+    "dir": "app/spring-petclinic-admin-server"
+   },
+   "api_gateway": {
+    "dir": "app/spring-petclinic-api-gateway"
+   },
+   "config_server": {
+    "kind": "configuration_server, infrastructural"
+   },
+   "customers_service": {
+    "dir": "app/spring-petclinic-customers-service"
+   },
+   "discovery_server": {
+    "dir": "app/spring-petclinic-discovery-server"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "grafana_server": {
+    "dir": "app/docker/grafana"
+   },
+   "prometheus_server": {
+    "dir": "app/docker/prometheus"
+   },
+   "tracing_server": {
+    "kind": "tracing_server, infrastructural"
+   },
+   "user": {
+    "kind": "user_stereotype"
+   },
+   "vets_service": {
+    "dir": "app/spring-petclinic-vets-service"
+   },
+   "visits_service": {
+    "dir": "app/spring-petclinic-visits-service"
+   }
+  },
+  "edges": [
+   "discovery_server->vets_service",
+   "discovery_server->config_server",
+   "prometheus_server->vets_service",
+   "prometheus_server->customers_service",
+   "visits_service->vets_service",
+   "admin_server->prometheus_server",
+   "api_gateway->grafana_server",
+   "discovery_server->visits_service",
+   "api_gateway->visits_service",
+   "admin_server->discovery_server",
+   "config_server->customers_service",
+   "user->api_gateway",
+   "config_server->github_repository",
+   "admin_server->config_server",
+   "api_gateway->discovery_server",
+   "grafana_server->discovery_server",
+   "prometheus_server->visits_service",
+   "discovery_server->customers_service",
+   "api_gateway->vets_service",
+   "config_server->visits_service",
+   "api_gateway->customers_service",
+   "grafana_server->prometheus_server",
+   "api_gateway->config_server",
+   "api_gateway->prometheus_server"
+  ]
+ },
+ "sqshq_piggymetrics": {
+  "app_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/sqshq_piggymetrics/app",
+  "config_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/sqshq_piggymetrics/config",
+  "components": {
+   "account_mongodb": {
+    "dir": "app/mongodb"
+   },
+   "account_service": {
+    "dir": "app/account-service"
+   },
+   "auth_mongodb": {
+    "dir": "app/mongodb"
+   },
+   "auth_service": {
+    "dir": "app/auth-service"
+   },
+   "config": {
+    "dir": "app/config"
+   },
+   "external_website": {
+    "kind": "external_website"
+   },
+   "gateway": {
+    "dir": "app/gateway"
+   },
+   "mail_server": {
+    "kind": "mail_server, plaintext_credentials"
+   },
+   "monitoring": {
+    "dir": "app/monitoring"
+   },
+   "notification_mongodb": {
+    "dir": "app/mongodb"
+   },
+   "notification_service": {
+    "dir": "app/notification-service"
+   },
+   "rabbitmq": {
+    "kind": "message_broker, infrastructural"
+   },
+   "registry": {
+    "dir": "app/registry"
+   },
+   "statistics_mongodb": {
+    "dir": "app/mongodb"
+   },
+   "statistics_service": {
+    "dir": "app/statistics-service"
+   },
+   "turbine_stream_service": {
+    "dir": "app/turbine-stream-service"
+   },
+   "user": {
+    "kind": "user_stereotype"
+   }
+  },
+  "edges": [
+   "notification_service->account_service",
+   "statistics_service->registry",
+   "statistics_service->config",
+   "notification_service->auth_service",
+   "gateway->turbine_stream_service",
+   "account_service->rabbitmq",
+   "registry->config",
+   "statistics_service->rabbitmq",
+   "notification_service->rabbitmq",
+   "gateway->statistics_service",
+   "statistics_service->external_website",
+   "gateway->account_service",
+   "user->gateway",
+   "turbine_stream_service->config",
+   "account_service->config",
+   "account_service->account_mongodb",
+   "turbine_stream_service->statistics_mongodb",
+   "account_service->auth_service",
+   "auth_service->config",
+   "notification_service->notification_mongodb",
+   "statistics_service->auth_mongodb",
+   "gateway->registry",
+   "turbine_stream_service->rabbitmq",
+   "statistics_service->auth_service",
+   "gateway->config",
+   "statistics_service->statistics_mongodb",
+   "turbine_stream_service->monitoring",
+   "auth_service->auth_mongodb",
+   "monitoring->config",
+   "notification_service->config",
+   "account_service->statistics_service",
+   "notification_service->mail_server",
+   "gateway->notification_service",
+   "auth_service->registry",
+   "gateway->auth_service",
+   "account_service->registry",
+   "auth_service->turbine_stream_service"
+  ]
+ },
+ "yidongnan_spring-cloud-netflix-example": {
+  "app_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/yidongnan_spring-cloud-netflix-example/app",
+  "config_dir": "/private/tmp/claude-501/s/789748765980/scratchpad/f3_apps/yidongnan_spring-cloud-netflix-example/config",
+  "components": {
+   "admin_dashboard": {
+    "dir": "app/admin-dashboard"
+   },
+   "config_server": {
+    "dir": "app/config-server"
+   },
+   "eureka_server": {
+    "dir": "app/eureka-server"
+   },
+   "hystrix_dashboard": {
+    "dir": "app/hystrix-dashboard"
+   },
+   "rabbitmq": {
+    "kind": "message_broker, infrastructural"
+   },
+   "service_a": {
+    "dir": "app/service-a"
+   },
+   "service_b": {
+    "dir": "app/service-b"
+   },
+   "user": {
+    "kind": "user_stereotype"
+   },
+   "zipkin": {
+    "kind": "tracing_server, infrastructural"
+   },
+   "zuul": {
+    "dir": "app/zuul"
+   }
+  },
+  "edges": [
+   "user->zuul",
+   "service_a->config_server",
+   "zuul->rabbitmq",
+   "service_a->service_b",
+   "zuul->zipkin",
+   "admin_dashboard->eureka_server",
+   "admin_dashboard->service_a",
+   "service_b->config_server",
+   "hystrix_dashboard->service_b",
+   "admin_dashboard->service_b",
+   "service_b->eureka_server",
+   "admin_dashboard->rabbitmq",
+   "config_server->rabbitmq",
+   "hystrix_dashboard->service_a",
+   "hystrix_dashboard->admin_dashboard",
+   "zuul->eureka_server",
+   "service_b->zuul",
+   "admin_dashboard->config_server",
+   "service_a->rabbitmq",
+   "service_b->zipkin",
+   "hystrix_dashboard->eureka_server",
+   "rabbitmq->zipkin",
+   "zuul->service_a",
+   "hystrix_dashboard->zuul",
+   "service_a->zipkin",
+   "service_b->rabbitmq",
+   "zuul->service_b",
+   "config_server->eureka_server",
+   "service_a->eureka_server",
+   "admin_dashboard->zuul",
+   "zuul->config_server",
+   "config_server->hystrix_dashboard"
+  ]
+ }
+}
