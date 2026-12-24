@@ -1,0 +1,668 @@
+{
+ "package": "org.jabref.logic.integrity",
+ "classes": {
+  "ASCIICharacterChecker": "src/main/java/org/jabref/logic/integrity/ASCIICharacterChecker.java",
+  "AbbreviationChecker": "src/main/java/org/jabref/logic/integrity/AbbreviationChecker.java",
+  "AmpersandChecker": "src/main/java/org/jabref/logic/integrity/AmpersandChecker.java",
+  "BibStringChecker": "src/main/java/org/jabref/logic/integrity/BibStringChecker.java",
+  "BibTeXEntryTypeChecker": "src/main/java/org/jabref/logic/integrity/BibTeXEntryTypeChecker.java",
+  "BooktitleChecker": "src/main/java/org/jabref/logic/integrity/BooktitleChecker.java",
+  "BracesCorrector": "src/main/java/org/jabref/logic/integrity/BracesCorrector.java",
+  "BracketChecker": "src/main/java/org/jabref/logic/integrity/BracketChecker.java",
+  "CitationKeyChecker": "src/main/java/org/jabref/logic/integrity/CitationKeyChecker.java",
+  "CitationKeyDeviationChecker": "src/main/java/org/jabref/logic/integrity/CitationKeyDeviationChecker.java",
+  "CitationKeyDuplicationChecker": "src/main/java/org/jabref/logic/integrity/CitationKeyDuplicationChecker.java",
+  "DatabaseChecker": "src/main/java/org/jabref/logic/integrity/DatabaseChecker.java",
+  "DateChecker": "src/main/java/org/jabref/logic/integrity/DateChecker.java",
+  "DoiDuplicationChecker": "src/main/java/org/jabref/logic/integrity/DoiDuplicationChecker.java",
+  "DoiValidityChecker": "src/main/java/org/jabref/logic/integrity/DoiValidityChecker.java",
+  "EditionChecker": "src/main/java/org/jabref/logic/integrity/EditionChecker.java",
+  "EntryChecker": "src/main/java/org/jabref/logic/integrity/EntryChecker.java",
+  "EntryLinkChecker": "src/main/java/org/jabref/logic/integrity/EntryLinkChecker.java",
+  "FieldChecker": "src/main/java/org/jabref/logic/integrity/FieldChecker.java",
+  "FieldCheckers": "src/main/java/org/jabref/logic/integrity/FieldCheckers.java",
+  "FileChecker": "src/main/java/org/jabref/logic/integrity/FileChecker.java",
+  "HTMLCharacterChecker": "src/main/java/org/jabref/logic/integrity/HTMLCharacterChecker.java",
+  "HowPublishedChecker": "src/main/java/org/jabref/logic/integrity/HowPublishedChecker.java",
+  "ISBNChecker": "src/main/java/org/jabref/logic/integrity/ISBNChecker.java",
+  "ISSNChecker": "src/main/java/org/jabref/logic/integrity/ISSNChecker.java",
+  "IntegrityCheck": "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java",
+  "IntegrityMessage": "src/main/java/org/jabref/logic/integrity/IntegrityMessage.java",
+  "JournalInAbbreviationListChecker": "src/main/java/org/jabref/logic/integrity/JournalInAbbreviationListChecker.java",
+  "MonthChecker": "src/main/java/org/jabref/logic/integrity/MonthChecker.java",
+  "NoBibtexFieldChecker": "src/main/java/org/jabref/logic/integrity/NoBibtexFieldChecker.java",
+  "NoteChecker": "src/main/java/org/jabref/logic/integrity/NoteChecker.java",
+  "PagesChecker": "src/main/java/org/jabref/logic/integrity/PagesChecker.java",
+  "PersonNamesChecker": "src/main/java/org/jabref/logic/integrity/PersonNamesChecker.java",
+  "TitleChecker": "src/main/java/org/jabref/logic/integrity/TitleChecker.java",
+  "TypeChecker": "src/main/java/org/jabref/logic/integrity/TypeChecker.java",
+  "UTF8Checker": "src/main/java/org/jabref/logic/integrity/UTF8Checker.java",
+  "UrlChecker": "src/main/java/org/jabref/logic/integrity/UrlChecker.java",
+  "ValidCitationKeyChecker": "src/main/java/org/jabref/logic/integrity/ValidCitationKeyChecker.java",
+  "ValueChecker": "src/main/java/org/jabref/logic/integrity/ValueChecker.java",
+  "YearChecker": "src/main/java/org/jabref/logic/integrity/YearChecker.java"
+ },
+ "edges": [
+  {
+   "edge": "IntegrityCheck->FieldCheckers",
+   "label": "builds field checkers",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:18",
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:28"
+   ],
+   "by": "quét trước",
+   "reason": "tên FieldCheckers xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->FieldChecker",
+   "label": "runs field checks",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:77"
+   ],
+   "by": "quét trước",
+   "reason": "tên FieldChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->EntryChecker",
+   "label": "runs entry checkers",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:19",
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:81"
+   ],
+   "by": "quét trước",
+   "reason": "tên EntryChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->DoiDuplicationChecker",
+   "label": "runs database check",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:89"
+   ],
+   "by": "quét trước",
+   "reason": "tên DoiDuplicationChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->IntegrityMessage",
+   "label": "collects messages",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:58",
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:59",
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:71"
+   ],
+   "by": "quét trước",
+   "reason": "tên IntegrityMessage xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->CitationKeyChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:34"
+   ],
+   "by": "quét trước",
+   "reason": "tên CitationKeyChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->TypeChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:35"
+   ],
+   "by": "quét trước",
+   "reason": "tên TypeChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->BibStringChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:36"
+   ],
+   "by": "quét trước",
+   "reason": "tên BibStringChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->HTMLCharacterChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:37"
+   ],
+   "by": "quét trước",
+   "reason": "tên HTMLCharacterChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->EntryLinkChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:38"
+   ],
+   "by": "quét trước",
+   "reason": "tên EntryLinkChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->CitationKeyDeviationChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:39"
+   ],
+   "by": "quét trước",
+   "reason": "tên CitationKeyDeviationChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->CitationKeyDuplicationChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:40"
+   ],
+   "by": "quét trước",
+   "reason": "tên CitationKeyDuplicationChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->AmpersandChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:41"
+   ],
+   "by": "quét trước",
+   "reason": "tên AmpersandChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->JournalInAbbreviationListChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:45",
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:50"
+   ],
+   "by": "quét trước",
+   "reason": "tên JournalInAbbreviationListChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->UTF8Checker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:46"
+   ],
+   "by": "quét trước",
+   "reason": "tên UTF8Checker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->ASCIICharacterChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:51"
+   ],
+   "by": "quét trước",
+   "reason": "tên ASCIICharacterChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->NoBibtexFieldChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:52"
+   ],
+   "by": "quét trước",
+   "reason": "tên NoBibtexFieldChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "IntegrityCheck->BibTeXEntryTypeChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java:53"
+   ],
+   "by": "quét trước",
+   "reason": "tên BibTeXEntryTypeChecker xuất hiện trong code của IntegrityCheck",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->FieldChecker",
+   "label": "wraps value checkers",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:61",
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:65"
+   ],
+   "by": "quét trước",
+   "reason": "tên FieldChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->ValueChecker",
+   "label": "registers per field",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:20",
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:27",
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:28"
+   ],
+   "by": "quét trước",
+   "reason": "tên ValueChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->PersonNamesChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:31"
+   ],
+   "by": "quét trước",
+   "reason": "tên PersonNamesChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->BooktitleChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:33"
+   ],
+   "by": "quét trước",
+   "reason": "tên BooktitleChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->BracketChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:34"
+   ],
+   "by": "quét trước",
+   "reason": "tên BracketChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->TitleChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:35"
+   ],
+   "by": "quét trước",
+   "reason": "tên TitleChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->DoiValidityChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:36"
+   ],
+   "by": "quét trước",
+   "reason": "tên DoiValidityChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->EditionChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:37"
+   ],
+   "by": "quét trước",
+   "reason": "tên EditionChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->FileChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:38"
+   ],
+   "by": "quét trước",
+   "reason": "tên FileChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->HowPublishedChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:39"
+   ],
+   "by": "quét trước",
+   "reason": "tên HowPublishedChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->ISBNChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:40"
+   ],
+   "by": "quét trước",
+   "reason": "tên ISBNChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->ISSNChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:41"
+   ],
+   "by": "quét trước",
+   "reason": "tên ISSNChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->MonthChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:42",
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:43"
+   ],
+   "by": "quét trước",
+   "reason": "tên MonthChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->NoteChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:44"
+   ],
+   "by": "quét trước",
+   "reason": "tên NoteChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->PagesChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:45"
+   ],
+   "by": "quét trước",
+   "reason": "tên PagesChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->UrlChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:46"
+   ],
+   "by": "quét trước",
+   "reason": "tên UrlChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->YearChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:47"
+   ],
+   "by": "quét trước",
+   "reason": "tên YearChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->ValidCitationKeyChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:48",
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:49"
+   ],
+   "by": "quét trước",
+   "reason": "tên ValidCitationKeyChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldCheckers->DateChecker",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:52",
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:53",
+    "src/main/java/org/jabref/logic/integrity/FieldCheckers.java:54"
+   ],
+   "by": "quét trước",
+   "reason": "tên DateChecker xuất hiện trong code của FieldCheckers",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldChecker->ValueChecker",
+   "label": "delegates to",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldChecker.java:14",
+    "src/main/java/org/jabref/logic/integrity/FieldChecker.java:16"
+   ],
+   "by": "quét trước",
+   "reason": "tên ValueChecker xuất hiện trong code của FieldChecker",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldChecker->EntryChecker",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldChecker.java:12"
+   ],
+   "by": "quét trước",
+   "reason": "tên EntryChecker xuất hiện trong code của FieldChecker",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FieldChecker->IntegrityMessage",
+   "label": "produces",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/FieldChecker.java:22",
+    "src/main/java/org/jabref/logic/integrity/FieldChecker.java:28"
+   ],
+   "by": "quét trước",
+   "reason": "tên IntegrityMessage xuất hiện trong code của FieldChecker",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "EntryChecker->IntegrityMessage",
+   "label": "returns",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/EntryChecker.java:9"
+   ],
+   "by": "quét trước",
+   "reason": "tên IntegrityMessage xuất hiện trong code của EntryChecker",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DatabaseChecker->IntegrityMessage",
+   "label": "returns",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/DatabaseChecker.java:9"
+   ],
+   "by": "quét trước",
+   "reason": "tên IntegrityMessage xuất hiện trong code của DatabaseChecker",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DoiDuplicationChecker->DatabaseChecker",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/DoiDuplicationChecker.java:18"
+   ],
+   "by": "quét trước",
+   "reason": "tên DatabaseChecker xuất hiện trong code của DoiDuplicationChecker",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "BibStringChecker->EntryChecker",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/BibStringChecker.java:18"
+   ],
+   "by": "quét trước",
+   "reason": "tên EntryChecker xuất hiện trong code của BibStringChecker",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ASCIICharacterChecker->EntryChecker",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/ASCIICharacterChecker.java:13"
+   ],
+   "by": "quét trước",
+   "reason": "tên EntryChecker xuất hiện trong code của ASCIICharacterChecker",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "UTF8Checker->EntryChecker",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/UTF8Checker.java:16"
+   ],
+   "by": "quét trước",
+   "reason": "tên EntryChecker xuất hiện trong code của UTF8Checker",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "CitationKeyChecker->EntryChecker",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/CitationKeyChecker.java:16"
+   ],
+   "by": "quét trước",
+   "reason": "tên EntryChecker xuất hiện trong code của CitationKeyChecker",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "TypeChecker->EntryChecker",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/TypeChecker.java:12"
+   ],
+   "by": "quét trước",
+   "reason": "tên EntryChecker xuất hiện trong code của TypeChecker",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JournalInAbbreviationListChecker->EntryChecker",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/JournalInAbbreviationListChecker.java:13"
+   ],
+   "by": "quét trước",
+   "reason": "tên EntryChecker xuất hiện trong code của JournalInAbbreviationListChecker",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "AbbreviationChecker->EntryChecker",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/logic/integrity/AbbreviationChecker.java:14"
+   ],
+   "by": "quét trước",
+   "reason": "tên EntryChecker xuất hiện trong code của AbbreviationChecker",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  }
+ ],
+ "log": [
+  [
+   "sinh",
+   0.0712159,
+   31
+  ]
+ ]
+}

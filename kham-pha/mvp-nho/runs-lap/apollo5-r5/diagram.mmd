@@ -1,0 +1,39 @@
+flowchart LR
+  AdditionalUserInfoEnrichServiceImpl -->|implements| AdditionalUserInfoEnrichService
+  AppNamespaceDeletionService -->|deletes app namespaces via| AppNamespaceService
+  AppNamespaceService -->|initializes namespace roles| RoleInitializationService
+  AppNamespaceService -->|looks up apps| AppService
+  AppNamespaceService -->|checks and assigns permissions| RolePermissionService
+  AppService -->|creates default cluster| ClusterService
+  AppService -->|creates default namespace| AppNamespaceService
+  AppService -->|initializes app roles| RoleInitializationService
+  AppService -->|assigns role permissions| RolePermissionService
+  AppService -->|cleans up favorites| FavoriteService
+  ClusterService -->|initializes cluster roles| RoleInitializationService
+  ClusterService -->|role permissions| RolePermissionService
+  CommitService -->|enriches user info| AdditionalUserInfoEnrichService
+  ConfigsExportService -->|reads apps| AppService
+  ConfigsExportService -->|reads clusters| ClusterService
+  ConfigsExportService -->|reads namespaces| NamespaceService
+  ConfigsExportService -->|reads app namespaces| AppNamespaceService
+  ConfigsImportService -->|imports items| ItemService
+  ConfigsImportService -->|looks up apps| AppService
+  ConfigsImportService -->|creates clusters| ClusterService
+  ConfigsImportService -->|looks up namespaces| NamespaceService
+  ConfigsImportService -->|creates app namespaces| AppNamespaceService
+  ConfigsImportService -->|initializes roles| RoleInitializationService
+  NamespaceBranchService -->|finds parent namespace| NamespaceService
+  NamespaceBranchService -->|copies/updates branch items| ItemService
+  NamespaceBranchService -->|branch releases| ReleaseService
+  NamespaceService -->|loads items| ItemService
+  NamespaceService -->|loads releases| ReleaseService
+  NamespaceService -->|namespace definitions| AppNamespaceService
+  NamespaceService -->|counts instances| InstanceService
+  NamespaceService -->|branch info| NamespaceBranchService
+  NamespaceService -->|cleans up roles| RolePermissionService
+  NamespaceService -->|enriches user info| AdditionalUserInfoEnrichService
+  NamespaceService -->|cluster lookup| ClusterService
+  ReleaseHistoryService -->|loads releases| ReleaseService
+  ReleaseHistoryService -->|enriches user info| AdditionalUserInfoEnrichService
+  SystemRoleManagerService -->|manages system permissions| RolePermissionService
+  SystemRoleManagerService -->|initializes system roles| RoleInitializationService

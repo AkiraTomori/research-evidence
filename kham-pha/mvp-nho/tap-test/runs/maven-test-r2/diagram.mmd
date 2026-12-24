@@ -1,0 +1,44 @@
+flowchart LR
+  ClasspathContainer -->|holds list of artifacts| ArtifactMetadata
+  ClasspathContainer -->|builds classpath tree| MetadataTreeNode
+  ClasspathContainer -->|throws| MetadataResolutionException
+  DefaultClasspathTransformation -->|implements| ClasspathTransformation
+  DefaultClasspathTransformation -->|transforms graph| MetadataGraph
+  DefaultClasspathTransformation -->|traverses vertices| MetadataGraphVertex
+  DefaultClasspathTransformation -->|traverses edges| MetadataGraphEdge
+  DefaultClasspathTransformation -->|produces classpath| ClasspathContainer
+  DefaultClasspathTransformation -->|resolves conflicts| GraphConflictResolver
+  DefaultClasspathTransformation -->|throws| MetadataGraphTransformationException
+  ClasspathTransformation -->|input graph| MetadataGraph
+  ClasspathTransformation -->|returns classpath| ClasspathContainer
+  ClasspathTransformation -->|throws| MetadataGraphTransformationException
+  DefaultGraphConflictResolver -->|implements| GraphConflictResolver
+  DefaultGraphConflictResolver -->|applies policy| GraphConflictResolutionPolicy
+  DefaultGraphConflictResolver -->|resolves graph| MetadataGraph
+  DefaultGraphConflictResolver -->|selects edges| MetadataGraphEdge
+  DefaultGraphConflictResolver -->|walks vertices| MetadataGraphVertex
+  DefaultGraphConflictResolver -->|throws| GraphConflictResolutionException
+  DefaultGraphConflictResolutionPolicy -->|implements| GraphConflictResolutionPolicy
+  DefaultGraphConflictResolutionPolicy -->|chooses between edges| MetadataGraphEdge
+  GraphConflictResolutionPolicy -->|compares edges| MetadataGraphEdge
+  GraphConflictResolver -->|resolves graph| MetadataGraph
+  GraphConflictResolver -->|throws| GraphConflictResolutionException
+  MetadataGraph -->|contains vertices| MetadataGraphVertex
+  MetadataGraph -->|contains edges| MetadataGraphEdge
+  MetadataGraph -->|built from tree| MetadataTreeNode
+  MetadataGraph -->|throws| MetadataResolutionException
+  MetadataGraphVertex -->|wraps artifact| ArtifactMetadata
+  MetadataTreeNode -->|node artifact| ArtifactMetadata
+  MetadataTreeNode -->|throws| MetadataResolutionException
+  MetadataResolutionResult -->|builds graph| MetadataGraph
+  MetadataResolutionResult -->|holds resolved tree| MetadataTreeNode
+  MetadataResolutionResult -->|transforms to classpath| ClasspathTransformation
+  MetadataResolutionResult -->|resolves conflicts| GraphConflictResolver
+  MetadataResolutionResult -->|returns classpath| ClasspathContainer
+  MetadataResolutionResult -->|throws| MetadataResolutionException
+  MetadataResolutionResult -->|throws| GraphConflictResolutionException
+  MetadataResolutionResult -->|throws| MetadataGraphTransformationException
+  MetadataResolutionRequest -->|requested artifact| ArtifactMetadata
+  MetadataSource -->|retrieves metadata for| ArtifactMetadata
+  MetadataSource -->|returns resolution| MetadataResolution
+  MetadataSource -->|throws| MetadataRetrievalException

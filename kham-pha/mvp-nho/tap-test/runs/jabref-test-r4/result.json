@@ -1,0 +1,693 @@
+{
+ "package": "org.jabref.gui",
+ "classes": {
+  "AbstractViewModel": "src/main/java/org/jabref/gui/AbstractViewModel.java",
+  "BasePanelMode": "src/main/java/org/jabref/gui/BasePanelMode.java",
+  "ClipBoardManager": "src/main/java/org/jabref/gui/ClipBoardManager.java",
+  "DefaultInjector": "src/main/java/org/jabref/gui/DefaultInjector.java",
+  "Dialog": "src/main/java/org/jabref/gui/Dialog.java",
+  "DialogService": "src/main/java/org/jabref/gui/DialogService.java",
+  "DragAndDropDataFormats": "src/main/java/org/jabref/gui/DragAndDropDataFormats.java",
+  "DragAndDropHelper": "src/main/java/org/jabref/gui/DragAndDropHelper.java",
+  "EntryTypeView": "src/main/java/org/jabref/gui/EntryTypeView.java",
+  "EntryTypeViewModel": "src/main/java/org/jabref/gui/EntryTypeViewModel.java",
+  "FXDialog": "src/main/java/org/jabref/gui/FXDialog.java",
+  "FallbackExceptionHandler": "src/main/java/org/jabref/gui/FallbackExceptionHandler.java",
+  "Globals": "src/main/java/org/jabref/gui/Globals.java",
+  "JabRefDialogService": "src/main/java/org/jabref/gui/JabRefDialogService.java",
+  "JabRefExecutorService": "src/main/java/org/jabref/gui/JabRefExecutorService.java",
+  "JabRefFrame": "src/main/java/org/jabref/gui/JabRefFrame.java",
+  "JabRefGUI": "src/main/java/org/jabref/gui/JabRefGUI.java",
+  "LibraryTab": "src/main/java/org/jabref/gui/LibraryTab.java",
+  "MainApplication": "src/main/java/org/jabref/gui/MainApplication.java",
+  "OpenConsoleAction": "src/main/java/org/jabref/gui/OpenConsoleAction.java",
+  "SendAsEMailAction": "src/main/java/org/jabref/gui/SendAsEMailAction.java",
+  "StateManager": "src/main/java/org/jabref/gui/StateManager.java",
+  "UpdateTimestampListener": "src/main/java/org/jabref/gui/UpdateTimestampListener.java",
+  "WaitForSaveFinishedDialog": "src/main/java/org/jabref/gui/WaitForSaveFinishedDialog.java"
+ },
+ "edges": [
+  {
+   "edge": "MainApplication->JabRefGUI",
+   "label": "creates the GUI on start",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/MainApplication.java:31"
+   ],
+   "by": "quét trước",
+   "reason": "tên JabRefGUI xuất hiện trong code của MainApplication",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MainApplication->Globals",
+   "label": "starts and stops background tasks and thread pools",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/MainApplication.java:30",
+    "src/main/java/org/jabref/gui/MainApplication.java:37",
+    "src/main/java/org/jabref/gui/MainApplication.java:38"
+   ],
+   "by": "quét trước",
+   "reason": "tên Globals xuất hiện trong code của MainApplication",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MainApplication->FallbackExceptionHandler",
+   "label": "installs the exception handler",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/MainApplication.java:29"
+   ],
+   "by": "quét trước",
+   "reason": "tên FallbackExceptionHandler xuất hiện trong code của MainApplication",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JabRefGUI->JabRefFrame",
+   "label": "creates and holds the main frame",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/JabRefGUI.java:40",
+    "src/main/java/org/jabref/gui/JabRefGUI.java:57",
+    "src/main/java/org/jabref/gui/JabRefGUI.java:117"
+   ],
+   "by": "quét trước",
+   "reason": "tên JabRefFrame xuất hiện trong code của JabRefGUI",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JabRefGUI->Globals",
+   "label": "uses build info, task executor, theme manager and file update monitor",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/JabRefGUI.java:61",
+    "src/main/java/org/jabref/gui/JabRefGUI.java:63",
+    "src/main/java/org/jabref/gui/JabRefGUI.java:112"
+   ],
+   "by": "quét trước",
+   "reason": "tên Globals xuất hiện trong code của JabRefGUI",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JabRefGUI->LibraryTab",
+   "label": "accesses open library tabs",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/JabRefGUI.java:230"
+   ],
+   "by": "quét trước",
+   "reason": "tên LibraryTab xuất hiện trong code của JabRefGUI",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JabRefGUI->DialogService",
+   "label": "shows dialogs",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/JabRefGUI.java:68"
+   ],
+   "by": "quét trước",
+   "reason": "tên DialogService xuất hiện trong code của JabRefGUI",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JabRefFrame->LibraryTab",
+   "label": "manages library tabs",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/JabRefFrame.java:269",
+    "src/main/java/org/jabref/gui/JabRefFrame.java:288",
+    "src/main/java/org/jabref/gui/JabRefFrame.java:473"
+   ],
+   "by": "quét trước",
+   "reason": "tên LibraryTab xuất hiện trong code của JabRefFrame",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JabRefFrame->JabRefDialogService",
+   "label": "owns the dialog service",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/JabRefFrame.java:191"
+   ],
+   "by": "quét trước",
+   "reason": "tên JabRefDialogService xuất hiện trong code của JabRefFrame",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JabRefFrame->StateManager",
+   "label": "tracks application state",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/JabRefFrame.java:172"
+   ],
+   "by": "quét trước",
+   "reason": "tên StateManager xuất hiện trong code của JabRefFrame",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JabRefFrame->Globals",
+   "label": "uses global services",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/JabRefFrame.java:164",
+    "src/main/java/org/jabref/gui/JabRefFrame.java:189",
+    "src/main/java/org/jabref/gui/JabRefFrame.java:190"
+   ],
+   "by": "quét trước",
+   "reason": "tên Globals xuất hiện trong code của JabRefFrame",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JabRefFrame->WaitForSaveFinishedDialog",
+   "label": "waits for saves on close",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/JabRefFrame.java:497"
+   ],
+   "by": "quét trước",
+   "reason": "tên WaitForSaveFinishedDialog xuất hiện trong code của JabRefFrame",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JabRefFrame->OpenConsoleAction",
+   "label": "provides the open console action",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/JabRefFrame.java:947",
+    "src/main/java/org/jabref/gui/JabRefFrame.java:1131"
+   ],
+   "by": "quét trước",
+   "reason": "tên OpenConsoleAction xuất hiện trong code của JabRefFrame",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JabRefFrame->SendAsEMailAction",
+   "label": "provides the send as email action",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/JabRefFrame.java:916"
+   ],
+   "by": "quét trước",
+   "reason": "tên SendAsEMailAction xuất hiện trong code của JabRefFrame",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LibraryTab->DialogService",
+   "label": "shows dialogs",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/LibraryTab.java:85"
+   ],
+   "by": "quét trước",
+   "reason": "tên DialogService xuất hiện trong code của LibraryTab",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LibraryTab->StateManager",
+   "label": "updates state",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/LibraryTab.java:87",
+    "src/main/java/org/jabref/gui/LibraryTab.java:124",
+    "src/main/java/org/jabref/gui/LibraryTab.java:826"
+   ],
+   "by": "quét trước",
+   "reason": "tên StateManager xuất hiện trong code của LibraryTab",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LibraryTab->Globals",
+   "label": "uses global services",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/LibraryTab.java:119",
+    "src/main/java/org/jabref/gui/LibraryTab.java:293",
+    "src/main/java/org/jabref/gui/LibraryTab.java:506"
+   ],
+   "by": "quét trước",
+   "reason": "tên Globals xuất hiện trong code của LibraryTab",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LibraryTab->BasePanelMode",
+   "label": "tracks the panel mode",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/LibraryTab.java:98",
+    "src/main/java/org/jabref/gui/LibraryTab.java:395",
+    "src/main/java/org/jabref/gui/LibraryTab.java:399"
+   ],
+   "by": "quét trước",
+   "reason": "tên BasePanelMode xuất hiện trong code của LibraryTab",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LibraryTab->UpdateTimestampListener",
+   "label": "updates entry timestamps",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/LibraryTab.java:154",
+    "src/main/java/org/jabref/gui/LibraryTab.java:274"
+   ],
+   "by": "quét trước",
+   "reason": "tên UpdateTimestampListener xuất hiện trong code của LibraryTab",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "Globals->StateManager",
+   "label": "holds the global state manager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/Globals.java:49"
+   ],
+   "by": "quét trước",
+   "reason": "tên StateManager xuất hiện trong code của Globals",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "Globals->ClipBoardManager",
+   "label": "lazily creates the clipboard manager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/Globals.java:76",
+    "src/main/java/org/jabref/gui/Globals.java:94",
+    "src/main/java/org/jabref/gui/Globals.java:96"
+   ],
+   "by": "quét trước",
+   "reason": "tên ClipBoardManager xuất hiện trong code của Globals",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "Globals->JabRefExecutorService",
+   "label": "runs and shuts down background threads",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/Globals.java:114",
+    "src/main/java/org/jabref/gui/Globals.java:159"
+   ],
+   "by": "quét trước",
+   "reason": "tên JabRefExecutorService xuất hiện trong code của Globals",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultInjector->Globals",
+   "label": "supplies global singletons for injection",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/DefaultInjector.java:35",
+    "src/main/java/org/jabref/gui/DefaultInjector.java:37",
+    "src/main/java/org/jabref/gui/DefaultInjector.java:39"
+   ],
+   "by": "quét trước",
+   "reason": "tên Globals xuất hiện trong code của DefaultInjector",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultInjector->JabRefGUI",
+   "label": "gets the main frame's dialog service",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/DefaultInjector.java:33"
+   ],
+   "by": "quét trước",
+   "reason": "tên JabRefGUI xuất hiện trong code của DefaultInjector",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultInjector->DialogService",
+   "label": "provides the dialog service",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/DefaultInjector.java:32"
+   ],
+   "by": "quét trước",
+   "reason": "tên DialogService xuất hiện trong code của DefaultInjector",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultInjector->StateManager",
+   "label": "provides the state manager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/DefaultInjector.java:42"
+   ],
+   "by": "quét trước",
+   "reason": "tên StateManager xuất hiện trong code của DefaultInjector",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultInjector->ClipBoardManager",
+   "label": "provides the clipboard manager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/DefaultInjector.java:50"
+   ],
+   "by": "quét trước",
+   "reason": "tên ClipBoardManager xuất hiện trong code của DefaultInjector",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JabRefDialogService->DialogService",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/JabRefDialogService.java:68"
+   ],
+   "by": "quét trước",
+   "reason": "tên DialogService xuất hiện trong code của JabRefDialogService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JabRefDialogService->FXDialog",
+   "label": "creates alert dialogs",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/JabRefDialogService.java:83",
+    "src/main/java/org/jabref/gui/JabRefDialogService.java:84",
+    "src/main/java/org/jabref/gui/JabRefDialogService.java:92"
+   ],
+   "by": "quét trước",
+   "reason": "tên FXDialog xuất hiện trong code của JabRefDialogService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "JabRefDialogService->StateManager",
+   "label": "shows background task progress",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/JabRefDialogService.java:320"
+   ],
+   "by": "quét trước",
+   "reason": "tên StateManager xuất hiện trong code của JabRefDialogService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FXDialog->Globals",
+   "label": "reads key bindings",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/FXDialog.java:61"
+   ],
+   "by": "quét trước",
+   "reason": "tên Globals xuất hiện trong code của FXDialog",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "FallbackExceptionHandler->JabRefGUI",
+   "label": "shows errors through the main frame",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/FallbackExceptionHandler.java:24"
+   ],
+   "by": "quét trước",
+   "reason": "tên JabRefGUI xuất hiện trong code của FallbackExceptionHandler",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ClipBoardManager->DragAndDropDataFormats",
+   "label": "uses the entries data format",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/ClipBoardManager.java:91",
+    "src/main/java/org/jabref/gui/ClipBoardManager.java:153"
+   ],
+   "by": "quét trước",
+   "reason": "tên DragAndDropDataFormats xuất hiện trong code của ClipBoardManager",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ClipBoardManager->Globals",
+   "label": "uses the entry types manager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/ClipBoardManager.java:151"
+   ],
+   "by": "quét trước",
+   "reason": "tên Globals xuất hiện trong code của ClipBoardManager",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DragAndDropHelper->DragAndDropDataFormats",
+   "label": "reads the group data format",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/DragAndDropHelper.java:32",
+    "src/main/java/org/jabref/gui/DragAndDropHelper.java:35"
+   ],
+   "by": "quét trước",
+   "reason": "tên DragAndDropDataFormats xuất hiện trong code của DragAndDropHelper",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "EntryTypeView->EntryTypeViewModel",
+   "label": "creates and binds the view model",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/EntryTypeView.java:70",
+    "src/main/java/org/jabref/gui/EntryTypeView.java:125"
+   ],
+   "by": "quét trước",
+   "reason": "tên EntryTypeViewModel xuất hiện trong code của EntryTypeView",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "EntryTypeView->LibraryTab",
+   "label": "adds entries to the tab",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/EntryTypeView.java:65",
+    "src/main/java/org/jabref/gui/EntryTypeView.java:73"
+   ],
+   "by": "quét trước",
+   "reason": "tên LibraryTab xuất hiện trong code của EntryTypeView",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "EntryTypeView->DialogService",
+   "label": "shows dialogs",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/EntryTypeView.java:66",
+    "src/main/java/org/jabref/gui/EntryTypeView.java:73"
+   ],
+   "by": "quét trước",
+   "reason": "tên DialogService xuất hiện trong code của EntryTypeView",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "EntryTypeView->StateManager",
+   "label": "injects state",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/EntryTypeView.java:51"
+   ],
+   "by": "quét trước",
+   "reason": "tên StateManager xuất hiện trong code của EntryTypeView",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "EntryTypeView->Globals",
+   "label": "reads custom entry types",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/EntryTypeView.java:177"
+   ],
+   "by": "quét trước",
+   "reason": "tên Globals xuất hiện trong code của EntryTypeView",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "EntryTypeViewModel->LibraryTab",
+   "label": "adds the new entry",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/EntryTypeViewModel.java:52",
+    "src/main/java/org/jabref/gui/EntryTypeViewModel.java:60"
+   ],
+   "by": "quét trước",
+   "reason": "tên LibraryTab xuất hiện trong code của EntryTypeViewModel",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "EntryTypeViewModel->DialogService",
+   "label": "reports errors",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/EntryTypeViewModel.java:53",
+    "src/main/java/org/jabref/gui/EntryTypeViewModel.java:61"
+   ],
+   "by": "quét trước",
+   "reason": "tên DialogService xuất hiện trong code của EntryTypeViewModel",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "EntryTypeViewModel->StateManager",
+   "label": "reads the active database",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/EntryTypeViewModel.java:55",
+    "src/main/java/org/jabref/gui/EntryTypeViewModel.java:62"
+   ],
+   "by": "quét trước",
+   "reason": "tên StateManager xuất hiện trong code của EntryTypeViewModel",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "EntryTypeViewModel->Globals",
+   "label": "uses the file update monitor",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/EntryTypeViewModel.java:176"
+   ],
+   "by": "quét trước",
+   "reason": "tên Globals xuất hiện trong code của EntryTypeViewModel",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "OpenConsoleAction->StateManager",
+   "label": "reads the active database",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/OpenConsoleAction.java:20",
+    "src/main/java/org/jabref/gui/OpenConsoleAction.java:30",
+    "src/main/java/org/jabref/gui/OpenConsoleAction.java:42"
+   ],
+   "by": "quét trước",
+   "reason": "tên StateManager xuất hiện trong code của OpenConsoleAction",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "OpenConsoleAction->DialogService",
+   "label": "reports errors",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/OpenConsoleAction.java:22",
+    "src/main/java/org/jabref/gui/OpenConsoleAction.java:30",
+    "src/main/java/org/jabref/gui/OpenConsoleAction.java:42"
+   ],
+   "by": "quét trước",
+   "reason": "tên DialogService xuất hiện trong code của OpenConsoleAction",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "SendAsEMailAction->DialogService",
+   "label": "shows status messages",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/SendAsEMailAction.java:43",
+    "src/main/java/org/jabref/gui/SendAsEMailAction.java:47"
+   ],
+   "by": "quét trước",
+   "reason": "tên DialogService xuất hiện trong code của SendAsEMailAction",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "SendAsEMailAction->StateManager",
+   "label": "reads the selected entries",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/SendAsEMailAction.java:45",
+    "src/main/java/org/jabref/gui/SendAsEMailAction.java:47"
+   ],
+   "by": "quét trước",
+   "reason": "tên StateManager xuất hiện trong code của SendAsEMailAction",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "SendAsEMailAction->Globals",
+   "label": "uses the task executor and entry types",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/SendAsEMailAction.java:64",
+    "src/main/java/org/jabref/gui/SendAsEMailAction.java:82"
+   ],
+   "by": "quét trước",
+   "reason": "tên Globals xuất hiện trong code của SendAsEMailAction",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "WaitForSaveFinishedDialog->DialogService",
+   "label": "shows the progress dialog",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/WaitForSaveFinishedDialog.java:14",
+    "src/main/java/org/jabref/gui/WaitForSaveFinishedDialog.java:16"
+   ],
+   "by": "quét trước",
+   "reason": "tên DialogService xuất hiện trong code của WaitForSaveFinishedDialog",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "WaitForSaveFinishedDialog->LibraryTab",
+   "label": "checks the saving state",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/org/jabref/gui/WaitForSaveFinishedDialog.java:20",
+    "src/main/java/org/jabref/gui/WaitForSaveFinishedDialog.java:21",
+    "src/main/java/org/jabref/gui/WaitForSaveFinishedDialog.java:25"
+   ],
+   "by": "quét trước",
+   "reason": "tên LibraryTab xuất hiện trong code của WaitForSaveFinishedDialog",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  }
+ ],
+ "log": [
+  [
+   "sinh",
+   0.08698159999999999,
+   26
+  ]
+ ]
+}

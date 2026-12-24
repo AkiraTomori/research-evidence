@@ -1,0 +1,42 @@
+flowchart LR
+  MainApplication -->|starts the GUI| JabRefGUI
+  MainApplication -->|installs exception handler| FallbackExceptionHandler
+  JabRefGUI -->|creates and shows main frame| JabRefFrame
+  JabRefGUI -->|uses global state| Globals
+  JabRefFrame -->|manages library tabs| LibraryTab
+  JabRefFrame -->|tracks active database and tab| StateManager
+  JabRefFrame -->|creates dialog service| JabRefDialogService
+  JabRefFrame -->|uses global services| Globals
+  JabRefFrame -->|offers console action| OpenConsoleAction
+  JabRefFrame -->|offers email action| SendAsEMailAction
+  LibraryTab -->|tracks panel mode| BasePanelMode
+  LibraryTab -->|updates selection and state| StateManager
+  LibraryTab -->|shows dialogs| DialogService
+  LibraryTab -->|belongs to frame| JabRefFrame
+  LibraryTab -->|updates entry timestamps| UpdateTimestampListener
+  LibraryTab -->|uses global services| Globals
+  JabRefDialogService -->|implements| DialogService
+  JabRefDialogService -->|creates dialogs| FXDialog
+  WaitForSaveFinishedDialog -->|shows wait dialog| DialogService
+  WaitForSaveFinishedDialog -->|checks saving state| LibraryTab
+  DefaultInjector -->|injects dialog service| DialogService
+  DefaultInjector -->|gets main frame| JabRefGUI
+  DefaultInjector -->|injects global instances| Globals
+  DefaultInjector -->|injects state manager| StateManager
+  EntryTypeView -->|binds to view model| EntryTypeViewModel
+  EntryTypeView -->|uses dialogs| DialogService
+  EntryTypeView -->|gets state| StateManager
+  EntryTypeViewModel -->|shows dialogs| DialogService
+  EntryTypeViewModel -->|gets active database| StateManager
+  EntryTypeViewModel -->|adds new entry| LibraryTab
+  ClipBoardManager -->|uses entries data format| DragAndDropDataFormats
+  ClipBoardManager -->|uses entry types manager| Globals
+  DragAndDropHelper -->|reads drag data| DragAndDropDataFormats
+  OpenConsoleAction -->|gets current database| StateManager
+  OpenConsoleAction -->|reports errors| DialogService
+  SendAsEMailAction -->|gets selected entries| StateManager
+  SendAsEMailAction -->|reports status| DialogService
+  Globals -->|holds clipboard manager| ClipBoardManager
+  Globals -->|holds state manager| StateManager
+  Globals -->|holds executor service| JabRefExecutorService
+  FallbackExceptionHandler --o|gián tiếp| DialogService

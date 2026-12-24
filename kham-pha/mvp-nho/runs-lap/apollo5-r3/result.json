@@ -1,0 +1,532 @@
+{
+ "package": "com.ctrip.framework.apollo.portal.service",
+ "classes": {
+  "AccessKeyService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AccessKeyService.java",
+  "AdditionalUserInfoEnrichService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichService.java",
+  "AdditionalUserInfoEnrichServiceImpl": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java",
+  "AppNamespaceDeletionService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java",
+  "AppNamespaceService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceService.java",
+  "AppService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java",
+  "ClusterService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ClusterService.java",
+  "CommitService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/CommitService.java",
+  "ConfigsExportService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java",
+  "ConfigsImportService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java",
+  "FavoriteService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java",
+  "GlobalSearchService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/GlobalSearchService.java",
+  "InstanceService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/InstanceService.java",
+  "ItemService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ItemService.java",
+  "NamespaceBranchService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceBranchService.java",
+  "NamespaceLockService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceLockService.java",
+  "NamespaceService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java",
+  "PortalDBPropertySource": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/PortalDBPropertySource.java",
+  "ReleaseHistoryService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseHistoryService.java",
+  "ReleaseService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseService.java",
+  "RoleInitializationService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RoleInitializationService.java",
+  "RolePermissionService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java",
+  "ServerConfigService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ServerConfigService.java",
+  "SystemRoleManagerService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java",
+  "UserTokenService": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java"
+ },
+ "edges": [
+  {
+   "edge": "AdditionalUserInfoEnrichServiceImpl->AdditionalUserInfoEnrichService",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java:38"
+   ],
+   "by": "quét trước",
+   "reason": "tên AdditionalUserInfoEnrichService xuất hiện trong code của AdditionalUserInfoEnrichServiceImpl",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "AppNamespaceDeletionService->AppNamespaceService",
+   "label": "deletes app namespaces via",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java:57",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java:62"
+   ],
+   "by": "quét trước",
+   "reason": "tên AppNamespaceService xuất hiện trong code của AppNamespaceDeletionService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "AppNamespaceService->RoleInitializationService",
+   "label": "initializes namespace roles",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceService.java:50",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceService.java:55"
+   ],
+   "by": "quét trước",
+   "reason": "tên RoleInitializationService xuất hiện trong code của AppNamespaceService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "AppNamespaceService->AppService",
+   "label": "looks up apps",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceService.java:51",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceService.java:55"
+   ],
+   "by": "quét trước",
+   "reason": "tên AppService xuất hiện trong code của AppNamespaceService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "AppNamespaceService->RolePermissionService",
+   "label": "assigns roles and permissions",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceService.java:52",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceService.java:56"
+   ],
+   "by": "quét trước",
+   "reason": "tên RolePermissionService xuất hiện trong code của AppNamespaceService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "AppService->ClusterService",
+   "label": "creates default cluster",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java:58",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java:70"
+   ],
+   "by": "quét trước",
+   "reason": "tên ClusterService xuất hiện trong code của AppService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "AppService->AppNamespaceService",
+   "label": "creates default namespace",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java:59",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java:70"
+   ],
+   "by": "quét trước",
+   "reason": "tên AppNamespaceService xuất hiện trong code của AppService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "AppService->RoleInitializationService",
+   "label": "initializes app roles",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java:60",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java:71"
+   ],
+   "by": "quét trước",
+   "reason": "tên RoleInitializationService xuất hiện trong code của AppService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "AppService->RolePermissionService",
+   "label": "manages app roles",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java:61",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java:72"
+   ],
+   "by": "quét trước",
+   "reason": "tên RolePermissionService xuất hiện trong code của AppService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "AppService->FavoriteService",
+   "label": "handles favorites on app changes",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java:62",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java:72"
+   ],
+   "by": "quét trước",
+   "reason": "tên FavoriteService xuất hiện trong code của AppService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ClusterService->RoleInitializationService",
+   "label": "initializes cluster roles",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ClusterService.java:33",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ClusterService.java:37"
+   ],
+   "by": "quét trước",
+   "reason": "tên RoleInitializationService xuất hiện trong code của ClusterService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ClusterService->RolePermissionService",
+   "label": "manages cluster roles",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ClusterService.java:34",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ClusterService.java:38"
+   ],
+   "by": "quét trước",
+   "reason": "tên RolePermissionService xuất hiện trong code của ClusterService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "CommitService->AdditionalUserInfoEnrichService",
+   "label": "enriches commit user info",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/CommitService.java:32",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/CommitService.java:35"
+   ],
+   "by": "quét trước",
+   "reason": "tên AdditionalUserInfoEnrichService xuất hiện trong code của CommitService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ConfigsExportService->AppService",
+   "label": "reads apps",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:59",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:71"
+   ],
+   "by": "quét trước",
+   "reason": "tên AppService xuất hiện trong code của ConfigsExportService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ConfigsExportService->ClusterService",
+   "label": "reads clusters",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:61",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:71"
+   ],
+   "by": "quét trước",
+   "reason": "tên ClusterService xuất hiện trong code của ConfigsExportService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ConfigsExportService->NamespaceService",
+   "label": "reads namespaces",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:63",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:72"
+   ],
+   "by": "quét trước",
+   "reason": "tên NamespaceService xuất hiện trong code của ConfigsExportService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ConfigsExportService->AppNamespaceService",
+   "label": "reads app namespaces",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:65",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:72"
+   ],
+   "by": "quét trước",
+   "reason": "tên AppNamespaceService xuất hiện trong code của ConfigsExportService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ConfigsImportService->ItemService",
+   "label": "imports items",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:69",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:77"
+   ],
+   "by": "quét trước",
+   "reason": "tên ItemService xuất hiện trong code của ConfigsImportService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ConfigsImportService->AppService",
+   "label": "looks up apps",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:70",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:77"
+   ],
+   "by": "quét trước",
+   "reason": "tên AppService xuất hiện trong code của ConfigsImportService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ConfigsImportService->ClusterService",
+   "label": "creates clusters",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:71",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:78"
+   ],
+   "by": "quét trước",
+   "reason": "tên ClusterService xuất hiện trong code của ConfigsImportService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ConfigsImportService->NamespaceService",
+   "label": "looks up namespaces",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:72",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:78"
+   ],
+   "by": "quét trước",
+   "reason": "tên NamespaceService xuất hiện trong code của ConfigsImportService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ConfigsImportService->AppNamespaceService",
+   "label": "creates app namespaces",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:73",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:79"
+   ],
+   "by": "quét trước",
+   "reason": "tên AppNamespaceService xuất hiện trong code của ConfigsImportService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ConfigsImportService->RoleInitializationService",
+   "label": "initializes roles for imports",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:75",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:80"
+   ],
+   "by": "quét trước",
+   "reason": "tên RoleInitializationService xuất hiện trong code của ConfigsImportService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "NamespaceBranchService->NamespaceService",
+   "label": "finds namespaces",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceBranchService.java:41",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceBranchService.java:47"
+   ],
+   "by": "quét trước",
+   "reason": "tên NamespaceService xuất hiện trong code của NamespaceBranchService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "NamespaceBranchService->ItemService",
+   "label": "manages branch items",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceBranchService.java:42",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceBranchService.java:47"
+   ],
+   "by": "quét trước",
+   "reason": "tên ItemService xuất hiện trong code của NamespaceBranchService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "NamespaceBranchService->ReleaseService",
+   "label": "releases branches",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceBranchService.java:44",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceBranchService.java:49"
+   ],
+   "by": "quét trước",
+   "reason": "tên ReleaseService xuất hiện trong code của NamespaceBranchService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "NamespaceService->ItemService",
+   "label": "loads items",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:78",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:88"
+   ],
+   "by": "quét trước",
+   "reason": "tên ItemService xuất hiện trong code của NamespaceService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "NamespaceService->ReleaseService",
+   "label": "loads releases",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:79",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:89"
+   ],
+   "by": "quét trước",
+   "reason": "tên ReleaseService xuất hiện trong code của NamespaceService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "NamespaceService->AppNamespaceService",
+   "label": "resolves app namespaces",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:80",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:89"
+   ],
+   "by": "quét trước",
+   "reason": "tên AppNamespaceService xuất hiện trong code của NamespaceService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "NamespaceService->InstanceService",
+   "label": "queries instances",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:81",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:90"
+   ],
+   "by": "quét trước",
+   "reason": "tên InstanceService xuất hiện trong code của NamespaceService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "NamespaceService->NamespaceBranchService",
+   "label": "loads branches",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:82",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:90"
+   ],
+   "by": "quét trước",
+   "reason": "tên NamespaceBranchService xuất hiện trong code của NamespaceService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "NamespaceService->RolePermissionService",
+   "label": "manages namespace roles",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:83",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:91"
+   ],
+   "by": "quét trước",
+   "reason": "tên RolePermissionService xuất hiện trong code của NamespaceService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "NamespaceService->AdditionalUserInfoEnrichService",
+   "label": "enriches user info",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:84",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:92"
+   ],
+   "by": "quét trước",
+   "reason": "tên AdditionalUserInfoEnrichService xuất hiện trong code của NamespaceService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "NamespaceService->ClusterService",
+   "label": "looks up clusters",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:85",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java:93"
+   ],
+   "by": "quét trước",
+   "reason": "tên ClusterService xuất hiện trong code của NamespaceService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ReleaseHistoryService->ReleaseService",
+   "label": "reads release details",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseHistoryService.java:49",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseHistoryService.java:53"
+   ],
+   "by": "quét trước",
+   "reason": "tên ReleaseService xuất hiện trong code của ReleaseHistoryService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ReleaseHistoryService->AdditionalUserInfoEnrichService",
+   "label": "enriches operator info",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseHistoryService.java:50",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseHistoryService.java:54"
+   ],
+   "by": "quét trước",
+   "reason": "tên AdditionalUserInfoEnrichService xuất hiện trong code của ReleaseHistoryService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "SystemRoleManagerService->RolePermissionService",
+   "label": "manages system roles",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:44",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:50"
+   ],
+   "by": "quét trước",
+   "reason": "tên RolePermissionService xuất hiện trong code của SystemRoleManagerService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "SystemRoleManagerService->RoleInitializationService",
+   "label": "initializes system roles",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:48",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java:51"
+   ],
+   "by": "quét trước",
+   "reason": "tên RoleInitializationService xuất hiện trong code của SystemRoleManagerService",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  }
+ ],
+ "log": [
+  [
+   "sinh",
+   0.0442379,
+   10
+  ]
+ ]
+}

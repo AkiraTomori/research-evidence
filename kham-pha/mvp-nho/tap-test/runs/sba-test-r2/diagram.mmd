@@ -1,0 +1,19 @@
+flowchart LR
+  ApplicationRegistry -->|delegates instance persistence and looku| InstanceRegistry
+  InstanceRegistry -->|generates instance ids with| InstanceIdGenerator
+  InstanceRegistry -->|filters instances with| InstanceFilter
+  CloudFoundryInstanceIdGenerator -->|implements, and falls back to another ge| InstanceIdGenerator
+  HashingInstanceUrlIdGenerator -->|implements| InstanceIdGenerator
+  InMemoryHealthGroupsCache -->|implements| HealthGroupsCache
+  HealthGroupsCacheCleanupListener -->|removes cache entries of deregistered in| HealthGroupsCache
+  StatusUpdater -->|caches health groups in| HealthGroupsCache
+  StatusUpdater -->|uses for API media types| ApiMediaTypeHandler
+  InfoUpdater -->|uses for API media types| ApiMediaTypeHandler
+  EndpointDetectionTrigger -->|extends| AbstractEventHandler
+  InfoUpdateTrigger -->|extends| AbstractEventHandler
+  StatusUpdateTrigger -->|extends| AbstractEventHandler
+  EndpointDetectionTrigger -->|triggers endpoint detection| EndpointDetector
+  InfoUpdateTrigger -->|triggers info updates| InfoUpdater
+  StatusUpdateTrigger -->|triggers status updates| StatusUpdater
+  InfoUpdateTrigger -->|schedules periodic checks with| IntervalCheck
+  StatusUpdateTrigger -->|schedules periodic checks with| IntervalCheck

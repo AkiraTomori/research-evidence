@@ -1,0 +1,42 @@
+flowchart LR
+  IntegrityCheck -->|gets field checkers| FieldCheckers
+  IntegrityCheck -->|runs per-field checks| FieldChecker
+  IntegrityCheck -->|runs entry checks| EntryChecker
+  IntegrityCheck -->|returns messages| IntegrityMessage
+  IntegrityCheck -->|checks database| DoiDuplicationChecker
+  IntegrityCheck -->|creates| CitationKeyChecker
+  IntegrityCheck -->|creates| TypeChecker
+  IntegrityCheck -->|creates| BibStringChecker
+  IntegrityCheck -->|creates| HTMLCharacterChecker
+  IntegrityCheck -->|creates| EntryLinkChecker
+  IntegrityCheck -->|creates| CitationKeyDeviationChecker
+  IntegrityCheck -->|creates| CitationKeyDuplicationChecker
+  IntegrityCheck -->|creates| AmpersandChecker
+  IntegrityCheck -->|creates| JournalInAbbreviationListChecker
+  IntegrityCheck -->|creates for biblatex| UTF8Checker
+  IntegrityCheck -->|creates for bibtex| ASCIICharacterChecker
+  IntegrityCheck -->|creates for bibtex| NoBibtexFieldChecker
+  IntegrityCheck -->|creates for bibtex| BibTeXEntryTypeChecker
+  FieldCheckers -->|maps fields to value checkers| ValueChecker
+  FieldCheckers -->|builds| FieldChecker
+  FieldChecker -->|delegates value check| ValueChecker
+  FieldChecker -->|creates| IntegrityMessage
+  FieldChecker -->|implements| EntryChecker
+  DoiDuplicationChecker -->|implements| DatabaseChecker
+  FieldCheckers -->|creates| PersonNamesChecker
+  FieldCheckers -->|creates| BooktitleChecker
+  FieldCheckers -->|creates| BracketChecker
+  FieldCheckers -->|creates| TitleChecker
+  FieldCheckers -->|creates| DoiValidityChecker
+  FieldCheckers -->|creates| EditionChecker
+  FieldCheckers -->|creates| FileChecker
+  FieldCheckers -->|creates| HowPublishedChecker
+  FieldCheckers -->|creates| ISBNChecker
+  FieldCheckers -->|creates| ISSNChecker
+  FieldCheckers -->|creates| MonthChecker
+  FieldCheckers -->|creates| NoteChecker
+  FieldCheckers -->|creates| PagesChecker
+  FieldCheckers -->|creates| UrlChecker
+  FieldCheckers -->|creates| YearChecker
+  FieldCheckers -->|creates| ValidCitationKeyChecker
+  FieldCheckers -->|creates for biblatex| DateChecker

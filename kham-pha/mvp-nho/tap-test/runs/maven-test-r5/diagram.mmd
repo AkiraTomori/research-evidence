@@ -1,0 +1,33 @@
+flowchart LR
+  ClasspathContainer -->|holds list of| ArtifactMetadata
+  ClasspathTransformation -->|transforms graph| MetadataGraph
+  ClasspathTransformation -->|produces| ClasspathContainer
+  ClasspathTransformation -->|throws| MetadataGraphTransformationException
+  DefaultClasspathTransformation -->|implements| ClasspathTransformation
+  DefaultClasspathTransformation -->|resolves conflicts with| GraphConflictResolver
+  DefaultClasspathTransformation -->|walks| MetadataGraph
+  DefaultClasspathTransformation -->|visits| MetadataGraphVertex
+  DefaultClasspathTransformation -->|follows| MetadataGraphEdge
+  DefaultClasspathTransformation -->|builds| ClasspathContainer
+  DefaultClasspathTransformation -->|throws| MetadataGraphTransformationException
+  DefaultGraphConflictResolutionPolicy -->|implements| GraphConflictResolutionPolicy
+  DefaultGraphConflictResolutionPolicy -->|chooses between| MetadataGraphEdge
+  DefaultGraphConflictResolver -->|implements| GraphConflictResolver
+  DefaultGraphConflictResolver -->|applies| GraphConflictResolutionPolicy
+  DefaultGraphConflictResolver -->|resolves| MetadataGraph
+  DefaultGraphConflictResolver -->|visits| MetadataGraphVertex
+  DefaultGraphConflictResolver -->|selects| MetadataGraphEdge
+  DefaultGraphConflictResolver -->|throws| GraphConflictResolutionException
+  GraphConflictResolver -->|resolves conflicts in| MetadataGraph
+  GraphConflictResolver -->|throws| GraphConflictResolutionException
+  GraphConflictResolutionPolicy -->|selects edge| MetadataGraphEdge
+  MetadataGraph -->|contains| MetadataGraphVertex
+  MetadataGraph -->|contains| MetadataGraphEdge
+  MetadataGraphEdge -->|connects| MetadataGraphVertex
+  MetadataGraphVertex -->|wraps| ArtifactMetadata
+  MetadataResolutionRequest -->|requests resolution of| ArtifactMetadata
+  MetadataResolutionResult -->|holds tree| MetadataTreeNode
+  MetadataResolutionResult -->|records errors| MetadataResolutionException
+  MetadataSource -->|retrieves| ArtifactMetadata
+  MetadataSource -->|throws| MetadataRetrievalException
+  MetadataTreeNode -->|wraps| ArtifactMetadata

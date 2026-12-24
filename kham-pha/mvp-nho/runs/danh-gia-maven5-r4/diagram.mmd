@@ -1,0 +1,42 @@
+flowchart LR
+  LifecycleStarter -->|calculates project build list| BuildListCalculator
+  LifecycleStarter -->|calculates task segments| LifecycleTaskSegmentCalculator
+  LifecycleStarter -->|fires session events| ExecutionEventCatapult
+  LifecycleStarter -->|creates reactor context| ReactorContext
+  LifecycleStarter -->|tracks reactor build status| ReactorBuildStatus
+  LifecycleStarter -->|indexes projects| ProjectIndex
+  LifecycleStarter -->|iterates task segments| TaskSegment
+  LifecycleStarter -->|uses build list| ProjectBuildList
+  BuildListCalculator -->|produces| ProjectBuildList
+  BuildListCalculator -->|creates segments| ProjectSegment
+  BuildListCalculator -->|reads task segments| TaskSegment
+  ProjectBuildList -->|contains| ProjectSegment
+  ProjectSegment -->|holds task segment| TaskSegment
+  ReactorContext -->|holds status| ReactorBuildStatus
+  ReactorContext -->|holds index| ProjectIndex
+  LifecycleModuleBuilder -->|executes plan mojos| MojoExecutor
+  LifecycleModuleBuilder -->|fires project events| ExecutionEventCatapult
+  LifecycleModuleBuilder -->|updates build status| ReactorContext
+  LifecycleModuleBuilder -->|builds task segment| TaskSegment
+  MojoExecutor -->|resolves dependencies| LifecycleDependencyResolver
+  MojoExecutor -->|fires mojo events| ExecutionEventCatapult
+  MojoExecutor -->|tracks dependency requirements| DependencyContext
+  MojoExecutor -->|records phases| PhaseRecorder
+  MojoExecutor -->|looks up projects| ProjectIndex
+  DefaultLifecycleExecutionPlanCalculator -->|implements| LifecycleExecutionPlanCalculator
+  DefaultLifecycleExecutionPlanCalculator -->|creates mojo descriptors| MojoDescriptorCreator
+  DefaultLifecycleExecutionPlanCalculator -->|maps lifecycle to plan| DefaultLifecycleMappingDelegate
+  DefaultLifecycleExecutionPlanCalculator -->|configures mojo executions| DefaultMojoExecutionConfigurator
+  DefaultLifecycleExecutionPlanCalculator -->|resolves plugin versions| LifecyclePluginResolver
+  DefaultLifecycleExecutionPlanCalculator -->|creates items| ExecutionPlanItem
+  DefaultLifecycleTaskSegmentCalculator -->|implements| LifecycleTaskSegmentCalculator
+  DefaultLifecycleTaskSegmentCalculator -->|parses goals| MojoDescriptorCreator
+  DefaultLifecycleTaskSegmentCalculator -->|creates| TaskSegment
+  DefaultLifecycleTaskSegmentCalculator -->|creates| GoalTask
+  DefaultLifecycleTaskSegmentCalculator -->|creates| LifecycleTask
+  DefaultLifecycleTaskSegmentCalculator -->|resolves plugin versions| LifecyclePluginResolver
+  DefaultExecutionEventCatapult -->|implements| ExecutionEventCatapult
+  DefaultExecutionEventCatapult -->|creates events| DefaultExecutionEvent
+  DefaultProjectArtifactFactory -->|implements| ProjectArtifactFactory
+  LifecycleDebugLogger -->|logs plan items| ExecutionPlanItem
+  LifecycleDebugLogger --o|gián tiếp| TaskSegment

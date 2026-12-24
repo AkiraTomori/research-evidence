@@ -1,0 +1,37 @@
+flowchart LR
+  MainApplication -->|starts the GUI| JabRefGUI
+  MainApplication -->|installs exception handler| FallbackExceptionHandler
+  MainApplication -->|initializes global state| Globals
+  JabRefGUI -->|creates main window| JabRefFrame
+  JabRefGUI -->|uses global services| Globals
+  JabRefFrame -->|manages library tabs| LibraryTab
+  JabRefFrame -->|reads and updates state| StateManager
+  JabRefFrame -->|shows dialogs| DialogService
+  JabRefFrame -->|clipboard access| ClipBoardManager
+  JabRefFrame -->|uses global services| Globals
+  JabRefFrame -->|waits on pending saves| WaitForSaveFinishedDialog
+  LibraryTab -->|updates state| StateManager
+  LibraryTab -->|shows dialogs| DialogService
+  LibraryTab -->|tracks panel mode| BasePanelMode
+  LibraryTab -->|registers listener| UpdateTimestampListener
+  LibraryTab -->|uses global services| Globals
+  LibraryTab -->|copy and paste| ClipBoardManager
+  JabRefDialogService -->|implements| DialogService
+  JabRefDialogService -->|creates dialogs| FXDialog
+  DefaultInjector -->|supplies instance| DialogService
+  DefaultInjector -->|supplies instance| StateManager
+  DefaultInjector -->|gets global instances| Globals
+  EntryTypeView -->|binds view model| EntryTypeViewModel
+  EntryTypeView -->|uses dialogs| DialogService
+  EntryTypeViewModel -->|reads active database| StateManager
+  ClipBoardManager -->|uses entry data format| DragAndDropDataFormats
+  ClipBoardManager -->|uses entry types manager| Globals
+  DragAndDropHelper -->|uses data formats| DragAndDropDataFormats
+  OpenConsoleAction -->|gets active database| StateManager
+  OpenConsoleAction -->|reports errors| DialogService
+  SendAsEMailAction -->|gets selected entries| StateManager
+  SendAsEMailAction -->|reports status| DialogService
+  WaitForSaveFinishedDialog -->|shows dialog| DialogService
+  Globals -->|provides executor| JabRefExecutorService
+  Globals -->|holds state manager| StateManager
+  Globals -->|holds clipboard manager| ClipBoardManager

@@ -30,6 +30,7 @@ Thuật ngữ: quan hệ A → B nghĩa là A gọi, dùng hoặc đọc/ghi B. 
 | 2026-12-24 | Đi sâu F2 (phân tích lại 40 lần chạy, $0) | F2 là lỗi riêng: cùng package sót gấp 21 lần khác package ở lần bình thường; quét trước chặn hết ([di-sau-f2](di-sau-f2/README.md)) |
 | 2026-12-24 | Đi sâu F4 (định nghĩa, quét 20 repo, đo V0 10 lần) | Agent ghi đúng conditional 86.6% với điều kiện bằng annotation; F4 thu hẹp về điều kiện ngoài Java ([di-sau-f4](di-sau-f4/README.md)) |
 | 2026-12-24 | Đi sâu F3 (quét gateway, đối chiếu, trạng thái implicit) | F3 dạng 2 là quan hệ ngầm định qua gateway; `implicit` 30/30; luật không đạt do 1 nhãn sai ([f3-gateway](f3-gateway/README.md)) |
+| 2026-12-24 | MVP nhỏ: ghép sinh, quét trước, quét kế thừa, agent kiểm, lọc thành một lệnh | Chạy được cả chế độ sinh (có `--spec`) lẫn đánh giá; dev 20 lượt; **tập test** 4 package mới × 5 lần, luật chốt trước: **đạt**, bỏ nhầm 0/478, không quan hệ trực tiếp nào thiếu dấu vết, $1.89 ([mvp-nho](mvp-nho/README.md), [tập test](mvp-nho/tap-test/README.md)) |
 
 ## 3. Đã tìm ra gì
 
@@ -253,6 +254,7 @@ Mục này gom kết luận của toàn bộ đợt đào sâu failure case. Kh�
 ### 8.4. Việc tiếp theo
 
 1. **MVP** (việc chính của đề tài ứng dụng): nối các khối đã có (quét deterministic, bộ quét điều kiện và gateway, agent sinh, agent kiểm, phát hiện lần hỏng, tải repo config) thành công cụ xuất sơ đồ Mermaid, mỗi mũi tên có trạng thái và bằng chứng.
+   - ✅ Bản MVP nhỏ đã có (2026-12-24, [mvp-nho](mvp-nho/README.md)): Java, mức class trong một package; sinh và đánh giá; Mermaid kèm bảng bằng chứng; tách nhóm gián tiếp. **Tập test** (4 package mới × 5 lần, luật chốt trước): **đạt**, bỏ nhầm 0/478, 0 quan hệ trực tiếp thiếu dấu vết; 26/28 quan hệ ngoài nhãn là nhãn Spoon sót (`throws`, static, generic, `.class`). 📝 Chỗ yếu tìm được: bằng chứng ở file khác vẫn được tính (2 quan hệ qua getter ở 1 lượt). Còn lại cho MVP đầy đủ: mức microservice (bộ quét gateway, điều kiện, config), giao diện.
 2. Tùy chọn, làm khi cần thêm tính năng: bộ quét gateway xét thêm quan hệ client (config, registry, admin); bộ quét điều kiện đọc YAML, XML, script build; gắn cờ lại lần chạy lại (F1).
 3. Hỏi giảng viên: claim chỉ những gì kiểm được bằng code (không có chuyên gia); Thực tập và khóa luận có dùng chung đề tài không.
 

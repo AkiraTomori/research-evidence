@@ -1,0 +1,18 @@
+flowchart LR
+  AccessKeyDTO -->|extends| BaseDTO
+  AppDTO -->|extends| BaseDTO
+  AppNamespaceDTO -->|extends| BaseDTO
+  ClusterDTO -->|extends| BaseDTO
+  CommitDTO -->|extends| BaseDTO
+  GrayReleaseRuleDTO -->|extends| BaseDTO
+  ItemChangeSets -->|extends| BaseDTO
+  ItemDTO -->|extends| BaseDTO
+  ItemInfoDTO -->|extends| BaseDTO
+  NamespaceDTO -->|extends| BaseDTO
+  NamespaceLockDTO -->|extends| BaseDTO
+  ReleaseDTO -->|extends| BaseDTO
+  ReleaseHistoryDTO -->|extends| BaseDTO
+  GrayReleaseRuleDTO -->|contains rule items| GrayReleaseRuleItemDTO
+  InstanceDTO -->|holds instance configs| InstanceConfigDTO
+  InstanceConfigDTO -->|references release| ReleaseDTO
+  ItemChangeSets -->|holds created, updated and deleted items| ItemDTO

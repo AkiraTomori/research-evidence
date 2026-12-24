@@ -1,0 +1,37 @@
+flowchart LR
+  DefaultClasspathTransformation -->|implements| ClasspathTransformation
+  DefaultClasspathTransformation -->|resolves graph conflicts via| GraphConflictResolver
+  DefaultClasspathTransformation -->|transforms dependency graph| MetadataGraph
+  DefaultClasspathTransformation -->|visits entry and vertices| MetadataGraphVertex
+  DefaultClasspathTransformation -->|builds classpath into| ClasspathContainer
+  DefaultClasspathTransformation -->|adds artifacts to classpath| ArtifactMetadata
+  DefaultClasspathTransformation -->|throws| MetadataGraphTransformationException
+  ClasspathTransformation -->|takes graph as input| MetadataGraph
+  ClasspathTransformation -->|produces| ClasspathContainer
+  ClasspathTransformation -->|throws| MetadataGraphTransformationException
+  DefaultGraphConflictResolver -->|implements| GraphConflictResolver
+  DefaultGraphConflictResolver -->|delegates edge selection to| GraphConflictResolutionPolicy
+  DefaultGraphConflictResolver -->|resolves and builds clean graph| MetadataGraph
+  DefaultGraphConflictResolver -->|processes vertices| MetadataGraphVertex
+  DefaultGraphConflictResolver -->|cleans incident edges| MetadataGraphEdge
+  DefaultGraphConflictResolver -->|throws| GraphConflictResolutionException
+  GraphConflictResolver -->|resolves conflicts in| MetadataGraph
+  GraphConflictResolver -->|throws| GraphConflictResolutionException
+  GraphConflictResolutionPolicy -->|selects among edges| MetadataGraphEdge
+  DefaultGraphConflictResolutionPolicy -->|implements| GraphConflictResolutionPolicy
+  DefaultGraphConflictResolutionPolicy -->|picks closest/newest edge| MetadataGraphEdge
+  MetadataGraph -->|contains vertices| MetadataGraphVertex
+  MetadataGraph -->|contains edges| MetadataGraphEdge
+  MetadataGraphEdge -->|connects source and target| MetadataGraphVertex
+  MetadataGraphVertex -->|wraps artifact metadata| ArtifactMetadata
+  ClasspathContainer -->|holds classpath entries| ArtifactMetadata
+  ClasspathContainer -->|exposes classpath as tree| MetadataTreeNode
+  ClasspathContainer -->|throws| MetadataResolutionException
+  MetadataTreeNode -->|node artifact| ArtifactMetadata
+  MetadataSource -->|returns| MetadataResolution
+  MetadataSource -->|retrieves metadata for| ArtifactMetadata
+  MetadataSource -->|throws| MetadataRetrievalException
+  MetadataResolutionRequest -->|requests resolution of| ArtifactMetadata
+  MetadataResolutionResult -->|holds resolved graph| MetadataGraph
+  MetadataResolutionResult -->|records exceptions| MetadataResolutionException
+  MetadataRetrievalException -->|records failing artifact| ArtifactMetadata

@@ -1,0 +1,337 @@
+{
+ "package": "de.codecentric.boot.admin.server.notify",
+ "classes": {
+  "AbstractEventNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractEventNotifier.java",
+  "AbstractStatusChangeNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractStatusChangeNotifier.java",
+  "CompositeNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java",
+  "DingTalkNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/DingTalkNotifier.java",
+  "DiscordNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/DiscordNotifier.java",
+  "FeiShuNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/FeiShuNotifier.java",
+  "HazelcastNotificationTrigger": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/HazelcastNotificationTrigger.java",
+  "HipchatNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/HipchatNotifier.java",
+  "LetsChatNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/LetsChatNotifier.java",
+  "LoggingNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/LoggingNotifier.java",
+  "MailNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MailNotifier.java",
+  "MattermostNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MattermostNotifier.java",
+  "MicrosoftTeamsNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MicrosoftTeamsNotifier.java",
+  "NotificationTrigger": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotificationTrigger.java",
+  "Notifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/Notifier.java",
+  "NotifierProxyProperties": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotifierProxyProperties.java",
+  "OpsGenieNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/OpsGenieNotifier.java",
+  "PagerdutyNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/PagerdutyNotifier.java",
+  "RemindingNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java",
+  "RocketChatNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RocketChatNotifier.java",
+  "SlackNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/SlackNotifier.java",
+  "TelegramNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/TelegramNotifier.java",
+  "WebexNotifier": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/WebexNotifier.java"
+ },
+ "edges": [
+  {
+   "edge": "AbstractEventNotifier->Notifier",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractEventNotifier.java:32"
+   ],
+   "by": "quét trước",
+   "reason": "tên Notifier xuất hiện trong code của AbstractEventNotifier",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "AbstractStatusChangeNotifier->AbstractEventNotifier",
+   "label": "extends, filters to status-change events",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractStatusChangeNotifier.java:37"
+   ],
+   "by": "quét trước",
+   "reason": "tên AbstractEventNotifier xuất hiện trong code của AbstractStatusChangeNotifier",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "CompositeNotifier->Notifier",
+   "label": "implements and delegates to multiple notifiers",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java:32",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java:36",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java:38"
+   ],
+   "by": "quét trước",
+   "reason": "tên Notifier xuất hiện trong code của CompositeNotifier",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "RemindingNotifier->AbstractEventNotifier",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java:49"
+   ],
+   "by": "quét trước",
+   "reason": "tên AbstractEventNotifier xuất hiện trong code của RemindingNotifier",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "RemindingNotifier->Notifier",
+   "label": "wraps and delegates reminders to",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java:57",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java:69"
+   ],
+   "by": "quét trước",
+   "reason": "tên Notifier xuất hiện trong code của RemindingNotifier",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "NotificationTrigger->Notifier",
+   "label": "forwards instance events to",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotificationTrigger.java:37",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotificationTrigger.java:39"
+   ],
+   "by": "quét trước",
+   "reason": "tên Notifier xuất hiện trong code của NotificationTrigger",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "HazelcastNotificationTrigger->NotificationTrigger",
+   "label": "extends, triggers only on the cluster lock holder",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/HazelcastNotificationTrigger.java:29"
+   ],
+   "by": "quét trước",
+   "reason": "tên NotificationTrigger xuất hiện trong code của HazelcastNotificationTrigger",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "HazelcastNotificationTrigger->Notifier",
+   "label": "sends notifications through",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/HazelcastNotificationTrigger.java:35"
+   ],
+   "by": "quét trước",
+   "reason": "tên Notifier xuất hiện trong code của HazelcastNotificationTrigger",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LoggingNotifier->AbstractStatusChangeNotifier",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/LoggingNotifier.java:33"
+   ],
+   "by": "quét trước",
+   "reason": "tên AbstractStatusChangeNotifier xuất hiện trong code của LoggingNotifier",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MailNotifier->AbstractStatusChangeNotifier",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MailNotifier.java:44"
+   ],
+   "by": "quét trước",
+   "reason": "tên AbstractStatusChangeNotifier xuất hiện trong code của MailNotifier",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MicrosoftTeamsNotifier->AbstractStatusChangeNotifier",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MicrosoftTeamsNotifier.java:55"
+   ],
+   "by": "quét trước",
+   "reason": "tên AbstractStatusChangeNotifier xuất hiện trong code của MicrosoftTeamsNotifier",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "OpsGenieNotifier->AbstractStatusChangeNotifier",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/OpsGenieNotifier.java:50"
+   ],
+   "by": "quét trước",
+   "reason": "tên AbstractStatusChangeNotifier xuất hiện trong code của OpsGenieNotifier",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "PagerdutyNotifier->AbstractStatusChangeNotifier",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/PagerdutyNotifier.java:45"
+   ],
+   "by": "quét trước",
+   "reason": "tên AbstractStatusChangeNotifier xuất hiện trong code của PagerdutyNotifier",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DingTalkNotifier->AbstractStatusChangeNotifier",
+   "label": "extends via AbstractContentNotifier",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/DingTalkNotifier.java:47",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/filter/AbstractContentNotifier.java:72"
+   ],
+   "by": "quét kế thừa",
+   "reason": "DingTalkNotifier kế thừa AbstractStatusChangeNotifier qua DingTalkNotifier",
+   "ev_ok": true,
+   "kind": "gián tiếp",
+   "via": "DingTalkNotifier"
+  },
+  {
+   "edge": "DiscordNotifier->AbstractStatusChangeNotifier",
+   "label": "extends via AbstractContentNotifier",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/DiscordNotifier.java:42",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/filter/AbstractContentNotifier.java:72"
+   ],
+   "by": "quét kế thừa",
+   "reason": "DiscordNotifier kế thừa AbstractStatusChangeNotifier qua DiscordNotifier",
+   "ev_ok": true,
+   "kind": "gián tiếp",
+   "via": "DiscordNotifier"
+  },
+  {
+   "edge": "FeiShuNotifier->AbstractStatusChangeNotifier",
+   "label": "extends via AbstractContentNotifier",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/FeiShuNotifier.java:56",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/filter/AbstractContentNotifier.java:72"
+   ],
+   "by": "quét kế thừa",
+   "reason": "FeiShuNotifier kế thừa AbstractStatusChangeNotifier qua FeiShuNotifier",
+   "ev_ok": true,
+   "kind": "gián tiếp",
+   "via": "FeiShuNotifier"
+  },
+  {
+   "edge": "HipchatNotifier->AbstractStatusChangeNotifier",
+   "label": "extends via AbstractContentNotifier",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/HipchatNotifier.java:42",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/filter/AbstractContentNotifier.java:72"
+   ],
+   "by": "quét kế thừa",
+   "reason": "HipchatNotifier kế thừa AbstractStatusChangeNotifier qua HipchatNotifier",
+   "ev_ok": true,
+   "kind": "gián tiếp",
+   "via": "HipchatNotifier"
+  },
+  {
+   "edge": "LetsChatNotifier->AbstractStatusChangeNotifier",
+   "label": "extends via AbstractContentNotifier",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/LetsChatNotifier.java:43",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/filter/AbstractContentNotifier.java:72"
+   ],
+   "by": "quét kế thừa",
+   "reason": "LetsChatNotifier kế thừa AbstractStatusChangeNotifier qua LetsChatNotifier",
+   "ev_ok": true,
+   "kind": "gián tiếp",
+   "via": "LetsChatNotifier"
+  },
+  {
+   "edge": "MattermostNotifier->AbstractStatusChangeNotifier",
+   "label": "extends via AbstractContentNotifier",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MattermostNotifier.java:43",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/filter/AbstractContentNotifier.java:72"
+   ],
+   "by": "quét kế thừa",
+   "reason": "MattermostNotifier kế thừa AbstractStatusChangeNotifier qua MattermostNotifier",
+   "ev_ok": true,
+   "kind": "gián tiếp",
+   "via": "MattermostNotifier"
+  },
+  {
+   "edge": "RocketChatNotifier->AbstractStatusChangeNotifier",
+   "label": "extends via AbstractContentNotifier",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RocketChatNotifier.java:41",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/filter/AbstractContentNotifier.java:72"
+   ],
+   "by": "quét kế thừa",
+   "reason": "RocketChatNotifier kế thừa AbstractStatusChangeNotifier qua RocketChatNotifier",
+   "ev_ok": true,
+   "kind": "gián tiếp",
+   "via": "RocketChatNotifier"
+  },
+  {
+   "edge": "SlackNotifier->AbstractStatusChangeNotifier",
+   "label": "extends via AbstractContentNotifier",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/SlackNotifier.java:43",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/filter/AbstractContentNotifier.java:72"
+   ],
+   "by": "quét kế thừa",
+   "reason": "SlackNotifier kế thừa AbstractStatusChangeNotifier qua SlackNotifier",
+   "ev_ok": true,
+   "kind": "gián tiếp",
+   "via": "SlackNotifier"
+  },
+  {
+   "edge": "TelegramNotifier->AbstractStatusChangeNotifier",
+   "label": "extends via AbstractContentNotifier",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/TelegramNotifier.java:35",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/filter/AbstractContentNotifier.java:72"
+   ],
+   "by": "quét kế thừa",
+   "reason": "TelegramNotifier kế thừa AbstractStatusChangeNotifier qua TelegramNotifier",
+   "ev_ok": true,
+   "kind": "gián tiếp",
+   "via": "TelegramNotifier"
+  },
+  {
+   "edge": "WebexNotifier->AbstractStatusChangeNotifier",
+   "label": "extends via AbstractContentNotifier",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/WebexNotifier.java:45",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/filter/AbstractContentNotifier.java:72"
+   ],
+   "by": "quét kế thừa",
+   "reason": "WebexNotifier kế thừa AbstractStatusChangeNotifier qua WebexNotifier",
+   "ev_ok": true,
+   "kind": "gián tiếp",
+   "via": "WebexNotifier"
+  }
+ ],
+ "log": [
+  [
+   "sinh",
+   0.0639402,
+   13
+  ]
+ ]
+}

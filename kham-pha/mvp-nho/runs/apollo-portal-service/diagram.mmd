@@ -1,0 +1,15 @@
+flowchart LR
+  AppNamespaceDeletionService -->|deletes app namespaces via| AppNamespaceService
+  AppNamespaceService -->|initializes namespace roles| RoleInitializationService
+  AppNamespaceService -->|assigns/removes role permissions| RolePermissionService
+  AppNamespaceService -->|looks up app| AppService
+  AppService -->|creates default app namespace| AppNamespaceService
+  AppService -->|initializes app roles| RoleInitializationService
+  AppService -->|manages app role permissions| RolePermissionService
+  NamespaceService -->|reads app namespace definitions| AppNamespaceService
+  NamespaceService -->|checks/cleans namespace permissions| RolePermissionService
+  NamespaceService -->|loads/deletes releases| ReleaseService
+  NamespaceService -->|loads items| ItemService
+  NamespaceService -->|handles branches| NamespaceBranchService
+  NamespaceBranchService -->|finds namespaces| NamespaceService
+  NamespaceBranchService -->|releases branch| ReleaseService

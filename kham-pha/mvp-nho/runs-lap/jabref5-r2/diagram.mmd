@@ -1,0 +1,56 @@
+flowchart LR
+  IntegrityCheck -->|creates and uses field checkers| FieldCheckers
+  IntegrityCheck -->|runs entry checkers| EntryChecker
+  IntegrityCheck -->|runs database-level DOI check| DoiDuplicationChecker
+  IntegrityCheck -->|collects messages| IntegrityMessage
+  IntegrityCheck -->|instantiates| CitationKeyChecker
+  IntegrityCheck -->|instantiates| TypeChecker
+  IntegrityCheck -->|instantiates| BibStringChecker
+  IntegrityCheck -->|instantiates| HTMLCharacterChecker
+  IntegrityCheck -->|instantiates| EntryLinkChecker
+  IntegrityCheck -->|instantiates| CitationKeyDeviationChecker
+  IntegrityCheck -->|instantiates| CitationKeyDuplicationChecker
+  IntegrityCheck -->|instantiates| AmpersandChecker
+  IntegrityCheck -->|instantiates| JournalInAbbreviationListChecker
+  IntegrityCheck -->|instantiates| UTF8Checker
+  IntegrityCheck -->|instantiates| ASCIICharacterChecker
+  IntegrityCheck -->|instantiates| NoBibtexFieldChecker
+  IntegrityCheck -->|instantiates| BibTeXEntryTypeChecker
+  FieldCheckers -->|creates per-field checkers| FieldChecker
+  FieldCheckers -->|maps fields to value checkers| ValueChecker
+  FieldChecker -->|delegates value check| ValueChecker
+  FieldChecker -->|creates messages| IntegrityMessage
+  FieldChecker -->|implements| EntryChecker
+  FieldCheckers -->|registers| PersonNamesChecker
+  FieldCheckers -->|registers| BooktitleChecker
+  FieldCheckers -->|registers| BracketChecker
+  FieldCheckers -->|registers| TitleChecker
+  FieldCheckers -->|registers| DoiValidityChecker
+  FieldCheckers -->|registers| EditionChecker
+  FieldCheckers -->|registers| FileChecker
+  FieldCheckers -->|registers| HowPublishedChecker
+  FieldCheckers -->|registers| ISBNChecker
+  FieldCheckers -->|registers| ISSNChecker
+  FieldCheckers -->|registers| MonthChecker
+  FieldCheckers -->|registers| NoteChecker
+  FieldCheckers -->|registers| PagesChecker
+  FieldCheckers -->|registers| UrlChecker
+  FieldCheckers -->|registers| YearChecker
+  FieldCheckers -->|registers| ValidCitationKeyChecker
+  FieldCheckers -->|registers| DateChecker
+  DoiDuplicationChecker -->|implements| DatabaseChecker
+  DoiDuplicationChecker -->|creates messages| IntegrityMessage
+  CitationKeyChecker -->|creates messages| IntegrityMessage
+  TypeChecker -->|creates messages| IntegrityMessage
+  BibStringChecker -->|creates messages| IntegrityMessage
+  HTMLCharacterChecker -->|creates messages| IntegrityMessage
+  EntryLinkChecker -->|creates messages| IntegrityMessage
+  UTF8Checker -->|creates messages| IntegrityMessage
+  ASCIICharacterChecker -->|creates messages| IntegrityMessage
+  AmpersandChecker -->|creates messages| IntegrityMessage
+  JournalInAbbreviationListChecker -->|creates messages| IntegrityMessage
+  CitationKeyDuplicationChecker -->|creates messages| IntegrityMessage
+  CitationKeyDeviationChecker -->|creates messages| IntegrityMessage
+  NoBibtexFieldChecker -->|creates messages| IntegrityMessage
+  BibTeXEntryTypeChecker -->|creates messages| IntegrityMessage
+  AbbreviationChecker -->|creates messages| IntegrityMessage

@@ -1,0 +1,244 @@
+{
+ "package": "com.ctrip.framework.apollo.common.dto",
+ "classes": {
+  "AccessKeyDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/AccessKeyDTO.java",
+  "AppDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/AppDTO.java",
+  "AppNamespaceDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/AppNamespaceDTO.java",
+  "BaseDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/BaseDTO.java",
+  "ClusterDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ClusterDTO.java",
+  "CommitDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/CommitDTO.java",
+  "GrayReleaseRuleDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/GrayReleaseRuleDTO.java",
+  "GrayReleaseRuleItemDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/GrayReleaseRuleItemDTO.java",
+  "InstanceConfigDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceConfigDTO.java",
+  "InstanceDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceDTO.java",
+  "ItemChangeSets": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemChangeSets.java",
+  "ItemDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemDTO.java",
+  "ItemInfoDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemInfoDTO.java",
+  "NamespaceDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/NamespaceDTO.java",
+  "NamespaceLockDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/NamespaceLockDTO.java",
+  "PageDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/PageDTO.java",
+  "ReleaseDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ReleaseDTO.java",
+  "ReleaseHistoryDTO": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ReleaseHistoryDTO.java"
+ },
+ "edges": [
+  {
+   "edge": "AccessKeyDTO->BaseDTO",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/AccessKeyDTO.java:19"
+   ],
+   "by": "quét trước",
+   "reason": "tên BaseDTO xuất hiện trong code của AccessKeyDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "AppDTO->BaseDTO",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/AppDTO.java:22"
+   ],
+   "by": "quét trước",
+   "reason": "tên BaseDTO xuất hiện trong code của AppDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "AppNamespaceDTO->BaseDTO",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/AppNamespaceDTO.java:20"
+   ],
+   "by": "quét trước",
+   "reason": "tên BaseDTO xuất hiện trong code của AppNamespaceDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ClusterDTO->BaseDTO",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ClusterDTO.java:23"
+   ],
+   "by": "quét trước",
+   "reason": "tên BaseDTO xuất hiện trong code của ClusterDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "CommitDTO->BaseDTO",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/CommitDTO.java:19"
+   ],
+   "by": "quét trước",
+   "reason": "tên BaseDTO xuất hiện trong code của CommitDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "GrayReleaseRuleDTO->BaseDTO",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/GrayReleaseRuleDTO.java:24"
+   ],
+   "by": "quét trước",
+   "reason": "tên BaseDTO xuất hiện trong code của GrayReleaseRuleDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ItemChangeSets->BaseDTO",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemChangeSets.java:25"
+   ],
+   "by": "quét trước",
+   "reason": "tên BaseDTO xuất hiện trong code của ItemChangeSets",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ItemDTO->BaseDTO",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemDTO.java:20"
+   ],
+   "by": "quét trước",
+   "reason": "tên BaseDTO xuất hiện trong code của ItemDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ItemInfoDTO->BaseDTO",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemInfoDTO.java:20"
+   ],
+   "by": "quét trước",
+   "reason": "tên BaseDTO xuất hiện trong code của ItemInfoDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "NamespaceDTO->BaseDTO",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/NamespaceDTO.java:22"
+   ],
+   "by": "quét trước",
+   "reason": "tên BaseDTO xuất hiện trong code của NamespaceDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "NamespaceLockDTO->BaseDTO",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/NamespaceLockDTO.java:19"
+   ],
+   "by": "quét trước",
+   "reason": "tên BaseDTO xuất hiện trong code của NamespaceLockDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ReleaseDTO->BaseDTO",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ReleaseDTO.java:19"
+   ],
+   "by": "quét trước",
+   "reason": "tên BaseDTO xuất hiện trong code của ReleaseDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ReleaseHistoryDTO->BaseDTO",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ReleaseHistoryDTO.java:22"
+   ],
+   "by": "quét trước",
+   "reason": "tên BaseDTO xuất hiện trong code của ReleaseHistoryDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "GrayReleaseRuleDTO->GrayReleaseRuleItemDTO",
+   "label": "contains rule items",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/GrayReleaseRuleDTO.java:34",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/GrayReleaseRuleDTO.java:63",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/GrayReleaseRuleDTO.java:67"
+   ],
+   "by": "quét trước",
+   "reason": "tên GrayReleaseRuleItemDTO xuất hiện trong code của GrayReleaseRuleDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "InstanceConfigDTO->ReleaseDTO",
+   "label": "references release",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceConfigDTO.java:25",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceConfigDTO.java:29",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceConfigDTO.java:33"
+   ],
+   "by": "quét trước",
+   "reason": "tên ReleaseDTO xuất hiện trong code của InstanceConfigDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "InstanceDTO->InstanceConfigDTO",
+   "label": "contains instance configs",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceDTO.java:36",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceDTO.java:80",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceDTO.java:84"
+   ],
+   "by": "quét trước",
+   "reason": "tên InstanceConfigDTO xuất hiện trong code của InstanceDTO",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ItemChangeSets->ItemDTO",
+   "label": "holds created/updated/deleted items",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemChangeSets.java:27",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemChangeSets.java:28",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemChangeSets.java:29"
+   ],
+   "by": "quét trước",
+   "reason": "tên ItemDTO xuất hiện trong code của ItemChangeSets",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  }
+ ],
+ "log": [
+  [
+   "sinh",
+   0.0328387,
+   14
+  ]
+ ]
+}

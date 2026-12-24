@@ -1,0 +1,39 @@
+flowchart LR
+  LifecycleStarter -->|fires session events| ExecutionEventCatapult
+  LifecycleStarter -->|calculates project build list| BuildListCalculator
+  LifecycleStarter -->|logs build plan| LifecycleDebugLogger
+  LifecycleStarter -->|calculates task segments| LifecycleTaskSegmentCalculator
+  LifecycleStarter -->|creates| ReactorContext
+  LifecycleStarter -->|creates| ProjectIndex
+  LifecycleStarter -->|creates| ReactorBuildStatus
+  LifecycleStarter -->|builds projects from| ProjectBuildList
+  ReactorContext -->|holds| ProjectIndex
+  ReactorContext -->|holds| ReactorBuildStatus
+  BuildListCalculator -->|creates| ProjectSegment
+  BuildListCalculator -->|returns| ProjectBuildList
+  BuildListCalculator -->|iterates| TaskSegment
+  ProjectBuildList -->|contains| ProjectSegment
+  ProjectSegment -->|refers to| TaskSegment
+  LifecycleDebugLogger -->|logs| ProjectSegment
+  DefaultLifecycleTaskSegmentCalculator -->|implements| LifecycleTaskSegmentCalculator
+  DefaultLifecycleTaskSegmentCalculator -->|resolves goals| MojoDescriptorCreator
+  DefaultLifecycleTaskSegmentCalculator -->|resolves plugin versions| LifecyclePluginResolver
+  DefaultLifecycleTaskSegmentCalculator -->|creates| TaskSegment
+  DefaultLifecycleTaskSegmentCalculator -->|creates| GoalTask
+  DefaultLifecycleTaskSegmentCalculator -->|creates| LifecycleTask
+  MojoDescriptorCreator -->|resolves plugin versions| LifecyclePluginResolver
+  DefaultLifecycleExecutionPlanCalculator -->|implements| LifecycleExecutionPlanCalculator
+  DefaultLifecycleExecutionPlanCalculator -->|creates mojo descriptors| MojoDescriptorCreator
+  DefaultLifecycleExecutionPlanCalculator -->|resolves plugins| LifecyclePluginResolver
+  DefaultLifecycleExecutionPlanCalculator -->|configures executions| DefaultMojoExecutionConfigurator
+  DefaultLifecycleExecutionPlanCalculator -->|builds plan items| ExecutionPlanItem
+  LifecycleModuleBuilder -->|executes mojos| MojoExecutor
+  LifecycleModuleBuilder -->|fires project events| ExecutionEventCatapult
+  MojoExecutor -->|resolves dependencies| LifecycleDependencyResolver
+  MojoExecutor -->|fires mojo events| ExecutionEventCatapult
+  MojoExecutor -->|creates| DependencyContext
+  MojoExecutor -->|creates| PhaseRecorder
+  LifecycleDependencyResolver -->|creates artifacts| ProjectArtifactFactory
+  DefaultProjectArtifactFactory -->|implements| ProjectArtifactFactory
+  DefaultExecutionEventCatapult -->|implements| ExecutionEventCatapult
+  DefaultExecutionEventCatapult -->|creates| DefaultExecutionEvent

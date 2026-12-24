@@ -1,0 +1,42 @@
+flowchart LR
+  ClasspathContainer -->|holds classpath list of| ArtifactMetadata
+  ClasspathContainer -->|exposes classpath as tree| MetadataTreeNode
+  ClasspathContainer -->|throws| MetadataResolutionException
+  DefaultClasspathTransformation -->|implements| ClasspathTransformation
+  DefaultClasspathTransformation -->|transforms graph| MetadataGraph
+  DefaultClasspathTransformation -->|produces| ClasspathContainer
+  DefaultClasspathTransformation -->|cleans graph conflicts| GraphConflictResolver
+  DefaultClasspathTransformation -->|visits vertices| MetadataGraphVertex
+  DefaultClasspathTransformation -->|orders edges| MetadataGraphEdge
+  DefaultClasspathTransformation -->|throws| MetadataGraphTransformationException
+  ClasspathTransformation -->|input graph| MetadataGraph
+  ClasspathTransformation -->|returns| ClasspathContainer
+  ClasspathTransformation -->|throws| MetadataGraphTransformationException
+  DefaultGraphConflictResolver -->|implements| GraphConflictResolver
+  DefaultGraphConflictResolver -->|delegates conflict choice| GraphConflictResolutionPolicy
+  DefaultGraphConflictResolver -->|resolves conflicts in| MetadataGraph
+  DefaultGraphConflictResolver -->|traverses| MetadataGraphVertex
+  DefaultGraphConflictResolver -->|selects| MetadataGraphEdge
+  DefaultGraphConflictResolver -->|throws| GraphConflictResolutionException
+  GraphConflictResolver -->|resolves| MetadataGraph
+  GraphConflictResolver -->|throws| GraphConflictResolutionException
+  DefaultGraphConflictResolutionPolicy -->|implements| GraphConflictResolutionPolicy
+  DefaultGraphConflictResolutionPolicy -->|picks winning edge| MetadataGraphEdge
+  GraphConflictResolutionPolicy -->|compares edges| MetadataGraphEdge
+  MetadataGraph -->|contains vertices| MetadataGraphVertex
+  MetadataGraph -->|contains edges| MetadataGraphEdge
+  MetadataGraph -->|built from tree| MetadataTreeNode
+  MetadataGraph -->|looks up vertices by| ArtifactMetadata
+  MetadataGraph -->|throws| MetadataResolutionException
+  MetadataGraphVertex -->|wraps| ArtifactMetadata
+  MetadataTreeNode -->|holds| ArtifactMetadata
+  MetadataTreeNode -->|throws| MetadataResolutionException
+  MetadataResolution -->|wraps resolved| ArtifactMetadata
+  MetadataResolutionRequest -->|query target| ArtifactMetadata
+  MetadataResolutionResult -->|holds result tree| MetadataTreeNode
+  MetadataResolutionResult -->|builds graph| MetadataGraph
+  MetadataResolutionResult -->|graph type| MetadataResolutionRequestTypeEnum
+  MetadataResolutionResult -->|throws| MetadataResolutionException
+  MetadataSource -->|returns| MetadataResolution
+  MetadataSource -->|retrieves for| ArtifactMetadata
+  MetadataSource -->|throws| MetadataRetrievalException

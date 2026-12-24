@@ -1,0 +1,40 @@
+flowchart LR
+  JabRefGUI -->|creates and shows main frame| JabRefFrame
+  JabRefGUI -->|uses global services| Globals
+  MainApplication -->|starts GUI| JabRefGUI
+  JabRefFrame -->|manages library tabs| LibraryTab
+  JabRefFrame -->|reads and updates state| StateManager
+  JabRefFrame -->|shows dialogs| DialogService
+  JabRefFrame -->|uses global services| Globals
+  JabRefFrame -->|email action| SendAsEMailAction
+  JabRefFrame -->|console action| OpenConsoleAction
+  JabRefFrame -->|waits for save on close| WaitForSaveFinishedDialog
+  LibraryTab -->|updates state| StateManager
+  LibraryTab -->|shows dialogs| DialogService
+  LibraryTab -->|tracks panel mode| BasePanelMode
+  LibraryTab -->|uses global services| Globals
+  LibraryTab -->|registers listener| UpdateTimestampListener
+  LibraryTab -->|parent frame| JabRefFrame
+  JabRefDialogService -->|implements| DialogService
+  JabRefDialogService -->|creates dialogs| FXDialog
+  WaitForSaveFinishedDialog -->|shows dialog| DialogService
+  EntryTypeView -->|binds to view model| EntryTypeViewModel
+  EntryTypeView -->|shows dialogs| DialogService
+  EntryTypeView -->|gets state| StateManager
+  EntryTypeViewModel -->|shows dialogs| DialogService
+  EntryTypeViewModel -->|gets state| StateManager
+  EntryTypeViewModel -->|adds new entry| LibraryTab
+  DefaultInjector -->|injects| DialogService
+  DefaultInjector -->|gets instances| Globals
+  DefaultInjector -->|injects| StateManager
+  DefaultInjector -->|injects| ClipBoardManager
+  Globals -->|holds instance| StateManager
+  Globals -->|holds instance| ClipBoardManager
+  Globals -->|holds executor| JabRefExecutorService
+  ClipBoardManager -->|uses entry data format| DragAndDropDataFormats
+  ClipBoardManager -->|uses entry types manager| Globals
+  DragAndDropHelper -->|reads dragged data| DragAndDropDataFormats
+  SendAsEMailAction -->|reports status| DialogService
+  SendAsEMailAction -->|gets selected entries| StateManager
+  OpenConsoleAction -->|gets active database| StateManager
+  OpenConsoleAction -->|reports errors| DialogService

@@ -1,0 +1,594 @@
+{
+ "package": "org.apache.maven.lifecycle.internal",
+ "classes": {
+  "BuildListCalculator": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildListCalculator.java",
+  "BuildThreadFactory": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildThreadFactory.java",
+  "CompoundProjectExecutionListener": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/CompoundProjectExecutionListener.java",
+  "DefaultExecutionEvent": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEvent.java",
+  "DefaultExecutionEventCatapult": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEventCatapult.java",
+  "DefaultLifecycleExecutionPlanCalculator": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java",
+  "DefaultLifecycleMappingDelegate": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleMappingDelegate.java",
+  "DefaultLifecyclePluginAnalyzer": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecyclePluginAnalyzer.java",
+  "DefaultLifecycleTaskSegmentCalculator": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java",
+  "DefaultMojoExecutionConfigurator": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultMojoExecutionConfigurator.java",
+  "DefaultProjectArtifactFactory": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultProjectArtifactFactory.java",
+  "DependencyContext": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DependencyContext.java",
+  "ExecutionEventCatapult": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ExecutionEventCatapult.java",
+  "ExecutionPlanItem": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ExecutionPlanItem.java",
+  "GoalTask": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/GoalTask.java",
+  "LifecycleDebugLogger": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleDebugLogger.java",
+  "LifecycleDependencyResolver": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleDependencyResolver.java",
+  "LifecycleExecutionPlanCalculator": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleExecutionPlanCalculator.java",
+  "LifecycleModuleBuilder": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleModuleBuilder.java",
+  "LifecyclePluginResolver": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecyclePluginResolver.java",
+  "LifecycleStarter": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleStarter.java",
+  "LifecycleTask": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleTask.java",
+  "LifecycleTaskSegmentCalculator": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleTaskSegmentCalculator.java",
+  "MojoDescriptorCreator": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoDescriptorCreator.java",
+  "MojoExecutor": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java",
+  "PhaseRecorder": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/PhaseRecorder.java",
+  "ProjectArtifactFactory": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectArtifactFactory.java",
+  "ProjectBuildList": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectBuildList.java",
+  "ProjectIndex": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectIndex.java",
+  "ProjectSegment": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectSegment.java",
+  "ReactorBuildStatus": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorBuildStatus.java",
+  "ReactorContext": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorContext.java",
+  "TaskSegment": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/TaskSegment.java"
+ },
+ "edges": [
+  {
+   "edge": "LifecycleStarter->ExecutionEventCatapult",
+   "label": "fires session events",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleStarter.java:47"
+   ],
+   "by": "quét trước",
+   "reason": "tên ExecutionEventCatapult xuất hiện trong code của LifecycleStarter",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LifecycleStarter->BuildListCalculator",
+   "label": "computes project build list",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleStarter.java:56"
+   ],
+   "by": "quét trước",
+   "reason": "tên BuildListCalculator xuất hiện trong code của LifecycleStarter",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LifecycleStarter->LifecycleDebugLogger",
+   "label": "logs debug info",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleStarter.java:59"
+   ],
+   "by": "quét trước",
+   "reason": "tên LifecycleDebugLogger xuất hiện trong code của LifecycleStarter",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LifecycleStarter->LifecycleTaskSegmentCalculator",
+   "label": "calculates task segments",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleStarter.java:62"
+   ],
+   "by": "quét trước",
+   "reason": "tên LifecycleTaskSegmentCalculator xuất hiện trong code của LifecycleStarter",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LifecycleStarter->ReactorContext",
+   "label": "creates reactor context",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleStarter.java:73",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleStarter.java:102"
+   ],
+   "by": "quét trước",
+   "reason": "tên ReactorContext xuất hiện trong code của LifecycleStarter",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "BuildListCalculator->ProjectBuildList",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildListCalculator.java:38",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildListCalculator.java:64"
+   ],
+   "by": "quét trước",
+   "reason": "tên ProjectBuildList xuất hiện trong code của BuildListCalculator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "BuildListCalculator->ProjectSegment",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildListCalculator.java:39",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildListCalculator.java:57"
+   ],
+   "by": "quét trước",
+   "reason": "tên ProjectSegment xuất hiện trong code của BuildListCalculator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "BuildListCalculator->TaskSegment",
+   "label": "iterates over",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildListCalculator.java:38",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildListCalculator.java:43"
+   ],
+   "by": "quét trước",
+   "reason": "tên TaskSegment xuất hiện trong code của BuildListCalculator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ProjectBuildList->ProjectSegment",
+   "label": "contains",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectBuildList.java:44",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectBuildList.java:45",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectBuildList.java:47"
+   ],
+   "by": "quét trước",
+   "reason": "tên ProjectSegment xuất hiện trong code của ProjectBuildList",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ProjectSegment->TaskSegment",
+   "label": "executes",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectSegment.java:60",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectSegment.java:68",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectSegment.java:85"
+   ],
+   "by": "quét trước",
+   "reason": "tên TaskSegment xuất hiện trong code của ProjectSegment",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "TaskSegment->GoalTask",
+   "label": "holds tasks",
+   "verdict": "not_supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/TaskSegment.java:36",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java:103"
+   ],
+   "reason": "TaskSegment only mentions GoalTask in a comment and holds tasks as Object. DefaultLifecycleTaskSegmentCalculator is what creates GoalTask and adds it to the segment.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "TaskSegment->LifecycleTask",
+   "label": "holds tasks",
+   "verdict": "not_supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/TaskSegment.java:36",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java:112"
+   ],
+   "reason": "TaskSegment only mentions LifecycleTask in a comment and holds tasks as Object. DefaultLifecycleTaskSegmentCalculator is what creates LifecycleTask and adds it to the segment.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultLifecycleTaskSegmentCalculator->LifecycleTaskSegmentCalculator",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java:53",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java:54"
+   ],
+   "by": "quét trước",
+   "reason": "tên LifecycleTaskSegmentCalculator xuất hiện trong code của DefaultLifecycleTaskSegmentCalculator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultLifecycleTaskSegmentCalculator->MojoDescriptorCreator",
+   "label": "resolves goal descriptors",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java:56"
+   ],
+   "by": "quét trước",
+   "reason": "tên MojoDescriptorCreator xuất hiện trong code của DefaultLifecycleTaskSegmentCalculator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultLifecycleTaskSegmentCalculator->LifecyclePluginResolver",
+   "label": "resolves plugin versions",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java:59"
+   ],
+   "by": "quét trước",
+   "reason": "tên LifecyclePluginResolver xuất hiện trong code của DefaultLifecycleTaskSegmentCalculator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultLifecycleTaskSegmentCalculator->TaskSegment",
+   "label": "creates",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java:63",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java:79",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java:83"
+   ],
+   "by": "quét trước",
+   "reason": "tên TaskSegment xuất hiện trong code của DefaultLifecycleTaskSegmentCalculator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MojoDescriptorCreator->LifecyclePluginResolver",
+   "label": "resolves plugin versions",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoDescriptorCreator.java:78",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoDescriptorCreator.java:86"
+   ],
+   "by": "quét trước",
+   "reason": "tên LifecyclePluginResolver xuất hiện trong code của MojoDescriptorCreator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultLifecycleExecutionPlanCalculator->LifecycleExecutionPlanCalculator",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java:68",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java:69"
+   ],
+   "by": "quét trước",
+   "reason": "tên LifecycleExecutionPlanCalculator xuất hiện trong code của DefaultLifecycleExecutionPlanCalculator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultLifecycleExecutionPlanCalculator->MojoDescriptorCreator",
+   "label": "creates mojo descriptors",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java:80",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java:101",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java:290"
+   ],
+   "by": "quét trước",
+   "reason": "tên MojoDescriptorCreator xuất hiện trong code của DefaultLifecycleExecutionPlanCalculator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultLifecycleExecutionPlanCalculator->LifecyclePluginResolver",
+   "label": "resolves plugin versions",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java:83",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java:102"
+   ],
+   "by": "quét trước",
+   "reason": "tên LifecyclePluginResolver xuất hiện trong code của DefaultLifecycleExecutionPlanCalculator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultLifecycleExecutionPlanCalculator->DefaultLifecycleMappingDelegate",
+   "label": "computes lifecycle mappings",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java:85"
+   ],
+   "by": "quét trước",
+   "reason": "tên DefaultLifecycleMappingDelegate xuất hiện trong code của DefaultLifecycleExecutionPlanCalculator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultLifecycleExecutionPlanCalculator->DefaultMojoExecutionConfigurator",
+   "label": "configures mojo executions",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java:108"
+   ],
+   "by": "quét trước",
+   "reason": "tên DefaultMojoExecutionConfigurator xuất hiện trong code của DefaultLifecycleExecutionPlanCalculator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LifecycleModuleBuilder->MojoExecutor",
+   "label": "executes mojos",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleModuleBuilder.java:52"
+   ],
+   "by": "quét trước",
+   "reason": "tên MojoExecutor xuất hiện trong code của LifecycleModuleBuilder",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LifecycleModuleBuilder->ExecutionEventCatapult",
+   "label": "fires project events",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleModuleBuilder.java:58"
+   ],
+   "by": "quét trước",
+   "reason": "tên ExecutionEventCatapult xuất hiện trong code của LifecycleModuleBuilder",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LifecycleModuleBuilder->LifecycleExecutionPlanCalculator",
+   "label": "calculates execution plan",
+   "verdict": "not_supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleModuleBuilder.java:51-58",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleModuleBuilder.java:99-100",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/builder/BuilderCommon.java:67"
+   ],
+   "reason": "LifecycleModuleBuilder never references LifecycleExecutionPlanCalculator. Its injected fields are MojoExecutor, BuilderCommon and ExecutionEventCatapult. It gets the plan through builderCommon.resolveBuildPlan(...). The calculator is a field of BuilderCommon, so the dependency is indirect, not direct.",
+   "by": "agent lần 2",
+   "ev_ok": true,
+   "kind": "gián tiếp"
+  },
+  {
+   "edge": "LifecycleModuleBuilder->ReactorContext",
+   "label": "updates build status",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleModuleBuilder.java:72",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleModuleBuilder.java:79"
+   ],
+   "by": "quét trước",
+   "reason": "tên ReactorContext xuất hiện trong code của LifecycleModuleBuilder",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LifecycleModuleBuilder->ProjectSegment",
+   "label": "builds project",
+   "verdict": "not_supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleModuleBuilder.java:71-81"
+   ],
+   "reason": "LifecycleModuleBuilder takes a TaskSegment and never references ProjectSegment. BuildListCalculator creates ProjectSegment.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MojoExecutor->LifecycleDependencyResolver",
+   "label": "resolves mojo dependencies",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java:86",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java:381"
+   ],
+   "by": "quét trước",
+   "reason": "tên LifecycleDependencyResolver xuất hiện trong code của MojoExecutor",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MojoExecutor->ExecutionEventCatapult",
+   "label": "fires mojo events",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java:89"
+   ],
+   "by": "quét trước",
+   "reason": "tên ExecutionEventCatapult xuất hiện trong code của MojoExecutor",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MojoExecutor->DependencyContext",
+   "label": "tracks dependency requirements",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java:100",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java:106",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java:149"
+   ],
+   "by": "quét trước",
+   "reason": "tên DependencyContext xuất hiện trong code của MojoExecutor",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MojoExecutor->PhaseRecorder",
+   "label": "records phases",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java:151",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java:172"
+   ],
+   "by": "quét trước",
+   "reason": "tên PhaseRecorder xuất hiện trong code của MojoExecutor",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MojoExecutor->ProjectIndex",
+   "label": "looks up projects",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java:146",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java:170",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java:181"
+   ],
+   "by": "quét trước",
+   "reason": "tên ProjectIndex xuất hiện trong code của MojoExecutor",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MojoExecutor->ExecutionPlanItem",
+   "label": "processes plan items",
+   "verdict": "not_supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java:75"
+   ],
+   "reason": "A grep of MojoExecutor.java for ExecutionPlanItem found no match.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "LifecycleDependencyResolver->ProjectArtifactFactory",
+   "label": "creates project artifacts",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleDependencyResolver.java:75"
+   ],
+   "by": "quét trước",
+   "reason": "tên ProjectArtifactFactory xuất hiện trong code của LifecycleDependencyResolver",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultProjectArtifactFactory->ProjectArtifactFactory",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultProjectArtifactFactory.java:37"
+   ],
+   "by": "quét trước",
+   "reason": "tên ProjectArtifactFactory xuất hiện trong code của DefaultProjectArtifactFactory",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultExecutionEventCatapult->ExecutionEventCatapult",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEventCatapult.java:34",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEventCatapult.java:35"
+   ],
+   "by": "quét trước",
+   "reason": "tên ExecutionEventCatapult xuất hiện trong code của DefaultExecutionEventCatapult",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultExecutionEventCatapult->DefaultExecutionEvent",
+   "label": "creates events",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEventCatapult.java:46"
+   ],
+   "by": "quét trước",
+   "reason": "tên DefaultExecutionEvent xuất hiện trong code của DefaultExecutionEventCatapult",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ReactorContext->ProjectIndex",
+   "label": "holds",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorContext.java:34",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorContext.java:42",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorContext.java:59"
+   ],
+   "by": "quét trước",
+   "reason": "tên ProjectIndex xuất hiện trong code của ReactorContext",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ReactorContext->ReactorBuildStatus",
+   "label": "holds",
+   "verdict": "supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorContext.java:38",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorContext.java:44",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorContext.java:51"
+   ],
+   "by": "quét trước",
+   "reason": "tên ReactorBuildStatus xuất hiện trong code của ReactorContext",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultLifecyclePluginAnalyzer->LifecyclePluginResolver",
+   "label": "analyzes plugins",
+   "verdict": "not_supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecyclePluginAnalyzer.java"
+   ],
+   "reason": "A grep of DefaultLifecyclePluginAnalyzer.java for Resolver and ExecutionPlanItem found no match.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultLifecycleMappingDelegate->ExecutionPlanItem",
+   "label": "maps lifecycle",
+   "verdict": "not_supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleMappingDelegate.java:53-56"
+   ],
+   "reason": "The delegate works with MojoExecution lists and BuildPluginManager. It has no ExecutionPlanItem reference.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "CompoundProjectExecutionListener->DefaultExecutionEvent",
+   "label": "dispatches",
+   "verdict": "not_supported",
+   "evidence": [
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/CompoundProjectExecutionListener.java:23",
+    "maven-core/src/main/java/org/apache/maven/lifecycle/internal/CompoundProjectExecutionListener.java:34"
+   ],
+   "reason": "The listener uses ProjectExecutionEvent from org.apache.maven.execution, not DefaultExecutionEvent.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "trực tiếp"
+  }
+ ],
+ "log": [
+  [
+   "sinh",
+   0.0616549,
+   24
+  ],
+  [
+   "kiểm lần 1",
+   0.092022,
+   28
+  ],
+  [
+   "kiểm lần 2",
+   0.05455499999999999,
+   10
+  ]
+ ]
+}

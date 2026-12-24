@@ -1,0 +1,24 @@
+flowchart LR
+  AbstractEventNotifier -->|implements| Notifier
+  AbstractStatusChangeNotifier -->|extends; filters events down to status c| AbstractEventNotifier
+  CompositeNotifier -->|implements and delegates to a list of no| Notifier
+  RemindingNotifier -->|extends| AbstractEventNotifier
+  RemindingNotifier -->|wraps a delegate and re-sends reminders | Notifier
+  NotificationTrigger -->|passes instance events to the notifier| Notifier
+  HazelcastNotificationTrigger -->|extends; only the cluster leader trigger| NotificationTrigger
+  HazelcastNotificationTrigger -->|calls the notifier| Notifier
+  LoggingNotifier -->|extends| AbstractStatusChangeNotifier
+  MailNotifier -->|extends| AbstractStatusChangeNotifier
+  MicrosoftTeamsNotifier -->|extends| AbstractStatusChangeNotifier
+  OpsGenieNotifier -->|extends| AbstractStatusChangeNotifier
+  PagerdutyNotifier -->|extends| AbstractStatusChangeNotifier
+  DingTalkNotifier --o|gián tiếp qua DingTalkNotifier| AbstractStatusChangeNotifier
+  DiscordNotifier --o|gián tiếp qua DiscordNotifier| AbstractStatusChangeNotifier
+  FeiShuNotifier --o|gián tiếp qua FeiShuNotifier| AbstractStatusChangeNotifier
+  HipchatNotifier --o|gián tiếp qua HipchatNotifier| AbstractStatusChangeNotifier
+  LetsChatNotifier --o|gián tiếp qua LetsChatNotifier| AbstractStatusChangeNotifier
+  MattermostNotifier --o|gián tiếp qua MattermostNotifier| AbstractStatusChangeNotifier
+  RocketChatNotifier --o|gián tiếp qua RocketChatNotifier| AbstractStatusChangeNotifier
+  SlackNotifier --o|gián tiếp qua SlackNotifier| AbstractStatusChangeNotifier
+  TelegramNotifier --o|gián tiếp qua TelegramNotifier| AbstractStatusChangeNotifier
+  WebexNotifier --o|gián tiếp qua WebexNotifier| AbstractStatusChangeNotifier

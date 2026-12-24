@@ -1,0 +1,51 @@
+flowchart LR
+  IntegrityCheck -->|builds field checkers| FieldCheckers
+  IntegrityCheck -->|runs field checks| FieldChecker
+  IntegrityCheck -->|runs entry checkers| EntryChecker
+  IntegrityCheck -->|runs database check| DoiDuplicationChecker
+  IntegrityCheck -->|collects messages| IntegrityMessage
+  IntegrityCheck -->|creates| CitationKeyChecker
+  IntegrityCheck -->|creates| TypeChecker
+  IntegrityCheck -->|creates| BibStringChecker
+  IntegrityCheck -->|creates| HTMLCharacterChecker
+  IntegrityCheck -->|creates| EntryLinkChecker
+  IntegrityCheck -->|creates| CitationKeyDeviationChecker
+  IntegrityCheck -->|creates| CitationKeyDuplicationChecker
+  IntegrityCheck -->|creates| AmpersandChecker
+  IntegrityCheck -->|creates| JournalInAbbreviationListChecker
+  IntegrityCheck -->|creates| UTF8Checker
+  IntegrityCheck -->|creates| ASCIICharacterChecker
+  IntegrityCheck -->|creates| NoBibtexFieldChecker
+  IntegrityCheck -->|creates| BibTeXEntryTypeChecker
+  FieldCheckers -->|wraps value checkers| FieldChecker
+  FieldCheckers -->|registers per field| ValueChecker
+  FieldCheckers -->|creates| PersonNamesChecker
+  FieldCheckers -->|creates| BooktitleChecker
+  FieldCheckers -->|creates| BracketChecker
+  FieldCheckers -->|creates| TitleChecker
+  FieldCheckers -->|creates| DoiValidityChecker
+  FieldCheckers -->|creates| EditionChecker
+  FieldCheckers -->|creates| FileChecker
+  FieldCheckers -->|creates| HowPublishedChecker
+  FieldCheckers -->|creates| ISBNChecker
+  FieldCheckers -->|creates| ISSNChecker
+  FieldCheckers -->|creates| MonthChecker
+  FieldCheckers -->|creates| NoteChecker
+  FieldCheckers -->|creates| PagesChecker
+  FieldCheckers -->|creates| UrlChecker
+  FieldCheckers -->|creates| YearChecker
+  FieldCheckers -->|creates| ValidCitationKeyChecker
+  FieldCheckers -->|creates| DateChecker
+  FieldChecker -->|delegates to| ValueChecker
+  FieldChecker -->|implements| EntryChecker
+  FieldChecker -->|produces| IntegrityMessage
+  EntryChecker -->|returns| IntegrityMessage
+  DatabaseChecker -->|returns| IntegrityMessage
+  DoiDuplicationChecker -->|implements| DatabaseChecker
+  BibStringChecker -->|implements| EntryChecker
+  ASCIICharacterChecker -->|implements| EntryChecker
+  UTF8Checker -->|implements| EntryChecker
+  CitationKeyChecker -->|implements| EntryChecker
+  TypeChecker -->|implements| EntryChecker
+  JournalInAbbreviationListChecker -->|implements| EntryChecker
+  AbbreviationChecker -->|implements| EntryChecker

@@ -1,0 +1,13 @@
+flowchart LR
+  AbstractEventNotifier -->|implements| Notifier
+  AbstractStatusChangeNotifier -->|extends| AbstractEventNotifier
+  CompositeNotifier -->|implements and delegates to several noti| Notifier
+  RemindingNotifier -->|extends| AbstractEventNotifier
+  RemindingNotifier -->|delegates reminders to| Notifier
+  NotificationTrigger -->|sends instance events to| Notifier
+  HazelcastNotificationTrigger -->|extends| NotificationTrigger
+  LoggingNotifier -->|extends| AbstractStatusChangeNotifier
+  MailNotifier -->|extends| AbstractStatusChangeNotifier
+  MicrosoftTeamsNotifier -->|extends| AbstractStatusChangeNotifier
+  OpsGenieNotifier -->|extends| AbstractStatusChangeNotifier
+  PagerdutyNotifier -->|extends| AbstractStatusChangeNotifier

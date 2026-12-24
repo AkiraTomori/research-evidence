@@ -1,0 +1,35 @@
+flowchart LR
+  LifecycleStarter -->|fires session events| ExecutionEventCatapult
+  LifecycleStarter -->|computes project build list| BuildListCalculator
+  LifecycleStarter -->|logs debug info| LifecycleDebugLogger
+  LifecycleStarter -->|calculates task segments| LifecycleTaskSegmentCalculator
+  LifecycleStarter -->|creates reactor context| ReactorContext
+  BuildListCalculator -->|creates| ProjectBuildList
+  BuildListCalculator -->|creates| ProjectSegment
+  BuildListCalculator -->|iterates over| TaskSegment
+  ProjectBuildList -->|contains| ProjectSegment
+  ProjectSegment -->|executes| TaskSegment
+  DefaultLifecycleTaskSegmentCalculator -->|implements| LifecycleTaskSegmentCalculator
+  DefaultLifecycleTaskSegmentCalculator -->|resolves goal descriptors| MojoDescriptorCreator
+  DefaultLifecycleTaskSegmentCalculator -->|resolves plugin versions| LifecyclePluginResolver
+  DefaultLifecycleTaskSegmentCalculator -->|creates| TaskSegment
+  MojoDescriptorCreator -->|resolves plugin versions| LifecyclePluginResolver
+  DefaultLifecycleExecutionPlanCalculator -->|implements| LifecycleExecutionPlanCalculator
+  DefaultLifecycleExecutionPlanCalculator -->|creates mojo descriptors| MojoDescriptorCreator
+  DefaultLifecycleExecutionPlanCalculator -->|resolves plugin versions| LifecyclePluginResolver
+  DefaultLifecycleExecutionPlanCalculator -->|computes lifecycle mappings| DefaultLifecycleMappingDelegate
+  DefaultLifecycleExecutionPlanCalculator -->|configures mojo executions| DefaultMojoExecutionConfigurator
+  LifecycleModuleBuilder -->|executes mojos| MojoExecutor
+  LifecycleModuleBuilder -->|fires project events| ExecutionEventCatapult
+  LifecycleModuleBuilder -->|updates build status| ReactorContext
+  MojoExecutor -->|resolves mojo dependencies| LifecycleDependencyResolver
+  MojoExecutor -->|fires mojo events| ExecutionEventCatapult
+  MojoExecutor -->|tracks dependency requirements| DependencyContext
+  MojoExecutor -->|records phases| PhaseRecorder
+  MojoExecutor -->|looks up projects| ProjectIndex
+  LifecycleDependencyResolver -->|creates project artifacts| ProjectArtifactFactory
+  DefaultProjectArtifactFactory -->|implements| ProjectArtifactFactory
+  DefaultExecutionEventCatapult -->|implements| ExecutionEventCatapult
+  DefaultExecutionEventCatapult -->|creates events| DefaultExecutionEvent
+  ReactorContext -->|holds| ProjectIndex
+  ReactorContext -->|holds| ReactorBuildStatus

@@ -1,0 +1,42 @@
+flowchart LR
+  LifecycleStarter -->|fires session events| ExecutionEventCatapult
+  LifecycleStarter -->|calculates project build list| BuildListCalculator
+  LifecycleStarter -->|logs build plan| LifecycleDebugLogger
+  LifecycleStarter -->|computes task segments| LifecycleTaskSegmentCalculator
+  LifecycleStarter -->|creates| ReactorContext
+  LifecycleStarter -->|creates| ProjectIndex
+  LifecycleStarter -->|creates| ReactorBuildStatus
+  LifecycleStarter -->|builds and passes on| ProjectBuildList
+  BuildListCalculator -->|creates| ProjectBuildList
+  BuildListCalculator -->|creates per project| ProjectSegment
+  BuildListCalculator -->|iterates| TaskSegment
+  ProjectBuildList -->|contains| ProjectSegment
+  ProjectBuildList -->|groups by| TaskSegment
+  ProjectSegment -->|belongs to| TaskSegment
+  ReactorContext -->|holds| ProjectIndex
+  ReactorContext -->|holds| ReactorBuildStatus
+  DefaultLifecycleTaskSegmentCalculator -->|implements| LifecycleTaskSegmentCalculator
+  DefaultLifecycleTaskSegmentCalculator -->|creates| TaskSegment
+  DefaultLifecycleTaskSegmentCalculator -->|resolves goals| MojoDescriptorCreator
+  DefaultLifecycleTaskSegmentCalculator -->|resolves plugin prefixes| LifecyclePluginResolver
+  MojoDescriptorCreator -->|resolves plugin versions| LifecyclePluginResolver
+  DefaultLifecycleExecutionPlanCalculator -->|implements| LifecycleExecutionPlanCalculator
+  DefaultLifecycleExecutionPlanCalculator -->|creates mojo descriptors| MojoDescriptorCreator
+  DefaultLifecycleExecutionPlanCalculator -->|resolves plugins| LifecyclePluginResolver
+  DefaultLifecycleExecutionPlanCalculator -->|configures mojo executions| DefaultMojoExecutionConfigurator
+  DefaultLifecycleExecutionPlanCalculator -->|maps lifecycle phases| DefaultLifecycleMappingDelegate
+  DefaultLifecycleExecutionPlanCalculator -->|creates| ExecutionPlanItem
+  LifecycleModuleBuilder -->|executes project mojos| MojoExecutor
+  LifecycleModuleBuilder -->|fires project events| ExecutionEventCatapult
+  LifecycleModuleBuilder -->|updates build status| ReactorContext
+  MojoExecutor -->|resolves dependencies| LifecycleDependencyResolver
+  MojoExecutor -->|fires mojo events| ExecutionEventCatapult
+  MojoExecutor -->|tracks dependency needs| DependencyContext
+  MojoExecutor -->|records phases| PhaseRecorder
+  MojoExecutor -->|looks up projects| ProjectIndex
+  LifecycleDependencyResolver -->|creates project artifacts| ProjectArtifactFactory
+  DefaultProjectArtifactFactory -->|implements| ProjectArtifactFactory
+  DefaultExecutionEventCatapult -->|implements| ExecutionEventCatapult
+  DefaultExecutionEventCatapult -->|creates| DefaultExecutionEvent
+  LifecycleDebugLogger -->|logs| ProjectSegment
+  LifecycleDebugLogger -->|logs| TaskSegment

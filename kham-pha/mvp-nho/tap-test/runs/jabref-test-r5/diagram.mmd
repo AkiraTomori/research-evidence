@@ -1,0 +1,46 @@
+flowchart LR
+  DefaultInjector -->|gets shared services from| Globals
+  DefaultInjector -->|provides| DialogService
+  DefaultInjector -->|gets dialog service from| JabRefGUI
+  DefaultInjector -->|provides| StateManager
+  DefaultInjector -->|provides| ClipBoardManager
+  ClipBoardManager -->|uses clipboard data formats| DragAndDropDataFormats
+  ClipBoardManager -->|reads preferences| Globals
+  DragAndDropHelper -->|uses data formats| DragAndDropDataFormats
+  JabRefDialogService -->|implements| DialogService
+  JabRefDialogService -->|creates dialogs| FXDialog
+  WaitForSaveFinishedDialog -->|shows dialogs| DialogService
+  EntryTypeView -->|binds to| EntryTypeViewModel
+  EntryTypeView -->|uses| DialogService
+  EntryTypeView -->|uses| StateManager
+  EntryTypeViewModel -->|uses| StateManager
+  EntryTypeViewModel -->|adds entry to| LibraryTab
+  JabRefFrame -->|manages tabs| LibraryTab
+  JabRefFrame -->|tracks state| StateManager
+  JabRefFrame -->|shows dialogs| DialogService
+  JabRefFrame -->|uses| Globals
+  JabRefFrame -->|waits for saves| WaitForSaveFinishedDialog
+  JabRefFrame -->|offers action| SendAsEMailAction
+  JabRefFrame -->|offers action| OpenConsoleAction
+  LibraryTab -->|belongs to| JabRefFrame
+  LibraryTab -->|updates| StateManager
+  LibraryTab -->|shows dialogs| DialogService
+  LibraryTab -->|tracks mode| BasePanelMode
+  LibraryTab -->|uses| Globals
+  LibraryTab -->|registers| UpdateTimestampListener
+  JabRefGUI -->|creates main window| JabRefFrame
+  JabRefGUI -->|uses| Globals
+  JabRefGUI -->|opens libraries| LibraryTab
+  MainApplication -->|starts| JabRefGUI
+  MainApplication -->|initializes| Globals
+  Globals -->|holds| StateManager
+  Globals -->|holds| ClipBoardManager
+  Globals -->|holds| JabRefExecutorService
+  OpenConsoleAction -->|gets active database| StateManager
+  OpenConsoleAction -->|reports errors| DialogService
+  SendAsEMailAction -->|gets selection| StateManager
+  SendAsEMailAction -->|reports status| DialogService
+  SendAsEMailAction -->|uses| Globals
+  FXDialog --o|gián tiếp| Dialog
+  JabRefFrame --o|gián tiếp| ClipBoardManager
+  LibraryTab --o|gián tiếp| ClipBoardManager

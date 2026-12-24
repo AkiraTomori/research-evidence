@@ -1,0 +1,52 @@
+flowchart LR
+  MainApplication -->|creates the GUI on start| JabRefGUI
+  MainApplication -->|starts and stops background tasks and th| Globals
+  MainApplication -->|installs the exception handler| FallbackExceptionHandler
+  JabRefGUI -->|creates and holds the main frame| JabRefFrame
+  JabRefGUI -->|uses build info, task executor, theme ma| Globals
+  JabRefGUI -->|accesses open library tabs| LibraryTab
+  JabRefGUI -->|shows dialogs| DialogService
+  JabRefFrame -->|manages library tabs| LibraryTab
+  JabRefFrame -->|owns the dialog service| JabRefDialogService
+  JabRefFrame -->|tracks application state| StateManager
+  JabRefFrame -->|uses global services| Globals
+  JabRefFrame -->|waits for saves on close| WaitForSaveFinishedDialog
+  JabRefFrame -->|provides the open console action| OpenConsoleAction
+  JabRefFrame -->|provides the send as email action| SendAsEMailAction
+  LibraryTab -->|shows dialogs| DialogService
+  LibraryTab -->|updates state| StateManager
+  LibraryTab -->|uses global services| Globals
+  LibraryTab -->|tracks the panel mode| BasePanelMode
+  LibraryTab -->|updates entry timestamps| UpdateTimestampListener
+  Globals -->|holds the global state manager| StateManager
+  Globals -->|lazily creates the clipboard manager| ClipBoardManager
+  Globals -->|runs and shuts down background threads| JabRefExecutorService
+  DefaultInjector -->|supplies global singletons for injection| Globals
+  DefaultInjector -->|gets the main frame's dialog service| JabRefGUI
+  DefaultInjector -->|provides the dialog service| DialogService
+  DefaultInjector -->|provides the state manager| StateManager
+  DefaultInjector -->|provides the clipboard manager| ClipBoardManager
+  JabRefDialogService -->|implements| DialogService
+  JabRefDialogService -->|creates alert dialogs| FXDialog
+  JabRefDialogService -->|shows background task progress| StateManager
+  FXDialog -->|reads key bindings| Globals
+  FallbackExceptionHandler -->|shows errors through the main frame| JabRefGUI
+  ClipBoardManager -->|uses the entries data format| DragAndDropDataFormats
+  ClipBoardManager -->|uses the entry types manager| Globals
+  DragAndDropHelper -->|reads the group data format| DragAndDropDataFormats
+  EntryTypeView -->|creates and binds the view model| EntryTypeViewModel
+  EntryTypeView -->|adds entries to the tab| LibraryTab
+  EntryTypeView -->|shows dialogs| DialogService
+  EntryTypeView -->|injects state| StateManager
+  EntryTypeView -->|reads custom entry types| Globals
+  EntryTypeViewModel -->|adds the new entry| LibraryTab
+  EntryTypeViewModel -->|reports errors| DialogService
+  EntryTypeViewModel -->|reads the active database| StateManager
+  EntryTypeViewModel -->|uses the file update monitor| Globals
+  OpenConsoleAction -->|reads the active database| StateManager
+  OpenConsoleAction -->|reports errors| DialogService
+  SendAsEMailAction -->|shows status messages| DialogService
+  SendAsEMailAction -->|reads the selected entries| StateManager
+  SendAsEMailAction -->|uses the task executor and entry types| Globals
+  WaitForSaveFinishedDialog -->|shows the progress dialog| DialogService
+  WaitForSaveFinishedDialog -->|checks the saving state| LibraryTab

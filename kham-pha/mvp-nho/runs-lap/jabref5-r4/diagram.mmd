@@ -1,0 +1,76 @@
+flowchart LR
+  IntegrityCheck -->|creates and gets field checkers| FieldCheckers
+  IntegrityCheck -->|runs on each entry| FieldChecker
+  IntegrityCheck -->|runs entry-level checkers| EntryChecker
+  IntegrityCheck -->|collects results| IntegrityMessage
+  IntegrityCheck -->|database-level check| DoiDuplicationChecker
+  IntegrityCheck -->|instantiates| CitationKeyChecker
+  IntegrityCheck -->|instantiates| TypeChecker
+  IntegrityCheck -->|instantiates| BibStringChecker
+  IntegrityCheck -->|instantiates| HTMLCharacterChecker
+  IntegrityCheck -->|instantiates| EntryLinkChecker
+  IntegrityCheck -->|instantiates| CitationKeyDeviationChecker
+  IntegrityCheck -->|instantiates| CitationKeyDuplicationChecker
+  IntegrityCheck -->|instantiates| AmpersandChecker
+  IntegrityCheck -->|instantiates| JournalInAbbreviationListChecker
+  IntegrityCheck -->|instantiates for biblatex| UTF8Checker
+  IntegrityCheck -->|instantiates for BibTeX| ASCIICharacterChecker
+  IntegrityCheck -->|instantiates for BibTeX| NoBibtexFieldChecker
+  IntegrityCheck -->|instantiates for BibTeX| BibTeXEntryTypeChecker
+  FieldCheckers -->|creates per field/value checker pair| FieldChecker
+  FieldCheckers -->|registers value checkers per field| ValueChecker
+  FieldChecker -->|delegates value validation| ValueChecker
+  FieldChecker -->|creates| IntegrityMessage
+  FieldChecker -->|implements| EntryChecker
+  FieldCheckers -->|instantiates| PersonNamesChecker
+  FieldCheckers -->|instantiates| BooktitleChecker
+  FieldCheckers -->|instantiates| BracketChecker
+  FieldCheckers -->|instantiates| TitleChecker
+  FieldCheckers -->|instantiates| DoiValidityChecker
+  FieldCheckers -->|instantiates| EditionChecker
+  FieldCheckers -->|instantiates| FileChecker
+  FieldCheckers -->|instantiates| HowPublishedChecker
+  FieldCheckers -->|instantiates| ISBNChecker
+  FieldCheckers -->|instantiates| ISSNChecker
+  FieldCheckers -->|instantiates| MonthChecker
+  FieldCheckers -->|instantiates| NoteChecker
+  FieldCheckers -->|instantiates| PagesChecker
+  FieldCheckers -->|instantiates| UrlChecker
+  FieldCheckers -->|instantiates| YearChecker
+  FieldCheckers -->|instantiates| ValidCitationKeyChecker
+  FieldCheckers -->|instantiates for biblatex| DateChecker
+  DoiDuplicationChecker -->|implements| DatabaseChecker
+  DoiDuplicationChecker -->|creates| IntegrityMessage
+  ASCIICharacterChecker -->|implements| EntryChecker
+  AbbreviationChecker -->|implements| EntryChecker
+  AmpersandChecker -->|implements| EntryChecker
+  BibStringChecker -->|implements| EntryChecker
+  BibTeXEntryTypeChecker -->|implements| EntryChecker
+  CitationKeyChecker -->|implements| EntryChecker
+  CitationKeyDeviationChecker -->|implements| EntryChecker
+  CitationKeyDuplicationChecker -->|implements| EntryChecker
+  EntryLinkChecker -->|implements| EntryChecker
+  HTMLCharacterChecker -->|implements| EntryChecker
+  JournalInAbbreviationListChecker -->|implements| EntryChecker
+  NoBibtexFieldChecker -->|implements| EntryChecker
+  TypeChecker -->|implements| EntryChecker
+  UTF8Checker -->|implements| EntryChecker
+  EntryChecker -->|returns| IntegrityMessage
+  DatabaseChecker -->|returns| IntegrityMessage
+  BooktitleChecker -->|implements| ValueChecker
+  BracketChecker -->|implements| ValueChecker
+  DateChecker -->|implements| ValueChecker
+  DoiValidityChecker -->|implements| ValueChecker
+  EditionChecker -->|implements| ValueChecker
+  FileChecker -->|implements| ValueChecker
+  HowPublishedChecker -->|implements| ValueChecker
+  ISBNChecker -->|implements| ValueChecker
+  ISSNChecker -->|implements| ValueChecker
+  MonthChecker -->|implements| ValueChecker
+  NoteChecker -->|implements| ValueChecker
+  PagesChecker -->|implements| ValueChecker
+  PersonNamesChecker -->|implements| ValueChecker
+  TitleChecker -->|implements| ValueChecker
+  UrlChecker -->|implements| ValueChecker
+  ValidCitationKeyChecker -->|implements| ValueChecker
+  YearChecker -->|implements| ValueChecker

@@ -1,0 +1,266 @@
+{
+ "package": "de.codecentric.boot.admin.server.services",
+ "classes": {
+  "AbstractEventHandler": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/AbstractEventHandler.java",
+  "ApiMediaTypeHandler": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/ApiMediaTypeHandler.java",
+  "ApplicationRegistry": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/ApplicationRegistry.java",
+  "CloudFoundryInstanceIdGenerator": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/CloudFoundryInstanceIdGenerator.java",
+  "EndpointDetectionTrigger": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java",
+  "EndpointDetector": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetector.java",
+  "HashingInstanceUrlIdGenerator": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/HashingInstanceUrlIdGenerator.java",
+  "HealthGroupsCache": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/HealthGroupsCache.java",
+  "HealthGroupsCacheCleanupListener": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/HealthGroupsCacheCleanupListener.java",
+  "InMemoryHealthGroupsCache": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InMemoryHealthGroupsCache.java",
+  "InfoUpdateTrigger": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java",
+  "InfoUpdater": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdater.java",
+  "InstanceFilter": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceFilter.java",
+  "InstanceIdGenerator": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceIdGenerator.java",
+  "InstanceRegistry": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java",
+  "IntervalCheck": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/IntervalCheck.java",
+  "StatusUpdateTrigger": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java",
+  "StatusUpdater": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java"
+ },
+ "edges": [
+  {
+   "edge": "EndpointDetectionTrigger->AbstractEventHandler",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java:30"
+   ],
+   "by": "quét trước",
+   "reason": "tên AbstractEventHandler xuất hiện trong code của EndpointDetectionTrigger",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "InfoUpdateTrigger->AbstractEventHandler",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:38"
+   ],
+   "by": "quét trước",
+   "reason": "tên AbstractEventHandler xuất hiện trong code của InfoUpdateTrigger",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "StatusUpdateTrigger->AbstractEventHandler",
+   "label": "extends",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:37"
+   ],
+   "by": "quét trước",
+   "reason": "tên AbstractEventHandler xuất hiện trong code của StatusUpdateTrigger",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "EndpointDetectionTrigger->EndpointDetector",
+   "label": "triggers endpoint detection",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java:34",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java:36"
+   ],
+   "by": "quét trước",
+   "reason": "tên EndpointDetector xuất hiện trong code của EndpointDetectionTrigger",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "InfoUpdateTrigger->InfoUpdater",
+   "label": "triggers info update",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:42",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:50",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:55"
+   ],
+   "by": "quét trước",
+   "reason": "tên InfoUpdater xuất hiện trong code của InfoUpdateTrigger",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "InfoUpdateTrigger->IntervalCheck",
+   "label": "schedules periodic checks",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:44",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:59"
+   ],
+   "by": "quét trước",
+   "reason": "tên IntervalCheck xuất hiện trong code của InfoUpdateTrigger",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "StatusUpdateTrigger->StatusUpdater",
+   "label": "triggers status update",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:41",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:49",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:54"
+   ],
+   "by": "quét trước",
+   "reason": "tên StatusUpdater xuất hiện trong code của StatusUpdateTrigger",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "StatusUpdateTrigger->IntervalCheck",
+   "label": "schedules periodic checks",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:43",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:58"
+   ],
+   "by": "quét trước",
+   "reason": "tên IntervalCheck xuất hiện trong code của StatusUpdateTrigger",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "StatusUpdater->ApiMediaTypeHandler",
+   "label": "handles response media types",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java:63",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java:72"
+   ],
+   "by": "quét trước",
+   "reason": "tên ApiMediaTypeHandler xuất hiện trong code của StatusUpdater",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "InfoUpdater->ApiMediaTypeHandler",
+   "label": "handles response media types",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdater.java:53",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdater.java:56"
+   ],
+   "by": "quét trước",
+   "reason": "tên ApiMediaTypeHandler xuất hiện trong code của InfoUpdater",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "StatusUpdater->HealthGroupsCache",
+   "label": "caches health groups",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java:67",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java:72"
+   ],
+   "by": "quét trước",
+   "reason": "tên HealthGroupsCache xuất hiện trong code của StatusUpdater",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "HealthGroupsCacheCleanupListener->HealthGroupsCache",
+   "label": "cleans up entries",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/HealthGroupsCacheCleanupListener.java:44",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/HealthGroupsCacheCleanupListener.java:56"
+   ],
+   "by": "quét trước",
+   "reason": "tên HealthGroupsCache xuất hiện trong code của HealthGroupsCacheCleanupListener",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "InMemoryHealthGroupsCache->HealthGroupsCache",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InMemoryHealthGroupsCache.java:29"
+   ],
+   "by": "quét trước",
+   "reason": "tên HealthGroupsCache xuất hiện trong code của InMemoryHealthGroupsCache",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "CloudFoundryInstanceIdGenerator->InstanceIdGenerator",
+   "label": "implements, delegates to fallback",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/CloudFoundryInstanceIdGenerator.java:30",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/CloudFoundryInstanceIdGenerator.java:32",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/CloudFoundryInstanceIdGenerator.java:34"
+   ],
+   "by": "quét trước",
+   "reason": "tên InstanceIdGenerator xuất hiện trong code của CloudFoundryInstanceIdGenerator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "HashingInstanceUrlIdGenerator->InstanceIdGenerator",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/HashingInstanceUrlIdGenerator.java:29"
+   ],
+   "by": "quét trước",
+   "reason": "tên InstanceIdGenerator xuất hiện trong code của HashingInstanceUrlIdGenerator",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "InstanceRegistry->InstanceIdGenerator",
+   "label": "generates instance ids",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java:40",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java:46",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java:51"
+   ],
+   "by": "quét trước",
+   "reason": "tên InstanceIdGenerator xuất hiện trong code của InstanceRegistry",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "InstanceRegistry->InstanceFilter",
+   "label": "filters instances",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java:42",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java:46",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java:51"
+   ],
+   "by": "quét trước",
+   "reason": "tên InstanceFilter xuất hiện trong code của InstanceRegistry",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ApplicationRegistry->InstanceRegistry",
+   "label": "looks up instances",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/ApplicationRegistry.java:50",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/ApplicationRegistry.java:54"
+   ],
+   "by": "quét trước",
+   "reason": "tên InstanceRegistry xuất hiện trong code của ApplicationRegistry",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  }
+ ],
+ "log": [
+  [
+   "sinh",
+   0.0479403,
+   12
+  ]
+ ]
+}

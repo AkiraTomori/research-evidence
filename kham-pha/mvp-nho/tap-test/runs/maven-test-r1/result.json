@@ -1,0 +1,603 @@
+{
+ "package": "org.apache.maven.repository.metadata",
+ "classes": {
+  "ArtifactMetadata": "maven-compat/src/main/java/org/apache/maven/repository/metadata/ArtifactMetadata.java",
+  "ClasspathContainer": "maven-compat/src/main/java/org/apache/maven/repository/metadata/ClasspathContainer.java",
+  "ClasspathTransformation": "maven-compat/src/main/java/org/apache/maven/repository/metadata/ClasspathTransformation.java",
+  "DefaultClasspathTransformation": "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java",
+  "DefaultGraphConflictResolutionPolicy": "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolutionPolicy.java",
+  "DefaultGraphConflictResolver": "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java",
+  "GraphConflictResolutionException": "maven-compat/src/main/java/org/apache/maven/repository/metadata/GraphConflictResolutionException.java",
+  "GraphConflictResolutionPolicy": "maven-compat/src/main/java/org/apache/maven/repository/metadata/GraphConflictResolutionPolicy.java",
+  "GraphConflictResolver": "maven-compat/src/main/java/org/apache/maven/repository/metadata/GraphConflictResolver.java",
+  "MetadataGraph": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java",
+  "MetadataGraphEdge": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraphEdge.java",
+  "MetadataGraphTransformationException": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraphTransformationException.java",
+  "MetadataGraphVertex": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraphVertex.java",
+  "MetadataResolution": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolution.java",
+  "MetadataResolutionException": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionException.java",
+  "MetadataResolutionRequest": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionRequest.java",
+  "MetadataResolutionRequestTypeEnum": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionRequestTypeEnum.java",
+  "MetadataResolutionResult": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionResult.java",
+  "MetadataRetrievalException": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataRetrievalException.java",
+  "MetadataSource": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataSource.java",
+  "MetadataTreeNode": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataTreeNode.java"
+ },
+ "edges": [
+  {
+   "edge": "ClasspathContainer->ArtifactMetadata",
+   "label": "holds classpath list of",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/ClasspathContainer.java:33",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/ClasspathContainer.java:34",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/ClasspathContainer.java:44"
+   ],
+   "by": "quét trước",
+   "reason": "tên ArtifactMetadata xuất hiện trong code của ClasspathContainer",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ClasspathContainer->MetadataTreeNode",
+   "label": "exposes classpath as tree",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/ClasspathContainer.java:71",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/ClasspathContainer.java:76",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/ClasspathContainer.java:77"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataTreeNode xuất hiện trong code của ClasspathContainer",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ClasspathContainer->MetadataResolutionException",
+   "label": "throws",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/ClasspathContainer.java:71"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataResolutionException xuất hiện trong code của ClasspathContainer",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultClasspathTransformation->ClasspathTransformation",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:36",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:37"
+   ],
+   "by": "quét trước",
+   "reason": "tên ClasspathTransformation xuất hiện trong code của DefaultClasspathTransformation",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultClasspathTransformation->MetadataGraph",
+   "label": "transforms graph",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:42",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:49",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:79"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraph xuất hiện trong code của DefaultClasspathTransformation",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultClasspathTransformation->ClasspathContainer",
+   "label": "produces",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:42",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:55",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:81"
+   ],
+   "by": "quét trước",
+   "reason": "tên ClasspathContainer xuất hiện trong code của DefaultClasspathTransformation",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultClasspathTransformation->GraphConflictResolver",
+   "label": "cleans graph conflicts",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:39"
+   ],
+   "by": "quét trước",
+   "reason": "tên GraphConflictResolver xuất hiện trong code của DefaultClasspathTransformation",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultClasspathTransformation->MetadataGraphVertex",
+   "label": "visits vertices",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:62",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:83",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:94"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraphVertex xuất hiện trong code của DefaultClasspathTransformation",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultClasspathTransformation->MetadataGraphEdge",
+   "label": "orders edges",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:124",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:127",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:128"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraphEdge xuất hiện trong code của DefaultClasspathTransformation",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultClasspathTransformation->MetadataGraphTransformationException",
+   "label": "throws",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:43",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java:69"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraphTransformationException xuất hiện trong code của DefaultClasspathTransformation",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ClasspathTransformation->MetadataGraph",
+   "label": "input graph",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/ClasspathTransformation.java:42"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraph xuất hiện trong code của ClasspathTransformation",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ClasspathTransformation->ClasspathContainer",
+   "label": "returns",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/ClasspathTransformation.java:42"
+   ],
+   "by": "quét trước",
+   "reason": "tên ClasspathContainer xuất hiện trong code của ClasspathTransformation",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "ClasspathTransformation->MetadataGraphTransformationException",
+   "label": "throws",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/ClasspathTransformation.java:43"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraphTransformationException xuất hiện trong code của ClasspathTransformation",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultGraphConflictResolver->GraphConflictResolver",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:34",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:35"
+   ],
+   "by": "quét trước",
+   "reason": "tên GraphConflictResolver xuất hiện trong code của DefaultGraphConflictResolver",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultGraphConflictResolver->GraphConflictResolutionPolicy",
+   "label": "delegates conflict choice",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:39",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:40",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:47"
+   ],
+   "by": "quét trước",
+   "reason": "tên GraphConflictResolutionPolicy xuất hiện trong code của DefaultGraphConflictResolver",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultGraphConflictResolver->MetadataGraph",
+   "label": "resolves conflicts in",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:44",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:72",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:77"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraph xuất hiện trong code của DefaultGraphConflictResolver",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultGraphConflictResolver->MetadataGraphVertex",
+   "label": "traverses",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:54",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:67",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:81"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraphVertex xuất hiện trong code của DefaultGraphConflictResolver",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultGraphConflictResolver->MetadataGraphEdge",
+   "label": "selects",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:87",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:88",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:176"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraphEdge xuất hiện trong code của DefaultGraphConflictResolver",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultGraphConflictResolver->GraphConflictResolutionException",
+   "label": "throws",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:45",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:47",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolver.java:60"
+   ],
+   "by": "quét trước",
+   "reason": "tên GraphConflictResolutionException xuất hiện trong code của DefaultGraphConflictResolver",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "GraphConflictResolver->MetadataGraph",
+   "label": "resolves",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/GraphConflictResolver.java:44"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraph xuất hiện trong code của GraphConflictResolver",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "GraphConflictResolver->GraphConflictResolutionException",
+   "label": "throws",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/GraphConflictResolver.java:45"
+   ],
+   "by": "quét trước",
+   "reason": "tên GraphConflictResolutionException xuất hiện trong code của GraphConflictResolver",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultGraphConflictResolutionPolicy->GraphConflictResolutionPolicy",
+   "label": "implements",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolutionPolicy.java:30",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolutionPolicy.java:31"
+   ],
+   "by": "quét trước",
+   "reason": "tên GraphConflictResolutionPolicy xuất hiện trong code của DefaultGraphConflictResolutionPolicy",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "DefaultGraphConflictResolutionPolicy->MetadataGraphEdge",
+   "label": "picks winning edge",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolutionPolicy.java:44"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraphEdge xuất hiện trong code của DefaultGraphConflictResolutionPolicy",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "GraphConflictResolutionPolicy->MetadataGraphEdge",
+   "label": "compares edges",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/GraphConflictResolutionPolicy.java:31"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraphEdge xuất hiện trong code của GraphConflictResolutionPolicy",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataGraph->MetadataGraphVertex",
+   "label": "contains vertices",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:45",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:48",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:53"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraphVertex xuất hiện trong code của MetadataGraph",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataGraph->MetadataGraphEdge",
+   "label": "contains edges",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:53",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:55",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:138"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraphEdge xuất hiện trong code của MetadataGraph",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataGraph->MetadataTreeNode",
+   "label": "built from tree",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:92",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:105",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:124"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataTreeNode xuất hiện trong code của MetadataGraph",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataGraph->ArtifactMetadata",
+   "label": "looks up vertices by",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:137",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:156",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:174"
+   ],
+   "by": "quét trước",
+   "reason": "tên ArtifactMetadata xuất hiện trong code của MetadataGraph",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataGraph->MetadataResolutionException",
+   "label": "throws",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:78",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:92",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraph.java:106"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataResolutionException xuất hiện trong code của MetadataGraph",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataGraphVertex->ArtifactMetadata",
+   "label": "wraps",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraphVertex.java:29",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraphVertex.java:35",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraphVertex.java:40"
+   ],
+   "by": "quét trước",
+   "reason": "tên ArtifactMetadata xuất hiện trong code của MetadataGraphVertex",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataTreeNode->ArtifactMetadata",
+   "label": "holds",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataTreeNode.java:31",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataTreeNode.java:51",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataTreeNode.java:62"
+   ],
+   "by": "quét trước",
+   "reason": "tên ArtifactMetadata xuất hiện trong code của MetadataTreeNode",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataTreeNode->MetadataResolutionException",
+   "label": "throws",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataTreeNode.java:85",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataTreeNode.java:87"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataResolutionException xuất hiện trong code của MetadataTreeNode",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataResolution->ArtifactMetadata",
+   "label": "wraps resolved",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolution.java:32",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolution.java:37",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolution.java:41"
+   ],
+   "by": "quét trước",
+   "reason": "tên ArtifactMetadata xuất hiện trong code của MetadataResolution",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataResolutionRequest->ArtifactMetadata",
+   "label": "query target",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionRequest.java:27",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionRequest.java:36",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionRequest.java:43"
+   ],
+   "by": "quét trước",
+   "reason": "tên ArtifactMetadata xuất hiện trong code của MetadataResolutionRequest",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataResolutionRequest->MetadataResolutionRequestTypeEnum",
+   "label": "request type",
+   "verdict": "not_supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionRequest.java:21",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionRequest.java:23"
+   ],
+   "reason": "MetadataResolutionRequest.java doesn't mention MetadataResolutionRequestTypeEnum. A grep of the repository found the enum used only in MetadataResolutionResult.java. The imports in MetadataResolutionRequest are only java.util.List and ArtifactRepository.",
+   "by": "agent lần 2",
+   "ev_ok": false,
+   "kind": "gián tiếp"
+  },
+  {
+   "edge": "MetadataResolutionResult->MetadataTreeNode",
+   "label": "holds result tree",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionResult.java:32",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionResult.java:45",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionResult.java:49"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataTreeNode xuất hiện trong code của MetadataResolutionResult",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataResolutionResult->MetadataGraph",
+   "label": "builds graph",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionResult.java:62",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionResult.java:63",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionResult.java:66"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataGraph xuất hiện trong code của MetadataResolutionResult",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataResolutionResult->MetadataResolutionRequestTypeEnum",
+   "label": "graph type",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionResult.java:79",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionResult.java:93",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionResult.java:95"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataResolutionRequestTypeEnum xuất hiện trong code của MetadataResolutionResult",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataResolutionResult->MetadataResolutionException",
+   "label": "throws",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionResult.java:62",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionResult.java:67",
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataResolutionResult.java:80"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataResolutionException xuất hiện trong code của MetadataResolutionResult",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataSource->MetadataResolution",
+   "label": "returns",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataSource.java:34"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataResolution xuất hiện trong code của MetadataSource",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataSource->ArtifactMetadata",
+   "label": "retrieves for",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataSource.java:35"
+   ],
+   "by": "quét trước",
+   "reason": "tên ArtifactMetadata xuất hiện trong code của MetadataSource",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  },
+  {
+   "edge": "MetadataSource->MetadataRetrievalException",
+   "label": "throws",
+   "verdict": "supported",
+   "evidence": [
+    "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataSource.java:36"
+   ],
+   "by": "quét trước",
+   "reason": "tên MetadataRetrievalException xuất hiện trong code của MetadataSource",
+   "ev_ok": true,
+   "kind": "trực tiếp"
+  }
+ ],
+ "log": [
+  [
+   "sinh",
+   0.07658019999999999,
+   30
+  ],
+  [
+   "kiểm lần 1",
+   0.0240202,
+   17
+  ],
+  [
+   "kiểm lần 2",
+   0.026288900000000004,
+   15
+  ]
+ ]
+}

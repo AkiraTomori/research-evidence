@@ -1,0 +1,31 @@
+flowchart LR
+  ClasspathTransformation -->|transforms graph into classpath| MetadataGraph
+  ClasspathTransformation -->|produces| ClasspathContainer
+  ClasspathTransformation -->|throws| MetadataGraphTransformationException
+  DefaultClasspathTransformation -->|implements| ClasspathTransformation
+  DefaultClasspathTransformation -->|resolves conflicts before building class| GraphConflictResolver
+  DefaultClasspathTransformation -->|reads graph| MetadataGraph
+  DefaultClasspathTransformation -->|builds| ClasspathContainer
+  DefaultClasspathTransformation -->|visits vertices| MetadataGraphVertex
+  DefaultClasspathTransformation -->|follows edges| MetadataGraphEdge
+  ClasspathContainer -->|holds classpath artifacts| ArtifactMetadata
+  GraphConflictResolver -->|resolves conflicts in| MetadataGraph
+  GraphConflictResolver -->|throws| GraphConflictResolutionException
+  DefaultGraphConflictResolver -->|implements| GraphConflictResolver
+  DefaultGraphConflictResolver -->|uses policy to pick edges| GraphConflictResolutionPolicy
+  DefaultGraphConflictResolver -->|prunes graph| MetadataGraph
+  DefaultGraphConflictResolver -->|inspects vertices| MetadataGraphVertex
+  DefaultGraphConflictResolver -->|compares edges| MetadataGraphEdge
+  DefaultGraphConflictResolutionPolicy -->|implements| GraphConflictResolutionPolicy
+  DefaultGraphConflictResolutionPolicy -->|chooses between edges| MetadataGraphEdge
+  GraphConflictResolutionPolicy -->|selects winning edge| MetadataGraphEdge
+  MetadataGraph -->|contains vertices| MetadataGraphVertex
+  MetadataGraph -->|contains edges| MetadataGraphEdge
+  MetadataGraphVertex -->|wraps artifact metadata| ArtifactMetadata
+  MetadataSource -->|retrieves metadata for| ArtifactMetadata
+  MetadataSource -->|throws| MetadataRetrievalException
+  MetadataResolutionResult -->|holds resolved tree| MetadataTreeNode
+  MetadataResolutionResult -->|records exceptions| MetadataResolutionException
+  MetadataResolutionRequest -->|requests resolution of| ArtifactMetadata
+  MetadataTreeNode -->|node artifact| ArtifactMetadata
+  MetadataRetrievalException -->|reports failing artifact| ArtifactMetadata

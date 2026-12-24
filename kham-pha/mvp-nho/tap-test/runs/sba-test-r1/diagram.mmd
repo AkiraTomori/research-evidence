@@ -1,0 +1,19 @@
+flowchart LR
+  EndpointDetectionTrigger -->|extends| AbstractEventHandler
+  InfoUpdateTrigger -->|extends| AbstractEventHandler
+  StatusUpdateTrigger -->|extends| AbstractEventHandler
+  EndpointDetectionTrigger -->|triggers endpoint detection| EndpointDetector
+  InfoUpdateTrigger -->|triggers info update| InfoUpdater
+  InfoUpdateTrigger -->|schedules periodic checks| IntervalCheck
+  StatusUpdateTrigger -->|triggers status update| StatusUpdater
+  StatusUpdateTrigger -->|schedules periodic checks| IntervalCheck
+  StatusUpdater -->|handles response media types| ApiMediaTypeHandler
+  InfoUpdater -->|handles response media types| ApiMediaTypeHandler
+  StatusUpdater -->|caches health groups| HealthGroupsCache
+  HealthGroupsCacheCleanupListener -->|cleans up entries| HealthGroupsCache
+  InMemoryHealthGroupsCache -->|implements| HealthGroupsCache
+  CloudFoundryInstanceIdGenerator -->|implements, delegates to fallback| InstanceIdGenerator
+  HashingInstanceUrlIdGenerator -->|implements| InstanceIdGenerator
+  InstanceRegistry -->|generates instance ids| InstanceIdGenerator
+  InstanceRegistry -->|filters instances| InstanceFilter
+  ApplicationRegistry -->|looks up instances| InstanceRegistry
