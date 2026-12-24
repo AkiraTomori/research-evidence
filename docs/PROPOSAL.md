@@ -530,5 +530,4 @@ Các lần chạy cùng một sơ đồ không độc lập hẳn (tỉ lệ só
 1. Có chấp nhận dạng đóng góp "công cụ + đánh giá có hệ thống" khi agent mạnh đã kiểm đúng 97–99% ở lần chạy bình thường không?
 2. Có đồng ý chỉ claim những gì kiểm được bằng code (không có chuyên gia) không?
 3. Có đồng ý không claim nhiều agent tốt hơn một agent, chỉ báo ablation trung thực không?
-4. Thực tập dự án tốt nghiệp và khóa luận có dùng chung đề tài này không?
-5. Nhu cầu suy ra từ khảo sát và phàn nàn công khai (Mục 1.5) có đủ không, hay nhóm cần đo trên sơ đồ do công cụ thật (GitDiagram, DeepWiki) sinh ra?
+4. Nhu cầu suy ra từ khảo sát và phàn nàn công khai (Mục 1.5) có đủ không, hay nhóm cần đo trên sơ đồ do công cụ thật (GitDiagram, DeepWiki) sinh ra?
