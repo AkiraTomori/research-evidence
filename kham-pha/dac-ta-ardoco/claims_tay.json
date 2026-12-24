@@ -1,0 +1,33 @@
+{
+ "mediastore": {
+  "claims": [
+   {"edge": "UserDBAdapter->DB", "cau": [12, 29, 30], "ghi_chu": "queries the database; encapsulate database access"},
+   {"edge": "MediaManagement->TagWatermarking", "cau": [17], "ghi_chu": "forwards these audio files from the TagWatermarking component to the user"},
+   {"edge": "MediaAccess->DB", "cau": [27, 34], "ghi_chu": "encapsulates database access; fetches meta-data from the Database"}
+  ],
+  "ngam": [
+   {"edge": "MediaManagement->FileStorage", "cau": [9], "ghi_chu": "fetches audio files from a specific location"},
+   {"edge": "TagWatermarking->Reencoding", "cau": [15, 16], "ghi_chu": "re-encoded files are watermarked by TagWatermarking"},
+   {"edge": "MediaAccess->FileStorage", "cau": [26], "ghi_chu": "stores it at the predefined location"},
+   {"edge": "AudioAccess->DB", "cau": [25], "ghi_chu": "AudioAccess không có trong danh sách component"}
+  ]
+ },
+ "teastore": {
+  "claims": [
+   {"edge": "WebUI->ImageProvider", "cau": [2, 7, 10], "ghi_chu": "retrieves images from the Image Provider"},
+   {"edge": "Auth->Registry", "cau": [38, 41], "ghi_chu": "mở rộng: service instances register themselves at the registry"},
+   {"edge": "ImageProvider->Registry", "cau": [38, 41], "ghi_chu": "mở rộng"},
+   {"edge": "Persistence->Registry", "cau": [38, 41], "ghi_chu": "mở rộng"},
+   {"edge": "Recommender->Registry", "cau": [38, 41], "ghi_chu": "mở rộng"},
+   {"edge": "WebUI->Registry", "cau": [38, 41], "ghi_chu": "mở rộng"}
+  ],
+  "ngam": [
+   {"edge": "WebUI->Persistence", "cau": [4], "ghi_chu": "Data is retrieved from the PersistenceProvider (không nêu chủ ngữ)"},
+   {"edge": "WebUI->Recommender", "cau": [4], "ghi_chu": "product recommendations from the Recommender service (không nêu chủ ngữ)"},
+   {"edge": "WebUI->Auth", "cau": [3], "ghi_chu": "Users are authenticated by the Auth service"},
+   {"edge": "Recommender->PopularityBasedRecommender", "cau": [31], "ghi_chu": "fallback algorithm based on the general item popularity"},
+   {"edge": "Recommender->SlopeOneRecommender", "cau": [32, 33, 34], "ghi_chu": "Slope One"},
+   {"edge": "Recommender->OrderBasedRecommender", "cau": [35], "ghi_chu": "order-based nearest-neighbor approach"}
+  ]
+ }
+}

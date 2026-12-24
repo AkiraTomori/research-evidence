@@ -1,0 +1,128 @@
+{
+ "edges": [
+  {
+   "edge": "WebUI->ImageProvider",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:54",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:110"
+   ],
+   "reason": "WebUI preinitializes load balancers for Service.IMAGE at startup. StatusServlet calls the image REST endpoint through the load balancer."
+  },
+  {
+   "edge": "Auth->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:68",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:56"
+   ],
+   "reason": "AuthStartup registers with and unregisters from the registry through RegistryClient."
+  },
+  {
+   "edge": "ImageProvider->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:66",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:49"
+   ],
+   "reason": "ImageProviderStartup registers with and unregisters from the registry through RegistryClient."
+  },
+  {
+   "edge": "Persistence->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/daemons/InitialDataGenerationDaemon.java:76",
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/daemons/InitialDataGenerationDaemon.java:56"
+   ],
+   "reason": "The persistence daemon registers with and unregisters from the registry through RegistryClient."
+  },
+  {
+   "edge": "Recommender->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:75",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:61"
+   ],
+   "reason": "RecommenderStartup registers with and unregisters from the registry through RegistryClient."
+  },
+  {
+   "edge": "WebUI->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:56",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:45"
+   ],
+   "reason": "WebuiStartup registers with and unregisters from the registry through RegistryClient. StatusServlet also queries the registry for server lists."
+  }
+ ],
+ "missing_edges": [
+  {
+   "edge": "Auth->Persistence",
+   "evidence": [
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:67"
+   ],
+   "reason": "Auth preinitializes load balancers for Service.PERSISTENCE."
+  },
+  {
+   "edge": "ImageProvider->Persistence",
+   "evidence": [
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:194",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:61"
+   ],
+   "reason": "ImageProvider waits for Persistence at startup. SetupController calls the persistence REST endpoints for products and categories."
+  },
+  {
+   "edge": "Recommender->Persistence",
+   "evidence": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java:138",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:73"
+   ],
+   "reason": "Recommender waits for Persistence at startup and calls it through the load balancer during training."
+  },
+  {
+   "edge": "WebUI->Persistence",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseActionServlet.java:67",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:95"
+   ],
+   "reason": "WebUI calls persistence REST operations such as generatedb and the status check."
+  },
+  {
+   "edge": "WebUI->Recommender",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/DataBaseActionServlet.java:84",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:129"
+   ],
+   "reason": "WebUI multicasts train and status requests to the recommender."
+  },
+  {
+   "edge": "WebUI->Auth",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:54"
+   ],
+   "reason": "WebUI preinitializes the load balancer for Service.AUTH."
+  },
+  {
+   "edge": "ImageProvider->Registry (instance lookup)",
+   "evidence": [
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:712"
+   ],
+   "reason": "SetupController asks the registry for the image service instances to decide whether it is the first ImageProvider. This duplicates the registry edge already in the diagram."
+  },
+  {
+   "edge": "Persistence->Persistence",
+   "evidence": [
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/repository/CacheManager.java:52",
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/repository/DataGenerator.java:415"
+   ],
+   "reason": "Persistence multicasts cache and data-generation REST calls to other persistence instances."
+  },
+  {
+   "edge": "Recommender->Recommender",
+   "evidence": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/TrainingSynchronizer.java:214"
+   ],
+   "reason": "The recommender multicasts to other recommender instances to synchronize training."
+  }
+ ]
+}

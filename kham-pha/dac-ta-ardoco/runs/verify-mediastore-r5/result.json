@@ -1,0 +1,41 @@
+{
+ "edges": [
+  {
+   "edge": "UserDBAdapter->DB",
+   "verdict": "supported",
+   "evidence": [
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:42",
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/DbManager.java:37"
+   ],
+   "reason": "UserDBAdapterImpl injects DbManager with @EJB. DbManager gets a JPA EntityManager through @PersistenceContext(name=\"Mediastore\")."
+  },
+  {
+   "edge": "MediaManagement->TagWatermarking",
+   "verdict": "not_supported",
+   "evidence": [
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:61",
+    "Implementation/mediastore.basic/ejbconfig.xml:40-49"
+   ],
+   "reason": "MediaManagementImpl has no reference to TagWatermarking. Its IDownload required interface is wired in ejbconfig.xml to mediaaccess/IDownloadMediaAccess, not to tagwatermarking. The wiring could be changed in configuration, but the default config doesn't do that."
+  }
+ ],
+ "missing_edges": [
+  {
+   "edge": "MediaManagement->MediaAccess",
+   "evidence": [
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:57",
+    "Implementation/mediastore.basic/ejbconfig.xml:20-28",
+    "Implementation/mediastore.basic/ejbconfig.xml:40-49"
+   ],
+   "reason": "MediaManagement resolves IMediaAccess and IDownload to the mediaaccess EJB through ejbconfig.xml."
+  },
+  {
+   "edge": "TagWatermarking->MediaAccess",
+   "evidence": [
+    "Implementation/mediastore.basic/ejbconfig.xml:108-118",
+    "Implementation/mediastore.ejb.tagwatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/tagwatermarking/TagWatermarkingImpl.java:45"
+   ],
+   "reason": "TagWatermarking's required IDownload interface is wired to mediaaccess/IDownloadMediaAccess in ejbconfig.xml."
+  }
+ ]
+}

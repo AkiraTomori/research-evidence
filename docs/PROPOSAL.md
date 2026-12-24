@@ -60,7 +60,8 @@ Những giới hạn ảnh hưởng tới mọi con số trong báo cáo:
 - Các tập test đã dùng một lần. Mọi cách sửa tiếp theo phải đo trên dữ liệu mới.
 - Tên đề tài nhấn "đa tác tử", nhưng bằng chứng hiện có không cho thấy nhiều agent tốt hơn một agent.
 - F1 (lần chạy sót âm thầm), kết quả mạnh nhất về số liệu, được tìm ra trong bài toán do nhóm dựng (kiểm sơ đồ cài lỗi 250 mũi tên), chưa nối được với một nhu cầu người dùng đã ghi nhận (Mục 1.5).
-- Phần "đặc tả ngôn ngữ tự nhiên" trong tên đề tài mới có tùy chọn `--spec` trong MVP, chạy thử 1 lần, chưa được đánh giá.
+- Phần "đặc tả ngôn ngữ tự nhiên" trong tên đề tài: MVP mới có tùy chọn `--spec`. Pilot đối chiếu tài liệu với code trên ArDoCo (Mục 5.12) chưa đạt luật; tài liệu có rất ít câu khẳng định quan hệ.
+- Ở vùng phụ thuộc code tĩnh, một script tìm tên không dùng AI đã đạt 96.5% (Mục 5.3). Giá trị của agent nằm ở vùng script không thấy (Mục 5.11).
 
 ## Thuật ngữ dùng trong báo cáo
 
@@ -134,7 +135,7 @@ Không phải mọi số liệu trong báo cáo đều xuất phát từ nhu c�
 | Sơ đồ kiến trúc lỗi thời là vấn đề | ✅ Có | Khảo sát ICSA 2024: 64% coi là vấn đề lớn [1] |
 | Sơ đồ do AI vẽ sai, có quan hệ bịa hoặc thiếu | ✅ Có | Người dùng GitDiagram, DeepWiki phàn nàn công khai [6] |
 | Công cụ kiểm qua import sót nhiều | ✅ Có | Đo trực tiếp trên luật của các công cụ đó; Arrowproof tự ghi giới hạn này trong README |
-| Sơ đồ DeepWiki có mũi tên sai thật ở mức class | 📝 Có, tỉ lệ chưa biết | Đã đo trên 243 mũi tên class → class của 3 repo (REPORT, TN14): có mũi tên nhầm sang class tên gần giống, nhưng phần lớn mũi tên "không căn cứ" là quan hệ có thật ở mức khác (qua interface, dữ liệu, HTTP) |
+| Sơ đồ DeepWiki có mũi tên sai thật ở mức class | ✅ Có (nhãn nháp) | 243 mũi tên class → class của 3 repo (REPORT, TN14–TN15): 4.5% sai hẳn (có ca nhầm sang class tên gần giống), 19% vẽ ngược chiều, 10% là quan hệ ở mức khác. Nhãn do Claude gán, chưa có người kiểm thứ hai |
 | F5: agent thêm quan hệ bịa khi vẽ sơ đồ cho tài liệu | ✅ Khá sát | Đúng loại lỗi người dùng GitDiagram than phiền. Mới đo ở mức class, trên 8 package |
 | F1: lần chạy sót âm thầm khi agent kiểm sơ đồ 250 mũi tên | ❌ Chưa | Nhóm tìm ra trong bài toán do chính nhóm dựng: sơ đồ cài lỗi, kích thước do nhóm chọn. Chưa có ai nói họ cần kiểm một sơ đồ class 250 mũi tên bằng agent. Lập luận hiện có là suy luận: công cụ nào dựa vào một lần chạy agent đều chịu rủi ro này |
 | F3, F4: quan hệ ngầm định, có điều kiện | 📝 Một phần | Có trong code thật (gateway Zuul, `@Profile`), nhưng chưa thấy ai phàn nàn về chúng |
@@ -468,7 +469,27 @@ Kết luận theo luật: ✅ đạt. Trong 20 lượt, MVP đề xuất 631 qua
 
 Chi tiết: REPORT, TN14. Chi phí $4.90.
 
-### 5.11. Khoảng tin cậy sơ bộ
+### 5.11. Nhãn tay ở vùng script không thấy
+
+Trong 101 mũi tên DeepWiki mà Spoon và script tìm tên không thấy, nhóm gán nhãn tay (bản nháp do Claude gán, chưa có người kiểm thứ hai) theo câu hỏi "khi chạy với cấu hình mặc định, A có gọi hoặc dùng B không". Kết quả: 30 mũi tên đúng khi chạy (qua interface, đăng ký listener, bản cài đặt), 9 đúng tùy cấu hình, 62 không đúng ở mức class.
+
+| Cách làm | Giữ đúng (30) | Bỏ đúng (62) | Độ đúng |
+|---|---|---|---|
+| Script tìm tên | 0% | 100% | 67.4% |
+| Script dò đường qua interface trong Spoon | 90% | 81% | 83.7% |
+| Công cụ (5 lượt) | 69% | 100% | 89.8% |
+
+- ✅ Công cụ không giữ sai mũi tên nào (0/310 lượt) ở vùng script tĩnh không thấy. Đây là số đo không phụ thuộc vào việc nhãn và bước quét cùng là phân tích tĩnh.
+- 📝 Công cụ không ổn định ở mũi tên qua listener (6/7 mũi tên đổi kết luận giữa các lượt) và qua bản cài đặt của interface nguồn (6/8). Mũi tên tới bản cài đặt duy nhất của interface thì ổn định (61/65 lượt).
+- 📝 Dữ liệu là dev (công cụ đã chạy trên đúng 101 mũi tên này); cần repo mới để khẳng định.
+
+Chi tiết: REPORT, TN15.
+
+### 5.12. Pilot đặc tả ↔ code
+
+Trên tài liệu kiến trúc của MediaStore và TeaStore (benchmark ArDoCo), theo luật chốt trước: **chưa đạt**. Tìm được 1 câu tài liệu mâu thuẫn với cấu hình mặc định của code (MediaManagement lấy file từ TagWatermarking); agent kiểm câu khẳng định khớp đáp án 93.3%; LLM tự rút câu khẳng định chỉ đạt 58.3% recall, chủ yếu vì luật rút tay của nhóm có bước mở rộng không có trong prompt. Hai tài liệu chỉ có 3 và 6 câu khẳng định quan hệ, còn code có 24/32 quan hệ mà tài liệu không nhắc. Chi tiết: REPORT, TN16.
+
+### 5.13. Khoảng tin cậy sơ bộ
 
 Khoảng tin cậy Wilson 95% cho biết tỉ lệ thật có thể nằm trong khoảng nào khi số lần đo còn ít:
 
@@ -482,7 +503,7 @@ Khoảng tin cậy Wilson 95% cho biết tỉ lệ thật có thể nằm trong 
 
 Các lần chạy cùng một sơ đồ không độc lập hẳn (tỉ lệ sót âm thầm phụ thuộc repo, từ 0/5 đến 4/5), nên đây là khoảng lạc quan. Báo cáo chính thức cần phân tích theo sơ đồ hoặc thêm sơ đồ.
 
-### 5.12. Giới hạn của phần đánh giá
+### 5.14. Giới hạn của phần đánh giá
 
 - Chỉ Java/Spring, chỉ model Sonnet.
 - Nhãn Spoon và các bộ quét là phân tích tĩnh, khớp theo tên class; đã thấy nhãn sai do trùng tên (JabRef `Dialog`).
@@ -498,7 +519,8 @@ Các lần chạy cùng một sơ đồ không độc lập hẳn (tỉ lệ só
 1. Một công cụ sinh và kiểm sơ đồ kiến trúc trong đó mỗi mũi tên đều có bằng chứng đã được máy kiểm lại. Hiện có MVP mức class cho một package (bỏ nhầm 0/478 trên tập test). Các cơ chế bên trong đã đo riêng trên tập test: cứu 9/10 lần sót âm thầm (83.58% → 97.20%), gỡ 95.3% quan hệ bịa với gỡ nhầm 0.3%. Còn phải chứng minh lại khi chạy toàn bộ trong công cụ, trên sơ đồ lớn và mức microservice.
 2. Năm failure case của agent mạnh khi làm sơ đồ kiến trúc (F1–F5), mỗi case có ví dụ thật, được đo lặp lại, và có cơ chế xử lý đã đo.
 3. Đánh giá có hệ thống các cách làm hiện có trên cùng dữ liệu có nhãn: LLM sinh trực tiếp, kiểm qua import, `build_gt`, agent một mình. Các công cụ kiểm qua import được đo trên 2013 quan hệ mức class và 137 quan hệ mức service; trước đó nhóm chưa thấy đánh giá có hệ thống nào cho chúng.
-4. Thêm trạng thái "có điều kiện", "ngầm định", "gián tiếp" cho quan hệ trên sơ đồ. Hiện "gián tiếp" đã có trong MVP; "có điều kiện" do agent gán; "ngầm định" mới ở dạng thí nghiệm và luật chưa đạt.
+4. Ở vùng quan hệ mà script tĩnh không thấy (qua interface, listener, bản cài đặt), công cụ không giữ sai mũi tên nào trên 101 mũi tên DeepWiki có nhãn tay (bản nháp), và giữ đúng 69% mũi tên đúng khi chạy.
+5. Thêm trạng thái "có điều kiện", "ngầm định", "gián tiếp" cho quan hệ trên sơ đồ. Hiện "gián tiếp" đã có trong MVP; "có điều kiện" do agent gán; "ngầm định" mới ở dạng thí nghiệm và luật chưa đạt.
 
 ### 6.2. Đối chiếu với câu hỏi ở Mục 1
 

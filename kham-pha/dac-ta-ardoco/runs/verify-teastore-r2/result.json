@@ -1,0 +1,96 @@
+{
+ "edges": [
+  {
+   "edge": "WebUI->ImageProvider",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/IndexServlet.java:60",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java:92"
+   ],
+   "reason": "WebUI servlets call LoadBalancedImageOperations to fetch images from the image service at runtime. I did not open LoadBalancedImageOperations itself."
+  },
+  {
+   "edge": "Auth->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:68",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:56"
+   ],
+   "reason": "AuthStartup calls RegistryClient.register on startup and unregister on shutdown."
+  },
+  {
+   "edge": "ImageProvider->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:66",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/SetupController.java:712"
+   ],
+   "reason": "ImageProviderStartup registers with the registry and unregisters on shutdown. SetupController queries the registry for IMAGE servers."
+  },
+  {
+   "edge": "Persistence->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/daemons/InitialDataGenerationDaemon.java:76",
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/daemons/InitialDataGenerationDaemon.java:56"
+   ],
+   "reason": "InitialDataGenerationDaemon calls RegistryClient.register and unregister."
+  },
+  {
+   "edge": "Recommender->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:75",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:61"
+   ],
+   "reason": "RecommenderStartup registers with and unregisters from the registry."
+  },
+  {
+   "edge": "WebUI->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:56",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:45"
+   ],
+   "reason": "WebuiStartup registers with and unregisters from the registry."
+  }
+ ],
+ "missing_edges": [
+  {
+   "edge": "ImageProvider->Persistence",
+   "evidence": [
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:61"
+   ],
+   "reason": "ImageProvider waits for the PERSISTENCE service to become available before it registers."
+  },
+  {
+   "edge": "Recommender->Persistence",
+   "evidence": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:73",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RetrainDaemon.java:61"
+   ],
+   "reason": "Recommender waits for PERSISTENCE before it registers and before it retrains."
+  },
+  {
+   "edge": "WebUI->Persistence",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:73"
+   ],
+   "reason": "WebUI StatusServlet looks up PERSISTENCE servers in the registry. This only shows a status check, not data calls."
+  },
+  {
+   "edge": "WebUI->Auth",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:71"
+   ],
+   "reason": "WebUI StatusServlet looks up AUTH servers in the registry. This only shows a status check, not login calls."
+  },
+  {
+   "edge": "WebUI->Recommender",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:77"
+   ],
+   "reason": "WebUI StatusServlet looks up RECOMMENDER servers in the registry. This only shows a status check, not recommendation calls."
+  }
+ ]
+}

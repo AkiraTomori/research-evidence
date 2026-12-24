@@ -1,0 +1,82 @@
+{
+ "edges": [
+  {
+   "edge": "WebUI->ImageProvider",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/IndexServlet.java:60",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/ProductServlet.java:92"
+   ],
+   "reason": "WebUI servlets call LoadBalancedImageOperations (getWebImage, getProductImages). These are REST calls to the image service."
+  },
+  {
+   "edge": "Auth->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:68",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:56"
+   ],
+   "reason": "AuthStartup calls RegistryClient.register on startup and unregister on shutdown."
+  },
+  {
+   "edge": "ImageProvider->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:66",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:49"
+   ],
+   "reason": "ImageProviderStartup registers with and unregisters from the registry through RegistryClient."
+  },
+  {
+   "edge": "Persistence->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/daemons/InitialDataGenerationDaemon.java:76",
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/daemons/InitialDataGenerationDaemon.java:56"
+   ],
+   "reason": "InitialDataGenerationDaemon calls RegistryClient.register and unregister."
+  },
+  {
+   "edge": "Recommender->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:75",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:61"
+   ],
+   "reason": "RecommenderStartup registers with and unregisters from the registry."
+  },
+  {
+   "edge": "WebUI->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:56",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:45"
+   ],
+   "reason": "WebuiStartup registers and unregisters through RegistryClient. StatusServlet also queries the registry for servers."
+  }
+ ],
+ "missing_edges": [
+  {
+   "edge": "ImageProvider->Persistence",
+   "evidence": [
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:61"
+   ],
+   "reason": "ImageProviderStartup waits for Service.PERSISTENCE to be available before it registers."
+  },
+  {
+   "edge": "Recommender->Persistence",
+   "evidence": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:73",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RetrainDaemon.java:61"
+   ],
+   "reason": "The recommender waits for the Persistence service before it registers and before it retrains."
+  },
+  {
+   "edge": "WebUI->Auth",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/StatusServlet.java:71"
+   ],
+   "reason": "StatusServlet looks up Auth servers in the registry. I did not open the Auth REST client calls, so this is only the status lookup."
+  }
+ ]
+}

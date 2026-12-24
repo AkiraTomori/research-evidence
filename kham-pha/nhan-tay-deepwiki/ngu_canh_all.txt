@@ -1,0 +1,2525 @@
+
+######## apollo|AdminService->ReleaseMessage
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AdminService.java']
+B: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/ReleaseMessage.java']
+-- khai báo + field của A
+31: public class AdminService {
+32: private static final Logger logger = LoggerFactory.getLogger(AdminService.class);
+34: private final AppService appService;
+35: private final AppNamespaceService appNamespaceService;
+36: private final ClusterService clusterService;
+37: private final NamespaceService namespaceService;
+50: String createBy = app.getDataChangeCreatedBy();
+51: App createdApp = appService.save(app);
+53: String appId = createdApp.getAppId();
+66: String appId = app.getAppId();
+70: List<Cluster> managedClusters = clusterService.findParentClusters(appId);
+-- khai báo của B
+36: public class ReleaseMessage {
+-- file nhắc cả A và B (bỏ test):
+  apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/DatabaseMessageSender.java
+    69: Tracer.logEvent("Apollo.AdminService.ReleaseMessage", message);
+    70: Transaction transaction = Tracer.newTransaction("Apollo.AdminService", "sendMessage");
+    72: ReleaseMessage newMessage = releaseMessageRepository.save(new ReleaseMessage(message));
+    106: ReleaseMessage releaseMessage = releaseMessageRepository.findById(id).orElse(null);
+    112: List<ReleaseMessage> messages =
+    120: String.format("ReleaseMessage.Clean.%s", toRemove.getMessage()),
+-- A trong code của B: 0
+
+
+######## apollo|AdminServiceAPI->AdminServiceApplication
+A: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/AdminServiceAPI.java']
+B: ['apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/AdminServiceApplication.java']
+-- khai báo + field của A
+45: public class AdminServiceAPI {
+82: private ParameterizedTypeReference<PageDTO<NamespaceDTO>> namespacePageDTO =
+85: private ParameterizedTypeReference<Map<String, Boolean>> typeReference =
+96: ResponseEntity<PageDTO<NamespaceDTO>> entity = restTemplate.get(env,
+170: Integer count =
+202: private final ParameterizedTypeReference<PageDTO<ItemDTO>> itemPageDTO =
+205: private final ParameterizedTypeReference<PageDTO<ItemInfoDTO>> pageItemInfoDTO =
+226: ResponseEntity<PageDTO<ItemInfoDTO>> entity = restTemplate.get(env,
+287: ResponseEntity<PageDTO<ItemDTO>> entity = restTemplate.get(env,
+364: private static final Joiner JOINER = Joiner.on(",");
+406: HttpHeaders headers = new HttpHeaders();
+409: MultiValueMap<String, String> parameters = new LinkedMultiValueMap<>();
+414: HttpEntity<MultiValueMap<String, String>> entity = new HttpEntity<>(parameters, headers);
+423: HttpHeaders headers = new HttpHeaders();
+426: MultiValueMap<String, String> parameters = new LinkedMultiValueMap<>();
+432: HttpEntity<MultiValueMap<String, String>> entity = new HttpEntity<>(parameters, headers);
+502: private Joiner joiner = Joiner.on(",");
+503: private ParameterizedTypeReference<PageDTO<InstanceDTO>> pageInstanceDtoType =
+507: ResponseEntity<PageDTO<InstanceDTO>> entity = restTemplate.get(env,
+526: ResponseEntity<PageDTO<InstanceDTO>> entity = restTemplate.get(env,
+536: Integer count = restTemplate.get(env,
+593: private ParameterizedTypeReference<PageDTO<ReleaseHistoryDTO>> type =
+-- khai báo của B
+37: public class AdminServiceApplication {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+
+
+######## apollo|AdminServiceAPI->ApolloAuditHttpInterceptor
+A: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/AdminServiceAPI.java']
+B: ['apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditHttpInterceptor.java']
+-- khai báo + field của A
+45: public class AdminServiceAPI {
+82: private ParameterizedTypeReference<PageDTO<NamespaceDTO>> namespacePageDTO =
+85: private ParameterizedTypeReference<Map<String, Boolean>> typeReference =
+96: ResponseEntity<PageDTO<NamespaceDTO>> entity = restTemplate.get(env,
+170: Integer count =
+202: private final ParameterizedTypeReference<PageDTO<ItemDTO>> itemPageDTO =
+205: private final ParameterizedTypeReference<PageDTO<ItemInfoDTO>> pageItemInfoDTO =
+226: ResponseEntity<PageDTO<ItemInfoDTO>> entity = restTemplate.get(env,
+287: ResponseEntity<PageDTO<ItemDTO>> entity = restTemplate.get(env,
+364: private static final Joiner JOINER = Joiner.on(",");
+406: HttpHeaders headers = new HttpHeaders();
+409: MultiValueMap<String, String> parameters = new LinkedMultiValueMap<>();
+414: HttpEntity<MultiValueMap<String, String>> entity = new HttpEntity<>(parameters, headers);
+423: HttpHeaders headers = new HttpHeaders();
+426: MultiValueMap<String, String> parameters = new LinkedMultiValueMap<>();
+432: HttpEntity<MultiValueMap<String, String>> entity = new HttpEntity<>(parameters, headers);
+502: private Joiner joiner = Joiner.on(",");
+503: private ParameterizedTypeReference<PageDTO<InstanceDTO>> pageInstanceDtoType =
+507: ResponseEntity<PageDTO<InstanceDTO>> entity = restTemplate.get(env,
+526: ResponseEntity<PageDTO<InstanceDTO>> entity = restTemplate.get(env,
+536: Integer count = restTemplate.get(env,
+593: private ParameterizedTypeReference<PageDTO<ReleaseHistoryDTO>> type =
+-- khai báo của B
+26: public class ApolloAuditHttpInterceptor implements ClientHttpRequestInterceptor {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+
+
+######## apollo|AdminServiceAPI->RetryableRestTemplate
+A: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/AdminServiceAPI.java']
+B: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java']
+-- khai báo + field của A
+45: public class AdminServiceAPI {
+82: private ParameterizedTypeReference<PageDTO<NamespaceDTO>> namespacePageDTO =
+85: private ParameterizedTypeReference<Map<String, Boolean>> typeReference =
+96: ResponseEntity<PageDTO<NamespaceDTO>> entity = restTemplate.get(env,
+170: Integer count =
+202: private final ParameterizedTypeReference<PageDTO<ItemDTO>> itemPageDTO =
+205: private final ParameterizedTypeReference<PageDTO<ItemInfoDTO>> pageItemInfoDTO =
+226: ResponseEntity<PageDTO<ItemInfoDTO>> entity = restTemplate.get(env,
+287: ResponseEntity<PageDTO<ItemDTO>> entity = restTemplate.get(env,
+364: private static final Joiner JOINER = Joiner.on(",");
+406: HttpHeaders headers = new HttpHeaders();
+409: MultiValueMap<String, String> parameters = new LinkedMultiValueMap<>();
+414: HttpEntity<MultiValueMap<String, String>> entity = new HttpEntity<>(parameters, headers);
+423: HttpHeaders headers = new HttpHeaders();
+426: MultiValueMap<String, String> parameters = new LinkedMultiValueMap<>();
+432: HttpEntity<MultiValueMap<String, String>> entity = new HttpEntity<>(parameters, headers);
+502: private Joiner joiner = Joiner.on(",");
+503: private ParameterizedTypeReference<PageDTO<InstanceDTO>> pageInstanceDtoType =
+507: ResponseEntity<PageDTO<InstanceDTO>> entity = restTemplate.get(env,
+526: ResponseEntity<PageDTO<InstanceDTO>> entity = restTemplate.get(env,
+536: Integer count = restTemplate.get(env,
+593: private ParameterizedTypeReference<PageDTO<ReleaseHistoryDTO>> type =
+-- khai báo của B
+58: public class RetryableRestTemplate {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+
+
+######## apollo|ApolloAuditHttpInterceptor->AdminServiceAPI
+A: ['apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditHttpInterceptor.java']
+B: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/AdminServiceAPI.java']
+-- khai báo + field của A
+26: public class ApolloAuditHttpInterceptor implements ClientHttpRequestInterceptor {
+28: private final ApolloAuditTraceContext traceContext;
+-- khai báo của B
+45: public class AdminServiceAPI {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+
+
+######## apollo|ApolloAuditLogApi->ApolloAuditLogDTO
+A: ['apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/api/ApolloAuditLogApi.java']
+B: ['apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/dto/ApolloAuditLogDTO.java']
+-- khai báo + field của A
+25: public interface ApolloAuditLogApi extends ApolloAuditLogRecordApi, ApolloAuditLogQueryApi {
+-- khai báo của B
+21: public class ApolloAuditLogDTO {
+-- file nhắc cả A và B (bỏ test):
+  apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java
+    38: public class ApolloAuditLogApiJpaImpl implements ApolloAuditLogApi {
+    125: public List<ApolloAuditLogDTO> queryLogs(int page, int size) {
+    130: public List<ApolloAuditLogDTO> queryLogsByOpName(String opName, Date startDate, Date endDate,
+    157: public List<ApolloAuditLogDTO> searchLogByNameOrTypeOrOperator(String query, int page, int size) {
+  apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiNoOpImpl.java
+    28: public class ApolloAuditLogApiNoOpImpl implements ApolloAuditLogApi {
+    51: public List<ApolloAuditLogDTO> queryLogs(int page, int size) {
+    56: public List<ApolloAuditLogDTO> queryLogsByOpName(String opName, Date startDate, Date endDate,
+    73: public List<ApolloAuditLogDTO> searchLogByNameOrTypeOrOperator(String query, int page, int size) {
+  apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/controller/ApolloAuditController.java
+    42: private final ApolloAuditLogApi api;
+    45: public ApolloAuditController(ApolloAuditLogApi api, ApolloAuditProperties properties) {
+    57: public List<ApolloAuditLogDTO> findAllAuditLogs(int page, int size) {
+    69: public List<ApolloAuditLogDTO> findAllAuditLogsByOpNameAndTime(@RequestParam String opName,
+    88: public List<ApolloAuditLogDTO> findAuditLogsByNameOrTypeOrOperator(@RequestParam String query,
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['ApolloAuditLogApiJpaImpl', 'ApolloAuditLogApiNoOpImpl']; trong đó dùng B: []
+
+
+######## apollo|App->AppNamespace
+A: ['apollo-common/src/main/java/com/ctrip/framework/apollo/common/entity/App.java']
+B: ['apollo-common/src/main/java/com/ctrip/framework/apollo/common/entity/AppNamespace.java']
+-- khai báo + field của A
+37: public class App extends BaseEntity {
+42: private String name;
+49: private String appId;
+52: private String orgId;
+55: private String orgName;
+59: private String ownerName;
+63: private String ownerEmail;
+124: private App app = new App();
+-- khai báo của B
+40: public class AppNamespace extends BaseEntity {
+-- file nhắc cả A và B (bỏ test):
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/ConfigFileUtils.java
+    194: public static String genAppInfoPath(App app) {
+    201: public static String genAppNamespaceInfoPath(AppNamespace appNamespace) {
+    209: public static String genClusterInfoPath(App app, Env env, ClusterDTO cluster) {
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/AdminServiceAPI.java
+    62: @ApolloAuditLog(type = OpType.RPC, name = "App.createInRemote")
+    67: @ApolloAuditLog(type = OpType.RPC, name = "App.updateInRemote")
+    72: @ApolloAuditLog(type = OpType.RPC, name = "App.deleteInRemote")
+    121: @ApolloAuditLog(type = OpType.RPC, name = "AppNamespace.createInRemote")
+    127: @ApolloAuditLog(type = OpType.RPC, name = "AppNamespace.createMissingAppNamespaceInRemote")
+    140: * Loads the AppNamespace whose name the environment's database matches with the given one, or
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java
+    261: failures.add("AppNamespace metadata");
+    313: App toImportApp = gson.fromJson(appInfo, App.class);
+    321: App managedApp = appService.load(appId);
+    337: AppNamespace toImportPubAppNS = gson.fromJson(appNamespace, AppNamespace.class);
+    343: AppNamespace managedAppNamespace =
+    348: managedAppNamespace = new AppNamespace();
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceService.java
+    66: public List<AppNamespace> findPublicAppNamespaces() {
+    74: public AppNamespace findPublicAppNamespace(String namespaceName) {
+    75: List<AppNamespace> appNamespaces =
+    85: private List<AppNamespace> findAllPrivateAppNamespaces(String namespaceName) {
+    89: public AppNamespace findByAppIdAndName(String appId, String namespaceName) {
+    93: public List<AppNamespace> findByAppId(String appId) {
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java
+    89: * List<ownerName> -> List<App> -> List<Env> -> List<Namespace>
+    109: * List<App> -> List<Env> -> List<Namespace>
+    115: App app = appService.load(appId);
+    117: throw new BadRequestException("App not found: " + appId);
+    141: List<App> hasPermissionApps = findHasPermissionApps();
+    168: private List<App> findHasPermissionApps() {
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/NamespaceController.java
+    119: @ApolloAuditLog(type = OpType.CREATE, name = "AppNamespace.create")
+    142: @ApolloAuditLog(type = OpType.DELETE, name = "AppNamespace.delete")
+    296: AppNamespace permissionModel = new AppNamespace();
+    329: App app = appService.load(appId);
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java
+    194: // region App/AppNamespace conversions
+    195: public static OpenAppNamespaceDTO fromAppNamespace(AppNamespace appNamespace) {
+    204: public static AppNamespace toAppNamespace(OpenAppNamespaceDTO openAppNamespaceDTO) {
+    206: AppNamespace result = BeanUtils.transform(AppNamespace.class, openAppNamespaceDTO);
+    234: public static List<OpenAppDTO> fromApps(final List<App> apps) {
+    241: public static OpenAppDTO fromApp(final App app) {
+  apollo-audit/apollo-audit-annotation/src/main/java/com/ctrip/framework/apollo/audit/annotation/ApolloAuditLogDataInfluenceTableField.java
+    35: * public class App {
+    41: * @ApolloAuditLog(type=OpType.DELETE,name="AppNamespace.batchDeleteByAppId")
+    42: * public AppNamespace batchDeleteByAppId(
+    44: *   @ApolloAuditLogDataInfluenceTable(tableName="AppNamespace")
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng BaseEntity; bản cài đặt/lớp con của BaseEntity: ['AccessKey', 'ApolloAuditLog', 'ApolloAuditLogDataInfluence', 'App', 'AppNamespace', 'Audit', 'Cluster', 'Commit', 'Consumer', 'ConsumerRole', 'ConsumerToken', 'Favorite'] ... (25)
+
+
+######## apollo|App->Cluster
+A: ['apollo-common/src/main/java/com/ctrip/framework/apollo/common/entity/App.java']
+B: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Cluster.java']
+-- khai báo + field của A
+37: public class App extends BaseEntity {
+42: private String name;
+49: private String appId;
+52: private String orgId;
+55: private String orgName;
+59: private String ownerName;
+63: private String ownerEmail;
+124: private App app = new App();
+-- khai báo của B
+36: public class Cluster extends BaseEntity implements Comparable<Cluster> {
+-- file nhắc cả A và B (bỏ test):
+  apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AdminService.java
+    49: public App createNewApp(App app) {
+    51: App createdApp = appService.save(app);
+    65: public void deleteApp(App app, String operator) {
+    68: logger.info("{} is deleting App:{}", operator, appId);
+    70: List<Cluster> managedClusters = clusterService.findParentClusters(appId);
+    74: for (Cluster cluster : managedClusters) {
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/constant/TracerEventType.java
+    29: String CREATE_APP = "App.Create";
+    31: String CREATE_CLUSTER = "Cluster.Create";
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/AdminServiceAPI.java
+    62: @ApolloAuditLog(type = OpType.RPC, name = "App.createInRemote")
+    67: @ApolloAuditLog(type = OpType.RPC, name = "App.updateInRemote")
+    72: @ApolloAuditLog(type = OpType.RPC, name = "App.deleteInRemote")
+    314: @ApolloAuditLog(type = OpType.RPC, name = "Cluster.createInRemote")
+    320: @ApolloAuditLog(type = OpType.RPC, name = "Cluster.deleteInRemote")
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/ClusterController.java
+    64: @ApolloAuditLog(type = OpType.CREATE, name = "Cluster.create")
+    94: @ApolloAuditLog(type = OpType.DELETE, name = "Cluster.delete")
+    121: throw new AccessDeniedException("App admin permission is required");
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java
+    194: // region App/AppNamespace conversions
+    234: public static List<OpenAppDTO> fromApps(final List<App> apps) {
+    241: public static OpenAppDTO fromApp(final App app) {
+    488: // region Cluster conversions
+    561: // region Env/Cluster info conversions
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng BaseEntity; bản cài đặt/lớp con của BaseEntity: ['AccessKey', 'ApolloAuditLog', 'ApolloAuditLogDataInfluence', 'App', 'AppNamespace', 'Audit', 'Cluster', 'Commit', 'Consumer', 'ConsumerRole', 'ConsumerToken', 'Favorite'] ... (25)
+
+
+######## apollo|App->Release
+A: ['apollo-common/src/main/java/com/ctrip/framework/apollo/common/entity/App.java']
+B: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Release.java']
+-- khai báo + field của A
+37: public class App extends BaseEntity {
+42: private String name;
+49: private String appId;
+52: private String orgId;
+55: private String orgName;
+59: private String ownerName;
+63: private String ownerEmail;
+124: private App app = new App();
+-- khai báo của B
+37: public class Release extends BaseEntity {
+-- file nhắc cả A và B (bỏ test):
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/constant/TracerEventType.java
+    21: String RELEASE_NAMESPACE = "Namespace.Release";
+    29: String CREATE_APP = "App.Create";
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java
+    194: // region App/AppNamespace conversions
+    234: public static List<OpenAppDTO> fromApps(final List<App> apps) {
+    241: public static OpenAppDTO fromApp(final App app) {
+    250: // region Release conversions
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng BaseEntity; bản cài đặt/lớp con của BaseEntity: ['AccessKey', 'ApolloAuditLog', 'ApolloAuditLogDataInfluence', 'App', 'AppNamespace', 'Audit', 'Cluster', 'Commit', 'Consumer', 'ConsumerRole', 'ConsumerToken', 'Favorite'] ... (25)
+
+
+######## apollo|BizConfig->DefaultConfigService
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/config/BizConfig.java']
+B: ['apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultConfigService.java']
+-- khai báo + field của A
+39: public class BizConfig extends RefreshableConfig {
+41: private static final Logger logger = LoggerFactory.getLogger(BizConfig.class);
+68: private static final Gson GSON = new Gson();
+70: private static final TimeUnit INTERVAL_TIME_UNIT = TimeUnit.SECONDS;
+72: private static final Type appIdValueLengthOverrideTypeReference =
+74: private static final Type namespaceValueLengthOverrideTypeReference =
+76: private static final Type releaseHistoryRetentionSizeOverrideTypeReference =
+79: private final BizDBPropertySource propertySource;
+91: String configuration = getValue("eureka.service.url", "");
+124: String appIdValueLengthOverrideString = getValue("appid.value.length.limit.override");
+130: String namespaceValueLengthOverrideString = getValue("namespace.value.length.limit.override");
+220: String overrideString = getValue("apollo.release-history.retention.size.override");
+305: Map<K, V> result = Maps.newHashMap();
+308: Map<K, V> parsed = GSON.fromJson(configValue, typeReference);
+-- khai báo của B
+35: public class DefaultConfigService extends AbstractConfigService {
+-- file nhắc cả A và B (bỏ test):
+  apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java
+    49: private final BizConfig bizConfig;
+    55: public ConfigServiceAutoConfiguration(final BizConfig bizConfig,
+    78: return new DefaultConfigService(releaseService, grayReleaseRulesHolder());
+-- A trong code của B: 0
+
+
+######## apollo|Cluster->Namespace
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Cluster.java']
+B: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Namespace.java']
+-- khai báo + field của A
+36: public class Cluster extends BaseEntity implements Comparable<Cluster> {
+39: private String name;
+42: private String appId;
+48: private String comment;
+-- khai báo của B
+33: public class Namespace extends BaseEntity {
+-- file nhắc cả A và B (bỏ test):
+  apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AppNamespaceService.java
+    66: Objects.requireNonNull(namespaceName, "Namespace must not be null");
+    71: Preconditions.checkArgument(namespaceName != null, "Namespace must not be null");
+    93: "appId or Namespace must not be null");
+    158: List<Cluster> clusters = clusterService.findParentClusters(appId);
+    160: for (Cluster cluster : clusters) {
+    168: Namespace namespace = new Namespace();
+  apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceService.java
+    98: public Namespace findOne(Long namespaceId) {
+    102: public Namespace findOne(String appId, String clusterName, String namespaceName) {
+    110: public Page<Namespace> findByItem(String itemKey, Pageable pageable) {
+    122: public Namespace findPublicNamespaceForAssociatedNamespace(String clusterName,
+    131: Namespace namespace = findOne(appId, clusterName, namespaceName);
+    151: Namespace defaultNamespace = findOne(appId, ConfigConsts.CLUSTER_NAME_DEFAULT, namespaceName);
+  apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceBranchService.java
+    61: public Namespace createBranch(String appId, String parentClusterName, String namespaceName,
+    63: Namespace childNamespace = findBranch(appId, parentClusterName, namespaceName);
+    68: Cluster parentCluster = clusterService.findOne(appId, parentClusterName);
+    74: Cluster childCluster = createChildCluster(appId, parentCluster, namespaceName, operator);
+    76: Cluster createdChildCluster = clusterService.saveWithoutInstanceOfAppNamespaces(childCluster);
+    84: public Namespace findBranch(String appId, String parentClusterName, String namespaceName) {
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/constant/TracerEventType.java
+    21: String RELEASE_NAMESPACE = "Namespace.Release";
+    23: String MODIFY_NAMESPACE_BY_TEXT = "Namespace.Modify.Text";
+    25: String MODIFY_NAMESPACE = "Namespace.Modify";
+    27: String SYNC_NAMESPACE = "Namespace.Sync";
+    31: String CREATE_CLUSTER = "Cluster.Create";
+    35: String CREATE_NAMESPACE = "Namespace.Create";
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/AdminServiceAPI.java
+    115: @ApolloAuditLog(type = OpType.RPC, name = "Namespace.createInRemote")
+    148: @ApolloAuditLog(type = OpType.RPC, name = "Namespace.deleteInRemote")
+    314: @ApolloAuditLog(type = OpType.RPC, name = "Cluster.createInRemote")
+    320: @ApolloAuditLog(type = OpType.RPC, name = "Cluster.deleteInRemote")
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java
+    296: // region Namespace conversions
+    488: // region Cluster conversions
+    561: // region Env/Cluster info conversions
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng BaseEntity; bản cài đặt/lớp con của BaseEntity: ['AccessKey', 'ApolloAuditLog', 'ApolloAuditLogDataInfluence', 'App', 'AppNamespace', 'Audit', 'Cluster', 'Commit', 'Consumer', 'ConsumerRole', 'ConsumerToken', 'Favorite'] ... (25)
+
+
+######## apollo|ConfigController->WatchKeysUtil
+A: ['apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java']
+B: ['apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/WatchKeysUtil.java']
+-- khai báo + field của A
+65: public class ConfigController {
+67: private final ConfigService configService;
+69: private final IncrementalSyncService incrementalSyncService;
+70: private final AppNamespaceServiceWithCache appNamespaceService;
+71: private final NamespaceUtil namespaceUtil;
+72: private final InstanceConfigAuditUtil instanceConfigAuditUtil;
+73: private final Gson gson;
+74: private final BizConfig bizConfig;
+77: private static final Type configurationTypeReference =
+103: String originalNamespace = namespace;
+113: ApolloNotificationMessages clientMessages = transformMessages(messagesAsString);
+115: List<Release> releases = Lists.newLinkedList();
+117: String appClusterNameLoaded = clusterName;
+119: Release currentAppRelease = configService.loadConfig(appId, clientIp, clientLabel, appId,
+131: Release publicRelease = this.findPublicConfig(appId, clientIp, clientLabel, clusterName,
+150: String latestMergedReleaseKey = releases.stream().map(Release::getReleaseKey)
+161: ApolloConfig apolloConfig =
+164: Map<String, String> latestConfigurations = mergeReleaseConfigurations(releases);
+168: LinkedHashSet<String> clientSideReleaseKeys = Sets.newLinkedHashSet(Arrays
+173: Map<String, Release> clientSideReleases =
+178: List<Release> historyReleasesWithOrder = new ArrayList<>();
+180: Release release = clientSideReleases.get(item);
+186: Map<String, String> clientSideConfigurations =
+190: List<ConfigurationChange> configurationChanges =
+228: AppNamespace appNamespace = appNamespaceService.findByAppIdAndNamespace(appId, namespaceName);
+-- khai báo của B
+40: public class WatchKeysUtil {
+-- file nhắc cả A và B (bỏ test):
+  apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java
+    83: private final ConfigController configController;
+    85: private final WatchKeysUtil watchKeysUtil;
+    88: public ConfigFileController(final ConfigController configController,
+    89: final NamespaceUtil namespaceUtil, final WatchKeysUtil watchKeysUtil,
+    221: // 4. if not exists, load from ConfigController
+-- A trong code của B: 0
+
+
+######## apollo|Consumer->ConsumerRole
+A: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/Consumer.java']
+B: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/ConsumerRole.java']
+-- khai báo + field của A
+33: public class Consumer extends BaseEntity {
+36: private String name;
+39: private String appId;
+42: private String orgId;
+45: private String orgName;
+48: private String ownerName;
+51: private String ownerEmail;
+-- khai báo của B
+36: public class ConsumerRole extends BaseEntity {
+-- file nhắc cả A và B (bỏ test):
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/consumer/ConsumerInfo.java
+    20: * @see com.ctrip.framework.apollo.openapi.entity.Consumer
+    21: * @see com.ctrip.framework.apollo.openapi.entity.ConsumerRole
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java
+    63: private Consumer convertToConsumer(ConsumerCreateRequestVO requestVO) {
+    64: Consumer consumer = new Consumer();
+    101: Consumer createdConsumer =
+    133: public List<ConsumerRole> assignNamespaceRoleToConsumer(@PathVariable String token,
+    136: List<ConsumerRole> consumerRoleList = new ArrayList<>(8);
+    165: List<ConsumerRole> consumeRoles = new ArrayList<>();
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java
+    359: Consumer createdConsumer = consumerService.createConsumer(convertToConsumer(request), operator);
+    386: List<ConsumerRole> consumerRoles = new ArrayList<>(8);
+    426: @ApolloAuditLog(type = OpType.DELETE, name = "ConsumerRole.revoke")
+    723: private Consumer convertToConsumer(ConsumerCreateRequestVO request) {
+    724: Consumer consumer = new Consumer();
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java
+    104: public Consumer createConsumer(Consumer consumer, String operator) {
+    108: Consumer managedConsumer = consumerRepository.findByAppId(appId);
+    110: throw new BadRequestException("Consumer already exist");
+    126: public ConsumerToken generateAndSaveConsumerToken(Consumer consumer, Integer rateLimit,
+    129: Preconditions.checkArgument(consumer != null, "Consumer can not be null");
+    138: Consumer consumer = consumerRepository.findByAppId(appId);
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng BaseEntity; bản cài đặt/lớp con của BaseEntity: ['AccessKey', 'ApolloAuditLog', 'ApolloAuditLogDataInfluence', 'App', 'AppNamespace', 'Audit', 'Cluster', 'Commit', 'Consumer', 'ConsumerRole', 'ConsumerToken', 'Favorite'] ... (25)
+
+
+######## apollo|Consumer->ConsumerToken
+A: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/Consumer.java']
+B: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/ConsumerToken.java']
+-- khai báo + field của A
+33: public class Consumer extends BaseEntity {
+36: private String name;
+39: private String appId;
+42: private String orgId;
+45: private String orgName;
+48: private String ownerName;
+51: private String ownerEmail;
+-- khai báo của B
+39: public class ConsumerToken extends BaseEntity {
+-- file nhắc cả A và B (bỏ test):
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java
+    63: private Consumer convertToConsumer(ConsumerCreateRequestVO requestVO) {
+    64: Consumer consumer = new Consumer();
+    101: Consumer createdConsumer =
+    108: ConsumerToken consumerToken = consumerService.generateAndSaveConsumerToken(createdConsumer,
+    121: public ConsumerToken getConsumerTokenByAppId(@RequestParam String appId) {
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java
+    359: Consumer createdConsumer = consumerService.createConsumer(convertToConsumer(request), operator);
+    362: ConsumerToken consumerToken = consumerService.generateAndSaveConsumerToken(createdConsumer,
+    723: private Consumer convertToConsumer(ConsumerCreateRequestVO request) {
+    724: Consumer consumer = new Consumer();
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java
+    104: public Consumer createConsumer(Consumer consumer, String operator) {
+    108: Consumer managedConsumer = consumerRepository.findByAppId(appId);
+    110: throw new BadRequestException("Consumer already exist");
+    126: public ConsumerToken generateAndSaveConsumerToken(Consumer consumer, Integer rateLimit,
+    129: Preconditions.checkArgument(consumer != null, "Consumer can not be null");
+    131: ConsumerToken consumerToken = generateConsumerToken(consumer, rateLimit, expires, operator);
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng BaseEntity; bản cài đặt/lớp con của BaseEntity: ['AccessKey', 'ApolloAuditLog', 'ApolloAuditLogDataInfluence', 'App', 'AppNamespace', 'Audit', 'Cluster', 'Commit', 'Consumer', 'ConsumerRole', 'ConsumerToken', 'Favorite'] ... (25)
+
+
+######## apollo|ConsumerPermissionValidator->ConsumerToken
+A: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/auth/ConsumerPermissionValidator.java']
+B: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/ConsumerToken.java']
+-- khai báo + field của A
+33: public class ConsumerPermissionValidator extends AbstractPermissionValidator
+36: private final ConsumerRolePermissionService permissionService;
+37: private final ConsumerAuthUtil consumerAuthUtil;
+-- khai báo của B
+39: public class ConsumerToken extends BaseEntity {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý G: A -> X -> B qua ['ConsumerAuthUtil']
+
+
+######## apollo|ConsumerPermissionValidator->RolePermissionService
+A: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/auth/ConsumerPermissionValidator.java']
+B: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java']
+-- khai báo + field của A
+33: public class ConsumerPermissionValidator extends AbstractPermissionValidator
+36: private final ConsumerRolePermissionService permissionService;
+37: private final ConsumerAuthUtil consumerAuthUtil;
+-- khai báo của B
+29: public interface RolePermissionService {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+
+
+######## apollo|DatabasePortalMetaServerProvider->DefaultPortalMetaServerProvider
+A: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DatabasePortalMetaServerProvider.java']
+B: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DefaultPortalMetaServerProvider.java']
+-- khai báo + field của A
+28: class DatabasePortalMetaServerProvider implements PortalMetaServerProvider {
+29: private static final Logger logger =
+35: private final PortalConfig portalConfig;
+56: Map<String, String> map = portalConfig.getMetaServers();
+-- khai báo của B
+40: class DefaultPortalMetaServerProvider implements PortalMetaServerProvider {
+-- file nhắc cả A và B (bỏ test):
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/PortalMetaDomainService.java
+    69: portalMetaServerProviders.add(new DatabasePortalMetaServerProvider(portalConfig));
+    72: portalMetaServerProviders.add(new DefaultPortalMetaServerProvider());
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng PortalMetaServerProvider; bản cài đặt/lớp con của PortalMetaServerProvider: ['DatabasePortalMetaServerProvider', 'DefaultPortalMetaServerProvider'] (2)
+
+
+######## apollo|FavoriteService->RolePermissionService
+A: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java']
+B: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java']
+-- khai báo + field của A
+33: public class FavoriteService {
+37: private final FavoriteRepository favoriteRepository;
+38: private final UserService userService;
+48: UserInfo user = userService.findByUserId(favorite.getUserId());
+59: Favorite checkedFavorite =
+66: Favorite toSave = new Favorite();
+108: Favorite favorite = favoriteRepository.findById(favoriteId).orElse(null);
+116: Favorite favorite = favoriteRepository.findById(favoriteId).orElse(null);
+120: String userId = favorite.getUserId();
+121: Favorite firstFavorite =
+-- khai báo của B
+29: public interface RolePermissionService {
+-- file nhắc cả A và B (bỏ test):
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java
+    61: private final RolePermissionService rolePermissionService;
+    62: private final FavoriteService favoriteService;
+    72: final RolePermissionService rolePermissionService, final FavoriteService favoriteService,
+-- A trong code của B: 0
+
+
+######## apollo|InstanceConfig->Instance
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/InstanceConfig.java']
+B: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Instance.java']
+-- khai báo + field của A
+37: public class InstanceConfig {
+47: private String configAppId;
+50: private String configClusterName;
+53: private String configNamespaceName;
+56: private String releaseKey;
+59: private Date releaseDeliveryTime;
+62: private Date dataChangeCreatedTime;
+65: private Date dataChangeLastModifiedTime;
+-- khai báo của B
+36: public class Instance {
+-- file nhắc cả A và B (bỏ test):
+  apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/InstanceConfigRepository.java
+    32: public interface InstanceConfigRepository extends JpaRepository<InstanceConfig, Long> {
+    34: InstanceConfig findByInstanceIdAndConfigAppIdAndConfigNamespaceName(long instanceId,
+    37: Page<InstanceConfig> findByReleaseKeyAndDataChangeLastModifiedTimeAfter(String releaseKey,
+    40: Page<InstanceConfig> findByConfigAppIdAndConfigClusterNameAndConfigNamespaceNameAndDataChangeLastModifiedTimeAfter(
+    43: List<InstanceConfig> findByConfigAppIdAndConfigClusterNameAndConfigNamespaceNameAndDataChangeLastModifiedTimeAfterAndReleaseKeyNotIn(
+    48: @Query("delete from InstanceConfig where configAppId=?1 and configClusterName=?2 "
+  apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/InstanceService.java
+    54: public Instance findInstance(String appId, String clusterName, String dataCenter, String ip) {
+    59: public List<Instance> findInstancesByIds(Set<Long> instanceIds) {
+    60: Iterable<Instance> instances = instanceRepository.findAllById(instanceIds);
+    65: public Instance createInstance(Instance instance) {
+    71: public InstanceConfig findInstanceConfig(long instanceId, String configAppId,
+    77: public Page<InstanceConfig> findActiveInstanceConfigsByReleaseKey(String releaseKey,
+  apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/InstanceConfigAuditUtil.java
+    108: InstanceConfig instanceConfig = instanceService.findInstanceConfig(instanceId,
+    129: instanceConfig = new InstanceConfig();
+    151: Instance instance = instanceService.findInstance(auditModel.getAppId(),
+    156: instance = new Instance();
+  apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java
+    76: Page<InstanceConfig> instanceConfigsPage =
+    82: Multimap<Long, InstanceConfig> instanceConfigMap = HashMultimap.create();
+    85: for (InstanceConfig instanceConfig : instanceConfigsPage.getContent()) {
+    92: List<Instance> instances = instanceService.findInstancesByIds(instanceIds);
+    99: Collection<InstanceConfig> configs = instanceConfigMap.get(instanceDTO.getId());
+    133: List<InstanceConfig> instanceConfigs =
+-- A trong code của B: 0
+
+
+######## apollo|InstanceConfig->Release
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/InstanceConfig.java']
+B: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Release.java']
+-- khai báo + field của A
+37: public class InstanceConfig {
+47: private String configAppId;
+50: private String configClusterName;
+53: private String configNamespaceName;
+56: private String releaseKey;
+59: private Date releaseDeliveryTime;
+62: private Date dataChangeCreatedTime;
+65: private Date dataChangeLastModifiedTime;
+-- khai báo của B
+37: public class Release extends BaseEntity {
+-- file nhắc cả A và B (bỏ test):
+  apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java
+    72: Release release = releaseService.findOne(releaseId);
+    76: Page<InstanceConfig> instanceConfigsPage =
+    82: Multimap<Long, InstanceConfig> instanceConfigMap = HashMultimap.create();
+    85: for (InstanceConfig instanceConfig : instanceConfigsPage.getContent()) {
+    99: Collection<InstanceConfig> configs = instanceConfigMap.get(instanceDTO.getId());
+    124: List<Release> releases = releaseService.findByReleaseIds(releaseIdSet);
+-- A trong code của B: 0
+
+
+######## apollo|Namespace->GrayReleaseRule
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Namespace.java']
+B: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/GrayReleaseRule.java']
+-- khai báo + field của A
+33: public class Namespace extends BaseEntity {
+36: private String appId;
+39: private String clusterName;
+42: private String namespaceName;
+-- khai báo của B
+34: public class GrayReleaseRule extends BaseEntity {
+-- file nhắc cả A và B (bỏ test):
+  apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ReleaseService.java
+    123: public Release findLatestActiveRelease(Namespace namespace) {
+    169: public Release mergeBranchChangeSetsAndRelease(Namespace namespace, String branchName,
+    195: public Release publish(Namespace namespace, String releaseName, String releaseComment,
+    202: Namespace parentNamespace = namespaceService.findParentNamespace(namespace);
+    210: Namespace childNamespace = namespaceService.findChildNamespace(namespace);
+    233: private Release publishBranchNamespace(Namespace parentNamespace, Namespace childNamespace,
+  apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceBranchService.java
+    61: public Namespace createBranch(String appId, String parentClusterName, String namespaceName,
+    63: Namespace childNamespace = findBranch(appId, parentClusterName, namespaceName);
+    84: public Namespace findBranch(String appId, String parentClusterName, String namespaceName) {
+    88: public GrayReleaseRule findBranchGrayRules(String appId, String clusterName, String namespaceName,
+    97: String branchName, GrayReleaseRule newRules) {
+    103: String branchName, GrayReleaseRule newRules, boolean recordReleaseHistory,
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/constant/TracerEventType.java
+    21: String RELEASE_NAMESPACE = "Namespace.Release";
+    23: String MODIFY_NAMESPACE_BY_TEXT = "Namespace.Modify.Text";
+    25: String MODIFY_NAMESPACE = "Namespace.Modify";
+    27: String SYNC_NAMESPACE = "Namespace.Sync";
+    35: String CREATE_NAMESPACE = "Namespace.Create";
+    47: String UPDATE_GRAY_RELEASE_RULE = "GrayReleaseRule.Update";
+  apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/NamespaceBranchController.java
+    64: Namespace createdBranch =
+    77: GrayReleaseRule rules =
+    100: GrayReleaseRule newRules = BeanUtils.transform(GrayReleaseRule.class, newRuleDto);
+    141: Namespace childNamespace = namespaceBranchService.findBranch(appId, clusterName, namespaceName);
+    158: Namespace childNamespace = namespaceBranchService.findBranch(appId, clusterName, namespaceName);
+    161: "Namespace's branch not exist. AppId = %s, ClusterName = %s, NamespaceName = %s, BranchName = %s",
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng BaseEntity; bản cài đặt/lớp con của BaseEntity: ['AccessKey', 'ApolloAuditLog', 'ApolloAuditLogDataInfluence', 'App', 'AppNamespace', 'Audit', 'Cluster', 'Commit', 'Consumer', 'ConsumerRole', 'ConsumerToken', 'Favorite'] ... (25)
+
+
+######## apollo|Namespace->Item
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Namespace.java']
+B: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Item.java']
+-- khai báo + field của A
+33: public class Namespace extends BaseEntity {
+36: private String appId;
+39: private String clusterName;
+42: private String namespaceName;
+-- khai báo của B
+34: public class Item extends BaseEntity {
+-- file nhắc cả A và B (bỏ test):
+  apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ItemRepository.java
+    32: public interface ItemRepository extends JpaRepository<Item, Long> {
+    34: Item findByNamespaceIdAndKey(Long namespaceId, String key);
+    36: List<Item> findByNamespaceIdOrderByLineNumAsc(Long namespaceId);
+    38: List<Item> findByNamespaceId(Long namespaceId);
+    40: List<Item> findByNamespaceIdAndDataChangeLastModifiedTimeGreaterThan(Long namespaceId, Date date);
+    42: Page<Item> findByKey(String key, Pageable pageable);
+  apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemSetService.java
+    56: public ItemChangeSets updateSet(Namespace namespace, ItemChangeSets changeSets) {
+    64: Namespace namespace = namespaceService.findOne(appId, clusterName, namespaceName);
+    112: private void doDeleteItems(List<ItemDTO> toDeleteItems, Namespace namespace, String operator,
+    116: Item deletedItem = itemService.delete(item.getId(), operator);
+    125: private void doUpdateItems(List<ItemDTO> toUpdateItems, Namespace namespace, String operator,
+    129: Item entity = BeanUtils.transform(Item.class, item);
+  apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceService.java
+    98: public Namespace findOne(Long namespaceId) {
+    102: public Namespace findOne(String appId, String clusterName, String namespaceName) {
+    110: public Page<Namespace> findByItem(String itemKey, Pageable pageable) {
+    111: Page<Item> items = itemService.findItemsByKey(itemKey, pageable);
+    122: public Namespace findPublicNamespaceForAssociatedNamespace(String clusterName,
+    131: Namespace namespace = findOne(appId, clusterName, namespaceName);
+  apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ReleaseService.java
+    123: public Release findLatestActiveRelease(Namespace namespace) {
+    169: public Release mergeBranchChangeSetsAndRelease(Namespace namespace, String branchName,
+    195: public Release publish(Namespace namespace, String releaseName, String releaseComment,
+    202: Namespace parentNamespace = namespaceService.findParentNamespace(namespace);
+    210: Namespace childNamespace = namespaceService.findChildNamespace(namespace);
+    233: private Release publishBranchNamespace(Namespace parentNamespace, Namespace childNamespace,
+  apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemService.java
+    67: public Item delete(long id, String operator) {
+    68: Item item = itemRepository.findById(id).orElse(null);
+    75: Item deletedItem = itemRepository.save(item);
+    77: auditService.audit(Item.class.getSimpleName(), id, Audit.OP.DELETE, operator);
+    87: public Item findOne(String appId, String clusterName, String namespaceName, String key) {
+    88: Namespace namespace =
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java
+    124: // region Item conversions
+    296: // region Namespace conversions
+  apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java
+    94: Item item = itemService.findOne(itemId);
+    106: Namespace namespace = namespaceService.findOne(appId, clusterName, namespaceName);
+    116: Namespace namespace = namespaceService.findOne(namespaceId);
+    122: private void acquireLock(Namespace namespace, String currentUser) {
+    156: private void checkLock(Namespace namespace, NamespaceLock namespaceLock, String currentUser) {
+  apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java
+    106: Item item = itemService.findOne(itemId);
+    113: private void tryUnlock(Namespace namespace) {
+    124: boolean isModified(Namespace namespace) {
+    126: List<Item> items = itemService.findItemsWithoutOrdered(namespace.getId());
+    143: private boolean hasNormalItems(List<Item> items) {
+    144: for (Item item : items) {
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng BaseEntity; bản cài đặt/lớp con của BaseEntity: ['AccessKey', 'ApolloAuditLog', 'ApolloAuditLogDataInfluence', 'App', 'AppNamespace', 'Audit', 'Cluster', 'Commit', 'Consumer', 'ConsumerRole', 'ConsumerToken', 'Favorite'] ... (25)
+
+
+######## apollo|NotFoundException->GlobalDefaultExceptionHandler
+A: ['apollo-common/src/main/java/com/ctrip/framework/apollo/common/exception/NotFoundException.java']
+B: ['apollo-common/src/main/java/com/ctrip/framework/apollo/common/controller/GlobalDefaultExceptionHandler.java']
+-- khai báo + field của A
+21: public class NotFoundException extends AbstractApolloHttpException {
+-- khai báo của B
+61: public class GlobalDefaultExceptionHandler {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+
+
+######## apollo|Release->ReleaseMessage
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Release.java']
+B: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/ReleaseMessage.java']
+-- khai báo + field của A
+37: public class Release extends BaseEntity {
+39: private String releaseKey;
+42: private String name;
+45: private String appId;
+48: private String clusterName;
+51: private String namespaceName;
+55: private String configurations;
+58: private String comment;
+-- khai báo của B
+36: public class ReleaseMessage {
+-- file nhắc cả A và B (bỏ test):
+  apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultConfigService.java
+    48: protected Release findActiveOne(long id, ApolloNotificationMessages clientMessages) {
+    53: protected Release findLatestActiveRelease(String configAppId, String configClusterName,
+    59: public void handleMessage(ReleaseMessage message, String channel) {
+    64: public Map<String, Release> findReleasesByReleaseKeys(Set<String> releaseKeys) {
+    65: List<Release> releasesMap = releaseService.findByReleaseKeys(releaseKeys);
+    68: .collect(ImmutableMap.toImmutableMap(Release::getReleaseKey, release -> release));
+  apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java
+    79: private LoadingCache<Long, Optional<Release>> configIdCache;
+    105: protected Release findActiveOne(long id, ApolloNotificationMessages clientMessages) {
+    111: protected Release findLatestActiveRelease(String appId, String clusterName, String namespaceName,
+    141: public void handleMessage(ReleaseMessage message, String channel) {
+    163: public Map<String, Release> findReleasesByReleaseKeys(Set<String> releaseKeys) {
+    178: Map<Long, Optional<Release>> releasesMap =
+-- A trong code của B: 0
+
+
+######## apollo|ReleaseMessageScanner->ConfigFileController
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java']
+B: ['apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java']
+-- khai báo + field của A
+45: public class ReleaseMessageScanner implements InitializingBean {
+46: private static final Logger logger = LoggerFactory.getLogger(ReleaseMessageScanner.class);
+49: private final BizConfig bizConfig;
+50: private final ReleaseMessageRepository releaseMessageRepository;
+52: private final List<ReleaseMessageListener> listeners;
+53: private final ScheduledExecutorService executorService;
+54: private final Map<Long, Integer> missingReleaseMessages; // missing release message id => age
+73: Transaction transaction =
+116: List<ReleaseMessage> releaseMessages =
+133: Set<Long> missingReleaseMessageIds = missingReleaseMessages.keySet();
+134: Iterable<ReleaseMessage> releaseMessages =
+144: Iterator<Entry<Long, Integer>> iterator = missingReleaseMessages.entrySet().iterator();
+146: Entry<Long, Integer> entry = iterator.next();
+172: ReleaseMessage releaseMessage = releaseMessageRepository.findTopByOrderByIdDesc();
+-- khai báo của B
+66: public class ConfigFileController implements ReleaseMessageListener {
+-- file nhắc cả A và B (bỏ test):
+  apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java
+    109: public ReleaseMessageScanner releaseMessageScanner(
+    111: final ConfigFileController configFileController,
+    116: ReleaseMessageScanner releaseMessageScanner =
+    117: new ReleaseMessageScanner(bizConfig, releaseMessageRepository);
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng ReleaseMessageListener; bản cài đặt/lớp con của ReleaseMessageListener: ['AbstractConfigService', 'ConfigFileController', 'ConfigService', 'ConfigServiceWithCache', 'DefaultConfigService', 'GrayReleaseRulesHolder', 'NotificationController', 'NotificationControllerV2', 'ReleaseMessageServiceWithCache'] (9)
+
+
+######## apollo|ReleaseMessageScanner->ConfigService
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java']
+B: ['apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigService.java']
+-- khai báo + field của A
+45: public class ReleaseMessageScanner implements InitializingBean {
+46: private static final Logger logger = LoggerFactory.getLogger(ReleaseMessageScanner.class);
+49: private final BizConfig bizConfig;
+50: private final ReleaseMessageRepository releaseMessageRepository;
+52: private final List<ReleaseMessageListener> listeners;
+53: private final ScheduledExecutorService executorService;
+54: private final Map<Long, Integer> missingReleaseMessages; // missing release message id => age
+73: Transaction transaction =
+116: List<ReleaseMessage> releaseMessages =
+133: Set<Long> missingReleaseMessageIds = missingReleaseMessages.keySet();
+134: Iterable<ReleaseMessage> releaseMessages =
+144: Iterator<Entry<Long, Integer>> iterator = missingReleaseMessages.entrySet().iterator();
+146: Entry<Long, Integer> entry = iterator.next();
+172: ReleaseMessage releaseMessage = releaseMessageRepository.findTopByOrderByIdDesc();
+-- khai báo của B
+28: public interface ConfigService extends ReleaseMessageListener {
+-- file nhắc cả A và B (bỏ test):
+  apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java
+    72: public ConfigService configService() {
+    109: public ReleaseMessageScanner releaseMessageScanner(
+    115: final ConfigService configService, final ReleaseMessageRepository releaseMessageRepository) {
+    116: ReleaseMessageScanner releaseMessageScanner =
+    117: new ReleaseMessageScanner(bizConfig, releaseMessageRepository);
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng ReleaseMessageListener; bản cài đặt/lớp con của ReleaseMessageListener: ['AbstractConfigService', 'ConfigFileController', 'ConfigService', 'ConfigServiceWithCache', 'DefaultConfigService', 'GrayReleaseRulesHolder', 'NotificationController', 'NotificationControllerV2', 'ReleaseMessageServiceWithCache'] (9)
+
+
+######## apollo|ReleaseMessageScanner->ConfigServiceWithCache
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java']
+B: ['apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java']
+-- khai báo + field của A
+45: public class ReleaseMessageScanner implements InitializingBean {
+46: private static final Logger logger = LoggerFactory.getLogger(ReleaseMessageScanner.class);
+49: private final BizConfig bizConfig;
+50: private final ReleaseMessageRepository releaseMessageRepository;
+52: private final List<ReleaseMessageListener> listeners;
+53: private final ScheduledExecutorService executorService;
+54: private final Map<Long, Integer> missingReleaseMessages; // missing release message id => age
+73: Transaction transaction =
+116: List<ReleaseMessage> releaseMessages =
+133: Set<Long> missingReleaseMessageIds = missingReleaseMessages.keySet();
+134: Iterable<ReleaseMessage> releaseMessages =
+144: Iterator<Entry<Long, Integer>> iterator = missingReleaseMessages.entrySet().iterator();
+146: Entry<Long, Integer> entry = iterator.next();
+172: ReleaseMessage releaseMessage = releaseMessageRepository.findTopByOrderByIdDesc();
+-- khai báo của B
+61: public class ConfigServiceWithCache extends AbstractConfigService {
+-- file nhắc cả A và B (bỏ test):
+  apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java
+    75: return new ConfigServiceWithCache(releaseService, releaseMessageService,
+    109: public ReleaseMessageScanner releaseMessageScanner(
+    116: ReleaseMessageScanner releaseMessageScanner =
+    117: new ReleaseMessageScanner(bizConfig, releaseMessageRepository);
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng ReleaseMessageListener; bản cài đặt/lớp con của ReleaseMessageListener: ['AbstractConfigService', 'ConfigFileController', 'ConfigService', 'ConfigServiceWithCache', 'DefaultConfigService', 'GrayReleaseRulesHolder', 'NotificationController', 'NotificationControllerV2', 'ReleaseMessageServiceWithCache'] (9)
+
+
+######## apollo|ReleaseMessageScanner->GrayReleaseRulesHolder
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java']
+B: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java']
+-- khai báo + field của A
+45: public class ReleaseMessageScanner implements InitializingBean {
+46: private static final Logger logger = LoggerFactory.getLogger(ReleaseMessageScanner.class);
+49: private final BizConfig bizConfig;
+50: private final ReleaseMessageRepository releaseMessageRepository;
+52: private final List<ReleaseMessageListener> listeners;
+53: private final ScheduledExecutorService executorService;
+54: private final Map<Long, Integer> missingReleaseMessages; // missing release message id => age
+73: Transaction transaction =
+116: List<ReleaseMessage> releaseMessages =
+133: Set<Long> missingReleaseMessageIds = missingReleaseMessages.keySet();
+134: Iterable<ReleaseMessage> releaseMessages =
+144: Iterator<Entry<Long, Integer>> iterator = missingReleaseMessages.entrySet().iterator();
+146: Entry<Long, Integer> entry = iterator.next();
+172: ReleaseMessage releaseMessage = releaseMessageRepository.findTopByOrderByIdDesc();
+-- khai báo của B
+58: public class GrayReleaseRulesHolder implements ReleaseMessageListener, InitializingBean {
+-- file nhắc cả A và B (bỏ test):
+  apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java
+    67: public GrayReleaseRulesHolder grayReleaseRulesHolder() {
+    68: return new GrayReleaseRulesHolder(grayReleaseRuleRepository, bizConfig);
+    109: public ReleaseMessageScanner releaseMessageScanner(
+    113: final GrayReleaseRulesHolder grayReleaseRulesHolder,
+    116: ReleaseMessageScanner releaseMessageScanner =
+    117: new ReleaseMessageScanner(bizConfig, releaseMessageRepository);
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng ReleaseMessageListener; bản cài đặt/lớp con của ReleaseMessageListener: ['AbstractConfigService', 'ConfigFileController', 'ConfigService', 'ConfigServiceWithCache', 'DefaultConfigService', 'GrayReleaseRulesHolder', 'NotificationController', 'NotificationControllerV2', 'ReleaseMessageServiceWithCache'] (9)
+
+
+######## apollo|ReleaseMessageScanner->NotificationController
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java']
+B: ['apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java']
+-- khai báo + field của A
+45: public class ReleaseMessageScanner implements InitializingBean {
+46: private static final Logger logger = LoggerFactory.getLogger(ReleaseMessageScanner.class);
+49: private final BizConfig bizConfig;
+50: private final ReleaseMessageRepository releaseMessageRepository;
+52: private final List<ReleaseMessageListener> listeners;
+53: private final ScheduledExecutorService executorService;
+54: private final Map<Long, Integer> missingReleaseMessages; // missing release message id => age
+73: Transaction transaction =
+116: List<ReleaseMessage> releaseMessages =
+133: Set<Long> missingReleaseMessageIds = missingReleaseMessages.keySet();
+134: Iterable<ReleaseMessage> releaseMessages =
+144: Iterator<Entry<Long, Integer>> iterator = missingReleaseMessages.entrySet().iterator();
+146: Entry<Long, Integer> entry = iterator.next();
+172: ReleaseMessage releaseMessage = releaseMessageRepository.findTopByOrderByIdDesc();
+-- khai báo của B
+55: public class NotificationController implements ReleaseMessageListener {
+-- file nhắc cả A và B (bỏ test):
+  apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java
+    109: public ReleaseMessageScanner releaseMessageScanner(
+    110: final NotificationController notificationController,
+    116: ReleaseMessageScanner releaseMessageScanner =
+    117: new ReleaseMessageScanner(bizConfig, releaseMessageRepository);
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng ReleaseMessageListener; bản cài đặt/lớp con của ReleaseMessageListener: ['AbstractConfigService', 'ConfigFileController', 'ConfigService', 'ConfigServiceWithCache', 'DefaultConfigService', 'GrayReleaseRulesHolder', 'NotificationController', 'NotificationControllerV2', 'ReleaseMessageServiceWithCache'] (9)
+
+
+######## apollo|ReleaseMessageScanner->NotificationControllerV2
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java']
+B: ['apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java']
+-- khai báo + field của A
+45: public class ReleaseMessageScanner implements InitializingBean {
+46: private static final Logger logger = LoggerFactory.getLogger(ReleaseMessageScanner.class);
+49: private final BizConfig bizConfig;
+50: private final ReleaseMessageRepository releaseMessageRepository;
+52: private final List<ReleaseMessageListener> listeners;
+53: private final ScheduledExecutorService executorService;
+54: private final Map<Long, Integer> missingReleaseMessages; // missing release message id => age
+73: Transaction transaction =
+116: List<ReleaseMessage> releaseMessages =
+133: Set<Long> missingReleaseMessageIds = missingReleaseMessages.keySet();
+134: Iterable<ReleaseMessage> releaseMessages =
+144: Iterator<Entry<Long, Integer>> iterator = missingReleaseMessages.entrySet().iterator();
+146: Entry<Long, Integer> entry = iterator.next();
+172: ReleaseMessage releaseMessage = releaseMessageRepository.findTopByOrderByIdDesc();
+-- khai báo của B
+70: public class NotificationControllerV2 implements ReleaseMessageListener {
+-- file nhắc cả A và B (bỏ test):
+  apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java
+    109: public ReleaseMessageScanner releaseMessageScanner(
+    112: final NotificationControllerV2 notificationControllerV2,
+    116: ReleaseMessageScanner releaseMessageScanner =
+    117: new ReleaseMessageScanner(bizConfig, releaseMessageRepository);
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng ReleaseMessageListener; bản cài đặt/lớp con của ReleaseMessageListener: ['AbstractConfigService', 'ConfigFileController', 'ConfigService', 'ConfigServiceWithCache', 'DefaultConfigService', 'GrayReleaseRulesHolder', 'NotificationController', 'NotificationControllerV2', 'ReleaseMessageServiceWithCache'] (9)
+
+
+######## apollo|ReleaseMessageScanner->ReleaseMessageServiceWithCache
+A: ['apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java']
+B: ['apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java']
+-- khai báo + field của A
+45: public class ReleaseMessageScanner implements InitializingBean {
+46: private static final Logger logger = LoggerFactory.getLogger(ReleaseMessageScanner.class);
+49: private final BizConfig bizConfig;
+50: private final ReleaseMessageRepository releaseMessageRepository;
+52: private final List<ReleaseMessageListener> listeners;
+53: private final ScheduledExecutorService executorService;
+54: private final Map<Long, Integer> missingReleaseMessages; // missing release message id => age
+73: Transaction transaction =
+116: List<ReleaseMessage> releaseMessages =
+133: Set<Long> missingReleaseMessageIds = missingReleaseMessages.keySet();
+134: Iterable<ReleaseMessage> releaseMessages =
+144: Iterator<Entry<Long, Integer>> iterator = missingReleaseMessages.entrySet().iterator();
+146: Entry<Long, Integer> entry = iterator.next();
+172: ReleaseMessage releaseMessage = releaseMessageRepository.findTopByOrderByIdDesc();
+-- khai báo của B
+50: public class ReleaseMessageServiceWithCache
+-- file nhắc cả A và B (bỏ test):
+  apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java
+    109: public ReleaseMessageScanner releaseMessageScanner(
+    114: final ReleaseMessageServiceWithCache releaseMessageServiceWithCache,
+    116: ReleaseMessageScanner releaseMessageScanner =
+    117: new ReleaseMessageScanner(bizConfig, releaseMessageRepository);
+  apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java
+    50: public class ReleaseMessageServiceWithCache
+    53: LoggerFactory.getLogger(ReleaseMessageServiceWithCache.class);
+    67: public ReleaseMessageServiceWithCache(final ReleaseMessageRepository releaseMessageRepository,
+    78: ApolloThreadFactory.create("ReleaseMessageServiceWithCache", true));
+    117: // Could stop once the ReleaseMessageScanner starts to work
+    140: // this should happen before ReleaseMessageScanner due to autowire
+-- A trong code của B: 2
+-- GỢI Ý I: A dùng ReleaseMessageListener; bản cài đặt/lớp con của ReleaseMessageListener: ['AbstractConfigService', 'ConfigFileController', 'ConfigService', 'ConfigServiceWithCache', 'DefaultConfigService', 'GrayReleaseRulesHolder', 'NotificationController', 'NotificationControllerV2', 'ReleaseMessageServiceWithCache'] (9)
+
+
+######## apollo|ServiceException->GlobalDefaultExceptionHandler
+A: ['apollo-common/src/main/java/com/ctrip/framework/apollo/common/exception/ServiceException.java']
+B: ['apollo-common/src/main/java/com/ctrip/framework/apollo/common/controller/GlobalDefaultExceptionHandler.java']
+-- khai báo + field của A
+21: public class ServiceException extends AbstractApolloHttpException {
+-- khai báo của B
+61: public class GlobalDefaultExceptionHandler {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+
+
+######## apollo|UnifiedPermissionValidator->RolePermissionService
+A: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java']
+B: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java']
+-- khai báo + field của A
+26: public class UnifiedPermissionValidator implements PermissionValidator {
+28: private final UserPermissionValidator userPermissionValidator;
+29: private final UserTokenPermissionValidator userTokenPermissionValidator;
+30: private final ConsumerPermissionValidator consumerPermissionValidator;
+41: String type = UserIdentityContextHolder.getAuthType();
+102: String authType = UserIdentityContextHolder.getAuthType();
+127: String authType = UserIdentityContextHolder.getAuthType();
+234: String type = UserIdentityContextHolder.getAuthType();
+-- khai báo của B
+29: public interface RolePermissionService {
+-- file nhắc cả A và B (bỏ test):
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/PermissionController.java
+    61: private final RolePermissionService rolePermissionService;
+    65: private final UnifiedPermissionValidator unifiedPermissionValidator;
+    68: final RolePermissionService rolePermissionService, final UserService userService,
+    71: final UnifiedPermissionValidator unifiedPermissionValidator) {
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/AppController.java
+    66: private final RolePermissionService rolePermissionService;
+    67: private final UnifiedPermissionValidator unifiedPermissionValidator;
+    72: final RolePermissionService rolePermissionService,
+    73: final UnifiedPermissionValidator unifiedPermissionValidator) {
+-- A trong code của B: 0
+-- GỢI Ý G: A -> X -> B qua ['UserPermissionValidator', 'UserTokenPermissionValidator']
+
+
+######## apollo|UnifiedPermissionValidator->UserInfoHolder
+A: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java']
+B: ['apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/UserInfoHolder.java']
+-- khai báo + field của A
+26: public class UnifiedPermissionValidator implements PermissionValidator {
+28: private final UserPermissionValidator userPermissionValidator;
+29: private final UserTokenPermissionValidator userTokenPermissionValidator;
+30: private final ConsumerPermissionValidator consumerPermissionValidator;
+41: String type = UserIdentityContextHolder.getAuthType();
+102: String authType = UserIdentityContextHolder.getAuthType();
+127: String authType = UserIdentityContextHolder.getAuthType();
+234: String type = UserIdentityContextHolder.getAuthType();
+-- khai báo của B
+25: public interface UserInfoHolder {
+-- file nhắc cả A và B (bỏ test):
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/NamespaceBranchController.java
+    59: private final UnifiedPermissionValidator unifiedPermissionValidator;
+    60: private final UserInfoHolder userInfoHolder;
+    65: UnifiedPermissionValidator unifiedPermissionValidator, UserInfoHolder userInfoHolder) {
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java
+    51: private final UserInfoHolder userInfoHolder;
+    55: private final UnifiedPermissionValidator unifiedPermissionValidator;
+    57: public UserInfoController(final UserInfoHolder userInfoHolder, final LogoutHandler logoutHandler,
+    59: UnifiedPermissionValidator unifiedPermissionValidator) {
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/InstanceController.java
+    85: private final UnifiedPermissionValidator unifiedPermissionValidator;
+    87: private final UserInfoHolder userInfoHolder;
+    91: final UnifiedPermissionValidator unifiedPermissionValidator,
+    92: final UserPermissionValidator userPermissionValidator, final UserInfoHolder userInfoHolder) {
+    212: // A custom SSO integration can resolve a signed-in user through UserInfoHolder while
+    214: // through the Portal-user delegate directly: UnifiedPermissionValidator cannot serve
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ItemController.java
+    63: private final UserInfoHolder userInfoHolder;
+    64: private final UnifiedPermissionValidator unifiedPermissionValidator;
+    66: public ItemController(final ItemService configService, final UserInfoHolder userInfoHolder,
+    68: final UnifiedPermissionValidator unifiedPermissionValidator) {
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ReleaseController.java
+    63: private final UnifiedPermissionValidator unifiedPermissionValidator;
+    64: private final UserInfoHolder userInfoHolder;
+    69: final UnifiedPermissionValidator unifiedPermissionValidator,
+    70: final UserInfoHolder userInfoHolder) {
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/PermissionController.java
+    60: private final UserInfoHolder userInfoHolder;
+    65: private final UnifiedPermissionValidator unifiedPermissionValidator;
+    67: public PermissionController(final UserInfoHolder userInfoHolder,
+    71: final UnifiedPermissionValidator unifiedPermissionValidator) {
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/NamespaceController.java
+    80: private final UserInfoHolder userInfoHolder;
+    85: private final UnifiedPermissionValidator unifiedPermissionValidator;
+    90: final UserInfoHolder userInfoHolder, final NamespaceService namespaceService,
+    93: final UnifiedPermissionValidator unifiedPermissionValidator,
+  apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/NamespaceBranchController.java
+    56: private final UnifiedPermissionValidator unifiedPermissionValidator;
+    60: private final UserInfoHolder userInfoHolder;
+    64: public NamespaceBranchController(final UnifiedPermissionValidator unifiedPermissionValidator,
+    66: final UserService userService, final UserInfoHolder userInfoHolder,
+-- A trong code của B: 0
+-- GỢI Ý G: A -> X -> B qua ['UserPermissionValidator', 'UserTokenPermissionValidator']
+
+
+######## mall|AlipayController->AlipayServiceImpl
+A: ['mall-portal/src/main/java/com/macro/mall/portal/controller/AlipayController.java']
+B: ['mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java']
+-- khai báo + field của A
+30: public class AlipayController {
+33: private AlipayConfig alipayConfig;
+35: private AlipayService alipayService;
+58: Map<String, String> params = new HashMap<>();
+-- khai báo của B
+34: public class AlipayServiceImpl implements AlipayService {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng AlipayService; bản cài đặt/lớp con của AlipayService: ['AlipayServiceImpl'] (1)
+
+
+######## mall|CancelOrderReceiver->OmsPortalOrderServiceImpl
+A: ['mall-portal/src/main/java/com/macro/mall/portal/component/CancelOrderReceiver.java']
+B: ['mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java']
+-- khai báo + field của A
+17: public class CancelOrderReceiver {
+18: private static final Logger LOGGER = LoggerFactory.getLogger(CancelOrderReceiver.class);
+20: private OmsPortalOrderService portalOrderService;
+-- khai báo của B
+33: public class OmsPortalOrderServiceImpl implements OmsPortalOrderService {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng OmsPortalOrderService; bản cài đặt/lớp con của OmsPortalOrderService: ['OmsPortalOrderServiceImpl'] (1)
+
+
+######## mall|EsProductAttributeValue->EsProduct
+A: ['mall-search/src/main/java/com/macro/mall/search/domain/EsProductAttributeValue.java']
+B: ['mall-search/src/main/java/com/macro/mall/search/domain/EsProduct.java']
+-- khai báo + field của A
+16: public class EsProductAttributeValue implements Serializable {
+18: private Long id;
+19: private Long productAttributeId;
+22: private String value;
+24: private Integer type;
+27: private String name;
+-- khai báo của B
+23: public class EsProduct implements Serializable {
+-- file nhắc cả A và B (bỏ test):
+  mall-search/src/main/java/com/macro/mall/search/domain/EsProduct.java
+    23: public class EsProduct implements Serializable {
+    50: private List<EsProductAttributeValue> attrValueList;
+-- A trong code của B: 1
+
+
+######## mall|EsProductController->EsProductServiceImpl
+A: ['mall-search/src/main/java/com/macro/mall/search/controller/EsProductController.java']
+B: ['mall-search/src/main/java/com/macro/mall/search/service/impl/EsProductServiceImpl.java']
+-- khai báo + field của A
+27: public class EsProductController {
+29: private EsProductService esProductService;
+59: EsProduct esProduct = esProductService.create(id);
+73: Page<EsProduct> esProductPage = esProductService.search(keyword, pageNum, pageSize);
+87: Page<EsProduct> esProductPage = esProductService.search(keyword, brandId, productCategoryId, pageNum, pageSize, sort);
+97: Page<EsProduct> esProductPage = esProductService.recommend(id, pageNum, pageSize);
+105: EsProductRelatedInfo productRelatedInfo = esProductService.searchRelatedInfo(keyword);
+-- khai báo của B
+36: public class EsProductServiceImpl implements EsProductService {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng EsProductService; bản cài đặt/lớp con của EsProductService: ['EsProductServiceImpl'] (1)
+
+
+######## mall|EsProductServiceImpl->EsProductController
+A: ['mall-search/src/main/java/com/macro/mall/search/service/impl/EsProductServiceImpl.java']
+B: ['mall-search/src/main/java/com/macro/mall/search/controller/EsProductController.java']
+-- khai báo + field của A
+36: public class EsProductServiceImpl implements EsProductService {
+37: private static final Logger LOGGER = LoggerFactory.getLogger(EsProductServiceImpl.class);
+39: private EsProductDao productDao;
+41: private EsProductRepository productRepository;
+43: private ElasticsearchTemplate elasticsearchTemplate;
+46: List<EsProduct> esProductList = productDao.getAllEsProductList(null);
+47: Iterable<EsProduct> esProductIterable = productRepository.saveAll(esProductList);
+48: Iterator<EsProduct> iterator = esProductIterable.iterator();
+64: EsProduct result = null;
+65: List<EsProduct> esProductList = productDao.getAllEsProductList(id);
+67: EsProduct esProduct = esProductList.get(0);
+76: List<EsProduct> esProductList = new ArrayList<>();
+78: EsProduct esProduct = new EsProduct();
+88: Pageable pageable = PageRequest.of(pageNum, pageSize);
+94: Pageable pageable = PageRequest.of(pageNum, pageSize);
+95: NativeQueryBuilder nativeQueryBuilder = new NativeQueryBuilder();
+100: Query boolQuery = QueryBuilders.bool(builder -> {
+115: List<FunctionScore> functionScoreList = new ArrayList<>();
+150: NativeQuery nativeQuery = nativeQueryBuilder.build();
+152: SearchHits<EsProduct> searchHits = elasticsearchTemplate.search(nativeQuery, EsProduct.class);
+156: List<EsProduct> searchProductList = searchHits.stream().map(SearchHit::getContent).collect(Collectors.toList());
+162: Pageable pageable = PageRequest.of(pageNum, pageSize);
+163: List<EsProduct> esProductList = productDao.getAllEsProductList(id);
+165: EsProduct esProduct = esProductList.get(0);
+166: String keyword = esProduct.getName();
+-- khai báo của B
+27: public class EsProductController {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+
+
+######## mall|MemberAttentionController->MemberAttentionServiceImpl
+A: ['mall-portal/src/main/java/com/macro/mall/portal/controller/MemberAttentionController.java']
+B: ['mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java']
+-- khai báo + field của A
+21: public class MemberAttentionController {
+23: private MemberAttentionService memberAttentionService;
+53: Page<MemberBrandAttention> page = memberAttentionService.list(pageNum,pageSize);
+61: MemberBrandAttention memberBrandAttention = memberAttentionService.detail(brandId);
+-- khai báo của B
+24: public class MemberAttentionServiceImpl implements MemberAttentionService {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng MemberAttentionService; bản cài đặt/lớp con của MemberAttentionService: ['MemberAttentionServiceImpl'] (1)
+
+
+######## mall|MemberProductCollectionController->MemberCollectionServiceImpl
+A: ['mall-portal/src/main/java/com/macro/mall/portal/controller/MemberProductCollectionController.java']
+B: ['mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java']
+-- khai báo + field của A
+21: public class MemberProductCollectionController {
+23: private MemberCollectionService memberCollectionService;
+54: Page<MemberProductCollection> page = memberCollectionService.list(pageNum,pageSize);
+62: MemberProductCollection memberProductCollection = memberCollectionService.detail(productId);
+-- khai báo của B
+22: public class MemberCollectionServiceImpl implements MemberCollectionService {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng MemberCollectionService; bản cài đặt/lớp con của MemberCollectionService: ['MemberCollectionServiceImpl'] (1)
+
+
+######## mall|MemberReadHistoryController->MemberReadHistoryServiceImpl
+A: ['mall-portal/src/main/java/com/macro/mall/portal/controller/MemberReadHistoryController.java']
+B: ['mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java']
+-- khai báo + field của A
+23: public class MemberReadHistoryController {
+25: private MemberReadHistoryService memberReadHistoryService;
+64: Page<MemberReadHistory> page = memberReadHistoryService.list(pageNum, pageSize);
+-- khai báo của B
+26: public class MemberReadHistoryServiceImpl implements MemberReadHistoryService {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng MemberReadHistoryService; bản cài đặt/lớp con của MemberReadHistoryService: ['MemberReadHistoryServiceImpl'] (1)
+
+
+######## mall|OmsCartItemController->OmsCartItemServiceImpl
+A: ['mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java']
+B: ['mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java']
+-- khai báo + field của A
+24: public class OmsCartItemController {
+26: private OmsCartItemService cartItemService;
+28: private UmsMemberService memberService;
+45: List<OmsCartItem> cartItemList = cartItemService.list(memberService.getCurrentMember().getId());
+53: List<CartPromotionItem> cartPromotionItemList = cartItemService.listPromotion(memberService.getCurrentMember().getId(), cartIds);
+73: CartProduct cartProduct = cartItemService.getCartProduct(productId);
+-- khai báo của B
+28: public class OmsCartItemServiceImpl implements OmsCartItemService {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng OmsCartItemService; bản cài đặt/lớp con của OmsCartItemService: ['OmsCartItemServiceImpl'] (1)
+
+
+######## mall|OmsCartItemController->UmsMemberServiceImpl
+A: ['mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java']
+B: ['mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java']
+-- khai báo + field của A
+24: public class OmsCartItemController {
+26: private OmsCartItemService cartItemService;
+28: private UmsMemberService memberService;
+45: List<OmsCartItem> cartItemList = cartItemService.list(memberService.getCurrentMember().getId());
+53: List<CartPromotionItem> cartPromotionItemList = cartItemService.listPromotion(memberService.getCurrentMember().getId(), cartIds);
+73: CartProduct cartProduct = cartItemService.getCartProduct(productId);
+-- khai báo của B
+40: public class UmsMemberServiceImpl implements UmsMemberService {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng UmsMemberService; bản cài đặt/lớp con của UmsMemberService: ['UmsMemberServiceImpl'] (1)
+
+
+######## mall|OmsCartItemServiceImpl->OmsPromotionServiceImpl
+A: ['mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java']
+B: ['mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java']
+-- khai báo + field của A
+28: public class OmsCartItemServiceImpl implements OmsCartItemService {
+30: private OmsCartItemMapper cartItemMapper;
+32: private PortalProductDao productDao;
+34: private OmsPromotionService promotionService;
+36: private UmsMemberService memberService;
+41: UmsMember currentMember =memberService.getCurrentMember();
+45: OmsCartItem existCartItem = getCartItem(cartItem);
+61: OmsCartItemExample example = new OmsCartItemExample();
+67: List<OmsCartItem> cartItemList = cartItemMapper.selectByExample(example);
+76: OmsCartItemExample example = new OmsCartItemExample();
+83: List<OmsCartItem> cartItemList = list(memberId);
+87: List<CartPromotionItem> cartPromotionItemList = new ArrayList<>();
+96: OmsCartItem cartItem = new OmsCartItem();
+98: OmsCartItemExample example = new OmsCartItemExample();
+106: OmsCartItem record = new OmsCartItem();
+108: OmsCartItemExample example = new OmsCartItemExample();
+121: OmsCartItem updateCart = new OmsCartItem();
+133: OmsCartItem record = new OmsCartItem();
+135: OmsCartItemExample example = new OmsCartItemExample();
+-- khai báo của B
+24: public class OmsPromotionServiceImpl implements OmsPromotionService {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng OmsPromotionService; bản cài đặt/lớp con của OmsPromotionService: ['OmsPromotionServiceImpl'] (1)
+
+
+######## mall|OmsOrderController->OmsOrderServiceImpl
+A: ['mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java']
+B: ['mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java']
+-- khai báo + field của A
+23: public class OmsOrderController {
+25: private OmsOrderService orderService;
+33: List<OmsOrder> orderList = orderService.list(queryParam, pageSize, pageNum);
+74: OmsOrderDetail orderDetailResult = orderService.detail(id);
+-- khai báo của B
+25: public class OmsOrderServiceImpl implements OmsOrderService {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng OmsOrderService; bản cài đặt/lớp con của OmsOrderService: ['OmsOrderServiceImpl'] (1)
+
+
+######## mall|OmsPortalOrderController->OmsPortalOrderServiceImpl
+A: ['mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java']
+B: ['mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java']
+-- khai báo + field của A
+28: public class OmsPortalOrderController {
+30: private OmsPortalOrderService portalOrderService;
+36: ConfirmOrderResult confirmOrderResult = portalOrderService.generateConfirmOrder(cartIds);
+44: Map<String, Object> result = portalOrderService.generateOrder(orderParam);
+52: Integer count = portalOrderService.paySuccess(orderId,payType);
+80: CommonPage<OmsOrderDetail> orderPage = portalOrderService.list(status,pageNum,pageSize);
+88: OmsOrderDetail orderDetail = portalOrderService.detail(orderId);
+-- khai báo của B
+33: public class OmsPortalOrderServiceImpl implements OmsPortalOrderService {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng OmsPortalOrderService; bản cài đặt/lớp con của OmsPortalOrderService: ['OmsPortalOrderServiceImpl'] (1)
+
+
+######## mall|OmsPortalOrderServiceImpl->OmsPromotionServiceImpl
+A: ['mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java']
+B: ['mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java']
+-- khai báo + field của A
+33: public class OmsPortalOrderServiceImpl implements OmsPortalOrderService {
+35: private UmsMemberService memberService;
+37: private OmsCartItemService cartItemService;
+39: private UmsMemberReceiveAddressService memberReceiveAddressService;
+41: private UmsMemberCouponService memberCouponService;
+43: private UmsIntegrationConsumeSettingMapper integrationConsumeSettingMapper;
+45: private PmsSkuStockMapper skuStockMapper;
+47: private SmsCouponHistoryDao couponHistoryDao;
+49: private OmsOrderMapper orderMapper;
+51: private PortalOrderItemDao orderItemDao;
+53: private SmsCouponHistoryMapper couponHistoryMapper;
+55: private RedisService redisService;
+57: private String REDIS_KEY_ORDER_ID;
+59: private String REDIS_DATABASE;
+61: private PortalOrderDao portalOrderDao;
+63: private OmsOrderSettingMapper orderSettingMapper;
+65: private OmsOrderItemMapper orderItemMapper;
+67: private CancelOrderSender cancelOrderSender;
+71: ConfirmOrderResult result = new ConfirmOrderResult();
+73: UmsMember currentMember = memberService.getCurrentMember();
+74: List<CartPromotionItem> cartPromotionItemList = cartItemService.listPromotion(currentMember.getId(),cartIds);
+77: List<UmsMemberReceiveAddress> memberReceiveAddressList = memberReceiveAddressService.list();
+80: List<SmsCouponHistoryDetail> couponHistoryDetailList = memberCouponService.listCart(cartPromotionItemList, 1);
+85: UmsIntegrationConsumeSetting integrationConsumeSetting = integrationConsumeSettingMapper.selectByPrimaryKey(1L);
+95: List<OmsOrderItem> orderItemList = new ArrayList<>();
+-- khai báo của B
+24: public class OmsPromotionServiceImpl implements OmsPromotionService {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+
+
+######## mall|PmsProduct->PmsBrand
+A: ['mall-mbg/src/main/java/com/macro/mall/model/PmsProduct.java']
+B: ['mall-mbg/src/main/java/com/macro/mall/model/PmsBrand.java']
+-- khai báo + field của A
+8: public class PmsProduct implements Serializable {
+9: private Long id;
+11: private Long brandId;
+13: private Long productCategoryId;
+15: private Long feightTemplateId;
+17: private Long productAttributeCategoryId;
+19: private String name;
+21: private String pic;
+24: private String productSn;
+27: private Integer deleteStatus;
+30: private Integer publishStatus;
+33: private Integer newStatus;
+36: private Integer recommandStatus;
+39: private Integer verifyStatus;
+42: private Integer sort;
+45: private Integer sale;
+47: private BigDecimal price;
+50: private BigDecimal promotionPrice;
+53: private Integer giftGrowth;
+56: private Integer giftPoint;
+59: private Integer usePointLimit;
+62: private String subTitle;
+65: private BigDecimal originalPrice;
+68: private Integer stock;
+71: private Integer lowStock;
+-- khai báo của B
+6: public class PmsBrand implements Serializable {
+-- file nhắc cả A và B (bỏ test):
+  mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java
+    31: public List<PmsBrand> listAllBrand() {
+    37: PmsBrand pmsBrand = new PmsBrand();
+    48: PmsBrand pmsBrand = new PmsBrand();
+    56: PmsProduct product = new PmsProduct();
+    77: public List<PmsBrand> listBrand(String keyword, Integer showStatus, int pageNum, int pageSize) {
+    92: public PmsBrand getBrand(Long id) {
+  mall-portal/src/main/java/com/macro/mall/portal/dao/HomeDao.java
+    20: List<PmsBrand> getRecommendBrandList(@Param("offset") Integer offset,@Param("limit") Integer limit);
+    30: List<PmsProduct> getNewProductList(@Param("offset") Integer offset,@Param("limit") Integer limit);
+    34: List<PmsProduct> getHotProductList(@Param("offset") Integer offset,@Param("limit") Integer limit);
+  mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalBrandController.java
+    31: public CommonResult<List<PmsBrand>> recommendList(@RequestParam(value = "pageSize", defaultValue = "6") Integer pageSize,
+    33: List<PmsBrand> brandList = portalBrandService.recommendList(pageNum, pageSize);
+    40: public CommonResult<PmsBrand> detail(@PathVariable Long brandId) {
+    41: PmsBrand brand = portalBrandService.detail(brandId);
+    48: public CommonResult<CommonPage<PmsProduct>> productList(@RequestParam Long brandId,
+    51: CommonPage<PmsProduct> result = portalBrandService.productList(brandId,pageNum, pageSize);
+  mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java
+    31: public List<PmsBrand> recommendList(Integer pageNum, Integer pageSize) {
+    37: public PmsBrand detail(Long brandId) {
+    42: public CommonPage<PmsProduct> productList(Long brandId, Integer pageNum, Integer pageSize) {
+    48: List<PmsProduct> productList = productMapper.selectByExample(example);
+  mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalProductServiceImpl.java
+    45: public List<PmsProduct> search(String keyword, Long brandId, Long productCategoryId, Integer pageNum, Integer pageSize, Integer sort) {
+    88: PmsProduct product = productMapper.selectByPrimaryKey(id);
+    91: PmsBrand brand = brandMapper.selectByPrimaryKey(product.getBrandId());
+  mall-portal/src/main/java/com/macro/mall/portal/service/PmsPortalBrandService.java
+    17: List<PmsBrand> recommendList(Integer pageNum, Integer pageSize);
+    22: PmsBrand detail(Long brandId);
+    27: CommonPage<PmsProduct> productList(Long brandId, Integer pageNum, Integer pageSize);
+  mall-portal/src/main/java/com/macro/mall/portal/domain/HomeContentResult.java
+    23: private List<PmsBrand> brandList;
+    27: private List<PmsProduct> newProductList;
+    29: private List<PmsProduct> hotProductList;
+  mall-portal/src/main/java/com/macro/mall/portal/domain/PmsPortalProductDetail.java
+    18: private PmsProduct product;
+    20: private PmsBrand brand;
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['CartProduct', 'FlashPromotionProduct', 'PmsProductParam', 'PmsProductResult', 'PromotionProduct']; trong đó dùng B: []
+
+
+######## mall|PmsProduct->PmsProductCategory
+A: ['mall-mbg/src/main/java/com/macro/mall/model/PmsProduct.java']
+B: ['mall-mbg/src/main/java/com/macro/mall/model/PmsProductCategory.java']
+-- khai báo + field của A
+8: public class PmsProduct implements Serializable {
+9: private Long id;
+11: private Long brandId;
+13: private Long productCategoryId;
+15: private Long feightTemplateId;
+17: private Long productAttributeCategoryId;
+19: private String name;
+21: private String pic;
+24: private String productSn;
+27: private Integer deleteStatus;
+30: private Integer publishStatus;
+33: private Integer newStatus;
+36: private Integer recommandStatus;
+39: private Integer verifyStatus;
+42: private Integer sort;
+45: private Integer sale;
+47: private BigDecimal price;
+50: private BigDecimal promotionPrice;
+53: private Integer giftGrowth;
+56: private Integer giftPoint;
+59: private Integer usePointLimit;
+62: private String subTitle;
+65: private BigDecimal originalPrice;
+68: private Integer stock;
+71: private Integer lowStock;
+-- khai báo của B
+6: public class PmsProductCategory implements Serializable {
+-- file nhắc cả A và B (bỏ test):
+  mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductCategoryServiceImpl.java
+    39: PmsProductCategory productCategory = new PmsProductCategory();
+    71: PmsProductCategory productCategory = new PmsProductCategory();
+    76: PmsProduct product = new PmsProduct();
+    96: public List<PmsProductCategory> getList(Long parentId, Integer pageSize, Integer pageNum) {
+    110: public PmsProductCategory getItem(Long id) {
+    116: PmsProductCategory productCategory = new PmsProductCategory();
+  mall-portal/src/main/java/com/macro/mall/portal/controller/HomeController.java
+    39: public CommonResult<List<PmsProduct>> recommendProductList(@RequestParam(value = "pageSize", defaultValue = "4") Integer pageSize,
+    41: List<PmsProduct> productList = homeService.recommendProductList(pageSize, pageNum);
+    48: public CommonResult<List<PmsProductCategory>> getProductCateList(@PathVariable Long parentId) {
+    49: List<PmsProductCategory> productCategoryList = homeService.getProductCateList(parentId);
+    66: public CommonResult<List<PmsProduct>> hotProductList(@RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum,
+    68: List<PmsProduct> productList = homeService.hotProductList(pageNum,pageSize);
+  mall-portal/src/main/java/com/macro/mall/portal/service/impl/HomeServiceImpl.java
+    59: public List<PmsProduct> recommendProductList(Integer pageSize, Integer pageNum) {
+    70: public List<PmsProductCategory> getProductCateList(Long parentId) {
+    92: public List<PmsProduct> hotProductList(Integer pageNum, Integer pageSize) {
+    98: public List<PmsProduct> newProductList(Integer pageNum, Integer pageSize) {
+  mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalProductServiceImpl.java
+    45: public List<PmsProduct> search(String keyword, Long brandId, Long productCategoryId, Integer pageNum, Integer pageSize, Integer sort) {
+    76: List<PmsProductCategory> allList = productCategoryMapper.selectByExample(example);
+    88: PmsProduct product = productMapper.selectByPrimaryKey(id);
+    135: private PmsProductCategoryNode covert(PmsProductCategory item, List<PmsProductCategory> allList) {
+  mall-portal/src/main/java/com/macro/mall/portal/service/HomeService.java
+    24: List<PmsProduct> recommendProductList(Integer pageSize, Integer pageNum);
+    30: List<PmsProductCategory> getProductCateList(Long parentId);
+    41: List<PmsProduct> hotProductList(Integer pageNum, Integer pageSize);
+    46: List<PmsProduct> newProductList(Integer pageNum, Integer pageSize);
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['CartProduct', 'FlashPromotionProduct', 'PmsProductParam', 'PmsProductResult', 'PromotionProduct']; trong đó dùng B: []
+
+
+######## mall|PmsProductAttributeCategoryService->PmsProductAttributeCategoryDao
+A: ['mall-admin/src/main/java/com/macro/mall/service/PmsProductAttributeCategoryService.java']
+B: ['mall-admin/src/main/java/com/macro/mall/dao/PmsProductAttributeCategoryDao.java']
+-- khai báo + field của A
+12: public interface PmsProductAttributeCategoryService {
+-- khai báo của B
+11: public interface PmsProductAttributeCategoryDao {
+-- file nhắc cả A và B (bỏ test):
+  mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeCategoryServiceImpl.java
+    20: public class PmsProductAttributeCategoryServiceImpl implements PmsProductAttributeCategoryService {
+    24: private PmsProductAttributeCategoryDao productAttributeCategoryDao;
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['PmsProductAttributeCategoryServiceImpl']; trong đó dùng B: ['PmsProductAttributeCategoryServiceImpl']
+
+
+######## mall|PmsProductAttributeService->PmsProductAttributeDao
+A: ['mall-admin/src/main/java/com/macro/mall/service/PmsProductAttributeService.java']
+B: ['mall-admin/src/main/java/com/macro/mall/dao/PmsProductAttributeDao.java']
+-- khai báo + field của A
+14: public interface PmsProductAttributeService {
+-- khai báo của B
+12: public interface PmsProductAttributeDao {
+-- file nhắc cả A và B (bỏ test):
+  mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeServiceImpl.java
+    24: public class PmsProductAttributeServiceImpl implements PmsProductAttributeService {
+    30: private PmsProductAttributeDao productAttributeDao;
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['PmsProductAttributeServiceImpl']; trong đó dùng B: ['PmsProductAttributeServiceImpl']
+
+
+######## mall|UmsAdminService->JwtTokenUtil
+A: ['mall-admin/src/main/java/com/macro/mall/service/UmsAdminService.java']
+B: ['mall-security/src/main/java/com/macro/mall/security/util/JwtTokenUtil.java']
+-- khai báo + field của A
+17: public interface UmsAdminService {
+-- khai báo của B
+28: public class JwtTokenUtil {
+-- file nhắc cả A và B (bỏ test):
+  mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java
+    45: public class UmsAdminServiceImpl implements UmsAdminService {
+    48: private JwtTokenUtil jwtTokenUtil;
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['UmsAdminServiceImpl']; trong đó dùng B: ['UmsAdminServiceImpl']
+
+
+######## mall|UmsMemberCouponController->UmsMemberCouponServiceImpl
+A: ['mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberCouponController.java']
+B: ['mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java']
+-- khai báo + field của A
+29: public class UmsMemberCouponController {
+31: private UmsMemberCouponService memberCouponService;
+33: private OmsCartItemService cartItemService;
+35: private UmsMemberService memberService;
+51: List<SmsCouponHistory> couponHistoryList = memberCouponService.listHistory(useStatus);
+61: List<SmsCoupon> couponList = memberCouponService.list(useStatus);
+71: List<CartPromotionItem> cartPromotionItemList = cartItemService.listPromotion(memberService.getCurrentMember().getId(), null);
+72: List<SmsCouponHistoryDetail> couponHistoryList = memberCouponService.listCart(cartPromotionItemList, type);
+80: List<SmsCoupon> couponHistoryList = memberCouponService.listByProduct(productId);
+-- khai báo của B
+27: public class UmsMemberCouponServiceImpl implements UmsMemberCouponService {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng UmsMemberCouponService; bản cài đặt/lớp con của UmsMemberCouponService: ['UmsMemberCouponServiceImpl'] (1)
+
+
+######## mall|UmsMemberCouponService->SmsCouponHistoryDao
+A: ['mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberCouponService.java']
+B: ['mall-portal/src/main/java/com/macro/mall/portal/dao/SmsCouponHistoryDao.java']
+-- khai báo + field của A
+15: public interface UmsMemberCouponService {
+-- khai báo của B
+13: public interface SmsCouponHistoryDao {
+-- file nhắc cả A và B (bỏ test):
+  mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java
+    27: public class UmsMemberCouponServiceImpl implements UmsMemberCouponService {
+    35: private SmsCouponHistoryDao couponHistoryDao;
+  mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java
+    41: private UmsMemberCouponService memberCouponService;
+    47: private SmsCouponHistoryDao couponHistoryDao;
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['UmsMemberCouponServiceImpl']; trong đó dùng B: ['UmsMemberCouponServiceImpl']
+
+
+######## mall|UmsMemberReceiveAddressService->UmsMemberReceiveAddressMapper
+A: ['mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberReceiveAddressService.java']
+B: ['mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberReceiveAddressMapper.java']
+-- khai báo + field của A
+12: public interface UmsMemberReceiveAddressService {
+-- khai báo của B
+8: public interface UmsMemberReceiveAddressMapper {
+-- file nhắc cả A và B (bỏ test):
+  mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberReceiveAddressServiceImpl.java
+    20: public class UmsMemberReceiveAddressServiceImpl implements UmsMemberReceiveAddressService {
+    24: private UmsMemberReceiveAddressMapper addressMapper;
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['UmsMemberReceiveAddressServiceImpl']; trong đó dùng B: ['UmsMemberReceiveAddressServiceImpl']
+
+
+######## mall|UmsMemberService->JwtTokenUtil
+A: ['mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberService.java']
+B: ['mall-security/src/main/java/com/macro/mall/security/util/JwtTokenUtil.java']
+-- khai báo + field của A
+11: public interface UmsMemberService {
+-- khai báo của B
+28: public class JwtTokenUtil {
+-- file nhắc cả A và B (bỏ test):
+  mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java
+    40: public class UmsMemberServiceImpl implements UmsMemberService {
+    45: private JwtTokenUtil jwtTokenUtil;
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['UmsMemberServiceImpl']; trong đó dùng B: ['UmsMemberServiceImpl']
+
+
+######## sba|AdminServerCloudFoundryAutoConfiguration->CloudFoundryApplicationFactory
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerCloudFoundryAutoConfiguration.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/CloudFoundryApplicationFactory.java']
+-- khai báo + field của A
+36: public class AdminServerCloudFoundryAutoConfiguration {
+-- khai báo của B
+29: public class CloudFoundryApplicationFactory extends DefaultApplicationFactory {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+
+
+######## sba|AdminServerCloudFoundryAutoConfiguration->CloudFoundryMetadataContributor
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerCloudFoundryAutoConfiguration.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/metadata/CloudFoundryMetadataContributor.java']
+-- khai báo + field của A
+36: public class AdminServerCloudFoundryAutoConfiguration {
+-- khai báo của B
+27: public class CloudFoundryMetadataContributor implements MetadataContributor {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+
+
+######## sba|AdminServerProperties->InstanceWebClient
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerProperties.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/InstanceWebClient.java']
+-- khai báo + field của A
+42: public class AdminServerProperties {
+48: private String contextPath = "";
+50: private ServerProperties server = new ServerProperties();
+52: private MonitorProperties monitor = new MonitorProperties();
+54: private InstanceAuthProperties instanceAuth = new InstanceAuthProperties();
+56: private InstanceProxyProperties instanceProxy = new InstanceProxyProperties();
+58: private SsrfProtectionProperties ssrfProtection = new SsrfProtectionProperties();
+60: private EventStoreProperties eventStore = new EventStoreProperties();
+111: public static final StatusChangeDetectionStrategy DEFAULT_STATUS_CHANGE_DETECTION_STRATEGY = StatusChangeDetectionStrategy.STATUS_ONLY;
+117: private Duration statusInterval = Duration.ofMillis(10_000L);
+124: private Duration statusLifetime = Duration.ofMillis(10_000L);
+135: private StatusChangeDetectionStrategy statusChangeDetectionStrategy = DEFAULT_STATUS_CHANGE_DETECTION_STRATEGY;
+142: private Duration statusMaxBackoff = Duration.ofMillis(60_000L);
+148: private Duration infoInterval = Duration.ofMinutes(1L);
+155: private Duration infoMaxBackoff = Duration.ofMinutes(10);
+162: private Duration infoLifetime = Duration.ofMinutes(1L);
+173: private Map<String, Integer> retries = new HashMap<>();
+180: private Duration defaultTimeout = Duration.ofMillis(10_000L);
+186: private Map<String, Duration> timeout = new HashMap<>();
+191: private ConnectionPoolProperties connectionPool = new ConnectionPoolProperties();
+236: private Duration maxIdleTime = Duration.ofMillis(15_000L);
+242: private Duration evictionInterval = Duration.ofMillis(30_000L);
+249: private Duration inactivePoolTimeout = Duration.ofMinutes(1L);
+269: private String defaultUserName = null;
+277: private String defaultPassword = null;
+-- khai báo của B
+31: public class InstanceWebClient {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerInstanceWebClientConfiguration.java
+    63: private final InstanceWebClient.Builder instanceWebClientBuilder;
+    69: ObjectProvider<HttpClientSettings> httpClientSettings, AdminServerProperties adminServerProperties,
+    74: AdminServerProperties.ConnectionPoolProperties connectionPool = adminServerProperties.getMonitor()
+    90: this.instanceWebClientBuilder = InstanceWebClient.builder(webClient);
+    115: public InstanceWebClient.Builder instanceWebClientBuilder() {
+    194: AdminServerProperties adminServerProperties) {
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerAutoConfiguration.java
+    72: @EnableConfigurationProperties(AdminServerProperties.class)
+    81: private final AdminServerProperties adminServerProperties;
+    83: public AdminServerAutoConfiguration(AdminServerProperties adminServerProperties) {
+    146: InstanceWebClient.Builder instanceWebClientBuilder, HealthGroupsCache healthGroupsCache) {
+    148: AdminServerProperties.MonitorProperties monitorProperties = this.adminServerProperties.getMonitor();
+    170: AdminServerProperties.MonitorProperties monitorProperties = this.adminServerProperties.getMonitor();
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerWebConfiguration.java
+    43: private final AdminServerProperties adminServerProperties;
+    45: public AdminServerWebConfiguration(AdminServerProperties adminServerProperties) {
+    72: private final AdminServerProperties adminServerProperties;
+    74: public ReactiveRestApiConfiguration(AdminServerProperties adminServerProperties) {
+    81: InstanceRegistry instanceRegistry, InstanceWebClient.Builder instanceWebClientBuilder,
+    106: private final AdminServerProperties adminServerProperties;
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java
+    61: private final InstanceWebClient instanceWebClient;
+    71: public StatusUpdater(InstanceRepository repository, InstanceWebClient instanceWebClient,
+-- A trong code của B: 0
+
+
+######## sba|ApplicationFactory->ApplicationRegistrator
+A: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ApplicationFactory.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ApplicationRegistrator.java']
+-- khai báo + field của A
+25: public interface ApplicationFactory {
+-- khai báo của B
+22: public interface ApplicationRegistrator {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java
+    25: public class DefaultApplicationRegistrator implements ApplicationRegistrator {
+    33: private final ApplicationFactory applicationFactory;
+    41: public DefaultApplicationRegistrator(ApplicationFactory applicationFactory, RegistrationClient registrationClient,
+  spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java
+    75: public ApplicationRegistrator registrator(RegistrationClient registrationClient, ClientProperties client,
+    76: ApplicationFactory applicationFactory) {
+    84: ApplicationRegistrator registrator, Environment environment) {
+    108: public ApplicationFactory applicationFactory(InstanceProperties instance, ManagementServerProperties management,
+    132: public ApplicationFactory applicationFactory(InstanceProperties instance, ServletContext servletContext,
+    152: public ApplicationFactory applicationFactory(InstanceProperties instance, ManagementServerProperties management,
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['AbstractApplicationFactory', 'CloudFoundryApplicationFactory', 'DefaultApplicationFactory', 'ReactiveApplicationFactory', 'ServletApplicationFactory', 'ServletContainerApplicationFactory']; trong đó dùng B: []
+
+
+######## sba|ApplicationFactory->CloudFoundryApplicationFactory
+A: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ApplicationFactory.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/CloudFoundryApplicationFactory.java']
+-- khai báo + field của A
+25: public interface ApplicationFactory {
+-- khai báo của B
+29: public class CloudFoundryApplicationFactory extends DefaultApplicationFactory {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['AbstractApplicationFactory', 'CloudFoundryApplicationFactory', 'DefaultApplicationFactory', 'ReactiveApplicationFactory', 'ServletApplicationFactory', 'ServletContainerApplicationFactory']; trong đó dùng B: ['AbstractApplicationFactory', 'CloudFoundryApplicationFactory', 'DefaultApplicationFactory', 'ReactiveApplicationFactory', 'ServletApplicationFactory', 'ServletContainerApplicationFactory']
+
+
+######## sba|ApplicationFactory->ReactiveApplicationFactory
+A: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ApplicationFactory.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ReactiveApplicationFactory.java']
+-- khai báo + field của A
+25: public interface ApplicationFactory {
+-- khai báo của B
+32: public class ReactiveApplicationFactory extends DefaultApplicationFactory {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java
+    76: ApplicationFactory applicationFactory) {
+    108: public ApplicationFactory applicationFactory(InstanceProperties instance, ManagementServerProperties management,
+    132: public ApplicationFactory applicationFactory(InstanceProperties instance, ServletContext servletContext,
+    152: public ApplicationFactory applicationFactory(InstanceProperties instance, ManagementServerProperties management,
+    155: return new ReactiveApplicationFactory(instance, management, server, pathMappedEndpoints, webEndpoint,
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['AbstractApplicationFactory', 'CloudFoundryApplicationFactory', 'DefaultApplicationFactory', 'ReactiveApplicationFactory', 'ServletApplicationFactory', 'ServletContainerApplicationFactory']; trong đó dùng B: ['AbstractApplicationFactory', 'CloudFoundryApplicationFactory', 'DefaultApplicationFactory', 'ReactiveApplicationFactory', 'ServletApplicationFactory', 'ServletContainerApplicationFactory']
+
+
+######## sba|ApplicationFactory->ServletApplicationFactory
+A: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ApplicationFactory.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ServletApplicationFactory.java']
+-- khai báo + field của A
+25: public interface ApplicationFactory {
+-- khai báo của B
+32: public class ServletApplicationFactory extends DefaultApplicationFactory {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java
+    76: ApplicationFactory applicationFactory) {
+    108: public ApplicationFactory applicationFactory(InstanceProperties instance, ManagementServerProperties management,
+    112: return new ServletApplicationFactory(instance, management, server, servletContext, pathMappedEndpoints,
+    132: public ApplicationFactory applicationFactory(InstanceProperties instance, ServletContext servletContext,
+    152: public ApplicationFactory applicationFactory(InstanceProperties instance, ManagementServerProperties management,
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['AbstractApplicationFactory', 'CloudFoundryApplicationFactory', 'DefaultApplicationFactory', 'ReactiveApplicationFactory', 'ServletApplicationFactory', 'ServletContainerApplicationFactory']; trong đó dùng B: ['AbstractApplicationFactory', 'CloudFoundryApplicationFactory', 'DefaultApplicationFactory', 'ReactiveApplicationFactory', 'ServletApplicationFactory', 'ServletContainerApplicationFactory']
+
+
+######## sba|ApplicationRegistrator->RegistrationClient
+A: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ApplicationRegistrator.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/RegistrationClient.java']
+-- khai báo + field của A
+22: public interface ApplicationRegistrator {
+-- khai báo của B
+19: public interface RegistrationClient {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java
+    25: public class DefaultApplicationRegistrator implements ApplicationRegistrator {
+    39: private final RegistrationClient registrationClient;
+    41: public DefaultApplicationRegistrator(ApplicationFactory applicationFactory, RegistrationClient registrationClient,
+  spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java
+    75: public ApplicationRegistrator registrator(RegistrationClient registrationClient, ClientProperties client,
+    84: ApplicationRegistrator registrator, Environment environment) {
+    168: public RegistrationClient registrationClient(ClientProperties client, RestClient.Builder restClientBuilder,
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['DefaultApplicationRegistrator']; trong đó dùng B: ['DefaultApplicationRegistrator']
+
+
+######## sba|ApplicationRegistrator->RestClientRegistrationClient
+A: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ApplicationRegistrator.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/RestClientRegistrationClient.java']
+-- khai báo + field của A
+22: public interface ApplicationRegistrator {
+-- khai báo của B
+27: public class RestClientRegistrationClient implements RegistrationClient {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java
+    75: public ApplicationRegistrator registrator(RegistrationClient registrationClient, ClientProperties client,
+    84: ApplicationRegistrator registrator, Environment environment) {
+    189: return new RestClientRegistrationClient(restClient);
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['DefaultApplicationRegistrator']; trong đó dùng B: ['DefaultApplicationRegistrator']
+
+
+######## sba|ClientProperties->ApplicationRegistrator
+A: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/ClientProperties.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ApplicationRegistrator.java']
+-- khai báo + field của A
+30: public class ClientProperties {
+40: private String apiPath = "instances";
+46: private Duration period = Duration.ofMillis(10_000L);
+52: private Duration connectTimeout = Duration.ofMillis(5_000L);
+58: private Duration readTimeout = Duration.ofMillis(5_000L);
+-- khai báo của B
+22: public interface ApplicationRegistrator {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java
+    70: @EnableConfigurationProperties({ ClientProperties.class, InstanceProperties.class })
+    75: public ApplicationRegistrator registrator(RegistrationClient registrationClient, ClientProperties client,
+    83: public RegistrationApplicationListener registrationListener(ClientProperties client,
+    84: ApplicationRegistrator registrator, Environment environment) {
+    168: public RegistrationClient registrationClient(ClientProperties client, RestClient.Builder restClientBuilder,
+-- A trong code của B: 0
+
+
+######## sba|ClientProperties->DefaultApplicationRegistrator
+A: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/ClientProperties.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java']
+-- khai báo + field của A
+30: public class ClientProperties {
+40: private String apiPath = "instances";
+46: private Duration period = Duration.ofMillis(10_000L);
+52: private Duration connectTimeout = Duration.ofMillis(5_000L);
+58: private Duration readTimeout = Duration.ofMillis(5_000L);
+-- khai báo của B
+25: public class DefaultApplicationRegistrator implements ApplicationRegistrator {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java
+    70: @EnableConfigurationProperties({ ClientProperties.class, InstanceProperties.class })
+    75: public ApplicationRegistrator registrator(RegistrationClient registrationClient, ClientProperties client,
+    77: return new DefaultApplicationRegistrator(applicationFactory, registrationClient, client.getAdminUrl(),
+    83: public RegistrationApplicationListener registrationListener(ClientProperties client,
+    168: public RegistrationClient registrationClient(ClientProperties client, RestClient.Builder restClientBuilder,
+-- A trong code của B: 0
+
+
+######## sba|ClientProperties->RegistrationApplicationListener
+A: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/ClientProperties.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/RegistrationApplicationListener.java']
+-- khai báo + field của A
+30: public class ClientProperties {
+40: private String apiPath = "instances";
+46: private Duration period = Duration.ofMillis(10_000L);
+52: private Duration connectTimeout = Duration.ofMillis(5_000L);
+58: private Duration readTimeout = Duration.ofMillis(5_000L);
+-- khai báo của B
+40: public class RegistrationApplicationListener implements InitializingBean, DisposableBean {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java
+    70: @EnableConfigurationProperties({ ClientProperties.class, InstanceProperties.class })
+    75: public ApplicationRegistrator registrator(RegistrationClient registrationClient, ClientProperties client,
+    83: public RegistrationApplicationListener registrationListener(ClientProperties client,
+    85: RegistrationApplicationListener listener = new RegistrationApplicationListener(registrator);
+    168: public RegistrationClient registrationClient(ClientProperties client, RestClient.Builder restClientBuilder,
+-- A trong code của B: 0
+
+
+######## sba|ClientRuntimeHints->SpringNativeClientAutoConfiguration
+A: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/ClientRuntimeHints.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringNativeClientAutoConfiguration.java']
+-- khai báo + field của A
+31: public class ClientRuntimeHints implements RuntimeHintsRegistrar {
+-- khai báo của B
+32: public class SpringNativeClientAutoConfiguration {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringNativeClientAutoConfiguration.java
+    31: @ImportRuntimeHints({ ClientRuntimeHints.class })
+    32: public class SpringNativeClientAutoConfiguration {
+-- A trong code của B: 1
+
+
+######## sba|CloudFoundryApplicationFactory->ApplicationRegistrator
+A: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/CloudFoundryApplicationFactory.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ApplicationRegistrator.java']
+-- khai báo + field của A
+29: public class CloudFoundryApplicationFactory extends DefaultApplicationFactory {
+31: private final CloudFoundryApplicationProperties cfApplicationProperties;
+33: private final InstanceProperties instance;
+45: String baseUrl = this.instance.getServiceBaseUrl();
+-- khai báo của B
+22: public interface ApplicationRegistrator {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+
+
+######## sba|CompositeNotifier->DiscordNotifier
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/DiscordNotifier.java']
+-- khai báo + field của A
+32: public class CompositeNotifier implements Notifier {
+34: private static final Logger log = LoggerFactory.getLogger(CompositeNotifier.class);
+36: private final Iterable<Notifier> delegates;
+-- khai báo của B
+42: public class DiscordNotifier extends AbstractContentNotifier {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java
+    135: public CompositeNotifier compositeNotifier(List<Notifier> notifiers) {
+    136: return new CompositeNotifier(notifiers);
+    340: public DiscordNotifier discordNotifier(InstanceRepository repository, NotifierProxyProperties proxyProperties) {
+    341: return new DiscordNotifier(repository, createNotifierRestTemplate(proxyProperties));
+-- A trong code của B: 0
+
+
+######## sba|CompositeNotifier->MailNotifier
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MailNotifier.java']
+-- khai báo + field của A
+32: public class CompositeNotifier implements Notifier {
+34: private static final Logger log = LoggerFactory.getLogger(CompositeNotifier.class);
+36: private final Iterable<Notifier> delegates;
+-- khai báo của B
+44: public class MailNotifier extends AbstractStatusChangeNotifier {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java
+    135: public CompositeNotifier compositeNotifier(List<Notifier> notifiers) {
+    136: return new CompositeNotifier(notifiers);
+    187: public MailNotifier mailNotifier(JavaMailSender mailSender, InstanceRepository repository,
+    189: return new MailNotifier(mailSender, repository, mailNotifierTemplateEngine);
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng Notifier; bản cài đặt/lớp con của Notifier: ['AbstractContentNotifier', 'AbstractEventNotifier', 'AbstractStatusChangeNotifier', 'CompositeNotifier', 'CustomNotifier', 'FilteringNotifier', 'LoggingNotifier', 'MailNotifier', 'MicrosoftTeamsNotifier', 'OpsGenieNotifier', 'PagerdutyNotifier', 'RemindingNotifier'] (12)
+
+
+######## sba|CompositeNotifier->MicrosoftTeamsNotifier
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MicrosoftTeamsNotifier.java']
+-- khai báo + field của A
+32: public class CompositeNotifier implements Notifier {
+34: private static final Logger log = LoggerFactory.getLogger(CompositeNotifier.class);
+36: private final Iterable<Notifier> delegates;
+-- khai báo của B
+55: public class MicrosoftTeamsNotifier extends AbstractStatusChangeNotifier {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java
+    135: public CompositeNotifier compositeNotifier(List<Notifier> notifiers) {
+    136: return new CompositeNotifier(notifiers);
+    308: public MicrosoftTeamsNotifier microsoftTeamsNotifier(InstanceRepository repository,
+    310: return new MicrosoftTeamsNotifier(repository, createNotifierRestTemplate(proxyProperties));
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng Notifier; bản cài đặt/lớp con của Notifier: ['AbstractContentNotifier', 'AbstractEventNotifier', 'AbstractStatusChangeNotifier', 'CompositeNotifier', 'CustomNotifier', 'FilteringNotifier', 'LoggingNotifier', 'MailNotifier', 'MicrosoftTeamsNotifier', 'OpsGenieNotifier', 'PagerdutyNotifier', 'RemindingNotifier'] (12)
+
+
+######## sba|CompositeNotifier->SlackNotifier
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/SlackNotifier.java']
+-- khai báo + field của A
+32: public class CompositeNotifier implements Notifier {
+34: private static final Logger log = LoggerFactory.getLogger(CompositeNotifier.class);
+36: private final Iterable<Notifier> delegates;
+-- khai báo của B
+43: public class SlackNotifier extends AbstractContentNotifier {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java
+    135: public CompositeNotifier compositeNotifier(List<Notifier> notifiers) {
+    136: return new CompositeNotifier(notifiers);
+    229: public SlackNotifier slackNotifier(InstanceRepository repository, NotifierProxyProperties proxyProperties) {
+    230: return new SlackNotifier(repository, createNotifierRestTemplate(proxyProperties));
+-- A trong code của B: 0
+
+
+######## sba|CompositeNotifier->TelegramNotifier
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/TelegramNotifier.java']
+-- khai báo + field của A
+32: public class CompositeNotifier implements Notifier {
+34: private static final Logger log = LoggerFactory.getLogger(CompositeNotifier.class);
+36: private final Iterable<Notifier> delegates;
+-- khai báo của B
+35: public class TelegramNotifier extends AbstractContentNotifier {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java
+    135: public CompositeNotifier compositeNotifier(List<Notifier> notifiers) {
+    136: return new CompositeNotifier(notifiers);
+    324: public TelegramNotifier telegramNotifier(InstanceRepository repository,
+    326: return new TelegramNotifier(repository, createNotifierRestTemplate(proxyProperties));
+-- A trong code của B: 0
+
+
+######## sba|EndpointDetector->InstanceEndpointsDetectedEvent
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetector.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceEndpointsDetectedEvent.java']
+-- khai báo + field của A
+32: public class EndpointDetector {
+34: private static final Logger log = LoggerFactory.getLogger(EndpointDetector.class);
+36: private final InstanceRepository repository;
+38: private final EndpointDetectionStrategy strategy;
+-- khai báo của B
+33: public class InstanceEndpointsDetectedEvent extends InstanceEvent {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý G: A -> X -> B qua ['Instance']
+
+
+######## sba|EndpointDetector->InstanceRegistry
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetector.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java']
+-- khai báo + field của A
+32: public class EndpointDetector {
+34: private static final Logger log = LoggerFactory.getLogger(EndpointDetector.class);
+36: private final InstanceRepository repository;
+38: private final EndpointDetectionStrategy strategy;
+-- khai báo của B
+36: public class InstanceRegistry {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerAutoConfiguration.java
+    119: public InstanceRegistry instanceRegistry(InstanceRepository instanceRepository,
+    121: return new InstanceRegistry(instanceRepository, instanceIdGenerator, instanceFilter, ssrfUrlValidator);
+    126: public ApplicationRegistry applicationRegistry(InstanceRegistry instanceRegistry,
+    169: InstanceRegistry instanceRegistry) {
+    194: public EndpointDetector endpointDetector(InstanceRepository instanceRepository,
+    200: return new EndpointDetector(instanceRepository, strategy);
+-- A trong code của B: 0
+
+
+######## sba|EndpointDetector->InstanceWebClient
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetector.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/InstanceWebClient.java']
+-- khai báo + field của A
+32: public class EndpointDetector {
+34: private static final Logger log = LoggerFactory.getLogger(EndpointDetector.class);
+36: private final InstanceRepository repository;
+38: private final EndpointDetectionStrategy strategy;
+-- khai báo của B
+31: public class InstanceWebClient {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerAutoConfiguration.java
+    146: InstanceWebClient.Builder instanceWebClientBuilder, HealthGroupsCache healthGroupsCache) {
+    194: public EndpointDetector endpointDetector(InstanceRepository instanceRepository,
+    195: InstanceWebClient.Builder instanceWebClientBuilder) {
+    196: InstanceWebClient instanceWebClient = instanceWebClientBuilder.build();
+    200: return new EndpointDetector(instanceRepository, strategy);
+    205: public EndpointDetectionTrigger endpointDetectionTrigger(EndpointDetector endpointDetector,
+-- A trong code của B: 0
+
+
+######## sba|InfoUpdater->InstanceRegistry
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdater.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java']
+-- khai báo + field của A
+42: public class InfoUpdater {
+44: private static final Logger log = LoggerFactory.getLogger(InfoUpdater.class);
+46: private static final ParameterizedTypeReference<Map<String, Object>> RESPONSE_TYPE = new ParameterizedTypeReference<>() {
+49: private final InstanceRepository repository;
+51: private final InstanceWebClient instanceWebClient;
+53: private final ApiMediaTypeHandler apiMediaTypeHandler;
+-- khai báo của B
+36: public class InstanceRegistry {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerAutoConfiguration.java
+    119: public InstanceRegistry instanceRegistry(InstanceRepository instanceRepository,
+    121: return new InstanceRegistry(instanceRepository, instanceIdGenerator, instanceFilter, ssrfUrlValidator);
+    126: public ApplicationRegistry applicationRegistry(InstanceRegistry instanceRegistry,
+    169: InstanceRegistry instanceRegistry) {
+    212: public InfoUpdater infoUpdater(InstanceRepository instanceRepository,
+    214: return new InfoUpdater(instanceRepository, instanceWebClientBuilder.build(), new ApiMediaTypeHandler());
+-- A trong code của B: 0
+
+
+######## sba|InstanceEndpointsDetectedEvent->InfoUpdateTrigger
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceEndpointsDetectedEvent.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java']
+-- khai báo + field của A
+33: public class InstanceEndpointsDetectedEvent extends InstanceEvent {
+35: public static final String TYPE = "ENDPOINTS_DETECTED";
+40: Endpoints endpoints;
+-- khai báo của B
+38: public class InfoUpdateTrigger extends AbstractEventHandler<InstanceEvent> {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java
+    38: public class InfoUpdateTrigger extends AbstractEventHandler<InstanceEvent> {
+    40: private static final Logger log = LoggerFactory.getLogger(InfoUpdateTrigger.class);
+    50: public InfoUpdateTrigger(InfoUpdater infoUpdater, Publisher<InstanceEvent> publisher, Duration updateInterval,
+    55: public InfoUpdateTrigger(InfoUpdater infoUpdater, Publisher<InstanceEvent> publisher, Duration updateInterval,
+    70: .filter((event) -> event instanceof InstanceEndpointsDetectedEvent
+-- A trong code của B: 1
+
+
+######## sba|InstanceRegisteredEvent->EndpointDetectionTrigger
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceRegisteredEvent.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java']
+-- khai báo + field của A
+33: public class InstanceRegisteredEvent extends InstanceEvent {
+35: public static final String TYPE = "REGISTERED";
+40: Registration registration;
+-- khai báo của B
+30: public class EndpointDetectionTrigger extends AbstractEventHandler<InstanceEvent> {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+
+
+######## sba|InstanceRegisteredEvent->StatusUpdateTrigger
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceRegisteredEvent.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java']
+-- khai báo + field của A
+33: public class InstanceRegisteredEvent extends InstanceEvent {
+35: public static final String TYPE = "REGISTERED";
+40: Registration registration;
+-- khai báo của B
+37: public class StatusUpdateTrigger extends AbstractEventHandler<InstanceEvent> {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java
+    37: public class StatusUpdateTrigger extends AbstractEventHandler<InstanceEvent> {
+    39: private static final Logger log = LoggerFactory.getLogger(StatusUpdateTrigger.class);
+    49: public StatusUpdateTrigger(StatusUpdater statusUpdater, Publisher<InstanceEvent> publisher, Duration updateInterval,
+    54: public StatusUpdateTrigger(StatusUpdater statusUpdater, Publisher<InstanceEvent> publisher, Duration updateInterval,
+    70: .filter((event) -> event instanceof InstanceRegisteredEvent
+-- A trong code của B: 1
+
+
+######## sba|InstanceRegistrationUpdatedEvent->EndpointDetectionTrigger
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceRegistrationUpdatedEvent.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java']
+-- khai báo + field của A
+33: public class InstanceRegistrationUpdatedEvent extends InstanceEvent {
+35: public static final String TYPE = "REGISTRATION_UPDATED";
+40: Registration registration;
+-- khai báo của B
+30: public class EndpointDetectionTrigger extends AbstractEventHandler<InstanceEvent> {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java
+    30: public class EndpointDetectionTrigger extends AbstractEventHandler<InstanceEvent> {
+    32: private static final Logger log = LoggerFactory.getLogger(EndpointDetectionTrigger.class);
+    36: public EndpointDetectionTrigger(EndpointDetector endpointDetector, Publisher<InstanceEvent> publisher) {
+    45: || event instanceof InstanceRegistrationUpdatedEvent)
+-- A trong code của B: 1
+
+
+######## sba|InstanceRegistrationUpdatedEvent->InfoUpdateTrigger
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceRegistrationUpdatedEvent.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java']
+-- khai báo + field của A
+33: public class InstanceRegistrationUpdatedEvent extends InstanceEvent {
+35: public static final String TYPE = "REGISTRATION_UPDATED";
+40: Registration registration;
+-- khai báo của B
+38: public class InfoUpdateTrigger extends AbstractEventHandler<InstanceEvent> {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java
+    38: public class InfoUpdateTrigger extends AbstractEventHandler<InstanceEvent> {
+    40: private static final Logger log = LoggerFactory.getLogger(InfoUpdateTrigger.class);
+    50: public InfoUpdateTrigger(InfoUpdater infoUpdater, Publisher<InstanceEvent> publisher, Duration updateInterval,
+    55: public InfoUpdateTrigger(InfoUpdater infoUpdater, Publisher<InstanceEvent> publisher, Duration updateInterval,
+    71: || event instanceof InstanceStatusChangedEvent || event instanceof InstanceRegistrationUpdatedEvent)
+-- A trong code của B: 1
+
+
+######## sba|InstanceRegistrationUpdatedEvent->StatusUpdateTrigger
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceRegistrationUpdatedEvent.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java']
+-- khai báo + field của A
+33: public class InstanceRegistrationUpdatedEvent extends InstanceEvent {
+35: public static final String TYPE = "REGISTRATION_UPDATED";
+40: Registration registration;
+-- khai báo của B
+37: public class StatusUpdateTrigger extends AbstractEventHandler<InstanceEvent> {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java
+    37: public class StatusUpdateTrigger extends AbstractEventHandler<InstanceEvent> {
+    39: private static final Logger log = LoggerFactory.getLogger(StatusUpdateTrigger.class);
+    49: public StatusUpdateTrigger(StatusUpdater statusUpdater, Publisher<InstanceEvent> publisher, Duration updateInterval,
+    54: public StatusUpdateTrigger(StatusUpdater statusUpdater, Publisher<InstanceEvent> publisher, Duration updateInterval,
+    71: || event instanceof InstanceRegistrationUpdatedEvent)
+-- A trong code của B: 1
+
+
+######## sba|InstanceRegistry->EndpointDetector
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetector.java']
+-- khai báo + field của A
+36: public class InstanceRegistry {
+38: private final InstanceRepository repository;
+40: private final InstanceIdGenerator generator;
+42: private final InstanceFilter filter;
+44: private final SsrfUrlValidator ssrfUrlValidator;
+69: InstanceId id = generator.generateId(registration);
+-- khai báo của B
+32: public class EndpointDetector {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerAutoConfiguration.java
+    119: public InstanceRegistry instanceRegistry(InstanceRepository instanceRepository,
+    121: return new InstanceRegistry(instanceRepository, instanceIdGenerator, instanceFilter, ssrfUrlValidator);
+    126: public ApplicationRegistry applicationRegistry(InstanceRegistry instanceRegistry,
+    169: InstanceRegistry instanceRegistry) {
+    194: public EndpointDetector endpointDetector(InstanceRepository instanceRepository,
+    200: return new EndpointDetector(instanceRepository, strategy);
+-- A trong code của B: 0
+
+
+######## sba|InstanceRegistry->InfoUpdater
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdater.java']
+-- khai báo + field của A
+36: public class InstanceRegistry {
+38: private final InstanceRepository repository;
+40: private final InstanceIdGenerator generator;
+42: private final InstanceFilter filter;
+44: private final SsrfUrlValidator ssrfUrlValidator;
+69: InstanceId id = generator.generateId(registration);
+-- khai báo của B
+42: public class InfoUpdater {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerAutoConfiguration.java
+    119: public InstanceRegistry instanceRegistry(InstanceRepository instanceRepository,
+    121: return new InstanceRegistry(instanceRepository, instanceIdGenerator, instanceFilter, ssrfUrlValidator);
+    126: public ApplicationRegistry applicationRegistry(InstanceRegistry instanceRegistry,
+    169: InstanceRegistry instanceRegistry) {
+    212: public InfoUpdater infoUpdater(InstanceRepository instanceRepository,
+    214: return new InfoUpdater(instanceRepository, instanceWebClientBuilder.build(), new ApiMediaTypeHandler());
+-- A trong code của B: 0
+
+
+######## sba|InstanceRegistry->InstanceWebProxy
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/InstanceWebProxy.java']
+-- khai báo + field của A
+36: public class InstanceRegistry {
+38: private final InstanceRepository repository;
+40: private final InstanceIdGenerator generator;
+42: private final InstanceFilter filter;
+44: private final SsrfUrlValidator ssrfUrlValidator;
+69: InstanceId id = generator.generateId(registration);
+-- khai báo của B
+60: public class InstanceWebProxy {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/servlet/InstancesProxyController.java
+    69: private final InstanceWebProxy instanceWebProxy;
+    73: private final InstanceRegistry registry;
+    77: public InstancesProxyController(String adminContextPath, Set<String> ignoredHeaders, InstanceRegistry registry,
+    82: this.instanceWebProxy = new InstanceWebProxy(instanceWebClient, ssrfUrlValidator);
+    101: InstanceWebProxy.ForwardRequest fwdRequest = createForwardRequest(request, requestBody,
+    137: public Flux<InstanceWebProxy.InstanceResponse> endpointProxy(
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/reactive/InstancesProxyController.java
+    62: private final InstanceRegistry registry;
+    64: private final InstanceWebProxy instanceWebProxy;
+    70: public InstancesProxyController(String adminContextPath, Set<String> ignoredHeaders, InstanceRegistry registry,
+    75: this.instanceWebProxy = new InstanceWebProxy(instanceWebClient, ssrfUrlValidator);
+    82: InstanceWebProxy.ForwardRequest fwdRequest = createForwardRequest(request, request.getBody(),
+    97: public Flux<InstanceWebProxy.InstanceResponse> endpointProxy(
+-- A trong code của B: 0
+
+
+######## sba|InstanceRegistry->StatusUpdater
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java']
+-- khai báo + field của A
+36: public class InstanceRegistry {
+38: private final InstanceRepository repository;
+40: private final InstanceIdGenerator generator;
+42: private final InstanceFilter filter;
+44: private final SsrfUrlValidator ssrfUrlValidator;
+69: InstanceId id = generator.generateId(registration);
+-- khai báo của B
+54: public class StatusUpdater {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerAutoConfiguration.java
+    119: public InstanceRegistry instanceRegistry(InstanceRepository instanceRepository,
+    121: return new InstanceRegistry(instanceRepository, instanceIdGenerator, instanceFilter, ssrfUrlValidator);
+    126: public ApplicationRegistry applicationRegistry(InstanceRegistry instanceRegistry,
+    145: public StatusUpdater statusUpdater(InstanceRepository instanceRepository,
+    150: StatusUpdater updater = new StatusUpdater(instanceRepository, instanceWebClientBuilder.build(),
+    168: public StatusUpdateTrigger statusUpdateTrigger(StatusUpdater statusUpdater, Publisher<InstanceEvent> events,
+-- A trong code của B: 0
+
+
+######## sba|InstanceStatusChangedEvent->EndpointDetectionTrigger
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceStatusChangedEvent.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java']
+-- khai báo + field của A
+33: public class InstanceStatusChangedEvent extends InstanceEvent {
+35: public static final String TYPE = "STATUS_CHANGED";
+40: StatusInfo statusInfo;
+-- khai báo của B
+30: public class EndpointDetectionTrigger extends AbstractEventHandler<InstanceEvent> {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java
+    30: public class EndpointDetectionTrigger extends AbstractEventHandler<InstanceEvent> {
+    32: private static final Logger log = LoggerFactory.getLogger(EndpointDetectionTrigger.class);
+    36: public EndpointDetectionTrigger(EndpointDetector endpointDetector, Publisher<InstanceEvent> publisher) {
+    44: .filter((event) -> event instanceof InstanceStatusChangedEvent
+-- A trong code của B: 1
+
+
+######## sba|InstanceStatusChangedEvent->InfoUpdateTrigger
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceStatusChangedEvent.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java']
+-- khai báo + field của A
+33: public class InstanceStatusChangedEvent extends InstanceEvent {
+35: public static final String TYPE = "STATUS_CHANGED";
+40: StatusInfo statusInfo;
+-- khai báo của B
+38: public class InfoUpdateTrigger extends AbstractEventHandler<InstanceEvent> {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java
+    38: public class InfoUpdateTrigger extends AbstractEventHandler<InstanceEvent> {
+    40: private static final Logger log = LoggerFactory.getLogger(InfoUpdateTrigger.class);
+    50: public InfoUpdateTrigger(InfoUpdater infoUpdater, Publisher<InstanceEvent> publisher, Duration updateInterval,
+    55: public InfoUpdateTrigger(InfoUpdater infoUpdater, Publisher<InstanceEvent> publisher, Duration updateInterval,
+    71: || event instanceof InstanceStatusChangedEvent || event instanceof InstanceRegistrationUpdatedEvent)
+-- A trong code của B: 1
+
+
+######## sba|InstanceWebClient->InstanceExchangeFilterFunctions
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/InstanceWebClient.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/InstanceExchangeFilterFunctions.java']
+-- khai báo + field của A
+31: public class InstanceWebClient {
+33: public static final String ATTRIBUTE_INSTANCE = "instance";
+35: private final WebClient webClient;
+74: private List<InstanceExchangeFilterFunction> filters = new ArrayList<>();
+-- khai báo của B
+49: public final class InstanceExchangeFilterFunctions {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerInstanceWebClientConfiguration.java
+    63: private final InstanceWebClient.Builder instanceWebClientBuilder;
+    90: this.instanceWebClientBuilder = InstanceWebClient.builder(webClient);
+    115: public InstanceWebClient.Builder instanceWebClientBuilder() {
+    139: return InstanceExchangeFilterFunctions.addHeaders(new CompositeHttpHeadersProvider(headersProviders));
+    148: return InstanceExchangeFilterFunctions
+    156: return InstanceExchangeFilterFunctions.rewriteEndpointUrl();
+-- A trong code của B: 0
+
+
+######## sba|NotificationTrigger->AbstractEventNotifier
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotificationTrigger.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractEventNotifier.java']
+-- khai báo + field của A
+33: public class NotificationTrigger extends AbstractEventHandler<InstanceEvent> {
+35: private static final Logger log = LoggerFactory.getLogger(NotificationTrigger.class);
+37: private final Notifier notifier;
+49: InstanceId id = event.getInstance();
+52: Mono<Void> ready = (previous != null) ? previous.asMono() : Mono.empty();
+-- khai báo của B
+32: public abstract class AbstractEventNotifier implements Notifier {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng Notifier; bản cài đặt/lớp con của Notifier: ['AbstractContentNotifier', 'AbstractEventNotifier', 'AbstractStatusChangeNotifier', 'CompositeNotifier', 'CustomNotifier', 'FilteringNotifier', 'LoggingNotifier', 'MailNotifier', 'MicrosoftTeamsNotifier', 'OpsGenieNotifier', 'PagerdutyNotifier', 'RemindingNotifier'] (12)
+-- lớp con/bản cài đặt của A: ['HazelcastNotificationTrigger']; trong đó dùng B: ['HazelcastNotificationTrigger']
+
+
+######## sba|NotificationTrigger->CompositeNotifier
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotificationTrigger.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java']
+-- khai báo + field của A
+33: public class NotificationTrigger extends AbstractEventHandler<InstanceEvent> {
+35: private static final Logger log = LoggerFactory.getLogger(NotificationTrigger.class);
+37: private final Notifier notifier;
+49: InstanceId id = event.getInstance();
+52: Mono<Void> ready = (previous != null) ? previous.asMono() : Mono.empty();
+-- khai báo của B
+32: public class CompositeNotifier implements Notifier {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java
+    114: @ConditionalOnMissingBean(NotificationTrigger.class)
+    115: public NotificationTrigger notificationTrigger(Notifier notifier, Publisher<InstanceEvent> events,
+    121: return new NotificationTrigger(notifier, events);
+    135: public CompositeNotifier compositeNotifier(List<Notifier> notifiers) {
+    136: return new CompositeNotifier(notifiers);
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng Notifier; bản cài đặt/lớp con của Notifier: ['AbstractContentNotifier', 'AbstractEventNotifier', 'AbstractStatusChangeNotifier', 'CompositeNotifier', 'CustomNotifier', 'FilteringNotifier', 'LoggingNotifier', 'MailNotifier', 'MicrosoftTeamsNotifier', 'OpsGenieNotifier', 'PagerdutyNotifier', 'RemindingNotifier'] (12)
+-- lớp con/bản cài đặt của A: ['HazelcastNotificationTrigger']; trong đó dùng B: ['HazelcastNotificationTrigger']
+
+
+######## sba|RegistrationApplicationListener->DefaultApplicationRegistrator
+A: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/RegistrationApplicationListener.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java']
+-- khai báo + field của A
+40: public class RegistrationApplicationListener implements InitializingBean, DisposableBean {
+42: private static final Logger LOGGER = LoggerFactory.getLogger(RegistrationApplicationListener.class);
+44: private final ApplicationRegistrator registrator;
+46: private final ThreadPoolTaskScheduler taskScheduler;
+52: private Duration registerPeriod = Duration.ofSeconds(10);
+66: ThreadPoolTaskScheduler taskScheduler = new ThreadPoolTaskScheduler();
+-- khai báo của B
+25: public class DefaultApplicationRegistrator implements ApplicationRegistrator {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java
+    77: return new DefaultApplicationRegistrator(applicationFactory, registrationClient, client.getAdminUrl(),
+    83: public RegistrationApplicationListener registrationListener(ClientProperties client,
+    85: RegistrationApplicationListener listener = new RegistrationApplicationListener(registrator);
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng ApplicationRegistrator; bản cài đặt/lớp con của ApplicationRegistrator: ['DefaultApplicationRegistrator'] (1)
+
+
+######## sba|RegistrationClient->ApplicationRegistrator
+A: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/RegistrationClient.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ApplicationRegistrator.java']
+-- khai báo + field của A
+19: public interface RegistrationClient {
+-- khai báo của B
+22: public interface ApplicationRegistrator {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java
+    25: public class DefaultApplicationRegistrator implements ApplicationRegistrator {
+    39: private final RegistrationClient registrationClient;
+    41: public DefaultApplicationRegistrator(ApplicationFactory applicationFactory, RegistrationClient registrationClient,
+  spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java
+    75: public ApplicationRegistrator registrator(RegistrationClient registrationClient, ClientProperties client,
+    84: ApplicationRegistrator registrator, Environment environment) {
+    168: public RegistrationClient registrationClient(ClientProperties client, RestClient.Builder restClientBuilder,
+-- A trong code của B: 0
+-- lớp con/bản cài đặt của A: ['RestClientRegistrationClient']; trong đó dùng B: []
+
+
+######## sba|RemindingNotifier->SlackNotifier
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/SlackNotifier.java']
+-- khai báo + field của A
+49: public class RemindingNotifier extends AbstractEventNotifier {
+51: private static final Logger log = LoggerFactory.getLogger(RemindingNotifier.class);
+53: private final ConcurrentHashMap<InstanceId, Reminder> reminders = new ConcurrentHashMap<>();
+55: private final ConcurrentHashMap<InstanceId, Long> latestVersions = new ConcurrentHashMap<>();
+57: private final Notifier delegate;
+59: private Duration checkReminderInterval = Duration.ofSeconds(10);
+61: private Duration reminderPeriod = Duration.ofMinutes(10);
+122: Instant now = Instant.now();
+138: Long latest = this.latestVersions.get(event.getInstance());
+-- khai báo của B
+43: public class SlackNotifier extends AbstractContentNotifier {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+-- GỢI Ý I: A dùng AbstractEventNotifier; bản cài đặt/lớp con của AbstractEventNotifier: ['AbstractContentNotifier', 'AbstractStatusChangeNotifier', 'CustomNotifier', 'DingTalkNotifier', 'DiscordNotifier', 'FeiShuNotifier', 'FilteringNotifier', 'HipchatNotifier', 'LetsChatNotifier', 'LoggingNotifier', 'MailNotifier', 'MattermostNotifier'] ... (20)
+
+
+######## sba|ServerRuntimeHints->SpringNativeClientAutoConfiguration
+A: ['spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/config/ServerRuntimeHints.java']
+B: ['spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringNativeClientAutoConfiguration.java']
+-- khai báo + field của A
+68: public class ServerRuntimeHints implements RuntimeHintsRegistrar {
+103: Class<?> queryEndpointStrategyResponse = Class
+105: Class<?> queryEndpointStrategyResponseEndpointRef = Class.forName(
+-- khai báo của B
+32: public class SpringNativeClientAutoConfiguration {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+
+
+######## sba|StatusUpdater->InstanceRegistry
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java']
+-- khai báo + field của A
+54: public class StatusUpdater {
+56: private static final ParameterizedTypeReference<Map<String, Object>> RESPONSE_TYPE = new ParameterizedTypeReference<>() {
+59: private final InstanceRepository repository;
+61: private final InstanceWebClient instanceWebClient;
+63: private final ApiMediaTypeHandler apiMediaTypeHandler;
+65: private final BiPredicate<StatusInfo, StatusInfo> statusChangeDetectionPredicate;
+67: private final HealthGroupsCache healthGroupsCache;
+69: private Duration timeout = Duration.ofSeconds(10);
+108: Duration margin = this.timeout.dividedBy(10);
+124: StatusInfo statusInfoFromStatus = this.getStatusInfoFromStatus(response.statusCode(), emptyMap());
+144: Map<String, Object> details = new LinkedHashMap<>();
+146: HttpStatus status = HttpStatus.resolve(httpStatus.value());
+160: Map<String, Object> details = new HashMap<>();
+180: List<String> groups = groupsList.stream()
+-- khai báo của B
+36: public class InstanceRegistry {
+-- file nhắc cả A và B (bỏ test):
+  spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerAutoConfiguration.java
+    119: public InstanceRegistry instanceRegistry(InstanceRepository instanceRepository,
+    121: return new InstanceRegistry(instanceRepository, instanceIdGenerator, instanceFilter, ssrfUrlValidator);
+    126: public ApplicationRegistry applicationRegistry(InstanceRegistry instanceRegistry,
+    145: public StatusUpdater statusUpdater(InstanceRepository instanceRepository,
+    150: StatusUpdater updater = new StatusUpdater(instanceRepository, instanceWebClientBuilder.build(),
+    168: public StatusUpdateTrigger statusUpdateTrigger(StatusUpdater statusUpdater, Publisher<InstanceEvent> events,
+-- A trong code của B: 0
+
+
+######## sba|StatusUpdater->InstanceStatusChangedEvent
+A: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java']
+B: ['spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceStatusChangedEvent.java']
+-- khai báo + field của A
+54: public class StatusUpdater {
+56: private static final ParameterizedTypeReference<Map<String, Object>> RESPONSE_TYPE = new ParameterizedTypeReference<>() {
+59: private final InstanceRepository repository;
+61: private final InstanceWebClient instanceWebClient;
+63: private final ApiMediaTypeHandler apiMediaTypeHandler;
+65: private final BiPredicate<StatusInfo, StatusInfo> statusChangeDetectionPredicate;
+67: private final HealthGroupsCache healthGroupsCache;
+69: private Duration timeout = Duration.ofSeconds(10);
+108: Duration margin = this.timeout.dividedBy(10);
+124: StatusInfo statusInfoFromStatus = this.getStatusInfoFromStatus(response.statusCode(), emptyMap());
+144: Map<String, Object> details = new LinkedHashMap<>();
+146: HttpStatus status = HttpStatus.resolve(httpStatus.value());
+160: Map<String, Object> details = new HashMap<>();
+180: List<String> groups = groupsList.stream()
+-- khai báo của B
+33: public class InstanceStatusChangedEvent extends InstanceEvent {
+-- file nhắc cả A và B (bỏ test):
+-- A trong code của B: 0
+

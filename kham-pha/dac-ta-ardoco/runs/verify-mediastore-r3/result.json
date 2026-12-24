@@ -1,0 +1,57 @@
+{
+ "edges": [
+  {
+   "edge": "UserDBAdapter->DB",
+   "verdict": "supported",
+   "evidence": [
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:42",
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:53",
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:59"
+   ],
+   "reason": "UserDBAdapterImpl injects the DbManager with @EJB and calls saveUser, findUser and clearTable. DbManager is in the diagram's DB directory. I did not open DbManager.java, so I did not check its database access directly."
+  },
+  {
+   "edge": "MediaManagement->TagWatermarking",
+   "verdict": "conditional",
+   "evidence": [
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:61",
+    "Implementation/mediastore.basic/ejbconfig.xml:43",
+    "Implementation/mediastore.basic/ejbconfig.xml:45",
+    "Implementation/mediastore.basic/ejbconfig.xml:46"
+   ],
+   "reason": "MediaManagement has no compile-time dependency on TagWatermarking. It calls whatever EJB is wired to its IDownload interface. The default ejbconfig.xml wires that interface to mediaaccess (IDownloadMediaAccess). It would reach TagWatermarking only if the configuration were changed so the interface points at tagwatermarking."
+  },
+  {
+   "edge": "MediaAccess->DB",
+   "verdict": "supported",
+   "evidence": [
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:65",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:94",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:103",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:114"
+   ],
+   "reason": "MediaAccessImpl injects its own DbManager with @EJB. It calls saveAudioFile, getAllAudios, getAudioByID and clearTable on it. DbManager is in the diagram's DB directory."
+  }
+ ],
+ "missing_edges": [
+  {
+   "edge": "MediaManagement->MediaAccess",
+   "evidence": [
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:57",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:75",
+    "Implementation/mediastore.basic/ejbconfig.xml:25",
+    "Implementation/mediastore.basic/ejbconfig.xml:45"
+   ],
+   "reason": "MediaManagement calls IMediaAccess.upload and getFileList. In the default ejbconfig.xml both its IMediaAccess and its IDownload interfaces resolve to mediaaccess."
+  },
+  {
+   "edge": "TagWatermarking->MediaAccess",
+   "evidence": [
+    "Implementation/mediastore.ejb.tagwatermarking/src/edu/kit/ipd/sdq/mediastore/ejb/tagwatermarking/TagWatermarkingImpl.java:72",
+    "Implementation/mediastore.basic/ejbconfig.xml:112",
+    "Implementation/mediastore.basic/ejbconfig.xml:114"
+   ],
+   "reason": "TagWatermarking's IDownload interface is wired to mediaaccess (IDownloadMediaAccess) in the default configuration."
+  }
+ ]
+}

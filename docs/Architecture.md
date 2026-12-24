@@ -192,6 +192,8 @@ Hai chỗ yếu đã biết, chưa sửa:
 1. Bằng chứng agent dẫn ở file khác vẫn được tính, nên 2 quan hệ qua getter lọt vào nhóm trực tiếp ở 1 lượt của tập test. Cách sửa dự kiến: chỉ tính bằng chứng trong file của A hoặc trong chuỗi kế thừa của A.
 2. Chạy lại mới làm một lần. Trên tập test F1, lần chạy lại của maven r3 cũng đi tắt nên còn thiếu 3 quan hệ. Cách sửa dự kiến: áp lại luật gắn cờ lên lần chạy lại, tối đa 2 vòng.
 
+3. Với mũi tên đi qua đăng ký listener hoặc qua bản cài đặt của interface nguồn, agent kiểm lúc giữ lúc bỏ giữa các lượt (6/7 và 6/8 mũi tên trên dữ liệu DeepWiki có nhãn tay nháp, REPORT TN15). Hướng xử lý dự kiến: thêm bộ quét deterministic cho các đường nối này (đăng ký listener, bean duy nhất của interface) để không phụ thuộc lần chạy agent.
+
 Mỗi cách sửa cần đo trên dữ liệu mới, vì dữ liệu hiện có đã được dùng để tìm ra chỗ yếu.
 
 Phần chưa có: mức microservice (bộ quét gateway, bộ quét điều kiện, tải repo config ở Mục 2.3), giao diện. Agent hiện dùng Claude Code với model Sonnet qua subscription; đây không phải lựa chọn cố định, có thể thay model khác miễn giữ đúng vai trò trong kiến trúc.

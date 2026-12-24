@@ -6,13 +6,13 @@
 | Mục tiêu thực nghiệm | Tìm chỗ các cách làm hiện có (LLM sinh trực tiếp, kiểm qua import, agent mạnh chạy một mình) cho sơ đồ sai; đo các cơ chế chặn; kiểm bản MVP trên dữ liệu mới |
 | Agent dùng trong mọi thí nghiệm | Claude Code chạy không tương tác (`claude -p`), model Sonnet, chỉ được dùng Read, Grep, Glob |
 | Thời gian | Baseline 2026-12-23; các thí nghiệm failure case và MVP 2026-12-24 |
-| Tổng chi phí các thí nghiệm ngày 2026-12-24 | Khoảng $104.4 theo giá API (cộng các con số ở Mục 4), chạy bằng subscription Claude |
+| Tổng chi phí các thí nghiệm ngày 2026-12-24 | Khoảng $105.5 theo giá API (cộng các con số ở Mục 4), chạy bằng subscription Claude |
 
 Tài liệu liên quan: [PROPOSAL.md](PROPOSAL.md) (bài toán, giải pháp, kết luận), [Architecture.md](Architecture.md) (kiến trúc hệ thống).
 
 Đọc báo cáo này thế nào:
 
-- TN00–TN12 là thí nghiệm tìm lỗi và đo cơ chế, chạy bằng script riêng cho từng câu hỏi. TN13 và TN14 đo trên MVP `archcheck.py` (TN14 dùng sơ đồ DeepWiki thay cho sơ đồ cài lỗi). Ví dụ con số "83.58% → 97.20%" ở TN07 là của script thí nghiệm (quét trước dùng `build_gt`) trên sơ đồ cài lỗi 250 quan hệ; MVP chưa chạy trên các sơ đồ này.
+- TN00–TN12 là thí nghiệm tìm lỗi và đo cơ chế, chạy bằng script riêng cho từng câu hỏi. TN13, TN14 đo trên MVP `archcheck.py` (TN14 dùng sơ đồ DeepWiki); TN15 chấm lại output của TN14 bằng nhãn tay; TN16 là pilot phần đặc tả. Ví dụ con số "83.58% → 97.20%" ở TN07 là của script thí nghiệm (quét trước dùng `build_gt`) trên sơ đồ cài lỗi 250 quan hệ; MVP chưa chạy trên các sơ đồ này.
 - "Lần chạy sót âm thầm" (F1) nghĩa là một lần agent kiểm sơ đồ mà sót từ 3 quan hệ có thật trở lên, trong khi output vẫn trông bình thường và không báo lỗi. Ngưỡng 3 do nhóm tự đặt. Hai dạng: bỏ dở, và trả lời mà không đọc code (TN04).
 - F1 được tìm ra trong bài toán do nhóm dựng (kiểm sơ đồ cài lỗi 250 mũi tên), chưa nối với nhu cầu người dùng đã ghi nhận. F5 (quan hệ bịa khi vẽ cho tài liệu) sát với phàn nàn của người dùng GitDiagram, DeepWiki hơn. Bảng đối chiếu nhu cầu và số liệu ở PROPOSAL Mục 1.5.
 - Toàn bộ thí nghiệm làm trong hai ngày (2026-12-23 và 2026-12-24), mỗi cấu hình 1–10 lần, chỉ một model. Nhiều kết quả là một repo, vài quan hệ (ví dụ F3 có 6 cạnh ngầm định, F4 ngoài Java có 1 quan hệ).
@@ -38,6 +38,8 @@ Tài liệu liên quan: [PROPOSAL.md](PROPOSAL.md) (bài toán, giải pháp, k�
    - TN12. Đi sâu F3: quan hệ ngầm định qua gateway
    - TN13. MVP nhỏ và tập test của MVP
    - TN14. Chạy MVP trên sơ đồ DeepWiki
+   - TN15. Gán nhãn tay 101 mũi tên DeepWiki
+   - TN16. Pilot đặc tả ↔ code trên ArDoCo
 4. Chi phí
 5. Giới hạn chung
 6. Dữ liệu thô
@@ -96,6 +98,8 @@ Ký hiệu trong báo cáo: ✅ kết quả ủng hộ kết luận; ❌ không 
 | 12 | F3 thật ra là gì? | Quan hệ ngầm định qua gateway; lựa chọn `implicit` 30/30; luật không đạt do 1 nhãn sai | 10 lần, 43 cạnh | $7.01 |
 | 13 | Ghép thành MVP có giữ chất lượng không? (đo trên MVP) | Tập test: bỏ nhầm 0/478, 0 quan hệ trực tiếp thiếu dấu vết, 0/20 lượt lỗi: đạt | Tập test, luật chốt trước | $1.89 (+ khoảng $2 cho dev) |
 | 14 | Trên sơ đồ DeepWiki (công cụ thật), MVP có gỡ mũi tên không căn cứ? | Đạt theo luật (bỏ nhầm 0/540, gỡ 85%) nhưng luật đo chưa đúng: 61/101 mũi tên "không căn cứ" là quan hệ có thật khi chạy; có mũi tên sai thật (nhầm class tên gần giống) | Luật chốt trước, 5 lần; phân tích sau chỉ để đọc | $4.90 |
+| 15 | Trong 101 mũi tên DeepWiki "không căn cứ", bao nhiêu đúng khi chạy, công cụ xử lý ra sao? | 30 đúng khi chạy, 62 không đúng ở mức class (11 sai hẳn). Công cụ giữ sai 0/310 lượt, giữ đúng 69%; độ đúng 89.8% so với script tìm tên 67.4%, script dò interface 83.7% | Nhãn tay (bản nháp), chưa có người kiểm thứ hai | $0 |
+| 16 | Tài liệu kiến trúc có câu sai so với code không, kiểm và rút câu tự động được không? | Chưa đạt: 1 câu sai, agent khớp 93.3%, LLM rút câu 58.3%; code có 24/32 quan hệ tài liệu không nhắc | Luật chốt trước, 5 + 3 lần | $1.07 |
 
 ## 3. Chi tiết từng thí nghiệm
 
@@ -685,6 +689,88 @@ Kết luận:
 - Giới hạn: 3 repo, khoảng 7% sơ đồ; DeepWiki không cho biết commit đã lập chỉ mục; nhãn Spoon là phân tích tĩnh; phân tích loại U viết sau khi thấy kết quả.
 - Chi phí: $4.90.
 
+### TN15. Gán nhãn tay 101 mũi tên DeepWiki "không căn cứ"
+
+Câu hỏi: TN14 cho thấy nhóm U (mũi tên Spoon không có, script tìm tên không thấy) lẫn cả quan hệ có thật khi chạy. Trong 101 mũi tên đó, bao nhiêu mũi tên đúng, bao nhiêu sai, và công cụ xử lý từng loại thế nào? Đây cũng là vùng mà script tĩnh không làm được.
+
+Cách làm:
+- Hướng dẫn nhãn viết và đóng băng (SHA-256) trước khi đọc code của mũi tên nào. Câu hỏi cho mỗi mũi tên: khi hệ thống chạy với cấu hình mặc định, A có gọi hoặc dùng B không, và theo đường nào.
+- Người gán: Claude, bản nháp. Mỗi nhãn kèm bằng chứng `file:dòng` và một câu lý do. Không mở output công cụ trong lúc gán (đã thấy kết quả gộp của TN14 trước đó).
+- Chấm lại 15 lượt chạy có sẵn của TN14, không gọi agent mới ($0). So thêm với hai baseline script: script tìm tên (quét trước + kế thừa) và script nâng cao dò đường qua interface trong đồ thị Spoon.
+
+Nhãn:
+
+| Nhãn | Nghĩa | Số mũi tên |
+|---|---|---|
+| D | Code A có nhắc B, bước tìm tên bỏ sót (inner class, interface cha) | 2 |
+| I | Qua interface/lớp cha, bản cài đặt duy nhất (ví dụ `OmsOrderController -> OmsOrderServiceImpl`) | 13 |
+| K | Qua danh sách, đăng ký listener (ví dụ `ReleaseMessageScanner` nhận listener qua `addMessageListener`) | 7 |
+| M | A là interface; bản cài đặt của A dùng B | 8 |
+| I2 | Một trong nhiều bản cài đặt, hoặc chỉ khi bật cấu hình | 9 |
+| G | Qua class trung gian | 8 |
+| L | Mức khác: dữ liệu qua id, HTTP giữa tiến trình, cấu hình, luồng sự kiện | 24 |
+| N | Ngược chiều | 19 |
+| W | Sai: không có quan hệ | 11 |
+
+Trong 11 mũi tên W, 5 là nhầm sang class tên gần giống hoặc class anh em, ví dụ `StatusUpdater` và `InfoUpdater` dùng `InstanceRepository` chứ không dùng `InstanceRegistry`.
+
+Kết quả (quy ước runtime: đúng = D, I, K, M; không đúng = G, L, N, W; I2 báo riêng):
+
+| Cách làm | Giữ đúng (30 mũi tên đúng) | Bỏ đúng (62 mũi tên không đúng) | Độ đúng |
+|---|---|---|---|
+| Script tìm tên | 0% | 100% | 67.4% |
+| Script nâng cao (dò đường qua interface trong Spoon) | 90% | 81% | 83.7% |
+| Công cụ, giữ trực tiếp hoặc gián tiếp (5 lượt) | 69% | 100% | 89.8% |
+| Công cụ, chỉ nhóm trực tiếp | 47% | 100% | 82.6% |
+
+| Nhãn | Công cụ giữ (lượt) | Mũi tên đổi kết luận giữa 5 lượt |
+|---|---|---|
+| I | 61/65 | 1/13 |
+| K | 24/35 | 6/7 |
+| M | 12/40 | 6/8 |
+| D | 6/10 | 1/2 |
+| I2 | 17/45 | 7/9 |
+| G, L, N, W | 0/310 | 0/62 |
+
+Sơ đồ DeepWiki sai bao nhiêu (243 mũi tên class → class, gộp TN14 và nhãn nháp): đúng theo phụ thuộc code 114 (47%), qua kế thừa 1, đúng khi chạy 30 (12%), tùy cấu hình 9 (4%), ngược chiều 46 (19%), mức khác 24 (10%), qua trung gian 8 (3%), **sai hẳn 11 (4.5%)**.
+
+Kết luận:
+- ✅ Ở vùng script tĩnh không thấy, công cụ không giữ sai mũi tên nào (0/310 lượt) và giữ đúng 69% lượt của mũi tên đúng khi chạy. Script tìm tên bỏ hết nhóm này.
+- ✅ Mũi tên tới bản cài đặt duy nhất của interface (I) được công cụ giữ ổn định (61/65 lượt). Nếu nhóm chọn quy ước runtime, công cụ đã xử lý tốt loại này.
+- 📝 Công cụ không ổn định ở mũi tên qua listener (K, 6/7 đổi kết luận) và qua bản cài đặt của A (M, 6/8).
+- 📝 Script nâng cao nhầm 12 mũi tên ở phía giữ, phần lớn vì các entity cùng kế thừa `BaseEntity` bị coi là có quan hệ. Sửa luật này thì script có thể bắt kịp công cụ; sửa trên chính dữ liệu này là chỉnh cho vừa, nên chưa làm.
+- Giới hạn: nhãn do Claude gán (cùng họ model với agent), chưa có người kiểm thứ hai; dữ liệu là dev (công cụ đã chạy trên đúng 101 mũi tên này); 3 repo Java/Spring; một số chỗ phân biệt L với W, G với K phải phán đoán. File nhãn có sẵn cột cho người kiểm thứ hai.
+- Chi phí: $0.
+
+### TN16. Pilot đặc tả ↔ code trên ArDoCo (MediaStore, TeaStore)
+
+Câu hỏi: phần "đặc tả ngôn ngữ tự nhiên" của đề tài có đi tiếp được theo hướng bằng chứng không: tài liệu kiến trúc có câu khẳng định quan hệ nào mâu thuẫn với code không, agent có kiểm đúng các câu đó không, và LLM có tự rút được các câu đó không?
+
+Dữ liệu: tài liệu kiến trúc (SAD) của MediaStore (37 câu) và TeaStore (43 câu) trong benchmark ArDoCo; bảng ánh xạ component → thư mục code của benchmark; đáp án quan hệ giữa component có bằng chứng do `build_gt` dựng từ 2026-12-23.
+
+Cách làm: câu khẳng định rút tay theo luật viết trước (chỉ câu nêu rõ tên hai component; câu nói chung về "service instances" thì mở rộng ra từng service; câu ngầm ghi riêng, không chấm). Agent kiểm (prompt V0) 5 lượt mỗi dự án; LLM rút câu 3 lượt mỗi dự án, chỉ thấy văn bản. Luật và SHA-256 chốt trước khi chạy.
+
+| Luật | Kết quả | Ngưỡng |
+|---|---|---|
+| R1: câu khẳng định mâu thuẫn với code | 1 | ≥ 1 ✅ |
+| R2: agent khớp đáp án | 42/45 lượt = 93.3% | ≥ 80% ✅ |
+| R3: LLM rút câu (recall so với danh sách tay) | 58.3% | ≥ 80% ❌ |
+
+Kết luận theo luật: **chưa đạt**.
+- ✅ Câu sai tìm được: SAD MediaStore câu 17, *"the MediaManagement component forwards these audio files from the TagWatermarking component to the user"*. Đáp án: không có quan hệ `MediaManagement -> TagWatermarking`. Agent bác 3/5 lượt, dẫn `ejbconfig.xml:40-49` (interface `IDownload` nối tới MediaAccess). Hai lượt còn lại ghi `conditional` vì cấu hình EJB có thể nối lại, nên mâu thuẫn là giữa tài liệu và cấu hình mặc định.
+- 📝 Một lượt agent bỏ trống kết luận cho `MediaAccess -> DB` (F1 ở dạng nhỏ).
+- ❌ R3 trượt chủ yếu do luật nhóm tự viết không khớp prompt: 5/6 câu khẳng định của TeaStore là câu mở rộng, còn prompt dặn chỉ tính câu nêu đủ tên hai component. Trên câu không mở rộng, LLM rút đúng 4/4 ở mọi lượt (chỉ để đọc).
+
+| | MediaStore | TeaStore |
+|---|---|---|
+| Câu khẳng định quan hệ, nêu rõ tên | 3 quan hệ | 1 quan hệ + 5 mở rộng |
+| Câu chỉ ngầm nói tới component | 4 | 6 |
+| Quan hệ code có (đáp án) mà SAD không nhắc | 9/11 | 15/21 |
+
+- 📝 Phát hiện chính: tài liệu nói về quan hệ rất ít, còn code có 24/32 quan hệ mà tài liệu không nhắc. Phần đặc tả hợp làm tính năng "đối chiếu tài liệu với sơ đồ có bằng chứng" (chỉ ra câu tài liệu sai và quan hệ tài liệu thiếu) hơn là một phương pháp có đánh giá riêng.
+- Giới hạn: 2 dự án nhỏ, 9 câu khẳng định (5 mở rộng), 1 câu mâu thuẫn; luật rút câu viết sau khi đọc SAD một lần; người rút tay là Claude.
+- Chi phí: $1.07.
+
 ## 4. Chi phí
 
 Theo giá API, chạy bằng subscription Claude.
@@ -705,7 +791,9 @@ Theo giá API, chạy bằng subscription Claude.
 | TN12 Đi sâu F3 | $7.01 |
 | TN13 MVP (tập test $1.89, chạy lặp dev $1.58, chạy thử khoảng $0.4) | khoảng $3.87 |
 | TN14 Sơ đồ DeepWiki | $4.90 |
-| Tổng | khoảng $104.4 |
+| TN15 Nhãn tay DeepWiki | $0 |
+| TN16 Pilot đặc tả ArDoCo | $1.07 |
+| Tổng | khoảng $105.5 |
 
 Chi phí đơn vị cho sản phẩm: một lượt MVP trên một package tốn $0.03–0.16 và chạy dưới 1 phút; kiểm một sơ đồ lớn 250 quan hệ bằng agent tốn khoảng $0.68–1.13 (tập dev) đến $0.8–1.3 (tập test) ở lần bình thường.
 
@@ -739,5 +827,7 @@ Mỗi thí nghiệm có một thư mục trong `kham-pha/` của repo nghiên c�
 | 12 | `kham-pha/f3-gateway/` |
 | 13 | `kham-pha/mvp-nho/`, `kham-pha/mvp-nho/tap-test/` |
 | 14 | `kham-pha/so-do-deepwiki/` (wiki DeepWiki, bản code và output Spoon ở `artifacts/deepwiki_*`, không commit) |
+| 15 | `kham-pha/nhan-tay-deepwiki/` (`nhan.csv` có cột cho người kiểm thứ hai) |
+| 16 | `kham-pha/dac-ta-ardoco/` |
 
 Bằng chứng của TN00 (trước ngày 2026-12-24) nằm ở `luu-tru/architecture-recovery/`.

@@ -1,0 +1,47 @@
+{
+ "edges": [
+  {
+   "edge": "UserDBAdapter->DB",
+   "verdict": "supported",
+   "evidence": [
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/UserDBAdapterImpl.java:42",
+    "Implementation/mediastore.ejb.userdbadapter/src/edu/kit/ipd/sdq/mediastore/ejb/userdbadapter/DbManager.java:37"
+   ],
+   "reason": "UserDBAdapterImpl injects its DbManager. DbManager uses a JPA EntityManager from @PersistenceContext(name=\"Mediastore\") to save and find users."
+  },
+  {
+   "edge": "MediaManagement->TagWatermarking",
+   "verdict": "conditional",
+   "evidence": [
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:61",
+    "Implementation/mediastore.basic/ejbconfig.xml:40-48",
+    "Implementation/mediastore.basic/ejbconfig.xml:108-118",
+    "Implementation/mediastore.basic/src/edu/kit/ipd/sdq/mediastore/basic/config/Main.java:105-109"
+   ],
+   "reason": "MediaManagementImpl has no compile-time reference to TagWatermarking. It resolves the required interface IDownload through ejbconfig. By default that binding points to mediaaccess (IDownloadMediaAccess), so TagWatermarking is a call target only if the config is rewired. TagWatermarking provides IDownloadTagWatermarking, and a rewired config could chain to it."
+  },
+  {
+   "edge": "MediaAccess->DB",
+   "verdict": "supported",
+   "evidence": [
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:65-66",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/MediaAccessImpl.java:94",
+    "Implementation/mediastore.ejb.mediaaccess/src/edu/kit/ipd/sdq/mediastore/ejb/mediaaccess/DbManager.java:37-38"
+   ],
+   "reason": "MediaAccessImpl injects its DbManager and calls saveAudioFile, getAllAudios and getAudioByID on it. DbManager uses a JPA EntityManager."
+  }
+ ],
+ "missing_edges": [
+  {
+   "edge": "MediaManagement->MediaAccess",
+   "evidence": [
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:57",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:75",
+    "Implementation/mediastore.ejb.mediamanagement/src/edu/kit/ipd/sdq/mediastore/ejb/mediamanagement/MediaManagementImpl.java:81",
+    "Implementation/mediastore.basic/ejbconfig.xml:20-29",
+    "Implementation/mediastore.basic/ejbconfig.xml:40-48"
+   ],
+   "reason": "By default, MediaManagement calls MediaAccess for upload and getFileList through IMediaAccess. For download it calls MediaAccess through IDownload, which is bound to IDownloadMediaAccess."
+  }
+ ]
+}

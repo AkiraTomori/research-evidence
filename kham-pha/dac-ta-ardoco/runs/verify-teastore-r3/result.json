@@ -1,0 +1,78 @@
+{
+ "edges": [
+  {
+   "edge": "WebUI->ImageProvider",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/AboutUsServlet.java:54",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/servlet/CartServlet.java:101",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:54"
+   ],
+   "reason": "WebUI servlets fetch images through LoadBalancedImageOperations, and startup pre-initializes the load balancer for Service.IMAGE."
+  },
+  {
+   "edge": "Auth->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:68",
+    "services/tools.descartes.teastore.auth/src/main/java/tools/descartes/teastore/auth/startup/AuthStartup.java:56"
+   ],
+   "reason": "AuthStartup registers with and unregisters from the registry through RegistryClient."
+  },
+  {
+   "edge": "ImageProvider->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:66",
+    "services/tools.descartes.teastore.image/src/main/java/tools/descartes/teastore/image/setup/ImageProviderStartup.java:49"
+   ],
+   "reason": "ImageProviderStartup registers with and unregisters from the registry through RegistryClient."
+  },
+  {
+   "edge": "Persistence->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/daemons/InitialDataGenerationDaemon.java:76",
+    "services/tools.descartes.teastore.persistence/src/main/java/tools/descartes/teastore/persistence/daemons/InitialDataGenerationDaemon.java:56"
+   ],
+   "reason": "The persistence startup listener registers with and unregisters from the registry through RegistryClient."
+  },
+  {
+   "edge": "Recommender->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:73",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:75",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:61"
+   ],
+   "reason": "RecommenderStartup registers with the registry once Persistence is available, and unregisters on shutdown."
+  },
+  {
+   "edge": "WebUI->Registry",
+   "verdict": "supported",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:56",
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:45"
+   ],
+   "reason": "WebuiStartup registers with and unregisters from the registry through RegistryClient."
+  }
+ ],
+ "missing_edges": [
+  {
+   "edge": "Recommender->Persistence",
+   "evidence": [
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:72",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:73",
+    "services/tools.descartes.teastore.recommender/src/main/java/tools/descartes/teastore/recommender/servlet/RecommenderStartup.java:74"
+   ],
+   "reason": "The Recommender waits for Persistence, then retrieves data from it to train."
+  },
+  {
+   "edge": "WebUI->Auth",
+   "evidence": [
+    "services/tools.descartes.teastore.webui/src/main/java/tools/descartes/teastore/webui/startup/WebuiStartup.java:54"
+   ],
+   "reason": "WebUI pre-initializes the service load balancer for Service.AUTH, which shows it calls Auth."
+  }
+ ]
+}
