@@ -1,0 +1,678 @@
+{
+ "apollo": {
+  "root": "/private/tmp/claude-501/s/204832710770/scratchpad/repos/apollo",
+  "gated": [
+   {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/ApolloBizAssemblyConfiguration.java",
+    "line": 25,
+    "class": "ApolloBizAssemblyConfiguration",
+    "level": "class",
+    "ann": "@Profile(\"assembly\")"
+   },
+   {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/eureka/ApolloEurekaClientConfig.java",
+    "line": 34,
+    "class": "ApolloEurekaClientConfig",
+    "level": "class",
+    "ann": "@ConditionalOnProperty(value = {\"eureka.client.enabled\"}, havingValue = \"true\","
+   },
+   {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java",
+    "line": 33,
+    "class": "ApolloServiceRegistryAutoConfiguration",
+    "level": "class",
+    "ann": "@ConditionalOnProperty(prefix = ApolloServiceRegistryProperties.PREFIX, value = \"enabled\")"
+   },
+   {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java",
+    "line": 34,
+    "class": "ApolloServiceDiscoveryAutoConfiguration",
+    "level": "class",
+    "ann": "@ConditionalOnProperty(prefix = ApolloServiceDiscoveryProperties.PREFIX, value = \"enabled\")"
+   },
+   {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/PortalAssemblyConfiguration.java",
+    "line": 29,
+    "class": "PortalAssemblyConfiguration",
+    "level": "class",
+    "ann": "@Profile(\"assembly\")"
+   },
+   {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/SpringSessionConfig.java",
+    "line": 43,
+    "class": "SpringSessionConfig",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.session\", name = \"store-type\", havingValue = \"jdbc\")"
+   },
+   {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/SpringSessionConfig.java",
+    "line": 70,
+    "class": "SpringSessionConfig",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.session\", name = \"store-type\", havingValue = \"redis\")"
+   },
+   {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java",
+    "line": 195,
+    "class": "AuthConfiguration",
+    "level": "method",
+    "ann": "@Profile(\"auth\")"
+   },
+   {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java",
+    "line": 279,
+    "class": "AuthConfiguration",
+    "level": "method",
+    "ann": "@Profile(\"auth\")"
+   },
+   {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java",
+    "line": 307,
+    "class": "AuthConfiguration",
+    "level": "method",
+    "ann": "@Profile(\"ldap\")"
+   },
+   {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java",
+    "line": 371,
+    "class": "AuthConfiguration",
+    "level": "method",
+    "ann": "@Profile(\"ldap\")"
+   },
+   {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java",
+    "line": 441,
+    "class": "AuthConfiguration",
+    "level": "method",
+    "ann": "@Profile(\"oidc\")"
+   },
+   {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java",
+    "line": 494,
+    "class": "AuthConfiguration",
+    "level": "method",
+    "ann": "@Profile(\"oidc\")"
+   },
+   {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/audit/ApolloAuditOperatorPortalSupplier.java",
+    "line": 26,
+    "class": "ApolloAuditOperatorPortalSupplier",
+    "level": "class",
+    "ann": "@ConditionalOnProperty(prefix = \"apollo.audit.log\", name = \"enabled\", havingValue = \"true\")"
+   },
+   {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/audit/ApolloAuditLogQueryApiPortalPreAuthorizer.java",
+    "line": 25,
+    "class": "ApolloAuditLogQueryApiPortalPreAuthorizer",
+    "level": "class",
+    "ann": "@ConditionalOnProperty(prefix = \"apollo.audit.log\", name = \"enabled\", havingValue = \"true\")"
+   },
+   {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/controller/HomePageController.java",
+    "line": 32,
+    "class": "HomePageController",
+    "level": "class",
+    "ann": "@Profile({\"kubernetes\", \"nacos-discovery\", \"consul-discovery\", \"zookeeper-discovery\","
+   },
+   {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DatabaseDiscoveryService.java",
+    "line": 31,
+    "class": "DatabaseDiscoveryService",
+    "level": "class",
+    "ann": "@Profile(\"database-discovery\")"
+   },
+   {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/KubernetesDiscoveryService.java",
+    "line": 41,
+    "class": "KubernetesDiscoveryService",
+    "level": "class",
+    "ann": "@Profile({\"kubernetes\", \"custom-defined-discovery\"})"
+   },
+   {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/SpringCloudInnerDiscoveryService.java",
+    "line": 34,
+    "class": "SpringCloudInnerDiscoveryService",
+    "level": "class",
+    "ann": "@Profile({\"consul-discovery\", \"zookeeper-discovery\", \"nacos-discovery\"})"
+   },
+   {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAssemblyConfiguration.java",
+    "line": 27,
+    "class": "ConfigServiceAssemblyConfiguration",
+    "level": "class",
+    "ann": "@Profile(\"assembly\")"
+   },
+   {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServerEurekaServerConfigure.java",
+    "line": 40,
+    "class": "ConfigServerEurekaServerConfigure",
+    "level": "class",
+    "ann": "@ConditionalOnProperty(name = \"apollo.eureka.server.enabled\", havingValue = \"true\","
+   },
+   {
+    "file": "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java",
+    "line": 37,
+    "class": "ApolloAuditNoOpAutoConfiguration",
+    "level": "class",
+    "ann": "@ConditionalOnProperty(prefix = \"apollo.audit.log\", name = \"enabled\", havingValue = \"false\","
+   },
+   {
+    "file": "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java",
+    "line": 48,
+    "class": "ApolloAuditAutoConfiguration",
+    "level": "class",
+    "ann": "@ConditionalOnProperty(prefix = \"apollo.audit.log\", name = \"enabled\", havingValue = \"true\")"
+   }
+  ],
+  "n_class": 15,
+  "n_method": 8,
+  "n_files_cls_bean": 6,
+  "edges": [
+   "ApolloAuditAutoConfiguration->ApolloAuditController",
+   "ApolloAuditAutoConfiguration->ApolloAuditHttpInterceptor",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogApi",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogApiJpaImpl",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogDataInfluenceEventListener",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogDataInfluenceRepository",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogDataInfluenceService",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogQueryApiDefaultPreAuthorizer",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogQueryApiPreAuthorizer",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogRepository",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogService",
+   "ApolloAuditAutoConfiguration->ApolloAuditOperatorDefaultSupplier",
+   "ApolloAuditAutoConfiguration->ApolloAuditOperatorSupplier",
+   "ApolloAuditAutoConfiguration->ApolloAuditProperties",
+   "ApolloAuditAutoConfiguration->ApolloAuditSpanAspect",
+   "ApolloAuditAutoConfiguration->ApolloAuditTraceContext",
+   "ApolloAuditLogQueryApiPortalPreAuthorizer->ApolloAuditLogQueryApiPreAuthorizer",
+   "ApolloAuditLogQueryApiPortalPreAuthorizer->UnifiedPermissionValidator",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditController",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditHttpInterceptor",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditLogApi",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditLogApiNoOpImpl",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditLogQueryApiDefaultPreAuthorizer",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditLogQueryApiPreAuthorizer",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditOperatorDefaultSupplier",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditOperatorSupplier",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditProperties",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditTraceContext",
+   "ApolloAuditOperatorPortalSupplier->ApolloAuditOperatorSupplier",
+   "ApolloAuditOperatorPortalSupplier->UserInfoHolder",
+   "ApolloEurekaClientConfig->BizConfig",
+   "ApolloServiceDiscoveryAutoConfiguration->ApolloServiceDiscoveryProperties",
+   "ApolloServiceDiscoveryAutoConfiguration->ApolloServiceRegistryClearApplicationRunner",
+   "ApolloServiceDiscoveryAutoConfiguration->DatabaseDiscoveryClient",
+   "ApolloServiceDiscoveryAutoConfiguration->DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl",
+   "ApolloServiceDiscoveryAutoConfiguration->DatabaseDiscoveryClientImpl",
+   "ApolloServiceDiscoveryAutoConfiguration->DatabaseDiscoveryClientMemoryCacheDecoratorImpl",
+   "ApolloServiceDiscoveryAutoConfiguration->ServiceInstance",
+   "ApolloServiceDiscoveryAutoConfiguration->ServiceRegistryService",
+   "ApolloServiceRegistryAutoConfiguration->ApolloServiceRegistryDeregisterApplicationListener",
+   "ApolloServiceRegistryAutoConfiguration->ApolloServiceRegistryHeartbeatApplicationRunner",
+   "ApolloServiceRegistryAutoConfiguration->ApolloServiceRegistryProperties",
+   "ApolloServiceRegistryAutoConfiguration->DatabaseServiceRegistry",
+   "ApolloServiceRegistryAutoConfiguration->DatabaseServiceRegistryImpl",
+   "ApolloServiceRegistryAutoConfiguration->ServiceRegistryRepository",
+   "ApolloServiceRegistryAutoConfiguration->ServiceRegistryService",
+   "ConfigServiceAssemblyConfiguration->ApolloDataSourceScriptDatabaseInitializer",
+   "ConfigServiceAssemblyConfiguration->ApolloDataSourceScriptDatabaseInitializerFactory",
+   "ConfigServiceAssemblyConfiguration->ApolloSqlInitializationProperties",
+   "DatabaseDiscoveryService->DatabaseDiscoveryClient",
+   "DatabaseDiscoveryService->DiscoveryService",
+   "DatabaseDiscoveryService->ServiceInstance",
+   "HomePageController->DiscoveryService",
+   "KubernetesDiscoveryService->BizConfig",
+   "KubernetesDiscoveryService->DiscoveryService",
+   "KubernetesDiscoveryService->RefreshableConfig",
+   "PortalAssemblyConfiguration->ApolloDataSourceScriptDatabaseInitializer",
+   "PortalAssemblyConfiguration->ApolloDataSourceScriptDatabaseInitializerFactory",
+   "PortalAssemblyConfiguration->ApolloSqlInitializationProperties",
+   "SpringCloudInnerDiscoveryService->DiscoveryService",
+   "SpringCloudInnerDiscoveryService->ServiceInstance"
+  ]
+ },
+ "mall": {
+  "root": "/private/tmp/claude-501/s/204832710770/scratchpad/repos/mall",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 2,
+  "edges": []
+ },
+ "sba": {
+  "root": "/private/tmp/claude-501/s/789748765980/scratchpad/test_repos/sba",
+  "gated": [
+   {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-war/src/main/java/de/codecentric/boot/admin/sample/SpringBootAdminWarApplication.java",
+    "line": 51,
+    "class": "SpringBootAdminWarApplication",
+    "level": "method",
+    "ann": "@Profile(\"insecure\")"
+   },
+   {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-war/src/main/java/de/codecentric/boot/admin/sample/SpringBootAdminWarApplication.java",
+    "line": 75,
+    "class": "SpringBootAdminWarApplication",
+    "level": "method",
+    "ann": "@Profile(\"secure\")"
+   },
+   {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-consul/src/main/java/de/codecentric/boot/admin/sample/SpringBootAdminConsulApplication.java",
+    "line": 46,
+    "class": "SpringBootAdminConsulApplication",
+    "level": "method",
+    "ann": "@Profile(\"insecure\")"
+   },
+   {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-consul/src/main/java/de/codecentric/boot/admin/sample/SpringBootAdminConsulApplication.java",
+    "line": 71,
+    "class": "SpringBootAdminConsulApplication",
+    "level": "method",
+    "ann": "@Profile(\"secure\")"
+   },
+   {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-zookeeper/src/main/java/de/codecentric/boot/admin/sample/SpringBootAdminZookeeperApplication.java",
+    "line": 46,
+    "class": "SpringBootAdminZookeeperApplication",
+    "level": "method",
+    "ann": "@Profile(\"insecure\")"
+   },
+   {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-zookeeper/src/main/java/de/codecentric/boot/admin/sample/SpringBootAdminZookeeperApplication.java",
+    "line": 71,
+    "class": "SpringBootAdminZookeeperApplication",
+    "level": "method",
+    "ann": "@Profile(\"secure\")"
+   },
+   {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-servlet/src/main/java/de/codecentric/boot/admin/sample/SecuritySecureConfig.java",
+    "line": 44,
+    "class": "SecuritySecureConfig",
+    "level": "class",
+    "ann": "@Profile(\"secure\")"
+   },
+   {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-servlet/src/main/java/de/codecentric/boot/admin/sample/SecurityPermitAllConfig.java",
+    "line": 33,
+    "class": "SecurityPermitAllConfig",
+    "level": "class",
+    "ann": "@Profile(\"insecure\")"
+   },
+   {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-hazelcast/src/main/java/de/codecentric/boot/admin/sample/SpringBootAdminHazelcastApplication.java",
+    "line": 111,
+    "class": "SpringBootAdminHazelcastApplication",
+    "level": "method",
+    "ann": "@Profile(\"insecure\")"
+   },
+   {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-hazelcast/src/main/java/de/codecentric/boot/admin/sample/SpringBootAdminHazelcastApplication.java",
+    "line": 137,
+    "class": "SpringBootAdminHazelcastApplication",
+    "level": "method",
+    "ann": "@Profile(\"secure\")"
+   },
+   {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-reactive/src/main/java/de/codecentric/boot/admin/sample/SpringBootAdminReactiveApplication.java",
+    "line": 53,
+    "class": "SpringBootAdminReactiveApplication",
+    "level": "method",
+    "ann": "@Profile(\"insecure\")"
+   },
+   {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-reactive/src/main/java/de/codecentric/boot/admin/sample/SpringBootAdminReactiveApplication.java",
+    "line": 61,
+    "class": "SpringBootAdminReactiveApplication",
+    "level": "method",
+    "ann": "@Profile(\"secure\")"
+   },
+   {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-eureka/src/main/java/de/codecentric/boot/admin/SpringBootAdminEurekaApplication.java",
+    "line": 55,
+    "class": "SpringBootAdminEurekaApplication",
+    "level": "method",
+    "ann": "@Profile(\"insecure\")"
+   },
+   {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-eureka/src/main/java/de/codecentric/boot/admin/SpringBootAdminEurekaApplication.java",
+    "line": 63,
+    "class": "SpringBootAdminEurekaApplication",
+    "level": "method",
+    "ann": "@Profile(\"secure\")"
+   },
+   {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/config/McpAutoConfiguration.java",
+    "line": 53,
+    "class": "McpAutoConfiguration",
+    "level": "class",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.mcp\", name = \"enabled\", havingValue = \"true\")"
+   },
+   {
+    "file": "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/config/AdminServerDiscoveryAutoConfiguration.java",
+    "line": 46,
+    "class": "AdminServerDiscoveryAutoConfiguration",
+    "level": "class",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.discovery\", name = \"enabled\", matchIfMissing = true)"
+   },
+   {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java",
+    "line": 206,
+    "class": "AdminServerNotifierAutoConfiguration",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.notify.hipchat\", name = \"url\")"
+   },
+   {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java",
+    "line": 221,
+    "class": "AdminServerNotifierAutoConfiguration",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.notify.slack\", name = \"webhook-url\")"
+   },
+   {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java",
+    "line": 236,
+    "class": "AdminServerNotifierAutoConfiguration",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.notify.mattermost\", name = \"api-url\")"
+   },
+   {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java",
+    "line": 252,
+    "class": "AdminServerNotifierAutoConfiguration",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.notify.letschat\", name = \"url\")"
+   },
+   {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java",
+    "line": 268,
+    "class": "AdminServerNotifierAutoConfiguration",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.notify.pagerduty\", name = \"service-key\")"
+   },
+   {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java",
+    "line": 284,
+    "class": "AdminServerNotifierAutoConfiguration",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.notify.opsgenie\", name = \"api-key\")"
+   },
+   {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java",
+    "line": 300,
+    "class": "AdminServerNotifierAutoConfiguration",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.notify.ms-teams\", name = \"webhook-url\")"
+   },
+   {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java",
+    "line": 316,
+    "class": "AdminServerNotifierAutoConfiguration",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.notify.telegram\", name = \"auth-token\")"
+   },
+   {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java",
+    "line": 332,
+    "class": "AdminServerNotifierAutoConfiguration",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.notify.discord\", name = \"webhook-url\")"
+   },
+   {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java",
+    "line": 347,
+    "class": "AdminServerNotifierAutoConfiguration",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.notify.dingtalk\", name = \"webhook-url\")"
+   },
+   {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java",
+    "line": 363,
+    "class": "AdminServerNotifierAutoConfiguration",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.notify.rocketchat\", name = \"url\")"
+   },
+   {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java",
+    "line": 379,
+    "class": "AdminServerNotifierAutoConfiguration",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.notify.feishu\", name = \"webhook-url\")"
+   },
+   {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java",
+    "line": 394,
+    "class": "AdminServerNotifierAutoConfiguration",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.notify.webex\", name = \"auth-token\")"
+   },
+   {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerAutoConfiguration.java",
+    "line": 95,
+    "class": "AdminServerAutoConfiguration",
+    "level": "method",
+    "ann": "@ConditionalOnProperty(prefix = \"spring.boot.admin.ssrf-protection\", name = \"enabled\", havingValue = \"true\")"
+   }
+  ],
+  "n_class": 4,
+  "n_method": 26,
+  "n_files_cls_bean": 11,
+  "edges": [
+   "AdminServerDiscoveryAutoConfiguration->DefaultServiceInstanceConverter",
+   "AdminServerDiscoveryAutoConfiguration->InstanceDiscoveryListener",
+   "AdminServerDiscoveryAutoConfiguration->InstanceRegistry",
+   "AdminServerDiscoveryAutoConfiguration->InstanceRepository",
+   "AdminServerDiscoveryAutoConfiguration->ServiceInstanceConverter",
+   "McpAutoConfiguration->ActuatorClient",
+   "McpAutoConfiguration->ApplicationTools",
+   "McpAutoConfiguration->BeansTools",
+   "McpAutoConfiguration->CachesTools",
+   "McpAutoConfiguration->EnvTools",
+   "McpAutoConfiguration->HealthTools",
+   "McpAutoConfiguration->HttpExchangesTools",
+   "McpAutoConfiguration->InfoTools",
+   "McpAutoConfiguration->InstanceRepository",
+   "McpAutoConfiguration->LoggerLevelTools",
+   "McpAutoConfiguration->LoggersTools",
+   "McpAutoConfiguration->LogsTools",
+   "McpAutoConfiguration->McpProperties",
+   "McpAutoConfiguration->MetricsTools",
+   "McpAutoConfiguration->RefreshTools",
+   "McpAutoConfiguration->RestartTools",
+   "McpAutoConfiguration->ScheduledTasksTools",
+   "McpAutoConfiguration->ThreadDumpTools",
+   "SecurityPermitAllConfig->AdminServerProperties",
+   "SecuritySecureConfig->AdminServerProperties"
+  ]
+ },
+ "anilallewar_microservices-basics-spring-boot": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/anilallewar_microservices-basics-spring-boot",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "apssouza22_java-microservice": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/apssouza22_java-microservice",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "callistaenterprise_blog-microservices": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/callistaenterprise_blog-microservices",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "ewolff_microservice": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/ewolff_microservice",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "ewolff_microservice-kafka": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/ewolff_microservice-kafka",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "fernandoabcampos_spring-netflix-oss-microservices": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/fernandoabcampos_spring-netflix-oss-microservices",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "georgwittberger_apache-spring-boot-microservice-example": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/georgwittberger_apache-spring-boot-microservice-example",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "jferrater_Tap-And-Eat-MicroServices": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/jferrater_Tap-And-Eat-MicroServices",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "koushikkothagal_spring-boot-microservices-workshop": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/koushikkothagal_spring-boot-microservices-workshop",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "mdeket_spring-cloud-movie-recommendation": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/mdeket_spring-cloud-movie-recommendation",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "mudigal-technologies_microservices-sample": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/mudigal-technologies_microservices-sample",
+  "gated": [
+   {
+    "file": "service-one/src/main/java/com/mudigal/one/config/ReactiveMongoConfiguration.java",
+    "line": 10,
+    "class": "ReactiveMongoConfiguration",
+    "level": "class",
+    "ann": "@Profile(\"default\")"
+   },
+   {
+    "file": "service-one/src/main/java/com/mudigal/one/config/SwaggerConfig.java",
+    "line": 24,
+    "class": "SwaggerConfig",
+    "level": "class",
+    "ann": "@Profile(\"default\")"
+   },
+   {
+    "file": "service-one/src/main/java/com/mudigal/one/component/queue/ServiceOneRabbitMQBean.java",
+    "line": 25,
+    "class": "ServiceOneRabbitMQBean",
+    "level": "class",
+    "ann": "@Profile(\"!default\")"
+   },
+   {
+    "file": "service-one/src/main/java/com/mudigal/one/service/impl/ServiceOneRabbitMessageConsumer.java",
+    "line": 23,
+    "class": "ServiceOneRabbitMessageConsumer",
+    "level": "class",
+    "ann": "@Profile(\"!default\")"
+   },
+   {
+    "file": "service-one/src/main/java/com/mudigal/one/service/impl/ServiceOneRabbitMessageProducer.java",
+    "line": 21,
+    "class": "ServiceOneRabbitMessageProducer",
+    "level": "class",
+    "ann": "@Profile(\"!default\")"
+   },
+   {
+    "file": "service-two/src/main/java/com/mudigal/two/config/Swagger3Config.java",
+    "line": 19,
+    "class": "Swagger3Config",
+    "level": "class",
+    "ann": "@ConditionalOnProperty(value = \"springfox.documentation.enabled\", havingValue = \"true\", matchIfMissing = true)"
+   },
+   {
+    "file": "service-two/src/main/java/com/mudigal/two/component/queue/ServiceTwoRabbitMQBean.java",
+    "line": 22,
+    "class": "ServiceTwoRabbitMQBean",
+    "level": "class",
+    "ann": "@Profile(\"!default\")"
+   },
+   {
+    "file": "service-two/src/main/java/com/mudigal/two/service/impl/ServiceTwoRabbitMessageConsumer.java",
+    "line": 19,
+    "class": "ServiceTwoRabbitMessageConsumer",
+    "level": "class",
+    "ann": "@Profile(\"!default\")"
+   },
+   {
+    "file": "service-two/src/main/java/com/mudigal/two/service/impl/ServiceTwoRabbitMessageProducer.java",
+    "line": 18,
+    "class": "ServiceTwoRabbitMessageProducer",
+    "level": "class",
+    "ann": "@Profile(\"!default\")"
+   }
+  ],
+  "n_class": 9,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "piomin_sample-spring-oauth2-microservices": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/piomin_sample-spring-oauth2-microservices",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "rohitghatol_spring-boot-microservices": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/rohitghatol_spring-boot-microservices",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "shabbirdwd53_Springboot-Microservice": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/shabbirdwd53_Springboot-Microservice",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "spring-petclinic_spring-petclinic-microservices": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/spring-petclinic_spring-petclinic-microservices",
+  "gated": [
+   {
+    "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/CacheConfig.java",
+    "line": 28,
+    "class": "CacheConfig",
+    "level": "class",
+    "ann": "@Profile(\"production\")"
+   }
+  ],
+  "n_class": 1,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "sqshq_piggymetrics": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/sqshq_piggymetrics",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ },
+ "yidongnan_spring-cloud-netflix-example": {
+  "root": "/Users/thaiminhhuy/docs/Research/artifacts/apps/yidongnan_spring-cloud-netflix-example",
+  "gated": [],
+  "n_class": 0,
+  "n_method": 0,
+  "n_files_cls_bean": 0
+ }
+}

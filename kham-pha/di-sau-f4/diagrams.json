@@ -1,0 +1,822 @@
+{
+ "apollo": {
+  "components": {
+   "API": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/API.java"
+   },
+   "AbstractConfigService": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/AbstractConfigService.java"
+   },
+   "ApolloAuditAutoConfiguration": {
+    "file": "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java"
+   },
+   "ApolloAuditController": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/controller/ApolloAuditController.java"
+   },
+   "ApolloAuditHttpInterceptor": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditHttpInterceptor.java"
+   },
+   "ApolloAuditLogApi": {
+    "file": "apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/api/ApolloAuditLogApi.java"
+   },
+   "ApolloAuditLogApiJpaImpl": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java"
+   },
+   "ApolloAuditLogApiNoOpImpl": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiNoOpImpl.java"
+   },
+   "ApolloAuditLogDataInfluence": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/entity/ApolloAuditLogDataInfluence.java"
+   },
+   "ApolloAuditLogDataInfluenceEventListener": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/listener/ApolloAuditLogDataInfluenceEventListener.java"
+   },
+   "ApolloAuditLogDataInfluenceRepository": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/repository/ApolloAuditLogDataInfluenceRepository.java"
+   },
+   "ApolloAuditLogDataInfluenceService": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/service/ApolloAuditLogDataInfluenceService.java"
+   },
+   "ApolloAuditLogQueryApiDefaultPreAuthorizer": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/defaultimpl/ApolloAuditLogQueryApiDefaultPreAuthorizer.java"
+   },
+   "ApolloAuditLogQueryApiPortalPreAuthorizer": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/audit/ApolloAuditLogQueryApiPortalPreAuthorizer.java"
+   },
+   "ApolloAuditLogQueryApiPreAuthorizer": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/ApolloAuditLogQueryApiPreAuthorizer.java"
+   },
+   "ApolloAuditLogRepository": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/repository/ApolloAuditLogRepository.java"
+   },
+   "ApolloAuditLogService": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/service/ApolloAuditLogService.java"
+   },
+   "ApolloAuditNoOpAutoConfiguration": {
+    "file": "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java"
+   },
+   "ApolloAuditOperatorDefaultSupplier": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/defaultimpl/ApolloAuditOperatorDefaultSupplier.java"
+   },
+   "ApolloAuditOperatorPortalSupplier": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/audit/ApolloAuditOperatorPortalSupplier.java"
+   },
+   "ApolloAuditOperatorSupplier": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/ApolloAuditOperatorSupplier.java"
+   },
+   "ApolloAuditProperties": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/ApolloAuditProperties.java"
+   },
+   "ApolloAuditSpan": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditSpan.java"
+   },
+   "ApolloAuditSpanAspect": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/aop/ApolloAuditSpanAspect.java"
+   },
+   "ApolloAuditTraceContext": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTraceContext.java"
+   },
+   "ApolloAuditTracer": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java"
+   },
+   "ApolloAuditUtil": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/util/ApolloAuditUtil.java"
+   },
+   "ApolloDataSourceScriptDatabaseInitializer": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/datasource/ApolloDataSourceScriptDatabaseInitializer.java"
+   },
+   "ApolloDataSourceScriptDatabaseInitializerFactory": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/datasource/ApolloDataSourceScriptDatabaseInitializerFactory.java"
+   },
+   "ApolloEurekaClientConfig": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/eureka/ApolloEurekaClientConfig.java"
+   },
+   "ApolloServiceDiscoveryAutoConfiguration": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java"
+   },
+   "ApolloServiceDiscoveryProperties": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceDiscoveryProperties.java"
+   },
+   "ApolloServiceRegistryAutoConfiguration": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java"
+   },
+   "ApolloServiceRegistryClearApplicationRunner": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryClearApplicationRunner.java"
+   },
+   "ApolloServiceRegistryDeregisterApplicationListener": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryDeregisterApplicationListener.java"
+   },
+   "ApolloServiceRegistryHeartbeatApplicationRunner": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryHeartbeatApplicationRunner.java"
+   },
+   "ApolloServiceRegistryProperties": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryProperties.java"
+   },
+   "ApolloSqlInitializationProperties": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/datasource/ApolloSqlInitializationProperties.java"
+   },
+   "App": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/entity/App.java"
+   },
+   "AppDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/AppDTO.java"
+   },
+   "AppNamespace": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/entity/AppNamespace.java"
+   },
+   "AppNamespaceDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/AppNamespaceDTO.java"
+   },
+   "AppNamespaceDeletionEvent": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/AppNamespaceDeletionEvent.java"
+   },
+   "AppNamespaceDeletionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java"
+   },
+   "Audit": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Audit.java"
+   },
+   "AuditRepository": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/AuditRepository.java"
+   },
+   "AuthFilterConfiguration": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java"
+   },
+   "BaseDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/BaseDTO.java"
+   },
+   "BeanUtils": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/utils/BeanUtils.java"
+   },
+   "BizConfig": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/config/BizConfig.java"
+   },
+   "CheckResult": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/checker/CheckResult.java"
+   },
+   "ClusterDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ClusterDTO.java"
+   },
+   "ConfigBO": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/ConfigBO.java"
+   },
+   "ConfigController": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java"
+   },
+   "ConfigFileUtils": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/ConfigFileUtils.java"
+   },
+   "ConfigPublishEmailBuilder": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java"
+   },
+   "ConfigPublishListener": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java"
+   },
+   "ConfigServiceAssemblyConfiguration": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAssemblyConfiguration.java"
+   },
+   "ConfigServiceWithCache": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java"
+   },
+   "ConfigsExportService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java"
+   },
+   "Consumer": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/Consumer.java"
+   },
+   "ConsumerAuthUtil": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuthUtil.java"
+   },
+   "ConsumerAuthenticationFilter": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/filter/ConsumerAuthenticationFilter.java"
+   },
+   "ConsumerService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java"
+   },
+   "ConsumerToken": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/ConsumerToken.java"
+   },
+   "ConsumerTokenRepository": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/repository/ConsumerTokenRepository.java"
+   },
+   "CreationListener": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/CreationListener.java"
+   },
+   "DatabaseDiscoveryClient": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClient.java"
+   },
+   "DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl.java"
+   },
+   "DatabaseDiscoveryClientImpl": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientImpl.java"
+   },
+   "DatabaseDiscoveryClientMemoryCacheDecoratorImpl": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientMemoryCacheDecoratorImpl.java"
+   },
+   "DatabaseDiscoveryService": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DatabaseDiscoveryService.java"
+   },
+   "DatabaseServiceRegistry": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseServiceRegistry.java"
+   },
+   "DatabaseServiceRegistryImpl": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseServiceRegistryImpl.java"
+   },
+   "DeletionListener": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/DeletionListener.java"
+   },
+   "DiscoveryService": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DiscoveryService.java"
+   },
+   "Env": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/Env.java"
+   },
+   "Favorite": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/po/Favorite.java"
+   },
+   "FavoriteRepository": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/FavoriteRepository.java"
+   },
+   "GrayReleaseRuleDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/GrayReleaseRuleDTO.java"
+   },
+   "HomePageController": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/controller/HomePageController.java"
+   },
+   "Instance": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Instance.java"
+   },
+   "InstanceRepository": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/InstanceRepository.java"
+   },
+   "ItemChangeSets": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemChangeSets.java"
+   },
+   "ItemDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemDTO.java"
+   },
+   "ItemsComparator": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/ItemsComparator.java"
+   },
+   "KubernetesDiscoveryService": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/KubernetesDiscoveryService.java"
+   },
+   "MQService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/MQService.java"
+   },
+   "MergeEmailBuilder": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/MergeEmailBuilder.java"
+   },
+   "NamespaceBO": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/NamespaceBO.java"
+   },
+   "NamespaceOpenApiService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/NamespaceOpenApiService.java"
+   },
+   "NamespaceReleaseModel": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceReleaseModel.java"
+   },
+   "NamespaceUnlockAspect": {
+    "file": "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java"
+   },
+   "NormalPublishEmailBuilder": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/NormalPublishEmailBuilder.java"
+   },
+   "NotificationController": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java"
+   },
+   "NotificationControllerV2": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java"
+   },
+   "OidcLocalUserService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserService.java"
+   },
+   "OpType": {
+    "file": "apollo-audit/apollo-audit-annotation/src/main/java/com/ctrip/framework/apollo/audit/annotation/OpType.java"
+   },
+   "OpenApiModelConverters": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java"
+   },
+   "PageDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/PageDTO.java"
+   },
+   "PermissionCondition": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/PermissionCondition.java"
+   },
+   "PortalAssemblyConfiguration": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/PortalAssemblyConfiguration.java"
+   },
+   "PortalConfig": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/PortalConfig.java"
+   },
+   "PortalManagementController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java"
+   },
+   "PortalSettings": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/PortalSettings.java"
+   },
+   "PropertyResolver": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/txtresolver/PropertyResolver.java"
+   },
+   "RefreshableConfig": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/config/RefreshableConfig.java"
+   },
+   "Release": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Release.java"
+   },
+   "ReleaseMessage": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/ReleaseMessage.java"
+   },
+   "ReleaseMessageListener": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageListener.java"
+   },
+   "ReleaseMessageScanner": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java"
+   },
+   "RetryableRestTemplate": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java"
+   },
+   "RoleConfiguration": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java"
+   },
+   "RolePermissionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java"
+   },
+   "SearchController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SearchController.java"
+   },
+   "ServerEnvOpenApiService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerEnvOpenApiService.java"
+   },
+   "ServerNamespaceManagementOpenApiService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java"
+   },
+   "ServerPermissionOpenApiService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerPermissionOpenApiService.java"
+   },
+   "ServiceException": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/exception/ServiceException.java"
+   },
+   "ServiceInstance": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/ServiceInstance.java"
+   },
+   "ServiceRegistryRepository": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ServiceRegistryRepository.java"
+   },
+   "ServiceRegistryService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ServiceRegistryService.java"
+   },
+   "SpringCloudInnerDiscoveryService": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/SpringCloudInnerDiscoveryService.java"
+   },
+   "SpringSecurityUserService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java"
+   },
+   "UnifiedPermissionValidator": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java"
+   },
+   "UserController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/UserController.java"
+   },
+   "UserInfo": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/UserInfo.java"
+   },
+   "UserInfoController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java"
+   },
+   "UserInfoHolder": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/UserInfoHolder.java"
+   },
+   "UserPermissionValidator": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java"
+   },
+   "UserService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/UserService.java"
+   },
+   "UserTokenAuditRepository": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/UserTokenAuditRepository.java"
+   },
+   "UserTokenPermissionValidator": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java"
+   },
+   "UserTokenService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/UserTokenService.java"
+   }
+  },
+  "edges": [
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditHttpInterceptor",
+   "ApolloServiceRegistryAutoConfiguration->ApolloServiceRegistryProperties",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogQueryApiPreAuthorizer",
+   "ApolloAuditUtil->ApolloAuditLogDataInfluence",
+   "UserInfoController->SpringSecurityUserService",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogDataInfluenceService",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogDataInfluenceRepository",
+   "AuditRepository->Audit",
+   "ApolloAuditController->ApolloAuditProperties",
+   "ConfigServiceAssemblyConfiguration->UserController",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditLogQueryApiPreAuthorizer",
+   "ApolloServiceDiscoveryAutoConfiguration->ServiceRegistryService",
+   "DatabaseDiscoveryClient->ApolloAuditLogService",
+   "DatabaseDiscoveryClient->ApolloAuditNoOpAutoConfiguration",
+   "UserTokenService->UserPermissionValidator",
+   "CreationListener->Env",
+   "NormalPublishEmailBuilder->App",
+   "ApolloServiceRegistryHeartbeatApplicationRunner->ApolloAuditHttpInterceptor",
+   "KubernetesDiscoveryService->RefreshableConfig",
+   "DatabaseDiscoveryClientImpl->ApolloServiceRegistryProperties",
+   "PortalAssemblyConfiguration->ApolloDataSourceScriptDatabaseInitializer",
+   "ApolloServiceRegistryAutoConfiguration->DatabaseServiceRegistry",
+   "ConsumerTokenRepository->SpringCloudInnerDiscoveryService",
+   "ApolloAuditAutoConfiguration->ApolloAuditOperatorDefaultSupplier",
+   "ItemsComparator->ItemDTO",
+   "ApolloAuditAutoConfiguration->ApolloAuditTraceContext",
+   "ApolloServiceRegistryAutoConfiguration->ApolloServiceRegistryDeregisterApplicationListener",
+   "PortalConfig->RefreshableConfig",
+   "BaseDTO->DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl",
+   "AppNamespaceDTO->BaseDTO",
+   "OpenApiModelConverters->App",
+   "UserTokenService->UserTokenAuditRepository",
+   "ServerNamespaceManagementOpenApiService->NamespaceBO",
+   "ApolloAuditLogQueryApiPortalPreAuthorizer->ApolloAuditLogQueryApiPreAuthorizer",
+   "ItemDTO->SpringCloudInnerDiscoveryService",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogService",
+   "RetryableRestTemplate->ServiceException",
+   "ApolloAuditAutoConfiguration->ApolloAuditController",
+   "PortalManagementController->ConfigFileUtils",
+   "RoleConfiguration->PortalConfig",
+   "API->RetryableRestTemplate",
+   "AppNamespaceDeletionEvent->AppNamespace",
+   "NotificationControllerV2->BizConfig",
+   "ConfigServiceAssemblyConfiguration->ApolloSqlInitializationProperties",
+   "PortalManagementController->InstanceRepository",
+   "AppNamespaceDeletionService->ServiceException",
+   "AuthFilterConfiguration->ConsumerAuthenticationFilter",
+   "ConfigBO->NamespaceBO",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogDataInfluenceEventListener",
+   "NotificationController->ReleaseMessageListener",
+   "ApolloServiceRegistryAutoConfiguration->DatabaseServiceRegistryImpl",
+   "ApolloAuditOperatorPortalSupplier->ApolloAuditOperatorSupplier",
+   "ApolloAuditAutoConfiguration->BeanUtils",
+   "ApolloAuditAutoConfiguration->ApolloAuditSpanAspect",
+   "ConfigPublishListener->MQService",
+   "HomePageController->DatabaseDiscoveryClient",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditController",
+   "ServerNamespaceManagementOpenApiService->NamespaceOpenApiService",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditLogApi",
+   "ConsumerService->RolePermissionService",
+   "PortalAssemblyConfiguration->ApolloServiceRegistryClearApplicationRunner",
+   "ClusterDTO->BeanUtils",
+   "DeletionListener->UserTokenService",
+   "OidcLocalUserService->ConfigPublishEmailBuilder",
+   "UserController->CheckResult",
+   "ApolloAuditAutoConfiguration->ApolloAuditProperties",
+   "ConfigsExportService->ClusterDTO",
+   "SpringCloudInnerDiscoveryService->ServiceInstance",
+   "OpenApiModelConverters->GrayReleaseRuleDTO",
+   "NotificationController->ReleaseMessage",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditTraceContext",
+   "ApolloEurekaClientConfig->BizConfig",
+   "PortalManagementController->UserInfo",
+   "DatabaseDiscoveryService->DiscoveryService",
+   "KubernetesDiscoveryService->BizConfig",
+   "ConfigPublishListener->NormalPublishEmailBuilder",
+   "ItemChangeSets->ServiceRegistryService",
+   "ApolloAuditSpanAspect->ReleaseMessage",
+   "ApolloServiceRegistryAutoConfiguration->ServiceRegistryRepository",
+   "ConfigServiceWithCache->Consumer",
+   "ConfigPublishEmailBuilder->Release",
+   "ConsumerService->ConsumerTokenRepository",
+   "DatabaseDiscoveryClientImpl->Instance",
+   "ReleaseMessage->ApolloAuditOperatorSupplier",
+   "HomePageController->DiscoveryService",
+   "DatabaseDiscoveryService->ServiceInstance",
+   "MergeEmailBuilder->UserTokenPermissionValidator",
+   "DatabaseDiscoveryClientImpl->ApolloServiceDiscoveryProperties",
+   "ServerEnvOpenApiService->PortalSettings",
+   "ReleaseMessageScanner->ReleaseMessageListener",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogApiJpaImpl",
+   "DatabaseDiscoveryService->DatabaseDiscoveryClient",
+   "PropertyResolver->BeanUtils",
+   "PortalAssemblyConfiguration->ApolloSqlInitializationProperties",
+   "CreationListener->AppDTO",
+   "PortalAssemblyConfiguration->ApolloDataSourceScriptDatabaseInitializerFactory",
+   "ApolloAuditOperatorPortalSupplier->UserInfoHolder",
+   "PortalManagementController->ConsumerToken",
+   "ApolloServiceDiscoveryAutoConfiguration->DatabaseDiscoveryClientMemoryCacheDecoratorImpl",
+   "API->Release",
+   "UserTokenPermissionValidator->UserPermissionValidator",
+   "ServerPermissionOpenApiService->PermissionCondition",
+   "FavoriteRepository->Favorite",
+   "ConfigController->BizConfig",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditOperatorDefaultSupplier",
+   "KubernetesDiscoveryService->DiscoveryService",
+   "ApolloServiceDiscoveryAutoConfiguration->DatabaseDiscoveryClient",
+   "ApolloAuditOperatorDefaultSupplier->NamespaceUnlockAspect",
+   "SearchController->PageDTO",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditOperatorSupplier",
+   "BaseDTO->SpringCloudInnerDiscoveryService",
+   "AuthFilterConfiguration->ConsumerAuthUtil",
+   "ApolloAuditLogApiJpaImpl->OpType",
+   "ApolloAuditLogDataInfluence->AuthFilterConfiguration",
+   "UserInfo->KubernetesDiscoveryService",
+   "AbstractConfigService->Release",
+   "ApolloAuditLogQueryApiPortalPreAuthorizer->UnifiedPermissionValidator",
+   "SpringCloudInnerDiscoveryService->DiscoveryService",
+   "ApolloServiceRegistryAutoConfiguration->ServiceRegistryService",
+   "ApolloServiceRegistryAutoConfiguration->ApolloServiceRegistryHeartbeatApplicationRunner",
+   "MergeEmailBuilder->ApolloAuditLogDataInfluenceEventListener",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogQueryApiDefaultPreAuthorizer",
+   "ConfigServiceAssemblyConfiguration->ApolloDataSourceScriptDatabaseInitializerFactory",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogRepository",
+   "ApolloAuditLogApiJpaImpl->ApolloAuditLogDataInfluenceService",
+   "ApolloServiceDiscoveryAutoConfiguration->DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl",
+   "NamespaceUnlockAspect->ItemChangeSets",
+   "ApolloServiceDiscoveryAutoConfiguration->DatabaseDiscoveryClientImpl",
+   "NamespaceReleaseModel->Env",
+   "ConsumerAuthenticationFilter->ConsumerAuthUtil",
+   "ApolloServiceDiscoveryAutoConfiguration->ServiceInstance",
+   "ApolloAuditAutoConfiguration->ApolloAuditOperatorSupplier",
+   "ReleaseMessageListener->ConsumerToken",
+   "InstanceRepository->Instance",
+   "UserTokenPermissionValidator->UserInfo",
+   "ApolloAuditOperatorDefaultSupplier->SpringSecurityUserService",
+   "PortalManagementController->ApolloAuditProperties",
+   "ConfigPublishEmailBuilder->UserService",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogApi",
+   "ApolloServiceDiscoveryAutoConfiguration->ApolloServiceDiscoveryProperties",
+   "ApolloAuditAutoConfiguration->ApolloAuditHttpInterceptor",
+   "OidcLocalUserService->UserService",
+   "ConfigServiceAssemblyConfiguration->ApolloDataSourceScriptDatabaseInitializer",
+   "DeletionListener->PortalSettings",
+   "ApolloAuditTracer->ApolloAuditSpan",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditProperties",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditLogApiNoOpImpl",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditLogQueryApiDefaultPreAuthorizer",
+   "ApolloServiceDiscoveryAutoConfiguration->ApolloServiceRegistryClearApplicationRunner",
+   "ApolloEurekaClientConfig->ApolloAuditOperatorDefaultSupplier",
+   "ConfigServiceWithCache->BizConfig",
+   "ConfigPublishListener->MergeEmailBuilder"
+  ]
+ },
+ "sba": {
+  "components": {
+   "AbstractStatusChangeNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractStatusChangeNotifier.java"
+   },
+   "ActuatorClient": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/ActuatorClient.java"
+   },
+   "AdminServerDiscoveryAutoConfiguration": {
+    "file": "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/config/AdminServerDiscoveryAutoConfiguration.java"
+   },
+   "AdminServerModule": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/AdminServerModule.java"
+   },
+   "AdminServerProperties": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerProperties.java"
+   },
+   "AdminServerWebConfiguration": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerWebConfiguration.java"
+   },
+   "ApplicationRegistry": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/ApplicationRegistry.java"
+   },
+   "ApplicationTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/ApplicationTools.java"
+   },
+   "BeansTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/BeansTools.java"
+   },
+   "BuildVersion": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/BuildVersion.java"
+   },
+   "CachesTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/CachesTools.java"
+   },
+   "CloudFoundryHttpHeaderProvider": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/CloudFoundryHttpHeaderProvider.java"
+   },
+   "CompositeMetadataContributor": {
+    "file": "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/metadata/CompositeMetadataContributor.java"
+   },
+   "DefaultApplicationFactory": {
+    "file": "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationFactory.java"
+   },
+   "DefaultServiceInstanceConverter": {
+    "file": "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/discovery/DefaultServiceInstanceConverter.java"
+   },
+   "EnvTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/EnvTools.java"
+   },
+   "ExpiringNotificationFilter": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/filter/ExpiringNotificationFilter.java"
+   },
+   "FilteringNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/filter/FilteringNotifier.java"
+   },
+   "HealthContributorConfig": {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-servlet/src/main/java/de/codecentric/boot/admin/sample/health/HealthContributorConfig.java"
+   },
+   "HealthTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/HealthTools.java"
+   },
+   "HttpExchangesTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/HttpExchangesTools.java"
+   },
+   "InfoTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/InfoTools.java"
+   },
+   "Instance": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/Instance.java"
+   },
+   "InstanceDiscoveryListener": {
+    "file": "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/discovery/InstanceDiscoveryListener.java"
+   },
+   "InstanceEndpointsDetectedEvent": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceEndpointsDetectedEvent.java"
+   },
+   "InstanceEvent": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceEvent.java"
+   },
+   "InstanceFilter": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceFilter.java"
+   },
+   "InstanceId": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/InstanceId.java"
+   },
+   "InstanceIdGenerator": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceIdGenerator.java"
+   },
+   "InstanceIdNotificationFilter": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/filter/InstanceIdNotificationFilter.java"
+   },
+   "InstanceInfoChangedEvent": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceInfoChangedEvent.java"
+   },
+   "InstanceProperties": {
+    "file": "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/InstanceProperties.java"
+   },
+   "InstanceRegistrationUpdatedEventMixin": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/InstanceRegistrationUpdatedEventMixin.java"
+   },
+   "InstanceRegistry": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java"
+   },
+   "InstanceRepository": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/InstanceRepository.java"
+   },
+   "InstanceStatusChangedEventMixin": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/InstanceStatusChangedEventMixin.java"
+   },
+   "InstancesController": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/InstancesController.java"
+   },
+   "LegacyEndpointConverter": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/LegacyEndpointConverter.java"
+   },
+   "LegacyEndpointConverters": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/LegacyEndpointConverters.java"
+   },
+   "LoggerLevelTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/LoggerLevelTools.java"
+   },
+   "LoggersTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/LoggersTools.java"
+   },
+   "LogsTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/LogsTools.java"
+   },
+   "McpAutoConfiguration": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/config/McpAutoConfiguration.java"
+   },
+   "McpProperties": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/config/McpProperties.java"
+   },
+   "MessageBrokerHealthIndicator": {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-servlet/src/main/java/de/codecentric/boot/admin/sample/health/MessageBrokerHealthIndicator.java"
+   },
+   "MetadataContributor": {
+    "file": "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/metadata/MetadataContributor.java"
+   },
+   "MetricsTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/MetricsTools.java"
+   },
+   "Notifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/Notifier.java"
+   },
+   "OpsGenieNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/OpsGenieNotifier.java"
+   },
+   "PagerdutyNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/PagerdutyNotifier.java"
+   },
+   "ReactiveApplicationFactory": {
+    "file": "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ReactiveApplicationFactory.java"
+   },
+   "RefreshTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/RefreshTools.java"
+   },
+   "Registration": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/Registration.java"
+   },
+   "RegistrationClient": {
+    "file": "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/RegistrationClient.java"
+   },
+   "RemindingNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java"
+   },
+   "RestartTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/RestartTools.java"
+   },
+   "ScheduledTasksTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/ScheduledTasksTools.java"
+   },
+   "SecurityPermitAllConfig": {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-servlet/src/main/java/de/codecentric/boot/admin/sample/SecurityPermitAllConfig.java"
+   },
+   "SecuritySecureConfig": {
+    "file": "spring-boot-admin-samples/spring-boot-admin-sample-servlet/src/main/java/de/codecentric/boot/admin/sample/SecuritySecureConfig.java"
+   },
+   "ServiceInstanceConverter": {
+    "file": "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/discovery/ServiceInstanceConverter.java"
+   },
+   "SpringBootAdminClientAutoConfiguration": {
+    "file": "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java"
+   },
+   "Tags": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/Tags.java"
+   },
+   "TagsMixin": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/TagsMixin.java"
+   },
+   "ThreadDumpTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/ThreadDumpTools.java"
+   }
+  },
+  "edges": [
+   "RegistrationClient->CloudFoundryHttpHeaderProvider",
+   "McpAutoConfiguration->ActuatorClient",
+   "McpAutoConfiguration->HealthTools",
+   "InstanceEndpointsDetectedEvent->InstanceId",
+   "LegacyEndpointConverters->RegistrationClient",
+   "SecurityPermitAllConfig->AdminServerProperties",
+   "ReactiveApplicationFactory->DefaultApplicationFactory",
+   "FilteringNotifier->Instance",
+   "PagerdutyNotifier->AbstractStatusChangeNotifier",
+   "McpAutoConfiguration->EnvTools",
+   "CloudFoundryHttpHeaderProvider->Instance",
+   "CloudFoundryHttpHeaderProvider->InstanceEvent",
+   "AdminServerDiscoveryAutoConfiguration->DefaultServiceInstanceConverter",
+   "TagsMixin->Tags",
+   "AdminServerDiscoveryAutoConfiguration->InstanceRegistry",
+   "InstancesController->Registration",
+   "AdminServerDiscoveryAutoConfiguration->ServiceInstanceConverter",
+   "HealthContributorConfig->MessageBrokerHealthIndicator",
+   "Notifier->InstanceEvent",
+   "SpringBootAdminClientAutoConfiguration->RegistrationClient",
+   "McpAutoConfiguration->LoggersTools",
+   "McpAutoConfiguration->MetricsTools",
+   "McpAutoConfiguration->CachesTools",
+   "AdminServerWebConfiguration->AdminServerModule",
+   "InstanceInfoChangedEvent->InstanceEvent",
+   "McpAutoConfiguration->LogsTools",
+   "Instance->BuildVersion",
+   "HealthContributorConfig->InstanceIdGenerator",
+   "Registration->MetadataContributor",
+   "McpAutoConfiguration->ScheduledTasksTools",
+   "InstanceInfoChangedEvent->InstanceId",
+   "McpAutoConfiguration->LoggerLevelTools",
+   "InstanceRegistry->InstanceFilter",
+   "CompositeMetadataContributor->ThreadDumpTools",
+   "McpAutoConfiguration->ApplicationTools",
+   "InstanceIdGenerator->Registration",
+   "DefaultApplicationFactory->McpProperties",
+   "DefaultApplicationFactory->InstanceProperties",
+   "InstanceStatusChangedEventMixin->InstanceId",
+   "InstanceId->EnvTools",
+   "InstanceInfoChangedEvent->AdminServerDiscoveryAutoConfiguration",
+   "McpAutoConfiguration->ThreadDumpTools",
+   "McpAutoConfiguration->McpProperties",
+   "ApplicationRegistry->InstanceFilter",
+   "OpsGenieNotifier->InstanceRepository",
+   "Tags->SpringBootAdminClientAutoConfiguration",
+   "AdminServerDiscoveryAutoConfiguration->InstanceDiscoveryListener",
+   "McpAutoConfiguration->BeansTools",
+   "ReactiveApplicationFactory->Instance",
+   "SecuritySecureConfig->AdminServerProperties",
+   "InstanceIdNotificationFilter->ExpiringNotificationFilter",
+   "AdminServerDiscoveryAutoConfiguration->InstanceRepository",
+   "McpAutoConfiguration->InstanceRepository",
+   "LegacyEndpointConverters->LegacyEndpointConverter",
+   "McpAutoConfiguration->RefreshTools",
+   "RemindingNotifier->InstanceId",
+   "McpAutoConfiguration->InfoTools",
+   "InstanceRegistrationUpdatedEventMixin->Registration",
+   "McpAutoConfiguration->RestartTools",
+   "ApplicationRegistry->InstanceId",
+   "McpAutoConfiguration->HttpExchangesTools",
+   "CompositeMetadataContributor->MetadataContributor"
+  ]
+ }
+}
