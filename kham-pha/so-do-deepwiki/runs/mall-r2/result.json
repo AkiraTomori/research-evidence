@@ -1,0 +1,806 @@
+{
+ "key": "mall",
+ "round": 2,
+ "edges": [
+  {
+   "edge": "AlipayController->AlipayServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/AlipayController.java:35",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java:34"
+   ],
+   "reason": "The controller autowires the AlipayService interface. AlipayServiceImpl is the implementing bean. I found no conditional annotation on it.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BaseRedisConfig->RedisServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-common/src/main/java/com/macro/mall/common/config/BaseRedisConfig.java:62"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "CancelOrderReceiver->OmsPortalOrderServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/component/CancelOrderReceiver.java:16",
+    "mall-portal/src/main/java/com/macro/mall/portal/component/CancelOrderReceiver.java:20",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:33"
+   ],
+   "reason": "The RabbitMQ listener autowires OmsPortalOrderService, which OmsPortalOrderServiceImpl implements.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EsProduct->EsProductAttributeValue",
+   "verdict": "supported",
+   "evidence": [
+    "mall-search/src/main/java/com/macro/mall/search/domain/EsProduct.java:50"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EsProductAttributeValue->EsProduct",
+   "verdict": "not_supported",
+   "evidence": [
+    "mall-search/src/main/java/com/macro/mall/search/domain/EsProduct.java:50",
+    "mall-search/src/main/java/com/macro/mall/search/domain/EsProductAttributeValue.java:16"
+   ],
+   "reason": "The dependency runs the other way. EsProduct holds a list of EsProductAttributeValue, and EsProductAttributeValue does not reference EsProduct.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "EsProductController->EsProductService",
+   "verdict": "supported",
+   "evidence": [
+    "mall-search/src/main/java/com/macro/mall/search/controller/EsProductController.java:29"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EsProductController->EsProductServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-search/src/main/java/com/macro/mall/search/controller/EsProductController.java:29",
+    "mall-search/src/main/java/com/macro/mall/search/service/impl/EsProductServiceImpl.java:15"
+   ],
+   "reason": "The controller autowires EsProductService, which EsProductServiceImpl implements.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "EsProductDao->EsProductServiceImpl",
+   "verdict": "not_supported",
+   "evidence": [
+    "mall-search/src/main/java/com/macro/mall/search/service/impl/EsProductServiceImpl.java:39"
+   ],
+   "reason": "The direction is reversed. EsProductServiceImpl uses EsProductDao, and the DAO does not call the service.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "EsProductService->EsProductServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-search/src/main/java/com/macro/mall/search/service/impl/EsProductServiceImpl.java:15"
+   ],
+   "reason": "EsProductServiceImpl implements the EsProductService interface. This is an implements relationship, not a runtime call from the interface.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "EsProductServiceImpl->EsProductController",
+   "verdict": "not_supported",
+   "evidence": [
+    "mall-search/src/main/java/com/macro/mall/search/controller/EsProductController.java:29"
+   ],
+   "reason": "The direction is reversed. The controller depends on the service, and the service does not reference the controller.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "EsProductServiceImpl->EsProductDao",
+   "verdict": "supported",
+   "evidence": [
+    "mall-search/src/main/java/com/macro/mall/search/service/impl/EsProductServiceImpl.java:39"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EsProductServiceImpl->EsProductRelatedInfo",
+   "verdict": "supported",
+   "evidence": [
+    "mall-search/src/main/java/com/macro/mall/search/service/impl/EsProductServiceImpl.java:215",
+    "mall-search/src/main/java/com/macro/mall/search/service/impl/EsProductServiceImpl.java:245",
+    "mall-search/src/main/java/com/macro/mall/search/service/impl/EsProductServiceImpl.java:246"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EsProductServiceImpl->EsProductRepository",
+   "verdict": "supported",
+   "evidence": [
+    "mall-search/src/main/java/com/macro/mall/search/service/impl/EsProductServiceImpl.java:41"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "JwtAuthenticationTokenFilter->JwtTokenUtil",
+   "verdict": "supported",
+   "evidence": [
+    "mall-security/src/main/java/com/macro/mall/security/component/JwtAuthenticationTokenFilter.java:30"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "MemberAttentionController->MemberAttentionServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/MemberAttentionController.java:23"
+   ],
+   "reason": "The controller autowires MemberAttentionService, which MemberAttentionServiceImpl implements. I did not open the impl class declaration.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "MemberAttentionServiceImpl->MemberBrandAttentionRepository",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:30"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "MemberAttentionServiceImpl->UmsMemberService",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java:32"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "MemberCollectionServiceImpl->MemberProductCollectionRepository",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:28"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "MemberCollectionServiceImpl->UmsMemberService",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java:30"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "MemberProductCollectionController->MemberCollectionServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/MemberProductCollectionController.java:23"
+   ],
+   "reason": "The controller autowires MemberCollectionService, which MemberCollectionServiceImpl implements. I did not open the impl class declaration.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "MemberReadHistoryController->MemberReadHistoryServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/MemberReadHistoryController.java:25"
+   ],
+   "reason": "The controller autowires MemberReadHistoryService, which MemberReadHistoryServiceImpl implements. I did not open the impl class declaration.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "MemberReadHistoryServiceImpl->MemberReadHistoryRepository",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:33"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "MemberReadHistoryServiceImpl->UmsMemberService",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java:35"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsCartItem->OmsCartItemMapper",
+   "verdict": "not_supported",
+   "evidence": [
+    "mall-mbg/src/main/java/com/macro/mall/model/OmsCartItem.java"
+   ],
+   "reason": "A model class does not depend on its mapper. A grep for mapper references in the mbg model package found none.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "OmsCartItemController->OmsCartItemServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:28"
+   ],
+   "reason": "The controller injects OmsCartItemService, which OmsCartItemServiceImpl implements. I did not open the line where it injects that service.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "OmsCartItemController->UmsMemberServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsCartItemController.java:28",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:40"
+   ],
+   "reason": "The controller autowires UmsMemberService, and UmsMemberServiceImpl is its implementation.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsCartItemServiceImpl->OmsCartItemMapper",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:30"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsCartItemServiceImpl->OmsPromotionServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:34",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java:24"
+   ],
+   "reason": "The cart service autowires OmsPromotionService, which OmsPromotionServiceImpl implements.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsCartItemServiceImpl->PortalProductDao",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java:32"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsOrder->OmsOrderMapper",
+   "verdict": "not_supported",
+   "evidence": [
+    "mall-mbg/src/main/java/com/macro/mall/model/OmsOrder.java"
+   ],
+   "reason": "A model class does not depend on its mapper. The mapper and service classes depend on the model.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "OmsOrderController->OmsOrderService",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java:25"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsOrderController->OmsOrderServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderController.java:25",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java:27"
+   ],
+   "reason": "The admin controller autowires OmsOrderService. The impl is in mall-admin, and I did not open its class declaration.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsOrderItem->OmsOrderItemMapper",
+   "verdict": "not_supported",
+   "evidence": [
+    "mall-mbg/src/main/java/com/macro/mall/model/OmsOrderItem.java"
+   ],
+   "reason": "A model class does not depend on its mapper.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "OmsOrderReturnApplyDao->OmsOrderReturnApplyResult",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/dao/OmsOrderReturnApplyDao.java:23"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsOrderReturnApplyResult->OmsCompanyAddress",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/dto/OmsOrderReturnApplyResult.java:17"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsOrderReturnApplyResult->OmsOrderReturnApply",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/dto/OmsOrderReturnApplyResult.java:13"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsOrderServiceImpl->OmsOrderOperateHistoryDao",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java:31"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsPortalOrderController->OmsPortalOrderServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/OmsPortalOrderController.java:30",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:33"
+   ],
+   "reason": "The controller autowires OmsPortalOrderService, which OmsPortalOrderServiceImpl implements.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsPortalOrderServiceImpl->CancelOrderSender",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:67"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsPortalOrderServiceImpl->OmsOrderMapper",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:49"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsPortalOrderServiceImpl->OmsPromotionServiceImpl",
+   "verdict": "not_supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:35-65"
+   ],
+   "reason": "The injected fields in OmsPortalOrderServiceImpl include no OmsPromotionService. A grep for promotionService and PromotionService found no match in that file.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "OmsPortalOrderServiceImpl->PmsSkuStockMapper",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:45"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OmsPortalOrderServiceImpl->PortalOrderDao",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java:61"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PmsBrandServiceImpl->PmsBrandMapper",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:26"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PmsBrandServiceImpl->PmsProductMapper",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsBrandServiceImpl.java:28"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PmsProduct->PmsBrand",
+   "verdict": "not_supported",
+   "evidence": [
+    "mall-mbg/src/main/java/com/macro/mall/model/PmsProduct.java:11",
+    "mall-mbg/src/main/java/com/macro/mall/model/PmsProduct.java:107"
+   ],
+   "reason": "PmsProduct has only a brandId and a brandName string. It has no reference to the PmsBrand class.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "PmsProduct->PmsProductCategory",
+   "verdict": "not_supported",
+   "evidence": [
+    "mall-mbg/src/main/java/com/macro/mall/model/PmsProduct.java:13",
+    "mall-mbg/src/main/java/com/macro/mall/model/PmsProduct.java:110"
+   ],
+   "reason": "PmsProduct has only a productCategoryId and a name string. It has no reference to the PmsProductCategory class.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "PmsProductAttributeCategoryController->PmsProductAttributeCategoryService",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java:25"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PmsProductAttributeCategoryService->PmsProductAttributeCategoryDao",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeCategoryServiceImpl.java:24"
+   ],
+   "reason": "The service's implementation autowires PmsProductAttributeCategoryDao. The interface itself has no such reference.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PmsProductAttributeController->PmsProductAttributeService",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeController.java:30"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PmsProductAttributeService->PmsProductAttributeDao",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeServiceImpl.java:30"
+   ],
+   "reason": "The service's implementation autowires PmsProductAttributeDao. The interface itself has no such reference.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PmsProductCategoryServiceImpl->PmsProductCategoryMapper",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductCategoryServiceImpl.java:28"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PmsProductCategoryServiceImpl->PmsProductMapper",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductCategoryServiceImpl.java:30"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PmsProductController->PmsProductService",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java:27"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ResultCode->IErrorCode",
+   "verdict": "supported",
+   "evidence": [
+    "mall-common/src/main/java/com/macro/mall/common/api/ResultCode.java:7"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UmsAdminController->UmsAdminService",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java:42"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UmsAdminService->JwtTokenUtil",
+   "verdict": "supported",
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:16",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:48"
+   ],
+   "reason": "The service's implementation, UmsAdminServiceImpl, autowires JwtTokenUtil.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UmsMemberController->UmsMemberService",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberController.java:34"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UmsMemberCouponController->UmsMemberCouponService",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberCouponController.java:31"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UmsMemberCouponController->UmsMemberCouponServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberCouponController.java:31"
+   ],
+   "reason": "The controller autowires UmsMemberCouponService, which UmsMemberCouponServiceImpl implements. I did not open the impl class declaration.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "UmsMemberCouponService->SmsCouponHistoryDao",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java:35"
+   ],
+   "reason": "The service's implementation autowires SmsCouponHistoryDao. The interface itself has no such reference.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UmsMemberReceiveAddressController->UmsMemberReceiveAddressService",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberReceiveAddressController.java:23"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UmsMemberReceiveAddressService->UmsMemberReceiveAddressMapper",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberReceiveAddressServiceImpl.java:24"
+   ],
+   "reason": "The service's implementation autowires UmsMemberReceiveAddressMapper. The interface itself has no such reference.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UmsMemberService->JwtTokenUtil",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:45",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:176"
+   ],
+   "reason": "The service's implementation autowires JwtTokenUtil and calls generateToken and refreshHeadToken.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UmsMemberService->UmsMemberServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:40"
+   ],
+   "reason": "UmsMemberServiceImpl implements UmsMemberService. This is an implements relationship, not a runtime call from the interface.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UmsMemberServiceImpl->JwtTokenUtil",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:45"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UmsMemberServiceImpl->MemberDetails",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:143",
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:160"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UmsMemberServiceImpl->UmsMemberMapper",
+   "verdict": "supported",
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:47"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  }
+ ],
+ "log": [
+  [
+   "kiểm lần 1",
+   0.22652009999999997,
+   58
+  ]
+ ]
+}

@@ -1,0 +1,1460 @@
+{
+ "apollo|AbstractApolloHttpException->BadRequestException": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "apollo|AbstractApolloHttpException->NotFoundException": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "apollo|AbstractApolloHttpException->ServiceException": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "apollo|AbstractConfigService->ConfigService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|AdminService->ReleaseMessage": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|AdminServiceAPI->AdminServiceApplication": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|AdminServiceAPI->ApolloAuditHttpInterceptor": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|AdminServiceAPI->RetryableRestTemplate": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|AdminServiceAddressLocator->PortalMetaDomainService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ApolloAuditController->ApolloAuditLogApi": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ApolloAuditHttpInterceptor->AdminServiceAPI": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ApolloAuditLogApi->ApolloAuditLogDTO": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ApolloAuditSpanAspect->ApolloAuditLogApi": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|App->AppNamespace": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|App->Cluster": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|App->Release": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|AppNamespace->Namespace": {
+  "g": "N",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|BadRequestException->GlobalDefaultExceptionHandler": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "apollo|BizConfig->ConfigServiceAutoConfiguration": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "apollo|BizConfig->ConfigServiceWithCache": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "apollo|BizConfig->DefaultConfigService": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|BizConfig->NotificationControllerV2": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "apollo|BizConfig->ReleaseMessageScanner": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "apollo|BizDBPropertySource->BizConfig": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "apollo|Cluster->Namespace": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ConfigController->AppNamespaceServiceWithCache": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigController->ConfigService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigController->WatchKeysUtil": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ConfigFileController->ConfigController": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigFileController->ReleaseMessageListener": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigFileController->WatchKeysUtil": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigServiceAutoConfiguration->ConfigServiceWithCache": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigServiceAutoConfiguration->DefaultConfigService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigServiceWithCache->AbstractConfigService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigServiceWithCache->ReleaseMessageService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigTextResolver->ItemChangeSets": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigsExportController->ConfigsExportService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigsExportService->ConfigFileUtils": {
+  "g": "N",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigsExportService->UnifiedPermissionValidator": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigsImportController->ConfigFileUtils": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigsImportController->ConfigsImportService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigsImportService->ConfigFileUtils": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConfigsImportService->RoleInitializationService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|Consumer->ConsumerRole": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|Consumer->ConsumerToken": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ConsumerController->ConsumerService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConsumerPermissionValidator->ConsumerRolePermissionService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ConsumerPermissionValidator->ConsumerToken": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ConsumerPermissionValidator->RolePermissionService": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ConsumerService->Consumer": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|DatabasePortalMetaServerProvider->DefaultPortalMetaServerProvider": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|DatabasePortalMetaServerProvider->PortalConfig": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|DatabasePortalMetaServerProvider->PortalMetaServerProvider": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|DefaultConfigService->AbstractConfigService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|DefaultPortalMetaServerProvider->PortalMetaServerProvider": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|FavoriteService->RolePermissionService": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|InstanceConfig->Instance": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|InstanceConfig->Release": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ItemChangeSets->ItemDTO": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ItemSetService->AuditService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ItemSetService->BizConfig": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|Namespace->GrayReleaseRule": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|Namespace->Item": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|NotFoundException->GlobalDefaultExceptionHandler": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|NotificationController->ReleaseMessageListener": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|NotificationController->WatchKeysUtil": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|NotificationControllerV2->WatchKeysUtil": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|PortalMetaDomainService->AdminServiceAddressLocator": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "apollo|PortalMetaDomainService->PortalMetaServerProvider": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|Release->ReleaseMessage": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ReleaseMessageScanner->ConfigFileController": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ReleaseMessageScanner->ConfigService": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ReleaseMessageScanner->ConfigServiceWithCache": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ReleaseMessageScanner->GrayReleaseRulesHolder": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ReleaseMessageScanner->NotificationController": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ReleaseMessageScanner->NotificationControllerV2": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ReleaseMessageScanner->ReleaseMessage": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "apollo|ReleaseMessageScanner->ReleaseMessageServiceWithCache": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|ServiceException->GlobalDefaultExceptionHandler": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|UnifiedPermissionValidator->RolePermissionService": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|UnifiedPermissionValidator->UserInfoHolder": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "apollo|WatchKeysUtil->ReleaseMessageKeyGenerator": {
+  "g": "S",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "sba|AbstractEventHandler->EndpointDetectionTrigger": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "sba|AbstractEventHandler->InfoUpdateTrigger": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "sba|AbstractEventHandler->NotificationTrigger": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "sba|AbstractEventHandler->StatusUpdateTrigger": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "sba|AbstractEventNotifier->RemindingNotifier": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "sba|AdminServerCloudFoundryAutoConfiguration->CloudFoundryApplicationFactory": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|AdminServerCloudFoundryAutoConfiguration->CloudFoundryHttpHeaderProvider": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|AdminServerCloudFoundryAutoConfiguration->CloudFoundryInstanceIdGenerator": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|AdminServerCloudFoundryAutoConfiguration->CloudFoundryMetadataContributor": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|AdminServerDiscoveryAutoConfiguration->InstanceDiscoveryListener": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|AdminServerProperties->InstanceWebClient": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|AdminServerUiAutoConfiguration->AdminServerUiProperties": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|AdminServerUiAutoConfiguration->UiController": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|AdminServerUiAutoConfiguration->UiExtensionsScanner": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|ApplicationFactory->ApplicationRegistrator": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|ApplicationFactory->CloudFoundryApplicationFactory": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|ApplicationFactory->ReactiveApplicationFactory": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|ApplicationFactory->ServletApplicationFactory": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|ApplicationRegistrator->DefaultApplicationRegistrator": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "sba|ApplicationRegistrator->RegistrationClient": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|ApplicationRegistrator->RestClientRegistrationClient": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|ClientProperties->ApplicationRegistrator": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|ClientProperties->DefaultApplicationRegistrator": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|ClientProperties->RegistrationApplicationListener": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|ClientRuntimeHints->SpringNativeClientAutoConfiguration": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|CloudFoundryApplicationFactory->ApplicationRegistrator": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|CloudFoundryApplicationFactory->CloudFoundryApplicationProperties": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|CloudFoundryApplicationFactory->DefaultApplicationFactory": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|CompositeNotifier->DiscordNotifier": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|CompositeNotifier->MailNotifier": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|CompositeNotifier->MicrosoftTeamsNotifier": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|CompositeNotifier->SlackNotifier": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|CompositeNotifier->TelegramNotifier": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|DefaultApplicationFactory->ApplicationFactory": {
+  "g": "N",
+  "ref": false,
+  "ind": true,
+  "U": false
+ },
+ "sba|DefaultApplicationRegistrator->ApplicationFactory": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|DefaultApplicationRegistrator->RegistrationClient": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|DefaultServiceInstanceConverter->ServiceInstanceConverter": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|EndpointDetectionTrigger->AbstractEventHandler": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|EndpointDetectionTrigger->EndpointDetector": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|EndpointDetector->InstanceEndpointsDetectedEvent": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|EndpointDetector->InstanceRegistry": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|EndpointDetector->InstanceWebClient": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|EurekaServiceInstanceConverter->DefaultServiceInstanceConverter": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|InfoUpdateTrigger->AbstractEventHandler": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|InfoUpdateTrigger->InfoUpdater": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|InfoUpdateTrigger->IntervalCheck": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|InfoUpdater->InstanceRegistry": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|InfoUpdater->InstanceWebClient": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|InstanceDiscoveryListener->ServiceInstanceConverter": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|InstanceEndpointsDetectedEvent->InfoUpdateTrigger": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|InstanceEvent->HazelcastNotificationTrigger": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "sba|InstanceEvent->RemindingNotifier": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "sba|InstanceRegisteredEvent->EndpointDetectionTrigger": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|InstanceRegisteredEvent->StatusUpdateTrigger": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|InstanceRegistrationUpdatedEvent->EndpointDetectionTrigger": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|InstanceRegistrationUpdatedEvent->InfoUpdateTrigger": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|InstanceRegistrationUpdatedEvent->StatusUpdateTrigger": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|InstanceRegistry->ApplicationRegistry": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "sba|InstanceRegistry->EndpointDetector": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|InstanceRegistry->InfoUpdater": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|InstanceRegistry->InstanceWebProxy": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|InstanceRegistry->StatusUpdater": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|InstanceStatusChangedEvent->EndpointDetectionTrigger": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|InstanceStatusChangedEvent->InfoUpdateTrigger": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|InstanceWebClient->InstanceExchangeFilterFunctions": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|InstanceWebClient->InstanceWebProxy": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "sba|InstanceWebProxy->InstanceWebClient": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|KubernetesServiceInstanceConverter->DefaultServiceInstanceConverter": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|NotificationTrigger->AbstractEventHandler": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|NotificationTrigger->AbstractEventNotifier": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|NotificationTrigger->CompositeNotifier": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|RegistrationApplicationListener->ApplicationRegistrator": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|RegistrationApplicationListener->DefaultApplicationRegistrator": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|RegistrationClient->ApplicationRegistrator": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|RegistrationClient->RestClientRegistrationClient": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "sba|RemindingNotifier->SlackNotifier": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|ServerRuntimeHints->SpringNativeClientAutoConfiguration": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|SpringBootAdminClientAutoConfiguration->ApplicationFactory": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|SpringBootAdminClientAutoConfiguration->ApplicationRegistrator": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|SpringBootAdminClientAutoConfiguration->DefaultApplicationRegistrator": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|SpringBootAdminClientAutoConfiguration->MetadataContributor": {
+  "g": "N",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|SpringBootAdminClientAutoConfiguration->RegistrationApplicationListener": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|SpringBootAdminClientCloudFoundryAutoConfiguration->CloudFoundryApplicationFactory": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|SpringBootAdminClientCloudFoundryAutoConfiguration->CloudFoundryMetadataContributor": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|SpringNativeClientAutoConfiguration->ClientRuntimeHints": {
+  "g": "N",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|SpringNativeServerAutoConfiguration->ServerRuntimeHints": {
+  "g": "N",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|StatusUpdateTrigger->AbstractEventHandler": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|StatusUpdateTrigger->IntervalCheck": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|StatusUpdateTrigger->StatusUpdater": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|StatusUpdater->InstanceRegistry": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|StatusUpdater->InstanceStatusChangedEvent": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "sba|StatusUpdater->InstanceWebClient": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "sba|UiExtensionsScanner->UiExtensions": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|AlipayController->AlipayServiceImpl": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|BaseRedisConfig->RedisServiceImpl": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|CancelOrderReceiver->OmsPortalOrderServiceImpl": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|EsProduct->EsProductAttributeValue": {
+  "g": "N",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|EsProductAttributeValue->EsProduct": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|EsProductController->EsProductService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|EsProductController->EsProductServiceImpl": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|EsProductDao->EsProductServiceImpl": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "mall|EsProductService->EsProductServiceImpl": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "mall|EsProductServiceImpl->EsProductController": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|EsProductServiceImpl->EsProductDao": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|EsProductServiceImpl->EsProductRelatedInfo": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|EsProductServiceImpl->EsProductRepository": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|JwtAuthenticationTokenFilter->JwtTokenUtil": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|MemberAttentionController->MemberAttentionServiceImpl": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|MemberAttentionServiceImpl->MemberBrandAttentionRepository": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|MemberAttentionServiceImpl->UmsMemberService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|MemberCollectionServiceImpl->MemberProductCollectionRepository": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|MemberCollectionServiceImpl->UmsMemberService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|MemberProductCollectionController->MemberCollectionServiceImpl": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|MemberReadHistoryController->MemberReadHistoryServiceImpl": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|MemberReadHistoryServiceImpl->MemberReadHistoryRepository": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|MemberReadHistoryServiceImpl->UmsMemberService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|OmsCartItem->OmsCartItemMapper": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "mall|OmsCartItemController->OmsCartItemServiceImpl": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|OmsCartItemController->UmsMemberServiceImpl": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|OmsCartItemServiceImpl->OmsCartItemMapper": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|OmsCartItemServiceImpl->OmsPromotionServiceImpl": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|OmsCartItemServiceImpl->PortalProductDao": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|OmsOrder->OmsOrderMapper": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "mall|OmsOrderController->OmsOrderService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|OmsOrderController->OmsOrderServiceImpl": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|OmsOrderItem->OmsOrderItemMapper": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "mall|OmsOrderReturnApplyDao->OmsOrderReturnApplyResult": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|OmsOrderReturnApplyResult->OmsCompanyAddress": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|OmsOrderReturnApplyResult->OmsOrderReturnApply": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|OmsOrderServiceImpl->OmsOrderOperateHistoryDao": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|OmsPortalOrderController->OmsPortalOrderServiceImpl": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|OmsPortalOrderServiceImpl->CancelOrderSender": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|OmsPortalOrderServiceImpl->OmsOrderMapper": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|OmsPortalOrderServiceImpl->OmsPromotionServiceImpl": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|OmsPortalOrderServiceImpl->PmsSkuStockMapper": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|OmsPortalOrderServiceImpl->PortalOrderDao": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|PmsBrandServiceImpl->PmsBrandMapper": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|PmsBrandServiceImpl->PmsProductMapper": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|PmsProduct->PmsBrand": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|PmsProduct->PmsProductCategory": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|PmsProductAttributeCategoryController->PmsProductAttributeCategoryService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|PmsProductAttributeCategoryService->PmsProductAttributeCategoryDao": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|PmsProductAttributeController->PmsProductAttributeService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|PmsProductAttributeService->PmsProductAttributeDao": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|PmsProductCategoryServiceImpl->PmsProductCategoryMapper": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|PmsProductCategoryServiceImpl->PmsProductMapper": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|PmsProductController->PmsProductService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|ResultCode->IErrorCode": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|UmsAdminController->UmsAdminService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|UmsAdminService->JwtTokenUtil": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|UmsMemberController->UmsMemberService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|UmsMemberCouponController->UmsMemberCouponService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|UmsMemberCouponController->UmsMemberCouponServiceImpl": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|UmsMemberCouponService->SmsCouponHistoryDao": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|UmsMemberReceiveAddressController->UmsMemberReceiveAddressService": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|UmsMemberReceiveAddressService->UmsMemberReceiveAddressMapper": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|UmsMemberService->JwtTokenUtil": {
+  "g": "N",
+  "ref": false,
+  "ind": false,
+  "U": true
+ },
+ "mall|UmsMemberService->UmsMemberServiceImpl": {
+  "g": "R",
+  "ref": false,
+  "ind": false,
+  "U": false
+ },
+ "mall|UmsMemberServiceImpl->JwtTokenUtil": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|UmsMemberServiceImpl->MemberDetails": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ },
+ "mall|UmsMemberServiceImpl->UmsMemberMapper": {
+  "g": "S",
+  "ref": true,
+  "ind": false,
+  "U": false
+ }
+}

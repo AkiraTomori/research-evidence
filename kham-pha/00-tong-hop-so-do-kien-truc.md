@@ -31,6 +31,7 @@ Thuật ngữ: quan hệ A → B nghĩa là A gọi, dùng hoặc đọc/ghi B. 
 | 2026-12-24 | Đi sâu F4 (định nghĩa, quét 20 repo, đo V0 10 lần) | Agent ghi đúng conditional 86.6% với điều kiện bằng annotation; F4 thu hẹp về điều kiện ngoài Java ([di-sau-f4](di-sau-f4/README.md)) |
 | 2026-12-24 | Đi sâu F3 (quét gateway, đối chiếu, trạng thái implicit) | F3 dạng 2 là quan hệ ngầm định qua gateway; `implicit` 30/30; luật không đạt do 1 nhãn sai ([f3-gateway](f3-gateway/README.md)) |
 | 2026-12-24 | MVP nhỏ: ghép sinh, quét trước, quét kế thừa, agent kiểm, lọc thành một lệnh | Chạy được cả chế độ sinh (có `--spec`) lẫn đánh giá; dev 20 lượt; **tập test** 4 package mới × 5 lần, luật chốt trước: **đạt**, bỏ nhầm 0/478, không quan hệ trực tiếp nào thiếu dấu vết, $1.89 ([mvp-nho](mvp-nho/README.md), [tập test](mvp-nho/tap-test/README.md)) |
+| 2026-12-24 | Chạy MVP trên sơ đồ DeepWiki (sơ đồ người dùng phàn nàn) | 3 repo, 243 mũi tên class → class, 5 lượt, luật chốt trước: **đạt** (bỏ nhầm 0/540, gỡ 85% mũi tên không căn cứ). 41.6% mũi tên không có căn cứ theo Spoon, nhưng phần lớn là quan hệ qua interface, dữ liệu, HTTP; sai thật (nhầm class tên gần giống) có nhưng tỉ lệ chưa đo; công cụ không nhất quán với mũi tên qua interface ([so-do-deepwiki](so-do-deepwiki/README.md)) |
 
 ## 3. Đã tìm ra gì
 
