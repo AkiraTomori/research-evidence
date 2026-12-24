@@ -1,0 +1,282 @@
+{
+ "checker": "V1_import_only",
+ "repo": "callistaenterprise_blog-microservices",
+ "edges": [
+  {
+   "edge": "composite_service->logstash",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "logstash không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "recommendation_service->discovery_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "monitor_dashboard->logstash",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "logstash không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "recommendation_service->config_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "monitor_dashboard->config_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "config_server->discovery_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "composite_service->recommendation_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "composite_service->review_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "zipkin_server->logstash",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "logstash không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "config_server->zipkin_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "auth_server->config_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "review_service->discovery_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "product_service->discovery_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "composite_service->rabbitmq",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "rabbitmq không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "auth_server->discovery_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "auth_server->logstash",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "logstash không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "composite_service->discovery_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "turbine_server->discovery_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "turbine_server->rabbitmq",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "rabbitmq không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "composite_service->product_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "edge_server->discovery_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "zipkin_server->rabbitmq",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "rabbitmq không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "composite_service->auth_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "edge_server->config_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "user->edge_server",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "user không có thư mục trong repo"
+  },
+  {
+   "edge": "turbine_server->config_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "edge_server->auth_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "recommendation_service->logstash",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "logstash không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "monitor_dashboard->discovery_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "edge_server->composite_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "product_service->config_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "config_server->logstash",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "logstash không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "product_service->auth_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "config_server->github_repository",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "github_repository không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "product_service->logstash",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "logstash không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "edge_server->logstash",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "logstash không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "config_server->rabbitmq",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "rabbitmq không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "discovery_server->logstash",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "logstash không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "monitor_dashboard->edge_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "kibana->elasticsearch",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "kibana không có thư mục trong repo"
+  },
+  {
+   "edge": "review_service->logstash",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "logstash không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "turbine_server->monitor_dashboard",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "review_service->config_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "logstash->elasticsearch",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "logstash không có thư mục trong repo"
+  },
+  {
+   "edge": "user->auth_server",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "user không có thư mục trong repo"
+  },
+  {
+   "edge": "composite_service->config_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "checker": "V1_import_only",
+ "repo": "mdeket_spring-cloud-movie-recommendation",
+ "edges": [
+  {
+   "edge": "config_service->github_repository",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "github_repository không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "recommendation_client->recommendation_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "movie_service->user_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "recommendation_client->user_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "recommendation_service->eureka_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "recommendation_client->config_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "user_service->config_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "movie_service->eureka_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "config_service->eureka_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "user->recommendation_client",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "user_service->recommendation_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "user->eureka_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "user_service->database_user_service",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "database_user_service không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "movie_service->config_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "recommendation_service->config_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "user->config_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "recommendation_client->eureka_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "recommendation_client->movie_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "movie_service->database_movie_service",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "database_movie_service không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "recommendation_service->database_recommendation_service",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "database_recommendation_service không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "user_service->eureka_service",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  }
+ ]
+}

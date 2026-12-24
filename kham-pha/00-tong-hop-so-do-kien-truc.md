@@ -32,7 +32,7 @@ Thuật ngữ: quan hệ A → B nghĩa là A gọi, dùng hoặc đọc/ghi B. 
 | Công cụ / cách làm | Sai ở đâu | Mức chắc chắn |
 |---|---|---|
 | **LLM sinh sơ đồ chỉ từ code** (540 sơ đồ C3 của luận văn Dokovic, 3 model) | Precision 0.705, recall 0.205; 314/388 quan hệ không có bằng chứng cũng không có đường gián tiếp (vẽ thêm). Có kết quả phân tích code (Spoon) thì lên 0.929 / 0.703 | Tự động, kiểm tay 4 mẫu ([nguồn](../luu-tru/architecture-recovery/pilot/ngoai-dokovic-c3/README.md)) |
-| **Kiểm chỉ qua import** (kiểu Arrowproof, archproof) | 14/28 quan hệ trên sơ đồ chủ repo apollo, mall | n = 1 ([nguồn](../luu-tru/architecture-recovery/pilot/kiem-so-do/README.md)) |
+| **Kiểm chỉ qua import** (kiểu Arrowproof, archproof) | 14/28 quan hệ trên sơ đồ chủ repo apollo, mall. Mở rộng: 8 sơ đồ class (2013 quan hệ) đúng 77.7% (dev) / 79.8% (test), sót gần hết quan hệ cùng package (381/422 quan hệ bị sót); 5 app microservice: 0/137 cạnh có thật được xác nhận | n = 1 ([nguồn](../luu-tru/architecture-recovery/pilot/kiem-so-do/README.md)); tự động, deterministic ([kiem-qua-import](kiem-qua-import/README.md)) |
 | **CIAO nguyên bản** | Trả tài liệu rỗng, không báo lỗi, ở 2/2 repo lớn (apollo 1.59M token, mall 561K, vượt ngưỡng 400K); $7–9 mỗi lượt | Kiểm tay ([apollo](../luu-tru/architecture-recovery/pilot/runs-dev-large/apollo/README.md), [mall](../luu-tru/architecture-recovery/pilot/runs-dev-large/mall/README.md)) |
 | **Code2DFD** (không dùng LLM) | P/R 0.97 / 0.78 trên microSecEnD; sót 102 quan hệ: 33 ở repo config riêng, 35 trong repo qua URL ghép chuỗi, annotation, messaging | Tự động; tái lập đúng Table 4 của paper ([nguồn](../luu-tru/architecture-recovery/wp03/03-code2dfd-fn-va-tai-lap.md)) |
 | **Agent đơn đời trước (B2)** | Khám phá nông, dừng sau 4–10 lượt; bỏ cả cụm ELK ở callista (recall 0.52) | n = 1 ([pilot](../luu-tru/architecture-recovery/pilot/00-ket-qua-pilot.md)) |
@@ -124,7 +124,7 @@ Người dùng, nhóm và giảng viên quyết định. Dưới đây là phạ
 | Kiểm từng quan hệ bằng bằng chứng (quét trước + agent) | 97.5% với 56% chi phí; chịu được lần đi tắt |
 | Failure case F1–F5 và cơ chế chặn | Có ví dụ thật, tái lập được |
 | Trạng thái quan hệ: có / có điều kiện / không / không kiểm được | F3, F4 |
-| So với LLM trực tiếp, kiểm qua import, agent đơn | 0.705/0.205; 14/28; 96.4% |
+| So với LLM trực tiếp, kiểm qua import, agent đơn | 0.705/0.205; 14/28, mức class 78–80%, giữa các service 0/137 ([kiem-qua-import](kiem-qua-import/README.md)); agent đơn 96.4% (dev), 83.6% (test) |
 | Java | Mọi đáp án và công cụ hiện có đều là Java |
 
 | Đưa ra khỏi phạm vi chính | Lý do (số liệu) |

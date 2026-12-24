@@ -1,0 +1,204 @@
+{
+ "checker": "V1_import_only",
+ "repo": "anilallewar_microservices-basics-spring-boot",
+ "edges": [
+  {
+   "edge": "zipkin_tracing->configserver",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "auth_server->mysqldb",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "mysqldb không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "comments_webservice->user",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "api_gateway->user_webservice",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "webservice_registry->configserver",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "api_gateway->webservice_registry",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "task_webservice->webservice_registry",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "configserver->github_repository",
+   "verdict": "no_code",
+   "evidence": [],
+   "why": "github_repository không có thư mục hay gói thư viện"
+  },
+  {
+   "edge": "web_portal->configserver",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "api_gateway->zipkin_tracing",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "web_portal->auth_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "comments_webservice->zipkin_tracing",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "api_gateway->configserver",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "web_portal->task_webservice",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "user_webservice->webservice_registry",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "user->api_gateway",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "user_webservice->auth_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "web_portal->webservice_registry",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "task_webservice->configserver",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "task_webservice->zipkin_tracing",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "user_webservice->configserver",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "task_webservice->auth_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "auth_server->webservice_registry",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "task_webservice->comments_webservice",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "zipkin_tracing->user",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "api_gateway->auth_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "user_webservice->zipkin_tracing",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "webservice_registry->zipkin_tracing",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "comments_webservice->webservice_registry",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "comments_webservice->configserver",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "auth_server->configserver",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "user->auth_server",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  },
+  {
+   "edge": "api_gateway->task_webservice",
+   "verdict": "not_in_code",
+   "evidence": [],
+   "n_hits": 0
+  }
+ ]
+}
