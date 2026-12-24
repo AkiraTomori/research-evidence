@@ -24,6 +24,8 @@ Thuật ngữ: quan hệ A → B nghĩa là A gọi, dùng hoặc đọc/ghi B. 
 | 2026-12-24 | Quay lại domain: 3 ngách | Sinh sơ đồ class, bằng chứng ngoài repo, cập nhật theo commit: đều gần trần |
 | 2026-12-24 | Đi sâu F3, F4, F5 (mỗi cấu hình 5 lần) và đo cơ chế chặn | Cả ba lặp lại có hệ thống; chặn được F3, F5; cơ chế cho F4 không cải thiện ([di-sau-f3-f5](di-sau-f3-f5/README.md), [chan-f3-f5](chan-f3-f5/README.md)) |
 | 2026-12-24 | Đi sâu failure case F1, F2 (20 lần chạy) và đo cơ chế chặn | F1: 2/20 lần đi tắt; F2: lặp lại có hệ thống ở apollo; cơ chế chặn: 94.39% → 97.61%, +9.5% chi phí, tập dev ([di-sau-f1-f2](di-sau-f1-f2/README.md)) |
+| 2026-12-24 | Tập test cho cơ chế chặn F1, F2, F5 (dữ liệu mới, luật chốt trước) | Baseline hỏng 10/20 lần; cơ chế 83.58% → 97.20%, cứu 9/10; F5 đạt. Theo luật: thu hẹp claim ([tap-test](tap-test/README.md)) |
+| 2026-12-24 | Mở rộng phép kiểm chỉ qua import | Mức class 77.7–79.8%, sót 381/422 quan hệ cùng package; giữa service 0/137 ([kiem-qua-import](kiem-qua-import/README.md)) |
 
 ## 3. Đã tìm ra gì
 
@@ -142,3 +144,69 @@ Người dùng, nhóm và giảng viên quyết định. Dưới đây là phạ
 - Người kiểm thứ hai cho đáp án và các phát hiện; chuyên gia (D9).
 - Toàn văn bài El Outmani (ICSA-C 2026).
 - MVP nối các thành phần thành một hệ thống chưa có.
+
+## 7. Đối chiếu với Training của giảng viên (2026-12-24)
+
+Khung đánh giá lấy từ [tham-khao/05](../tham-khao/05-danh-gia-khoa-luan.md) và [tham-khao/04](../tham-khao/04-tieu-chi-paper-baseline.md). Mục này chỉ đối chiếu số liệu ở các mục trên với khung đó, không thêm kết quả mới.
+
+### 7.1. Sáu câu hỏi khóa luận phải trả lời
+
+| Câu hỏi | Trạng thái | Có gì |
+|---|---|---|
+| 1. Bài toán: cụ thể, đo được | ✅ | Công cụ hiện có sai mà không báo: agent một mình hỏng 10/20 lần trên tập test; sinh sơ đồ bịa 9.8% quan hệ; kiểm qua import sót khoảng 20% ở mức class, 0/137 giữa service |
+| 2. Khảo sát, research gap | ✅ | Ma trận 34 công trình, chạy lại baseline (mục 3.1, 3.6). Gap: chưa ai đo độ tin cậy qua nhiều lần chạy và chặn lần hỏng âm thầm |
+| 3. Giải pháp, trade-off | ✅ | Mỗi khối gắn với một failure case (mục 3.4). Đã so phương án khác: chia nhỏ (gấp 3 chi phí), đồ thị tĩnh (gỡ nhầm 72), multi-agent kiểm cùng việc (không hơn, mục 3.5) |
+| 4. Hiện thực | ❌ | Các khối chạy rời; chưa nối thành MVP |
+| 5. Đánh giá định lượng, có baseline | ✅ phần lớn | 4 baseline: LLM trực tiếp, kiểm qua import, build_gt, agent đơn; tách dev/test, chốt luật trước. Thiếu phân tích thống kê chính thức (mục 7.5) |
+| 6. Đóng góp kiểm chứng được | ✅ | Claim đã qua tập test, kèm luật thu hẹp chốt trước (mục 6) |
+
+### 7.2. Checklist "đề tài có khó thật không"
+
+| Câu hỏi | Trả lời |
+|---|---|
+| Cần thiết kế dataset? | ✅ Sơ đồ cài lỗi có kiểm soát, nhãn Spoon, làm sạch microSecEnD |
+| Cần đo lường? | ✅ |
+| Có trade-off? | ✅ Độ đúng, chi phí, gỡ nhầm |
+| Có failure case? | ✅ F1–F5 |
+| Có phần AI "không biết đúng sai"? | ✅ Agent không tự biết lần chạy nào hỏng; F4 cần định nghĩa "mặc định" |
+
+Theo sáu hướng tạo chiều sâu của training, đề tài nằm ở bốn hướng: **evaluation problem** (định nghĩa lần hỏng, quan hệ bịa, đo lần tệ nhất thay vì trung bình), **multi-stage pipeline** (quét → sinh → kiểm → chạy lại; lỗi lan truyền đã thấy ở maven r3), **data-centric** (dataset có nhãn tự dựng), **method design** (cơ chế chặn).
+
+### 7.3. Công thức A–B–C–D (bản nháp)
+
+| | Nội dung |
+|---|---|
+| A, hệ thống | Hệ thống đa tác tử sinh và kiểm sơ đồ kiến trúc có bằng chứng: quét deterministic, agent sinh, agent kiểm, chạy lại có chọn lọc |
+| B, bài toán | Sơ đồ kiến trúc lệch code; công cụ hiện có sai mà không báo |
+| C, ràng buộc | Repo Java thật; bằng chứng có thể nằm ngoài repo; chi phí khoảng $1 mỗi sơ đồ; không có chuyên gia gán nhãn |
+| D, đánh giá | Độ đúng từng quan hệ; tỉ lệ lần hỏng âm thầm; độ đúng của lần tệ nhất; tỉ lệ quan hệ bịa; chi phí |
+
+### 7.4. Mức thuyết phục của bằng chứng
+
+| Mức | Bằng chứng |
+|---|---|
+| Mạnh: tập test, chốt trước, 5 lần | F1 hỏng 10/20; cơ chế 83.6% → 97.2%, cứu 9/10; F5 bịa 9.8%, G2 gỡ 95.3%, gỡ nhầm 0.3% |
+| Khá: deterministic, dữ liệu lớn | Kiểm qua import sót 381/422 quan hệ cùng package; 0/137 giữa service |
+| Vừa: tập dev, 5 lần | F2, F3 và cơ chế F3 |
+| Yếu: n = 1 hoặc chưa giải được | Ngách cập nhật theo commit (37/37); F4 (1 quan hệ, cơ chế không cải thiện) |
+
+Giới hạn chung: chỉ Java, chỉ sonnet; nhãn Spoon là phân tích tĩnh; sơ đồ cài lỗi, không phải sơ đồ người vẽ; chưa có người kiểm thứ hai; tỉ lệ hỏng khác mạnh theo repo (0/5 đến 4/5).
+
+### 7.5. Khoảng tin cậy sơ bộ (Wilson 95%)
+
+| Tỉ lệ | Khoảng |
+|---|---|
+| Lần hỏng, tập test 10/20 | 30–70% |
+| Lần hỏng, tập dev 2/20 | 3–30% |
+| Cơ chế cứu được 9/10 | 60–98% |
+| Quan hệ bịa khi sinh 85/864 | 8–12% |
+| G2 gỡ được 81/85 | 89–98% |
+
+Hai khoảng tỉ lệ hỏng chỉ chạm nhau ở mép. Các lần chạy cùng một sơ đồ không độc lập hẳn (tỉ lệ hỏng phụ thuộc repo), nên đây là khoảng lạc quan. Báo cáo chính thức cần phân tích theo sơ đồ hoặc thêm sơ đồ.
+
+### 7.6. Còn thiếu so với training
+
+1. MVP nối các khối (câu hỏi 4), phần chính của Thực tập.
+2. Phân tích thống kê chính thức (câu hỏi 5), theo sơ đồ.
+3. Người kiểm thứ hai cho nhãn và các phát hiện kiểm tay.
+4. F3 chạy tập test; F4 ghi vào giới hạn hoặc chốt định nghĩa rồi đo lại.
