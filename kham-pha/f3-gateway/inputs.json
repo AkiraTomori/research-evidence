@@ -1,0 +1,360 @@
+{
+ "anilallewar_microservices-basics-spring-boot": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/anilallewar_microservices-basics-spring-boot",
+  "config_repo_dir": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/anilallewar_microservices-basics-cloud-config",
+  "components": {
+   "user_webservice": {
+    "dir": "app/user-webservice"
+   },
+   "web_portal": {
+    "dir": "app/web-portal"
+   },
+   "task_webservice": {
+    "dir": "app/task-webservice"
+   },
+   "auth_server": {
+    "dir": "app/auth-server"
+   },
+   "api_gateway": {
+    "dir": "app/api-gateway"
+   },
+   "comments_webservice": {
+    "dir": "app/comments-webservice"
+   }
+  },
+  "edges": [
+   "api_gateway->auth_server",
+   "api_gateway->comments_webservice",
+   "api_gateway->task_webservice",
+   "api_gateway->user_webservice",
+   "api_gateway->web_portal"
+  ],
+  "labels": {
+   "api_gateway->auth_server": "khai_bao",
+   "api_gateway->comments_webservice": "bi_chan",
+   "api_gateway->task_webservice": "khai_bao",
+   "api_gateway->user_webservice": "khai_bao",
+   "api_gateway->web_portal": "bi_chan"
+  }
+ },
+ "callistaenterprise_blog-microservices": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/callistaenterprise_blog-microservices",
+  "config_repo_dir": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/callistaenterprise_blog-microservices-config",
+  "components": {
+   "review_service": {
+    "dir": "app/microservices/core/review-service"
+   },
+   "turbine_server": {
+    "dir": "app/microservices/support/turbine"
+   },
+   "recommendation_service": {
+    "dir": "app/microservices/core/recommendation-service"
+   },
+   "edge_server": {
+    "dir": "app/microservices/support/edge-server"
+   },
+   "composite_service": {
+    "dir": "app/microservices/composite/product-composite-service"
+   },
+   "product_service": {
+    "dir": "app/microservices/core/product-service"
+   }
+  },
+  "edges": [
+   "edge_server->composite_service",
+   "edge_server->product_service",
+   "edge_server->recommendation_service",
+   "edge_server->review_service",
+   "edge_server->turbine_server"
+  ],
+  "labels": {
+   "edge_server->composite_service": "khai_bao",
+   "edge_server->product_service": "bi_chan",
+   "edge_server->recommendation_service": "bi_chan",
+   "edge_server->review_service": "bi_chan",
+   "edge_server->turbine_server": "bi_chan"
+  }
+ },
+ "fernandoabcampos_spring-netflix-oss-microservices": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/fernandoabcampos_spring-netflix-oss-microservices",
+  "config_repo_dir": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/fernandoabcampos_microservices-config",
+  "components": {
+   "card_service": {
+    "dir": "app/card-service"
+   },
+   "card_statement_composite": {
+    "dir": "app/card-statement-composite"
+   },
+   "monitor_dashboard": {
+    "dir": "app/monitor-dashboard"
+   },
+   "turbine": {
+    "dir": "app/turbine"
+   },
+   "statement_service": {
+    "dir": "app/statement-service"
+   },
+   "edge_server": {
+    "dir": "app/edge-server"
+   }
+  },
+  "edges": [
+   "edge_server->card_service",
+   "edge_server->card_statement_composite",
+   "edge_server->monitor_dashboard",
+   "edge_server->statement_service",
+   "edge_server->turbine"
+  ],
+  "labels": {
+   "edge_server->card_service": "khai_bao",
+   "edge_server->card_statement_composite": "khai_bao",
+   "edge_server->monitor_dashboard": "ngam_dinh",
+   "edge_server->statement_service": "khai_bao",
+   "edge_server->turbine": "ngam_dinh"
+  }
+ },
+ "mdeket_spring-cloud-movie-recommendation": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/mdeket_spring-cloud-movie-recommendation",
+  "config_repo_dir": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/mdeket_spring-cloud-example-config-repo",
+  "components": {
+   "recommendation_client": {
+    "dir": "app/recommendation-client"
+   },
+   "movie_service": {
+    "dir": "app/movie-service"
+   },
+   "user_service": {
+    "dir": "app/user-service"
+   },
+   "recommendation_service": {
+    "dir": "app/recommendation-service"
+   }
+  },
+  "edges": [
+   "recommendation_client->movie_service",
+   "recommendation_client->recommendation_service",
+   "recommendation_client->user_service"
+  ],
+  "labels": {
+   "recommendation_client->movie_service": "khai_bao",
+   "recommendation_client->recommendation_service": "khai_bao",
+   "recommendation_client->user_service": "khai_bao"
+  }
+ },
+ "mudigal-technologies_microservices-sample": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/mudigal-technologies_microservices-sample",
+  "config_repo_dir": "",
+  "components": {
+   "service_two": {
+    "dir": "app/service-two"
+   },
+   "service_one": {
+    "dir": "app/service-one"
+   },
+   "api_gateway": {
+    "dir": "app/api-gateway"
+   }
+  },
+  "edges": [
+   "api_gateway->service_one",
+   "api_gateway->service_two"
+  ],
+  "labels": {
+   "api_gateway->service_one": "khai_bao",
+   "api_gateway->service_two": "khai_bao"
+  }
+ },
+ "piomin_sample-spring-oauth2-microservices": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/piomin_sample-spring-oauth2-microservices",
+  "config_repo_dir": "",
+  "components": {
+   "account_service": {
+    "dir": "app/account"
+   },
+   "gateway_server": {
+    "dir": "app/gateway"
+   },
+   "auth_server": {
+    "dir": "app/auth"
+   }
+  },
+  "edges": [
+   "gateway_server->account_service",
+   "gateway_server->auth_server"
+  ],
+  "labels": {
+   "gateway_server->account_service": "khai_bao",
+   "gateway_server->auth_server": "khai_bao"
+  }
+ },
+ "rohitghatol_spring-boot-microservices": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/rohitghatol_spring-boot-microservices",
+  "config_repo_dir": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/anilallewar_sample-config",
+  "components": {
+   "user_webservice": {
+    "dir": "app/user-webservice"
+   },
+   "web_portal": {
+    "dir": "app/web-portal"
+   },
+   "task_webservice": {
+    "dir": "app/task-webservice"
+   },
+   "auth_server": {
+    "dir": "app/auth-server"
+   },
+   "api_gateway": {
+    "dir": "app/api-gateway"
+   },
+   "comments_webservice": {
+    "dir": "app/comments-webservice"
+   }
+  },
+  "edges": [
+   "api_gateway->auth_server",
+   "api_gateway->comments_webservice",
+   "api_gateway->task_webservice",
+   "api_gateway->user_webservice",
+   "api_gateway->web_portal"
+  ],
+  "labels": {
+   "api_gateway->auth_server": "khai_bao",
+   "api_gateway->comments_webservice": "ngam_dinh",
+   "api_gateway->task_webservice": "khai_bao",
+   "api_gateway->user_webservice": "khai_bao",
+   "api_gateway->web_portal": "khai_bao"
+  }
+ },
+ "shabbirdwd53_Springboot-Microservice": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/shabbirdwd53_Springboot-Microservice",
+  "config_repo_dir": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/shabbirdwd53_config-server",
+  "components": {
+   "hystrix_dashboard": {
+    "dir": "app/hystrix-dashboard"
+   },
+   "user_service": {
+    "dir": "app/user-service"
+   },
+   "api_gateway": {
+    "dir": "app/cloud-gateway"
+   },
+   "department_service": {
+    "dir": "app/department-service"
+   }
+  },
+  "edges": [
+   "api_gateway->department_service",
+   "api_gateway->hystrix_dashboard",
+   "api_gateway->user_service"
+  ],
+  "labels": {
+   "api_gateway->department_service": "khai_bao",
+   "api_gateway->hystrix_dashboard": "bi_chan",
+   "api_gateway->user_service": "khai_bao"
+  }
+ },
+ "spring-petclinic_spring-petclinic-microservices": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/spring-petclinic_spring-petclinic-microservices",
+  "config_repo_dir": "",
+  "components": {
+   "api_gateway": {
+    "dir": "app/spring-petclinic-api-gateway"
+   },
+   "admin_server": {
+    "dir": "app/spring-petclinic-admin-server"
+   },
+   "customers_service": {
+    "dir": "app/spring-petclinic-customers-service"
+   },
+   "visits_service": {
+    "dir": "app/spring-petclinic-visits-service"
+   },
+   "vets_service": {
+    "dir": "app/spring-petclinic-vets-service"
+   }
+  },
+  "edges": [
+   "api_gateway->admin_server",
+   "api_gateway->customers_service",
+   "api_gateway->vets_service",
+   "api_gateway->visits_service"
+  ],
+  "labels": {
+   "api_gateway->admin_server": "bi_chan",
+   "api_gateway->customers_service": "khai_bao",
+   "api_gateway->vets_service": "khai_bao",
+   "api_gateway->visits_service": "khai_bao"
+  }
+ },
+ "sqshq_piggymetrics": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/sqshq_piggymetrics",
+  "config_repo_dir": "",
+  "components": {
+   "account_service": {
+    "dir": "app/account-service"
+   },
+   "gateway": {
+    "dir": "app/gateway"
+   },
+   "turbine_stream_service": {
+    "dir": "app/turbine-stream-service"
+   },
+   "auth_service": {
+    "dir": "app/auth-service"
+   },
+   "notification_service": {
+    "dir": "app/notification-service"
+   },
+   "statistics_service": {
+    "dir": "app/statistics-service"
+   }
+  },
+  "edges": [
+   "gateway->account_service",
+   "gateway->auth_service",
+   "gateway->notification_service",
+   "gateway->statistics_service",
+   "gateway->turbine_stream_service"
+  ],
+  "labels": {
+   "gateway->account_service": "khai_bao",
+   "gateway->auth_service": "khai_bao",
+   "gateway->notification_service": "khai_bao",
+   "gateway->statistics_service": "khai_bao",
+   "gateway->turbine_stream_service": "bi_chan"
+  }
+ },
+ "yidongnan_spring-cloud-netflix-example": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/yidongnan_spring-cloud-netflix-example",
+  "config_repo_dir": "",
+  "components": {
+   "hystrix_dashboard": {
+    "dir": "app/hystrix-dashboard"
+   },
+   "service_a": {
+    "dir": "app/service-a"
+   },
+   "service_b": {
+    "dir": "app/service-b"
+   },
+   "zuul": {
+    "dir": "app/zuul"
+   },
+   "admin_dashboard": {
+    "dir": "app/admin-dashboard"
+   }
+  },
+  "edges": [
+   "zuul->admin_dashboard",
+   "zuul->hystrix_dashboard",
+   "zuul->service_a",
+   "zuul->service_b"
+  ],
+  "labels": {
+   "zuul->admin_dashboard": "ngam_dinh",
+   "zuul->hystrix_dashboard": "ngam_dinh",
+   "zuul->service_a": "khai_bao",
+   "zuul->service_b": "ngam_dinh"
+  }
+ }
+}

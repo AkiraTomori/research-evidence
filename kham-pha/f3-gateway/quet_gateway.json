@@ -1,0 +1,236 @@
+{
+ "anilallewar_microservices-basics-spring-boot:api_gateway": {
+  "app": "anilallewar_microservices-basics-spring-boot",
+  "gateway": "api_gateway",
+  "kind": "zuul",
+  "default_route_on": false,
+  "ignored": [
+   "*"
+  ],
+  "routes": [
+   "auth-server",
+   "eureka",
+   "task-webservice",
+   "user-webservice"
+  ],
+  "edges": {
+   "api_gateway->auth_server": "khai_bao",
+   "api_gateway->comments_webservice": "bi_chan",
+   "api_gateway->configserver": "khong_dk",
+   "api_gateway->task_webservice": "khai_bao",
+   "api_gateway->user": "khai_bao",
+   "api_gateway->user_webservice": "khai_bao",
+   "api_gateway->web_portal": "bi_chan",
+   "api_gateway->webservice_registry": "khong_dk",
+   "api_gateway->zipkin_tracing": "khong_dk"
+  }
+ },
+ "callistaenterprise_blog-microservices:edge_server": {
+  "app": "callistaenterprise_blog-microservices",
+  "gateway": "edge_server",
+  "kind": "zuul",
+  "default_route_on": false,
+  "ignored": [
+   "*"
+  ],
+  "routes": [
+   "composite-service"
+  ],
+  "edges": {
+   "edge_server->auth_server": "khong_dk",
+   "edge_server->composite_service": "khai_bao",
+   "edge_server->config_server": "bi_chan",
+   "edge_server->discovery_server": "bi_chan",
+   "edge_server->monitor_dashboard": "khong_dk",
+   "edge_server->product_service": "bi_chan",
+   "edge_server->recommendation_service": "bi_chan",
+   "edge_server->review_service": "bi_chan",
+   "edge_server->turbine_server": "bi_chan",
+   "edge_server->zipkin_server": "khong_dk"
+  }
+ },
+ "fernandoabcampos_spring-netflix-oss-microservices:edge_server": {
+  "app": "fernandoabcampos_spring-netflix-oss-microservices",
+  "gateway": "edge_server",
+  "kind": "zuul",
+  "default_route_on": true,
+  "ignored": [],
+  "routes": [
+   "card-service",
+   "card-statement-composite",
+   "statement-service"
+  ],
+  "edges": {
+   "edge_server->card_service": "khai_bao",
+   "edge_server->card_statement_composite": "khai_bao",
+   "edge_server->config_server": "khong_dk",
+   "edge_server->discovery_service": "khong_dk",
+   "edge_server->monitor_dashboard": "ngam_dinh",
+   "edge_server->rabbitmq": "khong_dk",
+   "edge_server->statement_service": "khai_bao",
+   "edge_server->turbine": "ngam_dinh"
+  }
+ },
+ "mdeket_spring-cloud-movie-recommendation:recommendation_client": {
+  "app": "mdeket_spring-cloud-movie-recommendation",
+  "gateway": "recommendation_client",
+  "kind": "zuul",
+  "default_route_on": true,
+  "ignored": [],
+  "routes": [],
+  "edges": {
+   "recommendation_client->config_service": "khong_dk",
+   "recommendation_client->eureka_service": "khong_dk",
+   "recommendation_client->movie_service": "khai_bao",
+   "recommendation_client->recommendation_service": "khai_bao",
+   "recommendation_client->user": "khai_bao",
+   "recommendation_client->user_service": "khai_bao"
+  }
+ },
+ "mudigal-technologies_microservices-sample:api_gateway": {
+  "app": "mudigal-technologies_microservices-sample",
+  "gateway": "api_gateway",
+  "kind": "zuul",
+  "default_route_on": false,
+  "ignored": [
+   "*"
+  ],
+  "routes": [
+   "Service-One",
+   "Service-Three",
+   "Service-Two"
+  ],
+  "edges": {
+   "api_gateway->service_one": "khai_bao",
+   "api_gateway->service_two": "khai_bao",
+   "api_gateway->web_application": "khong_dk"
+  }
+ },
+ "piomin_sample-spring-oauth2-microservices:gateway_server": {
+  "app": "piomin_sample-spring-oauth2-microservices",
+  "gateway": "gateway_server",
+  "kind": "zuul",
+  "default_route_on": true,
+  "ignored": [],
+  "routes": [
+   "account-service",
+   "auth-server"
+  ],
+  "edges": {
+   "gateway_server->account_service": "khai_bao",
+   "gateway_server->auth_server": "khai_bao",
+   "gateway_server->discovery_server": "khong_dk"
+  }
+ },
+ "rohitghatol_spring-boot-microservices:api_gateway": {
+  "app": "rohitghatol_spring-boot-microservices",
+  "gateway": "api_gateway",
+  "kind": "zuul",
+  "default_route_on": true,
+  "ignored": [],
+  "routes": [
+   "authserver",
+   "task-webservice",
+   "user-webservice",
+   "web-portal"
+  ],
+  "edges": {
+   "api_gateway->auth_server": "khai_bao",
+   "api_gateway->comments_webservice": "ngam_dinh",
+   "api_gateway->configserver": "khong_dk",
+   "api_gateway->task_webservice": "khai_bao",
+   "api_gateway->user": "khai_bao",
+   "api_gateway->user_webservice": "khai_bao",
+   "api_gateway->web_portal": "khai_bao",
+   "api_gateway->webservice_registry": "ngam_dinh"
+  }
+ },
+ "shabbirdwd53_Springboot-Microservice:api_gateway": {
+  "app": "shabbirdwd53_Springboot-Microservice",
+  "gateway": "api_gateway",
+  "kind": "scg",
+  "default_route_on": false,
+  "ignored": [],
+  "routes": [
+   "DEPARTMENT-SERVICE",
+   "USER-SERVICE"
+  ],
+  "edges": {
+   "api_gateway->config_server": "bi_chan",
+   "api_gateway->department_service": "khai_bao",
+   "api_gateway->hystrix_dashboard": "bi_chan",
+   "api_gateway->service_registry": "khong_dk",
+   "api_gateway->user": "khai_bao",
+   "api_gateway->user_service": "khai_bao"
+  }
+ },
+ "spring-petclinic_spring-petclinic-microservices:api_gateway": {
+  "app": "spring-petclinic_spring-petclinic-microservices",
+  "gateway": "api_gateway",
+  "kind": "scg",
+  "default_route_on": false,
+  "ignored": [],
+  "routes": [
+   "customers-service",
+   "genai-service",
+   "vets-service",
+   "visits-service"
+  ],
+  "edges": {
+   "api_gateway->admin_server": "bi_chan",
+   "api_gateway->customers_service": "khai_bao",
+   "api_gateway->discovery_server": "khong_dk",
+   "api_gateway->grafana_server": "khong_dk",
+   "api_gateway->prometheus_server": "khong_dk",
+   "api_gateway->vets_service": "khai_bao",
+   "api_gateway->visits_service": "khai_bao"
+  }
+ },
+ "sqshq_piggymetrics:gateway": {
+  "app": "sqshq_piggymetrics",
+  "gateway": "gateway",
+  "kind": "zuul",
+  "default_route_on": false,
+  "ignored": [
+   "*"
+  ],
+  "routes": [
+   "account-service",
+   "auth-service",
+   "notification-service",
+   "statistics-service"
+  ],
+  "edges": {
+   "gateway->account_mongodb": "khong_dk",
+   "gateway->account_service": "khai_bao",
+   "gateway->auth_mongodb": "khong_dk",
+   "gateway->auth_service": "khai_bao",
+   "gateway->config": "khong_dk",
+   "gateway->monitoring": "khong_dk",
+   "gateway->notification_mongodb": "khong_dk",
+   "gateway->notification_service": "khai_bao",
+   "gateway->registry": "khong_dk",
+   "gateway->statistics_mongodb": "khong_dk",
+   "gateway->statistics_service": "khai_bao",
+   "gateway->turbine_stream_service": "bi_chan"
+  }
+ },
+ "yidongnan_spring-cloud-netflix-example:zuul": {
+  "app": "yidongnan_spring-cloud-netflix-example",
+  "gateway": "zuul",
+  "kind": "zuul",
+  "default_route_on": true,
+  "ignored": [],
+  "routes": [
+   "service-a"
+  ],
+  "edges": {
+   "zuul->admin_dashboard": "ngam_dinh",
+   "zuul->config_server": "ngam_dinh",
+   "zuul->eureka_server": "khong_dk",
+   "zuul->hystrix_dashboard": "ngam_dinh",
+   "zuul->service_a": "khai_bao",
+   "zuul->service_b": "ngam_dinh"
+  }
+ }
+}

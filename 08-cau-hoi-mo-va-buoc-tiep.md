@@ -15,7 +15,7 @@ Toàn bộ kết quả của domain sơ đồ: [tổng hợp](kham-pha/00-tong-h
 
 1. Lần chạy lại cũng đi tắt (maven r3 ở [tập test](kham-pha/tap-test/README.md)): gắn cờ lại lần chạy lại, tối đa 2 vòng, có cứu được không, tốn thêm bao nhiêu? Cần dữ liệu mới để đo, vì tập test hiện tại đã thành dev cho câu này. (Tập test 2026-12-24: cơ chế F1/F2 cứu 9/10 lần hỏng, 83.58% → 97.20%, +15.7% chi phí; F5 đạt.)
 2. F2 đã rõ ([di-sau-f2](kham-pha/di-sau-f2/README.md)): lỗi riêng, nhỏ (0.86%), chủ yếu do kết luận theo import, quét trước chặn hết. Còn mở: vì sao tập trung ở apollo.
-3. Cơ chế chặn F3 có tác dụng trên tập dev ([chan-f3-f5](kham-pha/chan-f3-f5/README.md)) nhưng **không đạt trên [tập test](kham-pha/tap-test-f3/README.md)**: kiểu "gateway suy route từ mặc định" (`zuul->service_b`) không bị config chặn. Cơ chế nào chặn được: unknown bắt buộc khi kết luận chỉ dựa vào hành vi mặc định? Cần thêm app có gateway để đo. F5 đã đạt trên tập test.
+3. F3 ([f3-gateway](kham-pha/f3-gateway/README.md)): dạng 2 là quan hệ ngầm định qua gateway; bộ quét nhận 2/2 ca thật; lựa chọn `implicit` cho agent nhất quán 30/30, luật không đạt do 1 nhãn sai. Còn mở: bộ quét chỉ xét route và lời gọi, chưa xét quan hệ client (config, registry, admin); mới có 6 cạnh ngầm định. F5 đã đạt trên tập test.
 5. Vì sao tỉ lệ đi tắt trên tập test (10/20) cao hơn nhiều tập dev (2/20), và khác mạnh theo repo (spring-boot-admin 0/5, apollo và JabRef 4/5)?
 4. F4 ([di-sau-f4](kham-pha/di-sau-f4/README.md)): định nghĩa đã chốt (bất kể mặc định); agent làm tốt với điều kiện bằng annotation (86.6%). Còn mở: điều kiện nằm ngoài Java (script build, YAML, XML) như apollo Eureka, mall Logstash.
 

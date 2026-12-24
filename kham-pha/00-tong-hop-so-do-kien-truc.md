@@ -1,4 +1,4 @@
-# Tổng hợp domain sơ đồ kiến trúc: đã tìm ra gì (cập nhật 2026-12-24)
+# Tổng hợp domain sơ đồ kiến trúc: đã tìm ra gì (cập nhật 2026-12-24, có mục 8 kết luận)
 
 [← Trang chính](../RESEARCH_CONTEXT.md)
 
@@ -29,6 +29,7 @@ Thuật ngữ: quan hệ A → B nghĩa là A gọi, dùng hoặc đọc/ghi B. 
 | 2026-12-24 | Tập test F3 (8 app mới, config tách ra) | F3 tái lập; cơ chế tải config và unknown đều không đạt luật ([tap-test-f3](tap-test-f3/README.md)) |
 | 2026-12-24 | Đi sâu F2 (phân tích lại 40 lần chạy, $0) | F2 là lỗi riêng: cùng package sót gấp 21 lần khác package ở lần bình thường; quét trước chặn hết ([di-sau-f2](di-sau-f2/README.md)) |
 | 2026-12-24 | Đi sâu F4 (định nghĩa, quét 20 repo, đo V0 10 lần) | Agent ghi đúng conditional 86.6% với điều kiện bằng annotation; F4 thu hẹp về điều kiện ngoài Java ([di-sau-f4](di-sau-f4/README.md)) |
+| 2026-12-24 | Đi sâu F3 (quét gateway, đối chiếu, trạng thái implicit) | F3 dạng 2 là quan hệ ngầm định qua gateway; `implicit` 30/30; luật không đạt do 1 nhãn sai ([f3-gateway](f3-gateway/README.md)) |
 
 ## 3. Đã tìm ra gì
 
@@ -81,7 +82,7 @@ Nguồn: [TOM-TAT-NHANH, mục 4.5](../luu-tru/architecture-recovery/TOM-TAT-NHA
 |---|---|---|---|
 | F1 | Đi tắt ở sơ đồ lớn, hai kiểu: (a) kết luận theo import mà không đọc, ghi "not verified" nhưng vẫn kết luận "not_supported"; (b) bỏ dở, chỉ trả lời một phần sơ đồ mà không báo | 2/20 lần chạy trên 4 sơ đồ lớn: apollo r4 sót 16 quan hệ có tham chiếu trực tiếp; mall r5 chỉ trả lời 10/250. Cả hai lần đều rẻ bất thường ($0.63, $0.16). Trước đó: maven 1/3 lần sót 9 | Tái lập được, hiếm (10%). Cơ chế chặn (quét trước + chạy lại có chọn lọc) đưa cả hai lần về mức bình thường, +9.5% chi phí (tập dev). **Tập test** (4 sơ đồ mới × 5 lần): hỏng 10/20 lần; cơ chế đóng băng đưa 83.58% → 97.20% (+15.7% chi phí), cứu 9/10 lần hỏng; lần còn lại thiếu 3 quan hệ vì lần chạy lại cũng đi tắt ([tap-test](tap-test/README.md)) |
 | F2 | Sót quan hệ cùng package vì kết luận "No import" | apollo: sót cùng package 19/135 (14.1%) so với khác package 14/615 (2.3%); cùng quan hệ bị sót lặp lại (`SystemRoleManagerService->RoleInitializationService` 4/5 lần); cả 19 đều là quan hệ build_gt xác nhận được. JabRef, maven: không khác biệt | Có hệ thống, phụ thuộc repo. Quét trước chặn hết (tập dev). Tập test: không lặp lại rõ ngoài các lần hỏng của F1; sau quét trước còn 0–15 quan hệ cùng package bị sót ([tap-test](tap-test/README.md)). **Phân tích lại 40 lần chạy** (bỏ lần hỏng F1): cùng package sót 12/1396 (0.86%), khác package 1/2481 (0.04%), Fisher p = 0.00004; lỗi riêng, không phải biểu hiện của F1; nguyên nhân chính là kết luận theo import (6/12) ([di-sau-f2](di-sau-f2/README.md)) |
-| F3 | Suy luận từ hành vi mặc định của framework thay cho bằng chứng, khi bằng chứng ở ngoài repo | 5 lần × 5 app: không có repo config thì nhận sai 4/75 cạnh giả, cả 4 là cùng `api_gateway->comments_webservice`; có repo config thì 0/75. 59/65 cạnh cần config được nói "có" mà không trích được bằng chứng trực tiếp ([di-sau-f3-f5](di-sau-f3-f5/README.md)) | Có hệ thống, cùng cạnh 4/5 lần. Cơ chế chặn (tập dev): tải repo config → 0/75 cạnh giả; kết luận `unknown` → 0/75 nhưng 10% cạnh khác thành unknown ([chan-f3-f5](chan-f3-f5/README.md)). **Tập test** (8 app mới, config tách ra, 5 lần): F3 tái lập (`zuul->service_b` 5/5, cũng là gateway); **cả hai cơ chế không đạt luật**: tải config 16 → 14 lần nhận cạnh giả, unknown 16 → 11; bỏ 2 cạnh nghi lỗi đáp án thì 6 → 4 và 6 → 1. Tải config tăng tỉ lệ cạnh cfg có trích file config từ 12% lên 84% ([tap-test-f3](tap-test-f3/README.md)) |
+| F3 | Suy luận từ hành vi mặc định của framework thay cho bằng chứng, khi bằng chứng ở ngoài repo | 5 lần × 5 app: không có repo config thì nhận sai 4/75 cạnh giả, cả 4 là cùng `api_gateway->comments_webservice`; có repo config thì 0/75. 59/65 cạnh cần config được nói "có" mà không trích được bằng chứng trực tiếp ([di-sau-f3-f5](di-sau-f3-f5/README.md)) | Có hệ thống, cùng cạnh 4/5 lần. Cơ chế chặn (tập dev): tải repo config → 0/75 cạnh giả; kết luận `unknown` → 0/75 nhưng 10% cạnh khác thành unknown ([chan-f3-f5](chan-f3-f5/README.md)). **Tập test** (8 app mới, config tách ra, 5 lần): F3 tái lập (`zuul->service_b` 5/5, cũng là gateway); **cả hai cơ chế không đạt luật**: tải config 16 → 14 lần nhận cạnh giả, unknown 16 → 11; bỏ 2 cạnh nghi lỗi đáp án thì 6 → 4 và 6 → 1. Tải config tăng tỉ lệ cạnh cfg có trích file config từ 12% lên 84% ([tap-test-f3](tap-test-f3/README.md)). **Đi sâu** ([f3-gateway](f3-gateway/README.md)): F3 dạng 2 là **quan hệ ngầm định** (gateway tự route, không dòng nào nhắc service); bộ quét nhận ra 2/2 ca F3 thật; thêm lựa chọn `implicit` thì agent ghi đúng 30/30 (prompt gốc: chia đôi có/không), khai báo nói có 92.1%; theo luật **không đạt** (cạnh bị chặn 13.3% > 10%, 5/6 do nhãn bộ quét sai) |
 | F4 | Quan hệ có điều kiện theo profile/chế độ build không được ghi "conditional" | apollo `AdminService->ConfigService`: 0/10 lần "conditional"; prompt gốc đổi qua lại (3 "có", 2 "không"). Kiểu bật bằng cờ cấu hình (mall Logstash): đúng 30/30 | Có hệ thống, nhưng mới 1 quan hệ kiểu profile. Cơ chế gợi ý điều kiện **không cải thiện**: bộ quét sót `-Dapollo_profile=` trong script build, và "mặc định" (trong code hay theo script build) chưa được định nghĩa. **Đi sâu** ([di-sau-f4](di-sau-f4/README.md)): định nghĩa mới (có điều kiện bất kể mặc định); quét 20 repo Spring thấy 29 class bị khóa ở 4 repo; trên 70 quan hệ điều kiện bằng annotation, V0 ghi conditional 86.6% (10 lần): **agent làm tốt** với annotation; F4 thu hẹp về điều kiện ngoài Java (script build, YAML, XML) |
 | F5 | Thêm quan hệ "theo khái niệm" khi vẽ sơ đồ cho tài liệu | 5 lần × 4 package: 74/1205 (6.1%) quan hệ không có tham chiếu trực tiếp; cùng quan hệ lặp lại ≥ 3/5 lần; kiểm tay 6 quan hệ: file nguồn không nhắc class đích lần nào | Có hệ thống, phụ thuộc repo (apollo 0%, maven `project` khoảng 12%). Cơ chế chặn (tập dev): V0 kiểm lại sau khi sinh → còn 1/74, không gỡ nhầm; đồ thị tĩnh → 0/74 nhưng gỡ nhầm 72. **Tập test** (4 package mới × 5 lần): 85/864 (9.8%) không tham chiếu; G2 còn 4/85, gỡ nhầm 2/779; đạt luật đã chốt ([tap-test](tap-test/README.md)) |
 
@@ -193,6 +194,7 @@ Theo sáu hướng tạo chiều sâu của training, đề tài nằm ở bốn
 | Khá: deterministic, dữ liệu lớn | Kiểm qua import sót 381/422 quan hệ cùng package; 0/137 giữa service |
 | Khá: dev + test, phân tích lại | F2: lỗi riêng, nhỏ (0.86% so với 0.04%, p = 0.00004), quét trước chặn hết ([di-sau-f2](di-sau-f2/README.md)) |
 | Âm trên tập test | Cơ chế chặn F3: tải config và unknown đều không đạt luật; F3 vẫn tái lập ([tap-test-f3](tap-test-f3/README.md)) |
+| Khá: 10 lần, 43 cạnh gateway | F3 dạng ngầm định: lựa chọn `implicit` 30/30 nhất quán; bộ quét nhận 2/2 ca F3 thật; luật không đạt do 1 nhãn sai ([f3-gateway](f3-gateway/README.md)) |
 | Yếu: n = 1 hoặc chưa giải được | Ngách cập nhật theo commit (37/37); F4 phần điều kiện ngoài Java (1 quan hệ) |
 | Khá: 10 lần, 70 quan hệ | F4 phần annotation: agent ghi đúng conditional 86.6% ([di-sau-f4](di-sau-f4/README.md)) |
 
@@ -216,3 +218,41 @@ Hai khoảng tỉ lệ hỏng chỉ chạm nhau ở mép. Các lần chạy cùn
 2. Phân tích thống kê chính thức (câu hỏi 5), theo sơ đồ.
 3. Người kiểm thứ hai cho nhãn và các phát hiện kiểm tay.
 4. F3 đã chạy tập test (cơ chế không đạt); cần cơ chế mới cho kiểu "gateway suy từ mặc định" và thêm app có gateway. F4 ghi vào giới hạn hoặc chốt định nghĩa rồi đo lại.
+
+## 8. Kết luận sau đợt đào sâu (2026-12-24)
+
+Mục này gom kết luận của toàn bộ đợt đào sâu failure case. Không thêm kết quả mới; mọi số liệu có link ở mục 3.4 và các thư mục thí nghiệm. Loại đề tài: **ứng dụng (xây dựng sản phẩm)**; các kết luận dưới đây là cơ sở thiết kế và chương đánh giá của sản phẩm.
+
+### 8.1. Năm failure case
+
+| | Failure case | Bằng chứng | Cơ chế trong sản phẩm | Mức |
+|---|---|---|---|---|
+| F1 | Agent đi tắt, bỏ dở mà không báo | Hỏng 2/20 lần (dev), 10/20 lần (test); lần tệ nhất đúng 45–58% | Quét trước + phát hiện lần chạy hỏng + chạy lại có chọn lọc: 83.6% → 97.2%, cứu 9/10, +16% chi phí | ✅ Đạt trên tập test |
+| F5 | Bịa quan hệ khi sinh sơ đồ cho tài liệu | 6.1% (dev), 9.8% (test), cùng quan hệ lặp lại | Agent thứ hai kiểm lại: gỡ 95%, gỡ nhầm 0.3% | ✅ Đạt trên tập test |
+| F2 | Sót quan hệ cùng package | 0.86% so với 0.04% ở lần chạy bình thường, Fisher p = 0.00004; nguyên nhân: kết luận theo import | Quét deterministic trước: chặn 11/11 | ✅ Có kiểm định thống kê |
+| F4 | Quan hệ có điều kiện | 29 class bị khóa ở 4/20 repo; agent ghi đúng `conditional` 86.6% với annotation | Bộ quét điều kiện ($0) + agent; trạng thái ◐ "chỉ khi bật profile X" | ✅ Agent làm tốt với annotation; còn mở: điều kiện ngoài Java |
+| F3 | Quan hệ ngầm định qua gateway | 2/2 ca F3 thật là route mặc định của Zuul; prompt gốc chia đôi có/không | Bộ quét gateway ($0) + lựa chọn `implicit` (30/30 nhất quán); trạng thái ◐ "ngầm định" | 📝 Luật chưa đạt (13.3% > 10%, 5/6 do 1 nhãn sai) |
+
+### 8.2. So với công cụ hiện có
+
+| | Sinh bằng LLM (GitDiagram, Swark) | Kiểm qua import (Arrowproof, archproof) | Hệ thống của nhóm |
+|---|---|---|---|
+| Biết khi lần chạy hỏng | Không | Không cần (deterministic) | Có, cứu 9/10 |
+| Gỡ quan hệ bịa | Không | — | Gỡ 95% |
+| Quan hệ cùng package | Có, không kiểm | Sót gần hết (381/422 lần sót) | Có, quét trước |
+| Quan hệ giữa service | Có, không kiểm | 0/137 | 87.6%, kèm bằng chứng |
+| Trạng thái có điều kiện / ngầm định | Không | Không | Có (F3, F4) |
+
+### 8.3. Mức bằng chứng
+
+- Tập test, luật chốt trước, 5 lần: F1, F5, F3 (tái lập).
+- Kiểm định thống kê: F2.
+- Đo lặp 10 lần trên dữ liệu có nhãn: F4 (70 quan hệ), F3 dạng ngầm định (43 cạnh).
+- Giới hạn chung: chỉ Java/Spring, chỉ sonnet; nhãn Spoon và bộ quét là phân tích tĩnh; sơ đồ cài lỗi, không phải sơ đồ người vẽ; chưa có người kiểm thứ hai; một số tập nhỏ (6 cạnh ngầm định, 1 quan hệ F4 ngoài Java).
+
+### 8.4. Việc tiếp theo
+
+1. **MVP** (việc chính của đề tài ứng dụng): nối các khối đã có (quét deterministic, bộ quét điều kiện và gateway, agent sinh, agent kiểm, phát hiện lần hỏng, tải repo config) thành công cụ xuất sơ đồ Mermaid, mỗi mũi tên có trạng thái và bằng chứng.
+2. Tùy chọn, làm khi cần thêm tính năng: bộ quét gateway xét thêm quan hệ client (config, registry, admin); bộ quét điều kiện đọc YAML, XML, script build; gắn cờ lại lần chạy lại (F1).
+3. Hỏi giảng viên: claim chỉ những gì kiểm được bằng code (không có chuyên gia); Thực tập và khóa luận có dùng chung đề tài không.
+

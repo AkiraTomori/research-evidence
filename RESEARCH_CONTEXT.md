@@ -25,7 +25,7 @@
 | [07-nhat-ky-quyet-dinh.md](07-nhat-ky-quyet-dinh.md) | Nhật ký quyết định (Research Decision Log) | **Thường xuyên** |
 | [08-cau-hoi-mo-va-buoc-tiep.md](08-cau-hoi-mo-va-buoc-tiep.md) | Quyết định còn mở, câu hỏi kỹ thuật, bước tiếp theo | **Thường xuyên** |
 | [kham-pha/00-tong-hop-so-do-kien-truc.md](kham-pha/00-tong-hop-so-do-kien-truc.md) | **Tổng hợp domain sơ đồ kiến trúc**: hành trình, mọi phát hiện kèm link, failure case F1–F5, đồ đang có, phạm vi ứng viên | Khi có thí nghiệm mới |
-| `kham-pha/` (các thư mục thí nghiệm) | sinh-so-do-class, bang-chung-ngoai-repo, cap-nhat-so-do-pr, di-sau-f1-f2, di-sau-f3-f5, chan-f3-f5, tap-test, tap-test-f3, kiem-qua-import, di-sau-f2, di-sau-f4: mỗi thư mục có README, script, đóng băng SHA-256 | Khi làm thêm |
+| `kham-pha/` (các thư mục thí nghiệm) | sinh-so-do-class, bang-chung-ngoai-repo, cap-nhat-so-do-pr, di-sau-f1-f2, di-sau-f3-f5, chan-f3-f5, tap-test, tap-test-f3, kiem-qua-import, di-sau-f2, di-sau-f4, f3-gateway: mỗi thư mục có README, script, đóng băng SHA-256 | Khi làm thêm |
 | [kham-pha/agent-web-app/](kham-pha/agent-web-app/00-tom-tat.md) | Khảo sát bề nổi H1 (agent xây web app): benchmark, giải pháp đã có, lỗi thường gặp | Khi làm thêm |
 | [tham-khao/](tham-khao/05-danh-gia-khoa-luan.md) | Khung training của giảng viên (file 02–05: năng lực, quy trình chọn đề tài, tiêu chí paper/baseline, đánh giá khóa luận) và mẫu trong `tham-khao/mau/` | Hiếm |
 | [luu-tru/](luu-tru/architecture-recovery/00-tom-tat.md) | Không cập nhật: bằng chứng gốc của domain sơ đồ kiến trúc đến 2026-12-24 (`architecture-recovery/`, gồm tóm tắt nhanh, báo cáo baseline, hướng và câu hỏi mở cũ), khảo sát Repository Understanding, báo cáo checkpoint cũ, bản tiếng Anh cũ của file này | Không |
