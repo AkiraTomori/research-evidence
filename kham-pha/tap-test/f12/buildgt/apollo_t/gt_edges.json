@@ -1,0 +1,5658 @@
+{
+ "project": "apollo_t",
+ "note": "Sinh tự động bởi build_gt.py; status verified = có hit tất định trong code main.",
+ "edges": [
+  {
+   "edge": "AccessKeyDTO->BaseDTO",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/AccessKeyDTO.java:19 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AccessKeyServiceWithCache->AccessKey",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 16,
+    "var_use": 2
+   },
+   "n_hits": 19,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AccessKeyServiceWithCache.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AccessKeyServiceWithCache.java:68 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AccessKeyServiceWithCache.java:69 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AccessKeyServiceWithCache->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AccessKeyServiceWithCache.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AccessKeyServiceWithCache.java:59 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AccessKeyServiceWithCache.java:72 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AccessKeyUtil->AccessKeyServiceWithCache",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/AccessKeyUtil.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/AccessKeyUtil.java:45 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/AccessKeyUtil.java:47 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AdminServiceAuthenticationFilter->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/filter/AdminServiceAuthenticationFilter.java:19 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/filter/AdminServiceAuthenticationFilter.java:43 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/filter/AdminServiceAuthenticationFilter.java:47 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AdminServiceAutoConfiguration->AdminServiceAuthenticationFilter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/AdminServiceAutoConfiguration.java:19 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/AdminServiceAutoConfiguration.java:35 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/AdminServiceAutoConfiguration.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AdminServiceAutoConfiguration->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/AdminServiceAutoConfiguration.java:20 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/AdminServiceAutoConfiguration.java:28 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/AdminServiceAutoConfiguration.java:30 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditAutoConfiguration->ApolloAuditController",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:26 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:108 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:110 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditAutoConfiguration->ApolloAuditHttpInterceptor",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:23 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:96 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:98 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditAutoConfiguration->ApolloAuditLogApi",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:22 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:84 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:91 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditAutoConfiguration->ApolloAuditLogApiJpaImpl",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:24 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:87 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditAutoConfiguration->ApolloAuditLogDataInfluenceEventListener",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:27 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:114 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:116 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditAutoConfiguration->ApolloAuditLogDataInfluenceRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:28 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:62 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditAutoConfiguration->ApolloAuditLogDataInfluenceService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:30 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:61 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:63 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditAutoConfiguration->ApolloAuditLogQueryApiDefaultPreAuthorizer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:34 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:104 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditAutoConfiguration->ApolloAuditLogQueryApiPreAuthorizer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:32 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:102 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:103 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditAutoConfiguration->ApolloAuditLogService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:31 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:67 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditAutoConfiguration->ApolloAuditOperatorDefaultSupplier",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:35 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:74 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditAutoConfiguration->ApolloAuditOperatorSupplier",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:33 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:72 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:73 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditAutoConfiguration->ApolloAuditSpanAspect",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:21 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:91 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:92 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditAutoConfiguration->ApolloAuditTraceContext",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:25 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:78 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditController->ApolloAuditLogApi",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 5
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/controller/ApolloAuditController.java:20 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/controller/ApolloAuditController.java:42 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/controller/ApolloAuditController.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditController->ApolloAuditLogDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/controller/ApolloAuditController.java:21 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/controller/ApolloAuditController.java:57 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/controller/ApolloAuditController.java:69 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditHttpInterceptor->ApolloAuditTraceContext",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditHttpInterceptor.java:19 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditHttpInterceptor.java:28 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditHttpInterceptor.java:30 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogApi->ApolloAuditLogRecordApi",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/api/ApolloAuditLogApi.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogApiJpaImpl->ApolloAuditLogApi",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:21 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogApiJpaImpl->ApolloAuditLogDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:25 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:125 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:130 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogApiJpaImpl->ApolloAuditLogDataInfluenceService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:29 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:41 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:45 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogApiJpaImpl->ApolloAuditLogService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 6
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:30 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:40 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogApiJpaImpl->ApolloAuditScope",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:22 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:64 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:65 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogApiJpaImpl->ApolloAuditTraceContext",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 5
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:23 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:42 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogApiJpaImpl->ApolloAuditTracer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:24 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:59 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:64 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogApiJpaImpl->ApolloAuditUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 9
+   },
+   "n_hits": 10,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:31 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:99 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:103 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogApiJpaImpl->OpType",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:20 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:53 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogDataInfluenceEventListener->ApolloAuditLogApi",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/listener/ApolloAuditLogDataInfluenceEventListener.java:19 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/listener/ApolloAuditLogDataInfluenceEventListener.java:26 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/listener/ApolloAuditLogDataInfluenceEventListener.java:28 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogDataInfluenceEventListener->ApolloAuditLogDataInfluenceEvent",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/listener/ApolloAuditLogDataInfluenceEventListener.java:20 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/listener/ApolloAuditLogDataInfluenceEventListener.java:33 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/listener/ApolloAuditLogDataInfluenceEventListener.java:34 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogDataInfluenceService->ApolloAuditLogDataInfluenceRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/service/ApolloAuditLogDataInfluenceService.java:20 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/service/ApolloAuditLogDataInfluenceService.java:31 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/service/ApolloAuditLogDataInfluenceService.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogQueryApiDefaultPreAuthorizer->ApolloAuditLogQueryApiPreAuthorizer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/defaultimpl/ApolloAuditLogQueryApiDefaultPreAuthorizer.java:19 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/defaultimpl/ApolloAuditLogQueryApiDefaultPreAuthorizer.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogRecordApi->OpType",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/api/ApolloAuditLogRecordApi.java:19 (import)",
+    "apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/api/ApolloAuditLogRecordApi.java:42 (use)",
+    "apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/api/ApolloAuditLogRecordApi.java:56 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogService->ApolloAuditLog",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/service/ApolloAuditLogService.java:20 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/service/ApolloAuditLogService.java:37 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/service/ApolloAuditLogService.java:43 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditLogService->ApolloAuditSpan",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/service/ApolloAuditLogService.java:19 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/service/ApolloAuditLogService.java:41 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/service/ApolloAuditLogService.java:43 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditNoOpAutoConfiguration->ApolloAuditController",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:24 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:79 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:81 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditNoOpAutoConfiguration->ApolloAuditHttpInterceptor",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:21 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:66 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:67 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditNoOpAutoConfiguration->ApolloAuditLogApi",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:20 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:48 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:49 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditNoOpAutoConfiguration->ApolloAuditLogQueryApiDefaultPreAuthorizer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:27 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:75 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditNoOpAutoConfiguration->ApolloAuditLogQueryApiPreAuthorizer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:25 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:73 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:74 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditNoOpAutoConfiguration->ApolloAuditOperatorDefaultSupplier",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:28 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:56 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditNoOpAutoConfiguration->ApolloAuditOperatorSupplier",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:26 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:54 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:55 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditNoOpAutoConfiguration->ApolloAuditTraceContext",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:23 (import)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:60 (use)",
+    "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:61 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditOperatorDefaultSupplier->ApolloAuditOperatorSupplier",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/defaultimpl/ApolloAuditOperatorDefaultSupplier.java:22 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/defaultimpl/ApolloAuditOperatorDefaultSupplier.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditOperatorDefaultSupplier->ApolloAuditSpan",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/defaultimpl/ApolloAuditOperatorDefaultSupplier.java:20 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/defaultimpl/ApolloAuditOperatorDefaultSupplier.java:35 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/defaultimpl/ApolloAuditOperatorDefaultSupplier.java:36 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditOperatorDefaultSupplier->ApolloAuditTracer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/defaultimpl/ApolloAuditOperatorDefaultSupplier.java:21 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/defaultimpl/ApolloAuditOperatorDefaultSupplier.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditScope->ApolloAuditScopeManager",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditScope.java:21 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditScope.java:27 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditScope.java:28 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditScope->ApolloAuditSpan",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditScope.java:23 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditScope.java:27 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditScope.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditScopeManager->ApolloAuditScope",
+   "status": "verified",
+   "kinds": {
+    "use": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditScopeManager.java:21 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditScopeManager.java:25 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditScopeManager.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditScopeManager->ApolloAuditSpan",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditScopeManager.java:25 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditScopeManager.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditSpan->ApolloAuditSpanContext",
+   "status": "verified",
+   "kinds": {
+    "use": 4,
+    "var_use": 5
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditSpan.java:30 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditSpan.java:32 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditSpan.java:45 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditSpan->OpType",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditSpan.java:19 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditSpan.java:24 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditSpan.java:64 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditSpanAspect->ApolloAuditLogApi",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/aop/ApolloAuditSpanAspect.java:23 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/aop/ApolloAuditSpanAspect.java:40 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/aop/ApolloAuditSpanAspect.java:42 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditTraceContext->ApolloAuditOperatorSupplier",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTraceContext.java:20 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTraceContext.java:27 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTraceContext.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditTraceContext->ApolloAuditScopeManager",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTraceContext.java:43 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditTraceContext->ApolloAuditTracer",
+   "status": "verified",
+   "kinds": {
+    "use": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTraceContext.java:34 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTraceContext.java:40 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTraceContext.java:42 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditTracer->ApolloAuditOperatorSupplier",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:21 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:38 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditTracer->ApolloAuditScope",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:84 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:89 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditTracer->ApolloAuditScopeManager",
+   "status": "verified",
+   "kinds": {
+    "use": 3,
+    "var_use": 6
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:37 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:40 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditTracer->ApolloAuditSpan",
+   "status": "verified",
+   "kinds": {
+    "use": 13,
+    "var_use": 9
+   },
+   "n_hits": 22,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:71 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:72 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:85 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditTracer->ApolloAuditSpanContext",
+   "status": "verified",
+   "kinds": {
+    "use": 5
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:108 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:109 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:171 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditTracer->ApolloAuditUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:22 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:156 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:179 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditTracer->OpType",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:19 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:71 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java:84 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditUtil->ApolloAuditLog",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 10
+   },
+   "n_hits": 13,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/util/ApolloAuditUtil.java:22 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/util/ApolloAuditUtil.java:76 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/util/ApolloAuditUtil.java:78 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloAuditUtil->ApolloAuditLogDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 18
+   },
+   "n_hits": 23,
+   "examples": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/util/ApolloAuditUtil.java:20 (import)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/util/ApolloAuditUtil.java:76 (use)",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/util/ApolloAuditUtil.java:77 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloDataSourceScriptDatabaseInitializerFactory->ApolloDataSourceScriptDatabaseInitializer",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/datasource/ApolloDataSourceScriptDatabaseInitializerFactory.java:38 (use)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/datasource/ApolloDataSourceScriptDatabaseInitializerFactory.java:42 (use)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/datasource/ApolloDataSourceScriptDatabaseInitializerFactory.java:135 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloDataSourceScriptDatabaseInitializerFactory->ApolloSqlInitializationProperties",
+   "status": "verified",
+   "kinds": {
+    "use": 4,
+    "var_use": 11
+   },
+   "n_hits": 15,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/datasource/ApolloDataSourceScriptDatabaseInitializerFactory.java:39 (use)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/datasource/ApolloDataSourceScriptDatabaseInitializerFactory.java:46 (use)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/datasource/ApolloDataSourceScriptDatabaseInitializerFactory.java:48 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceDiscoveryAutoConfiguration->ApolloServiceDiscoveryProperties",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java:25 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java:34 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceDiscoveryAutoConfiguration->DatabaseDiscoveryClient",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java:39 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceDiscoveryAutoConfiguration->DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java:20 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java:48 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceDiscoveryAutoConfiguration->DatabaseDiscoveryClientImpl",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java:21 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java:57 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceDiscoveryAutoConfiguration->ServiceInstance",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java:23 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java:47 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java:55 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceRegistryAutoConfiguration->ApolloServiceRegistryDeregisterApplicationListener",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:21 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:59 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:61 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceRegistryAutoConfiguration->ApolloServiceRegistryHeartbeatApplicationRunner",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:22 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:52 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:54 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceRegistryAutoConfiguration->ApolloServiceRegistryProperties",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:23 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:33 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceRegistryAutoConfiguration->DatabaseServiceRegistry",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:45 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceRegistryAutoConfiguration->DatabaseServiceRegistryImpl",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:20 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:47 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceRegistryAutoConfiguration->ServiceRegistryRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:24 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceRegistryDeregisterApplicationListener->ApolloServiceRegistryProperties",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryDeregisterApplicationListener.java:33 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryDeregisterApplicationListener.java:38 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryDeregisterApplicationListener.java:52 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceRegistryDeregisterApplicationListener->DatabaseServiceRegistry",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryDeregisterApplicationListener.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryDeregisterApplicationListener.java:35 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryDeregisterApplicationListener.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceRegistryHeartbeatApplicationRunner->ApolloServiceRegistryProperties",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryHeartbeatApplicationRunner.java:37 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryHeartbeatApplicationRunner.java:47 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryHeartbeatApplicationRunner.java:58 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceRegistryHeartbeatApplicationRunner->DatabaseServiceRegistry",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryHeartbeatApplicationRunner.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryHeartbeatApplicationRunner.java:39 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryHeartbeatApplicationRunner.java:47 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ApolloServiceRegistryProperties->ServiceInstance",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryProperties.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryProperties.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppDTO->BaseDTO",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/AppDTO.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppNamespaceController->AppNamespace",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5,
+    "var_use": 8
+   },
+   "n_hits": 14,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:24 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:56 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:57 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppNamespaceController->AppNamespaceDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:22 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:53 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:74 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppNamespaceController->BadRequestException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:25 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:71 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:83 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppNamespaceController->BeanUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:26 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:56 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:74 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppNamespaceController->Namespace",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:19 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:110 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppNamespaceController->NamespaceDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:23 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:107 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java:113 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppNamespaceDTO->BaseDTO",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/AppNamespaceDTO.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppNamespaceServiceWithCache->AppNamespace",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 24,
+    "var_use": 19
+   },
+   "n_hits": 44,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AppNamespaceServiceWithCache.java:21 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AppNamespaceServiceWithCache.java:66 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AppNamespaceServiceWithCache.java:69 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppNamespaceServiceWithCache->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AppNamespaceServiceWithCache.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AppNamespaceServiceWithCache.java:56 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AppNamespaceServiceWithCache.java:75 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "AppNamespaceServiceWithCache->CaseInsensitiveMapWrapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 15
+   },
+   "n_hits": 20,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AppNamespaceServiceWithCache.java:22 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AppNamespaceServiceWithCache.java:66 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AppNamespaceServiceWithCache.java:69 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "BadRequestException->AbstractApolloHttpException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/exception/BadRequestException.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ClientAuthenticationFilter->AccessKeyUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/filter/ClientAuthenticationFilter.java:21 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/filter/ClientAuthenticationFilter.java:49 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/filter/ClientAuthenticationFilter.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ClientAuthenticationFilter->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/filter/ClientAuthenticationFilter.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/filter/ClientAuthenticationFilter.java:48 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/filter/ClientAuthenticationFilter.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ClientAuthenticationFilter->WebUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/filter/ClientAuthenticationFilter.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/filter/ClientAuthenticationFilter.java:100 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ClusterDTO->BaseDTO",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ClusterDTO.java:23 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ClusterRepository->Cluster",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ClusterRepository.java:20 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ClusterRepository.java:26 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ClusterRepository.java:28 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "CommitRepository->Commit",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/CommitRepository.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/CommitRepository.java:29 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/CommitRepository.java:31 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigChangeContentBuilder->Item",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 14,
+    "var_use": 6
+   },
+   "n_hits": 21,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/utils/ConfigChangeContentBuilder.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/utils/ConfigChangeContentBuilder.java:33 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/utils/ConfigChangeContentBuilder.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigController->AppNamespace",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:21 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:228 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:241 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigController->AppNamespaceServiceWithCache",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:23 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:70 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:82 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigController->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:74 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:84 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigController->ConfigService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:24 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:67 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigController->IncrementalSyncService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:25 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:69 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:81 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigController->InstanceConfigAuditUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:26 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:72 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:83 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigController->NamespaceUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:27 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:71 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:82 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigController->Release",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 12,
+    "var_use": 4
+   },
+   "n_hits": 17,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:115 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:119 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigController->WebUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:22 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:110 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigFileController->ConfigController",
+   "status": "verified",
+   "kinds": {
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:83 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:88 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:260 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigFileController->GrayReleaseRulesHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:86 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:90 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigFileController->NamespaceUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:24 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:84 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:89 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigFileController->ReleaseMessage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:318 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:321 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigFileController->ReleaseMessageListener",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:21 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:66 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigFileController->WatchKeysUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:25 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:85 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:89 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigFileController->WebUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:23 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:202 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigService->Release",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigService.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigService.java:43 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigService.java:52 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigService->ReleaseMessageListener",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigService.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigService.java:28 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAssemblyConfiguration->ApolloDataSourceScriptDatabaseInitializer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAssemblyConfiguration.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAssemblyConfiguration.java:39 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAssemblyConfiguration->ApolloDataSourceScriptDatabaseInitializerFactory",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAssemblyConfiguration.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAssemblyConfiguration.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAssemblyConfiguration->ApolloSqlInitializationProperties",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAssemblyConfiguration.java:21 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAssemblyConfiguration.java:34 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAssemblyConfiguration.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->AccessKeyUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:36 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:93 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:49 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:55 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->ClientAuthenticationFilter",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:29 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:92 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:94 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->ConfigFileController",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:26 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:111 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->ConfigService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:31 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:72 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:115 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->ConfigServiceWithCache",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:32 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:75 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->DefaultConfigService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:33 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:78 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->DefaultIncrementalSyncService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:34 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:83 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->GrayReleaseRulesHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:67 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->IncrementalSyncService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:35 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:82 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->NotificationController",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:27 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:110 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->NotificationControllerV2",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:28 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:112 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->ReleaseMessageRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:23 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:115 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->ReleaseMessageScanner",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 6
+   },
+   "n_hits": 10,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:21 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:109 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:116 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->ReleaseMessageServiceWithCache",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:30 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:114 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceWithCache->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 8
+   },
+   "n_hits": 11,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:74 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:87 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceWithCache->GrayReleaseRulesHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:87 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceWithCache->Release",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 15,
+    "var_use": 1
+   },
+   "n_hits": 17,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:28 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:79 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:105 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceWithCache->ReleaseMessage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:29 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:141 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:144 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConfigServiceWithCache->ReleaseMessageKeyGenerator",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:33 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:113 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:208 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerAuditRepository->ConsumerAudit",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/repository/ConsumerAuditRepository.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/repository/ConsumerAuditRepository.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerAuditUtil->ConsumerAudit",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 5
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuditUtil.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuditUtil.java:44 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuditUtil.java:74 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerAuditUtil->ConsumerService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuditUtil.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuditUtil.java:55 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuditUtil.java:57 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerAuthUtil->ConsumerService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuthUtil.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuthUtil.java:33 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuthUtil.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerAuthUtil->ConsumerToken",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuthUtil.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuthUtil.java:43 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerAuthenticationFilter->ConsumerAuditUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/filter/ConsumerAuthenticationFilter.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/filter/ConsumerAuthenticationFilter.java:54 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/filter/ConsumerAuthenticationFilter.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerAuthenticationFilter->ConsumerAuthUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/filter/ConsumerAuthenticationFilter.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/filter/ConsumerAuthenticationFilter.java:53 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/filter/ConsumerAuthenticationFilter.java:67 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerAuthenticationFilter->ConsumerToken",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 3
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/filter/ConsumerAuthenticationFilter.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/filter/ConsumerAuthenticationFilter.java:93 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/filter/ConsumerAuthenticationFilter.java:100 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerPermissionValidator->AppNamespace",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/auth/ConsumerPermissionValidator.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/auth/ConsumerPermissionValidator.java:64 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerPermissionValidator->ConsumerAuthUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/auth/ConsumerPermissionValidator.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/auth/ConsumerPermissionValidator.java:37 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/auth/ConsumerPermissionValidator.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerRoleRepository->ConsumerRole",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/repository/ConsumerRoleRepository.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/repository/ConsumerRoleRepository.java:31 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/repository/ConsumerRoleRepository.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerService->BadRequestException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 15
+   },
+   "n_hits": 16,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:110 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:116 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerService->Consumer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 17,
+    "var_use": 18
+   },
+   "n_hits": 36,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:104 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:106 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerService->ConsumerAudit",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:27 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:359 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerService->ConsumerAuditRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:31 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:80 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:89 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerService->ConsumerRole",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 29,
+    "var_use": 4
+   },
+   "n_hits": 34,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:28 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:163 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:170 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerService->ConsumerRoleRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 15
+   },
+   "n_hits": 18,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:33 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:81 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:90 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerService->ConsumerToken",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 13,
+    "var_use": 16
+   },
+   "n_hits": 30,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:126 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:131 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerService->ConsumerTokenRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 7
+   },
+   "n_hits": 10,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:34 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:78 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:87 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ConsumerTokenRepository->ConsumerToken",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/repository/ConsumerTokenRepository.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/repository/ConsumerTokenRepository.java:29 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/repository/ConsumerTokenRepository.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseDiscoveryClient->ApolloServiceRegistryProperties",
+   "status": "verified",
+   "kinds": {
+    "import": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClient.java:19 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseDiscoveryClient->ServiceInstance",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClient.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl->DatabaseDiscoveryClient",
+   "status": "verified",
+   "kinds": {
+    "use": 3,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl.java:32 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl.java:34 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl->ServiceInstance",
+   "status": "verified",
+   "kinds": {
+    "use": 7,
+    "var_use": 4
+   },
+   "n_hits": 11,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl.java:36 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl.java:39 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl.java:44 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseDiscoveryClientImpl->ApolloServiceDiscoveryProperties",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientImpl.java:20 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientImpl.java:31 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientImpl.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseDiscoveryClientImpl->ApolloServiceRegistryProperties",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientImpl.java:21 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientImpl.java:60 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientImpl.java:61 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseDiscoveryClientImpl->DatabaseDiscoveryClient",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientImpl.java:28 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseDiscoveryClientImpl->ServiceInstance",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientImpl.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseDiscoveryClientImpl->ServiceRegistry",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 4
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientImpl.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientImpl.java:47 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientImpl.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseDiscoveryService->DatabaseDiscoveryClient",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DatabaseDiscoveryService.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DatabaseDiscoveryService.java:34 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DatabaseDiscoveryService.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseDiscoveryService->DiscoveryService",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DatabaseDiscoveryService.java:32 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseDiscoveryService->ServiceInstance",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 2
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DatabaseDiscoveryService.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DatabaseDiscoveryService.java:42 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DatabaseDiscoveryService.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseMessageSender->ReleaseMessage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5,
+    "var_use": 3
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/DatabaseMessageSender.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/DatabaseMessageSender.java:69 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/DatabaseMessageSender.java:72 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseMessageSender->ReleaseMessageRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/DatabaseMessageSender.java:20 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/DatabaseMessageSender.java:51 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/DatabaseMessageSender.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseServiceRegistry->ServiceInstance",
+   "status": "verified",
+   "kinds": {
+    "use": 2
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseServiceRegistry.java:27 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseServiceRegistry.java:32 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseServiceRegistryImpl->DatabaseServiceRegistry",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseServiceRegistryImpl.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseServiceRegistryImpl->ServiceInstance",
+   "status": "verified",
+   "kinds": {
+    "use": 3,
+    "var_use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseServiceRegistryImpl.java:30 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseServiceRegistryImpl.java:32 (var_use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseServiceRegistryImpl.java:33 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DatabaseServiceRegistryImpl->ServiceRegistry",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 4
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseServiceRegistryImpl.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseServiceRegistryImpl.java:30 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseServiceRegistryImpl.java:31 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultConfigService->GrayReleaseRulesHolder",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultConfigService.java:21 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultConfigService.java:38 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultConfigService.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultConfigService->Release",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultConfigService.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultConfigService.java:48 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultConfigService.java:53 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultConfigService->ReleaseMessage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultConfigService.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultConfigService.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultDiscoveryService->DiscoveryService",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DefaultDiscoveryService.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "DefaultIncrementalSyncService->IncrementalSyncService",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultIncrementalSyncService.java:31 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GlobalDefaultExceptionHandler->AbstractApolloHttpException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/controller/GlobalDefaultExceptionHandler.java:19 (import)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/controller/GlobalDefaultExceptionHandler.java:106 (use)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/controller/GlobalDefaultExceptionHandler.java:108 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GlobalDefaultExceptionHandler->BadRequestException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/controller/GlobalDefaultExceptionHandler.java:20 (import)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/controller/GlobalDefaultExceptionHandler.java:119 (use)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/controller/GlobalDefaultExceptionHandler.java:127 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrayReleaseRuleItemTransformer->GrayReleaseRuleItemDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/utils/GrayReleaseRuleItemTransformer.java:24 (import)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/utils/GrayReleaseRuleItemTransformer.java:35 (use)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/utils/GrayReleaseRuleItemTransformer.java:37 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrayReleaseRulesHolder->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:28 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:63 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:77 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrayReleaseRulesHolder->GrayReleaseRule",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5,
+    "var_use": 11
+   },
+   "n_hits": 17,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:29 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:116 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:186 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrayReleaseRulesHolder->GrayReleaseRuleItemDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:35 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:168 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:175 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrayReleaseRulesHolder->GrayReleaseRuleItemTransformer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:36 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:280 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrayReleaseRulesHolder->ReleaseMessage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:30 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:101 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:103 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrayReleaseRulesHolder->ReleaseMessageKeyGenerator",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:107 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "GrayReleaseRulesHolder->ReleaseMessageListener",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:31 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "HomePageController->DiscoveryService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/controller/HomePageController.java:21 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/controller/HomePageController.java:36 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/controller/HomePageController.java:38 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceConfigAuditUtil->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 7
+   },
+   "n_hits": 10,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/InstanceConfigAuditUtil.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/InstanceConfigAuditUtil.java:63 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/InstanceConfigAuditUtil.java:66 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceConfigAuditUtil->Instance",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 7
+   },
+   "n_hits": 10,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/InstanceConfigAuditUtil.java:27 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/InstanceConfigAuditUtil.java:151 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/InstanceConfigAuditUtil.java:154 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceConfigAuditUtil->InstanceConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 13
+   },
+   "n_hits": 16,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/InstanceConfigAuditUtil.java:28 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/InstanceConfigAuditUtil.java:108 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/InstanceConfigAuditUtil.java:112 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceConfigController->BeanUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:29 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:95 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:151 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceConfigController->Instance",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:19 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:92 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:145 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceConfigController->InstanceConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:20 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:76 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:82 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceConfigController->InstanceConfigDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 4
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:24 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:100 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:101 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceConfigController->InstanceDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 10
+   },
+   "n_hits": 11,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:25 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:70 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:79 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceConfigController->Release",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5,
+    "var_use": 3
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:21 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:72 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:77 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceConfigController->ReleaseDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:27 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:154 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java:159 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceConfigDTO->ReleaseDTO",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceConfigDTO.java:25 (use)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceConfigDTO.java:29 (use)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceConfigDTO.java:33 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceConfigRepository->InstanceConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 8
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/InstanceConfigRepository.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/InstanceConfigRepository.java:32 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/InstanceConfigRepository.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceDTO->InstanceConfigDTO",
+   "status": "verified",
+   "kinds": {
+    "use": 3
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceDTO.java:36 (use)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceDTO.java:80 (use)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceDTO.java:84 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "InstanceRepository->Instance",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/InstanceRepository.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/InstanceRepository.java:23 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/InstanceRepository.java:24 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ItemChangeSets->BaseDTO",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemChangeSets.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ItemChangeSets->ItemDTO",
+   "status": "verified",
+   "kinds": {
+    "use": 12
+   },
+   "n_hits": 12,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemChangeSets.java:27 (use)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemChangeSets.java:28 (use)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemChangeSets.java:29 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ItemDTO->BaseDTO",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemDTO.java:20 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ItemRepository->Item",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 13
+   },
+   "n_hits": 14,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ItemRepository.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ItemRepository.java:32 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ItemRepository.java:34 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ItemSetController->ItemChangeSets",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/ItemSetController.java:21 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/ItemSetController.java:41 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "KubernetesDiscoveryService->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/KubernetesDiscoveryService.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/KubernetesDiscoveryService.java:48 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/KubernetesDiscoveryService.java:50 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "KubernetesDiscoveryService->DiscoveryService",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/KubernetesDiscoveryService.java:42 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceAcquireLockAspect->BadRequestException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:29 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:96 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:124 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceAcquireLockAspect->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:20 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:51 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:55 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceAcquireLockAspect->Item",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "var_use": 3,
+    "use": 1
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:21 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:69 (var_use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:78 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceAcquireLockAspect->ItemChangeSets",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:27 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:86 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:87 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceAcquireLockAspect->ItemDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:28 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:68 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:77 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceAcquireLockAspect->Namespace",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 3
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:22 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:106 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:116 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceAcquireLockAspect->NamespaceLock",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 4
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:23 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:129 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:149 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceAcquireLockAspect->ServiceException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:30 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java:158 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceDTO->BaseDTO",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/NamespaceDTO.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceLockDTO->BaseDTO",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/NamespaceLockDTO.java:19 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceLockRepository->NamespaceLock",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/NamespaceLockRepository.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/NamespaceLockRepository.java:23 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/NamespaceLockRepository.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceUnlockAspect->BadRequestException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:31 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:108 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceUnlockAspect->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:20 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:62 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:66 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceUnlockAspect->Item",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7,
+    "var_use": 4
+   },
+   "n_hits": 12,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:21 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:106 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:110 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceUnlockAspect->ItemChangeSets",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:29 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:98 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceUnlockAspect->ItemDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:30 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:80 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:89 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceUnlockAspect->Namespace",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 2
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:22 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:113 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:119 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceUnlockAspect->Release",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:23 (import)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:125 (use)",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java:133 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceUtil->AppNamespace",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/NamespaceUtil.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/NamespaceUtil.java:45 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/NamespaceUtil.java:48 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NamespaceUtil->AppNamespaceServiceWithCache",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/NamespaceUtil.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/NamespaceUtil.java:29 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/NamespaceUtil.java:31 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationController->EntityManagerUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:22 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:65 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:70 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationController->NamespaceUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:25 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:66 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:70 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationController->ReleaseMessage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 4
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:106 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:116 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationController->ReleaseMessageKeyGenerator",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:23 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:152 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationController->ReleaseMessageListener",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:55 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationController->ReleaseMessageServiceWithCache",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:24 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:64 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:69 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationController->WatchKeysUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:26 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:63 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationControllerV2->BadRequestException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:25 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:116 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:123 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationControllerV2->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 5
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:85 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:90 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationControllerV2->DeferredResultWrapper",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5,
+    "var_use": 4
+   },
+   "n_hits": 10,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:30 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:72 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:126 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationControllerV2->EntityManagerUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:23 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:82 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:89 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationControllerV2->NamespaceUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:27 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:83 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:89 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationControllerV2->ReleaseMessage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 3
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:177 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:228 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationControllerV2->ReleaseMessageKeyGenerator",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:24 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:325 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationControllerV2->ReleaseMessageListener",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:21 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:70 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationControllerV2->ReleaseMessageServiceWithCache",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:26 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:81 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:88 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "NotificationControllerV2->WatchKeysUtil",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:28 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:80 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:87 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenApiModelConverters->AccessKeyDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:591 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:594 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenApiModelConverters->App",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:31 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:234 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:241 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenApiModelConverters->AppNamespace",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "var_use": 77,
+    "use": 3
+   },
+   "n_hits": 81,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:32 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:128 (var_use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:129 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenApiModelConverters->BeanUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 16
+   },
+   "n_hits": 17,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:33 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:127 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:135 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenApiModelConverters->ClusterDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 2
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:489 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:492 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenApiModelConverters->GrayReleaseRuleItemDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 5
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:449 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:451 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenApiModelConverters->InstanceConfigDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:531 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:533 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenApiModelConverters->InstanceDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 3
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:520 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:523 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenApiModelConverters->ItemChangeSets",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 3
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:172 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:179 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenApiModelConverters->ItemDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6,
+    "var_use": 2
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:125 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:128 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenApiModelConverters->NamespaceDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:27 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:353 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:356 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenApiModelConverters->NamespaceLockDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:28 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:341 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:348 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "OpenApiModelConverters->ReleaseDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:30 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:251 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java:254 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalManagementController->ApolloAuditLogApi",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 5
+   },
+   "n_hits": 8,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:141 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:164 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalManagementController->App",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 4
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:692 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:757 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalManagementController->BadRequestException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 19
+   },
+   "n_hits": 20,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:27 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:391 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:398 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalManagementController->Consumer",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 5
+   },
+   "n_hits": 9,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:32 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:359 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:723 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalManagementController->ConsumerRole",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:33 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:386 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:426 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalManagementController->ConsumerService",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 13
+   },
+   "n_hits": 16,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:42 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:146 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:167 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalManagementController->ConsumerToken",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 2
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:34 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:362 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:365 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalManagementController->NamespaceDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 2
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:385 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:387 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "PortalManagementController->OpType",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:426 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java:514 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseDTO->BaseDTO",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ReleaseDTO.java:19 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseHistoryDTO->BaseDTO",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ReleaseHistoryDTO.java:22 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseMessageListener->ReleaseMessage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageListener.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageListener.java:25 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseMessageRepository->ReleaseMessage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6
+   },
+   "n_hits": 7,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ReleaseMessageRepository.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ReleaseMessageRepository.java:31 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ReleaseMessageRepository.java:32 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseMessageScanner->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:34 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:49 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:58 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseMessageScanner->ReleaseMessage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 7,
+    "var_use": 2
+   },
+   "n_hits": 10,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:35 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:116 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:134 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseMessageScanner->ReleaseMessageListener",
+   "status": "verified",
+   "kinds": {
+    "use": 3,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:52 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:93 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:182 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseMessageScanner->ReleaseMessageRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 3
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:36 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:50 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:59 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseMessageServiceWithCache->BizConfig",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java:19 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java:55 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseMessageServiceWithCache->ReleaseMessage",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 11,
+    "var_use": 9
+   },
+   "n_hits": 21,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java:20 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java:62 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java:81 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseMessageServiceWithCache->ReleaseMessageListener",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java:21 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java:51 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ReleaseMessageServiceWithCache->ReleaseMessageRepository",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 1
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java:23 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java:54 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java:67 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "RequestPrecondition->BadRequestException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/utils/RequestPrecondition.java:20 (import)",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/utils/RequestPrecondition.java:40 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerAccessKeyOpenApiService->AccessKeyDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1,
+    "var_use": 4
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAccessKeyOpenApiService.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAccessKeyOpenApiService.java:51 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAccessKeyOpenApiService.java:52 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerAccessKeyOpenApiService->BadRequestException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAccessKeyOpenApiService.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAccessKeyOpenApiService.java:80 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerAccessKeyOpenApiService->OpenApiModelConverters",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAccessKeyOpenApiService.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAccessKeyOpenApiService.java:45 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAccessKeyOpenApiService.java:56 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerAppOpenApiService->App",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 10,
+    "var_use": 1
+   },
+   "n_hits": 12,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAppOpenApiService.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAppOpenApiService.java:80 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAppOpenApiService.java:81 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerAppOpenApiService->BadRequestException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAppOpenApiService.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAppOpenApiService.java:199 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAppOpenApiService.java:205 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerAppOpenApiService->BeanUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAppOpenApiService.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAppOpenApiService.java:109 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerAppOpenApiService->ClusterDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAppOpenApiService.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAppOpenApiService.java:107 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerAppOpenApiService->OpenApiModelConverters",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAppOpenApiService.java:29 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAppOpenApiService.java:124 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAppOpenApiService.java:144 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerClusterOpenApiService->ClusterDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerClusterOpenApiService.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerClusterOpenApiService.java:40 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerClusterOpenApiService.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerClusterOpenApiService->OpenApiModelConverters",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerClusterOpenApiService.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerClusterOpenApiService.java:41 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerClusterOpenApiService.java:46 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerEnvOpenApiService->EnvOpenApiService",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerEnvOpenApiService.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerItemOpenApiService->BadRequestException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:268 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:269 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerItemOpenApiService->ItemChangeSets",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3,
+    "var_use": 6
+   },
+   "n_hits": 10,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:191 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:202 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerItemOpenApiService->ItemDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 12,
+    "var_use": 28
+   },
+   "n_hits": 41,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:59 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerItemOpenApiService->NamespaceDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:155 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:157 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerItemOpenApiService->OpenApiModelConverters",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 12
+   },
+   "n_hits": 13,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:30 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:61 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java:68 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerNamespaceManagementOpenApiService->AppNamespace",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 6,
+    "var_use": 7
+   },
+   "n_hits": 14,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:23 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:150 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:151 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerNamespaceManagementOpenApiService->AppNamespaceDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:21 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:311 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:318 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerNamespaceManagementOpenApiService->BadRequestException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 2
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:196 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:347 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerNamespaceManagementOpenApiService->BeanUtils",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:25 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:341 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerNamespaceManagementOpenApiService->NamespaceDTO",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4,
+    "var_use": 6
+   },
+   "n_hits": 11,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:22 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:133 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:139 (var_use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerNamespaceManagementOpenApiService->OpenApiModelConverters",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 10
+   },
+   "n_hits": 11,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:33 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:150 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:161 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerNamespaceManagementOpenApiService->RequestPrecondition",
+   "status": "verified",
+   "kinds": {
+    "import": 2,
+    "use": 1
+   },
+   "n_hits": 3,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java:355 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerOrganizationOpenApiService->OpenApiModelConverters",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 1
+   },
+   "n_hits": 2,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerOrganizationOpenApiService.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerOrganizationOpenApiService.java:36 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerPermissionOpenApiService->BadRequestException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerPermissionOpenApiService.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerPermissionOpenApiService.java:232 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerPermissionOpenApiService.java:293 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerPermissionOpenApiService->OpenApiModelConverters",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerPermissionOpenApiService.java:26 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerPermissionOpenApiService.java:132 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerPermissionOpenApiService.java:161 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerPermissionOpenApiService->PermissionOpenApiService",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerPermissionOpenApiService.java:55 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServerPermissionOpenApiService->RequestPrecondition",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerPermissionOpenApiService.java:20 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerPermissionOpenApiService.java:241 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerPermissionOpenApiService.java:268 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServiceException->AbstractApolloHttpException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/exception/ServiceException.java:21 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServiceRegistry->Cluster",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/ServiceRegistry.java:57 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServiceRegistry->ServiceInstance",
+   "status": "verified",
+   "kinds": {
+    "import": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/ServiceRegistry.java:19 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "ServiceRegistryRepository->ServiceRegistry",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ServiceRegistryRepository.java:19 (import)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ServiceRegistryRepository.java:24 (use)",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ServiceRegistryRepository.java:26 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "SpringCloudInnerDiscoveryService->DiscoveryService",
+   "status": "verified",
+   "kinds": {
+    "use": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/SpringCloudInnerDiscoveryService.java:35 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserController->BadRequestException",
+   "status": "weak_exception_only",
+   "kinds": {
+    "import": 1,
+    "use": 3
+   },
+   "n_hits": 4,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/UserController.java:19 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/UserController.java:85 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/UserController.java:96 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "UserController->OpenApiModelConverters",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 5
+   },
+   "n_hits": 6,
+   "examples": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/UserController.java:24 (import)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/UserController.java:67 (use)",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/UserController.java:74 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WatchKeysUtil->AppNamespace",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 4
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/WatchKeysUtil.java:21 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/WatchKeysUtil.java:85 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/WatchKeysUtil.java:87 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WatchKeysUtil->AppNamespaceServiceWithCache",
+   "status": "verified",
+   "kinds": {
+    "import": 1,
+    "use": 2,
+    "var_use": 2
+   },
+   "n_hits": 5,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/WatchKeysUtil.java:22 (import)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/WatchKeysUtil.java:41 (use)",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/WatchKeysUtil.java:43 (use)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  },
+  {
+   "edge": "WatchKeysUtil->ReleaseMessageKeyGenerator",
+   "status": "verified",
+   "kinds": {
+    "import": 1
+   },
+   "n_hits": 1,
+   "examples": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/WatchKeysUtil.java:19 (import)"
+   ],
+   "sources": [
+    "chi_code_scan"
+   ]
+  }
+ ]
+}

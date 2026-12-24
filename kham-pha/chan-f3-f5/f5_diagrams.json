@@ -1,0 +1,3252 @@
+{
+ "arch-apollo-r2": {
+  "key": "apollo",
+  "components": {
+   "AccessKeyService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AccessKeyService.java"
+   },
+   "AuditService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AuditService.java"
+   },
+   "AdminService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AdminService.java"
+   },
+   "AppNamespaceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AppNamespaceService.java"
+   },
+   "AppService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AppService.java"
+   },
+   "ClusterService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ClusterService.java"
+   },
+   "NamespaceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceService.java"
+   },
+   "ItemService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemService.java"
+   },
+   "ItemSetService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemSetService.java"
+   },
+   "CommitService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/CommitService.java"
+   },
+   "NamespaceBranchService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceBranchService.java"
+   },
+   "ReleaseHistoryService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ReleaseHistoryService.java"
+   },
+   "ReleaseService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ReleaseService.java"
+   },
+   "InstanceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/InstanceService.java"
+   },
+   "NamespaceLockService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceLockService.java"
+   }
+  },
+  "edges": [
+   "AccessKeyService->AuditService",
+   "AdminService->AppNamespaceService",
+   "AdminService->AppService",
+   "AdminService->ClusterService",
+   "AdminService->NamespaceService",
+   "AppNamespaceService->AuditService",
+   "AppNamespaceService->ClusterService",
+   "AppNamespaceService->NamespaceService",
+   "AppService->AuditService",
+   "ClusterService->AuditService",
+   "ClusterService->NamespaceService",
+   "ItemService->AppNamespaceService",
+   "ItemService->AuditService",
+   "ItemService->NamespaceService",
+   "ItemSetService->AuditService",
+   "ItemSetService->CommitService",
+   "ItemSetService->ItemService",
+   "ItemSetService->NamespaceService",
+   "NamespaceBranchService->AuditService",
+   "NamespaceBranchService->ClusterService",
+   "NamespaceBranchService->NamespaceService",
+   "NamespaceBranchService->ReleaseHistoryService",
+   "NamespaceBranchService->ReleaseService",
+   "NamespaceService->AppNamespaceService",
+   "NamespaceService->AuditService",
+   "NamespaceService->ClusterService",
+   "NamespaceService->CommitService",
+   "NamespaceService->InstanceService",
+   "NamespaceService->ItemService",
+   "NamespaceService->NamespaceBranchService",
+   "NamespaceService->NamespaceLockService",
+   "NamespaceService->ReleaseHistoryService",
+   "NamespaceService->ReleaseService",
+   "ReleaseHistoryService->AuditService",
+   "ReleaseService->AuditService",
+   "ReleaseService->ItemService",
+   "ReleaseService->ItemSetService",
+   "ReleaseService->NamespaceBranchService",
+   "ReleaseService->NamespaceLockService",
+   "ReleaseService->NamespaceService",
+   "ReleaseService->ReleaseHistoryService"
+  ]
+ },
+ "arch-apollo-r3": {
+  "key": "apollo",
+  "components": {
+   "AccessKeyService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AccessKeyService.java"
+   },
+   "AuditService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AuditService.java"
+   },
+   "AdminService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AdminService.java"
+   },
+   "AppNamespaceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AppNamespaceService.java"
+   },
+   "AppService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AppService.java"
+   },
+   "ClusterService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ClusterService.java"
+   },
+   "NamespaceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceService.java"
+   },
+   "ItemService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemService.java"
+   },
+   "ItemSetService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemSetService.java"
+   },
+   "CommitService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/CommitService.java"
+   },
+   "NamespaceBranchService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceBranchService.java"
+   },
+   "ReleaseHistoryService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ReleaseHistoryService.java"
+   },
+   "ReleaseService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ReleaseService.java"
+   },
+   "InstanceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/InstanceService.java"
+   },
+   "NamespaceLockService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceLockService.java"
+   }
+  },
+  "edges": [
+   "AccessKeyService->AuditService",
+   "AdminService->AppNamespaceService",
+   "AdminService->AppService",
+   "AdminService->ClusterService",
+   "AdminService->NamespaceService",
+   "AppNamespaceService->AuditService",
+   "AppNamespaceService->ClusterService",
+   "AppNamespaceService->NamespaceService",
+   "AppService->AuditService",
+   "ClusterService->AuditService",
+   "ClusterService->NamespaceService",
+   "ItemService->AppNamespaceService",
+   "ItemService->AuditService",
+   "ItemService->NamespaceService",
+   "ItemSetService->AuditService",
+   "ItemSetService->CommitService",
+   "ItemSetService->ItemService",
+   "ItemSetService->NamespaceService",
+   "NamespaceBranchService->AuditService",
+   "NamespaceBranchService->ClusterService",
+   "NamespaceBranchService->NamespaceService",
+   "NamespaceBranchService->ReleaseHistoryService",
+   "NamespaceBranchService->ReleaseService",
+   "NamespaceService->AppNamespaceService",
+   "NamespaceService->AuditService",
+   "NamespaceService->ClusterService",
+   "NamespaceService->CommitService",
+   "NamespaceService->InstanceService",
+   "NamespaceService->ItemService",
+   "NamespaceService->NamespaceBranchService",
+   "NamespaceService->NamespaceLockService",
+   "NamespaceService->ReleaseHistoryService",
+   "NamespaceService->ReleaseService",
+   "ReleaseHistoryService->AuditService",
+   "ReleaseService->AuditService",
+   "ReleaseService->ItemService",
+   "ReleaseService->ItemSetService",
+   "ReleaseService->NamespaceBranchService",
+   "ReleaseService->NamespaceLockService",
+   "ReleaseService->NamespaceService",
+   "ReleaseService->ReleaseHistoryService"
+  ]
+ },
+ "arch-apollo-r4": {
+  "key": "apollo",
+  "components": {
+   "AccessKeyService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AccessKeyService.java"
+   },
+   "AuditService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AuditService.java"
+   },
+   "AdminService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AdminService.java"
+   },
+   "AppNamespaceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AppNamespaceService.java"
+   },
+   "AppService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AppService.java"
+   },
+   "ClusterService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ClusterService.java"
+   },
+   "NamespaceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceService.java"
+   },
+   "ItemService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemService.java"
+   },
+   "ItemSetService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemSetService.java"
+   },
+   "CommitService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/CommitService.java"
+   },
+   "NamespaceBranchService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceBranchService.java"
+   },
+   "ReleaseHistoryService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ReleaseHistoryService.java"
+   },
+   "ReleaseService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ReleaseService.java"
+   },
+   "InstanceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/InstanceService.java"
+   },
+   "NamespaceLockService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceLockService.java"
+   }
+  },
+  "edges": [
+   "AccessKeyService->AuditService",
+   "AdminService->AppNamespaceService",
+   "AdminService->AppService",
+   "AdminService->ClusterService",
+   "AdminService->NamespaceService",
+   "AppNamespaceService->AuditService",
+   "AppNamespaceService->ClusterService",
+   "AppNamespaceService->NamespaceService",
+   "AppService->AuditService",
+   "ClusterService->AuditService",
+   "ClusterService->NamespaceService",
+   "ItemService->AppNamespaceService",
+   "ItemService->AuditService",
+   "ItemService->NamespaceService",
+   "ItemSetService->AuditService",
+   "ItemSetService->CommitService",
+   "ItemSetService->ItemService",
+   "ItemSetService->NamespaceService",
+   "NamespaceBranchService->AuditService",
+   "NamespaceBranchService->ClusterService",
+   "NamespaceBranchService->NamespaceService",
+   "NamespaceBranchService->ReleaseHistoryService",
+   "NamespaceBranchService->ReleaseService",
+   "NamespaceService->AppNamespaceService",
+   "NamespaceService->AuditService",
+   "NamespaceService->ClusterService",
+   "NamespaceService->CommitService",
+   "NamespaceService->InstanceService",
+   "NamespaceService->ItemService",
+   "NamespaceService->NamespaceBranchService",
+   "NamespaceService->NamespaceLockService",
+   "NamespaceService->ReleaseHistoryService",
+   "NamespaceService->ReleaseService",
+   "ReleaseHistoryService->AuditService",
+   "ReleaseService->AuditService",
+   "ReleaseService->ItemService",
+   "ReleaseService->ItemSetService",
+   "ReleaseService->NamespaceBranchService",
+   "ReleaseService->NamespaceLockService",
+   "ReleaseService->NamespaceService",
+   "ReleaseService->ReleaseHistoryService"
+  ]
+ },
+ "arch-apollo-r5": {
+  "key": "apollo",
+  "components": {
+   "AccessKeyService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AccessKeyService.java"
+   },
+   "AuditService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AuditService.java"
+   },
+   "AdminService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AdminService.java"
+   },
+   "AppNamespaceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AppNamespaceService.java"
+   },
+   "AppService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AppService.java"
+   },
+   "ClusterService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ClusterService.java"
+   },
+   "NamespaceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceService.java"
+   },
+   "ItemService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemService.java"
+   },
+   "ItemSetService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemSetService.java"
+   },
+   "CommitService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/CommitService.java"
+   },
+   "NamespaceBranchService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceBranchService.java"
+   },
+   "ReleaseHistoryService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ReleaseHistoryService.java"
+   },
+   "ReleaseService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ReleaseService.java"
+   },
+   "InstanceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/InstanceService.java"
+   },
+   "NamespaceLockService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceLockService.java"
+   }
+  },
+  "edges": [
+   "AccessKeyService->AuditService",
+   "AdminService->AppNamespaceService",
+   "AdminService->AppService",
+   "AdminService->ClusterService",
+   "AdminService->NamespaceService",
+   "AppNamespaceService->AuditService",
+   "AppNamespaceService->ClusterService",
+   "AppNamespaceService->NamespaceService",
+   "AppService->AuditService",
+   "ClusterService->AuditService",
+   "ClusterService->NamespaceService",
+   "ItemService->AppNamespaceService",
+   "ItemService->AuditService",
+   "ItemService->NamespaceService",
+   "ItemSetService->AuditService",
+   "ItemSetService->CommitService",
+   "ItemSetService->ItemService",
+   "ItemSetService->NamespaceService",
+   "NamespaceBranchService->AuditService",
+   "NamespaceBranchService->ClusterService",
+   "NamespaceBranchService->NamespaceService",
+   "NamespaceBranchService->ReleaseHistoryService",
+   "NamespaceBranchService->ReleaseService",
+   "NamespaceService->AppNamespaceService",
+   "NamespaceService->AuditService",
+   "NamespaceService->ClusterService",
+   "NamespaceService->CommitService",
+   "NamespaceService->InstanceService",
+   "NamespaceService->ItemService",
+   "NamespaceService->NamespaceBranchService",
+   "NamespaceService->NamespaceLockService",
+   "NamespaceService->ReleaseHistoryService",
+   "NamespaceService->ReleaseService",
+   "ReleaseHistoryService->AuditService",
+   "ReleaseService->AuditService",
+   "ReleaseService->ItemService",
+   "ReleaseService->ItemSetService",
+   "ReleaseService->NamespaceBranchService",
+   "ReleaseService->NamespaceLockService",
+   "ReleaseService->NamespaceService",
+   "ReleaseService->ReleaseHistoryService"
+  ]
+ },
+ "arch-jabref-r2": {
+  "key": "jabref",
+  "components": {
+   "CitationKeyEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/CitationKeyEditor.java"
+   },
+   "CitationKeyEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/CitationKeyEditorViewModel.java"
+   },
+   "EditorValidator": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorValidator.java"
+   },
+   "FieldEditorFX": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/FieldEditorFX.java"
+   },
+   "AbstractEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/AbstractEditorViewModel.java"
+   },
+   "DateEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/DateEditor.java"
+   },
+   "DateEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/DateEditorViewModel.java"
+   },
+   "EditorTextArea": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTextArea.java"
+   },
+   "ContextMenuAddable": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/ContextMenuAddable.java"
+   },
+   "TextInputControlBehavior": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/TextInputControlBehavior.java"
+   },
+   "EditorTextField": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTextField.java"
+   },
+   "EditorTypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTypeEditorViewModel.java"
+   },
+   "MapBasedEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/MapBasedEditorViewModel.java"
+   },
+   "FieldEditors": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/FieldEditors.java"
+   },
+   "GenderEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/GenderEditorViewModel.java"
+   },
+   "JournalEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/JournalEditor.java"
+   },
+   "KeywordsEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/KeywordsEditor.java"
+   },
+   "LinkedEntriesEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedEntriesEditor.java"
+   },
+   "LinkedFilesEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFilesEditor.java"
+   },
+   "MonthEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/MonthEditorViewModel.java"
+   },
+   "OptionEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OptionEditor.java"
+   },
+   "OwnerEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OwnerEditor.java"
+   },
+   "PaginationEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PaginationEditorViewModel.java"
+   },
+   "PatentTypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PatentTypeEditorViewModel.java"
+   },
+   "PersonsEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PersonsEditor.java"
+   },
+   "SimpleEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/SimpleEditor.java"
+   },
+   "TypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/TypeEditorViewModel.java"
+   },
+   "UrlEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/UrlEditor.java"
+   },
+   "YesNoEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/YesNoEditorViewModel.java"
+   },
+   "JournalEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/JournalEditorViewModel.java"
+   },
+   "LinkedEntriesEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedEntriesEditorViewModel.java"
+   },
+   "LinkedFileViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFileViewModel.java"
+   },
+   "URLUtil": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/URLUtil.java"
+   },
+   "WriteMetadataToPdfCommand": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/WriteMetadataToPdfCommand.java"
+   },
+   "LinkedFilesEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFilesEditorViewModel.java"
+   },
+   "OptionEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OptionEditorViewModel.java"
+   },
+   "OwnerEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OwnerEditorViewModel.java"
+   },
+   "PersonsEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PersonsEditorViewModel.java"
+   },
+   "SimpleEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/SimpleEditorViewModel.java"
+   },
+   "UrlEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/UrlEditorViewModel.java"
+   }
+  },
+  "edges": [
+   "CitationKeyEditor->CitationKeyEditorViewModel",
+   "CitationKeyEditor->EditorValidator",
+   "CitationKeyEditor->FieldEditorFX",
+   "CitationKeyEditorViewModel->AbstractEditorViewModel",
+   "DateEditor->DateEditorViewModel",
+   "DateEditor->EditorValidator",
+   "DateEditor->FieldEditorFX",
+   "DateEditorViewModel->AbstractEditorViewModel",
+   "EditorTextArea->ContextMenuAddable",
+   "EditorTextArea->TextInputControlBehavior",
+   "EditorTextField->ContextMenuAddable",
+   "EditorTextField->TextInputControlBehavior",
+   "EditorTypeEditorViewModel->MapBasedEditorViewModel",
+   "FieldEditors->CitationKeyEditor",
+   "FieldEditors->DateEditor",
+   "FieldEditors->EditorTypeEditorViewModel",
+   "FieldEditors->FieldEditorFX",
+   "FieldEditors->GenderEditorViewModel",
+   "FieldEditors->JournalEditor",
+   "FieldEditors->KeywordsEditor",
+   "FieldEditors->LinkedEntriesEditor",
+   "FieldEditors->LinkedFilesEditor",
+   "FieldEditors->MonthEditorViewModel",
+   "FieldEditors->OptionEditor",
+   "FieldEditors->OwnerEditor",
+   "FieldEditors->PaginationEditorViewModel",
+   "FieldEditors->PatentTypeEditorViewModel",
+   "FieldEditors->PersonsEditor",
+   "FieldEditors->SimpleEditor",
+   "FieldEditors->TypeEditorViewModel",
+   "FieldEditors->UrlEditor",
+   "FieldEditors->YesNoEditorViewModel",
+   "GenderEditorViewModel->MapBasedEditorViewModel",
+   "JournalEditor->EditorValidator",
+   "JournalEditor->FieldEditorFX",
+   "JournalEditor->JournalEditorViewModel",
+   "JournalEditorViewModel->AbstractEditorViewModel",
+   "KeywordsEditor->SimpleEditor",
+   "LinkedEntriesEditor->FieldEditorFX",
+   "LinkedEntriesEditor->LinkedEntriesEditorViewModel",
+   "LinkedEntriesEditorViewModel->AbstractEditorViewModel",
+   "LinkedFileViewModel->URLUtil",
+   "LinkedFileViewModel->WriteMetadataToPdfCommand",
+   "LinkedFilesEditor->FieldEditorFX",
+   "LinkedFilesEditor->LinkedFileViewModel",
+   "LinkedFilesEditor->LinkedFilesEditorViewModel",
+   "LinkedFilesEditorViewModel->AbstractEditorViewModel",
+   "LinkedFilesEditorViewModel->LinkedFileViewModel",
+   "MapBasedEditorViewModel->OptionEditorViewModel",
+   "MonthEditorViewModel->OptionEditorViewModel",
+   "OptionEditor->FieldEditorFX",
+   "OptionEditor->OptionEditorViewModel",
+   "OptionEditor->TextInputControlBehavior",
+   "OptionEditorViewModel->AbstractEditorViewModel",
+   "OwnerEditor->EditorValidator",
+   "OwnerEditor->FieldEditorFX",
+   "OwnerEditor->OwnerEditorViewModel",
+   "OwnerEditorViewModel->AbstractEditorViewModel",
+   "PaginationEditorViewModel->MapBasedEditorViewModel",
+   "PatentTypeEditorViewModel->MapBasedEditorViewModel",
+   "PersonsEditor->EditorTextArea",
+   "PersonsEditor->EditorTextField",
+   "PersonsEditor->EditorValidator",
+   "PersonsEditor->FieldEditorFX",
+   "PersonsEditor->PersonsEditorViewModel",
+   "PersonsEditorViewModel->AbstractEditorViewModel",
+   "SimpleEditor->EditorTextArea",
+   "SimpleEditor->EditorTextField",
+   "SimpleEditor->EditorValidator",
+   "SimpleEditor->FieldEditorFX",
+   "SimpleEditor->SimpleEditorViewModel",
+   "SimpleEditorViewModel->AbstractEditorViewModel",
+   "TypeEditorViewModel->MapBasedEditorViewModel",
+   "UrlEditor->EditorValidator",
+   "UrlEditor->FieldEditorFX",
+   "UrlEditor->UrlEditorViewModel",
+   "UrlEditorViewModel->AbstractEditorViewModel",
+   "UrlEditorViewModel->URLUtil",
+   "YesNoEditorViewModel->MapBasedEditorViewModel"
+  ]
+ },
+ "arch-jabref-r3": {
+  "key": "jabref",
+  "components": {
+   "CitationKeyEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/CitationKeyEditor.java"
+   },
+   "CitationKeyEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/CitationKeyEditorViewModel.java"
+   },
+   "EditorTextField": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTextField.java"
+   },
+   "EditorValidator": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorValidator.java"
+   },
+   "FieldEditorFX": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/FieldEditorFX.java"
+   },
+   "AbstractEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/AbstractEditorViewModel.java"
+   },
+   "DateEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/DateEditor.java"
+   },
+   "DateEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/DateEditorViewModel.java"
+   },
+   "EditorTextArea": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTextArea.java"
+   },
+   "ContextMenuAddable": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/ContextMenuAddable.java"
+   },
+   "TextInputControlBehavior": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/TextInputControlBehavior.java"
+   },
+   "EditorTypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTypeEditorViewModel.java"
+   },
+   "MapBasedEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/MapBasedEditorViewModel.java"
+   },
+   "FieldEditors": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/FieldEditors.java"
+   },
+   "GenderEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/GenderEditorViewModel.java"
+   },
+   "JournalEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/JournalEditor.java"
+   },
+   "KeywordsEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/KeywordsEditor.java"
+   },
+   "LinkedEntriesEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedEntriesEditor.java"
+   },
+   "LinkedFilesEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFilesEditor.java"
+   },
+   "MonthEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/MonthEditorViewModel.java"
+   },
+   "OptionEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OptionEditor.java"
+   },
+   "OwnerEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OwnerEditor.java"
+   },
+   "PaginationEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PaginationEditorViewModel.java"
+   },
+   "PatentTypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PatentTypeEditorViewModel.java"
+   },
+   "PersonsEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PersonsEditor.java"
+   },
+   "SimpleEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/SimpleEditor.java"
+   },
+   "TypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/TypeEditorViewModel.java"
+   },
+   "UrlEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/UrlEditor.java"
+   },
+   "YesNoEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/YesNoEditorViewModel.java"
+   },
+   "JournalEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/JournalEditorViewModel.java"
+   },
+   "LinkedEntriesEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedEntriesEditorViewModel.java"
+   },
+   "LinkedFileViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFileViewModel.java"
+   },
+   "URLUtil": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/URLUtil.java"
+   },
+   "WriteMetadataToPdfCommand": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/WriteMetadataToPdfCommand.java"
+   },
+   "LinkedFilesEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFilesEditorViewModel.java"
+   },
+   "OptionEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OptionEditorViewModel.java"
+   },
+   "OwnerEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OwnerEditorViewModel.java"
+   },
+   "PersonsEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PersonsEditorViewModel.java"
+   },
+   "SimpleEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/SimpleEditorViewModel.java"
+   },
+   "UrlEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/UrlEditorViewModel.java"
+   }
+  },
+  "edges": [
+   "CitationKeyEditor->CitationKeyEditorViewModel",
+   "CitationKeyEditor->EditorTextField",
+   "CitationKeyEditor->EditorValidator",
+   "CitationKeyEditor->FieldEditorFX",
+   "CitationKeyEditorViewModel->AbstractEditorViewModel",
+   "DateEditor->DateEditorViewModel",
+   "DateEditor->EditorValidator",
+   "DateEditor->FieldEditorFX",
+   "DateEditorViewModel->AbstractEditorViewModel",
+   "EditorTextArea->ContextMenuAddable",
+   "EditorTextArea->TextInputControlBehavior",
+   "EditorTextField->ContextMenuAddable",
+   "EditorTextField->TextInputControlBehavior",
+   "EditorTypeEditorViewModel->MapBasedEditorViewModel",
+   "FieldEditors->CitationKeyEditor",
+   "FieldEditors->DateEditor",
+   "FieldEditors->EditorTypeEditorViewModel",
+   "FieldEditors->FieldEditorFX",
+   "FieldEditors->GenderEditorViewModel",
+   "FieldEditors->JournalEditor",
+   "FieldEditors->KeywordsEditor",
+   "FieldEditors->LinkedEntriesEditor",
+   "FieldEditors->LinkedFilesEditor",
+   "FieldEditors->MonthEditorViewModel",
+   "FieldEditors->OptionEditor",
+   "FieldEditors->OwnerEditor",
+   "FieldEditors->PaginationEditorViewModel",
+   "FieldEditors->PatentTypeEditorViewModel",
+   "FieldEditors->PersonsEditor",
+   "FieldEditors->SimpleEditor",
+   "FieldEditors->TypeEditorViewModel",
+   "FieldEditors->UrlEditor",
+   "FieldEditors->YesNoEditorViewModel",
+   "GenderEditorViewModel->MapBasedEditorViewModel",
+   "JournalEditor->EditorTextField",
+   "JournalEditor->EditorValidator",
+   "JournalEditor->FieldEditorFX",
+   "JournalEditor->JournalEditorViewModel",
+   "JournalEditorViewModel->AbstractEditorViewModel",
+   "KeywordsEditor->SimpleEditor",
+   "LinkedEntriesEditor->FieldEditorFX",
+   "LinkedEntriesEditor->LinkedEntriesEditorViewModel",
+   "LinkedEntriesEditorViewModel->AbstractEditorViewModel",
+   "LinkedFileViewModel->URLUtil",
+   "LinkedFileViewModel->WriteMetadataToPdfCommand",
+   "LinkedFilesEditor->FieldEditorFX",
+   "LinkedFilesEditor->LinkedFileViewModel",
+   "LinkedFilesEditor->LinkedFilesEditorViewModel",
+   "LinkedFilesEditor->WriteMetadataToPdfCommand",
+   "LinkedFilesEditorViewModel->AbstractEditorViewModel",
+   "LinkedFilesEditorViewModel->LinkedFileViewModel",
+   "MapBasedEditorViewModel->OptionEditorViewModel",
+   "MonthEditorViewModel->OptionEditorViewModel",
+   "OptionEditor->FieldEditorFX",
+   "OptionEditor->OptionEditorViewModel",
+   "OptionEditor->TextInputControlBehavior",
+   "OptionEditorViewModel->AbstractEditorViewModel",
+   "OwnerEditor->EditorTextArea",
+   "OwnerEditor->EditorValidator",
+   "OwnerEditor->FieldEditorFX",
+   "OwnerEditor->OwnerEditorViewModel",
+   "OwnerEditorViewModel->AbstractEditorViewModel",
+   "PaginationEditorViewModel->MapBasedEditorViewModel",
+   "PatentTypeEditorViewModel->MapBasedEditorViewModel",
+   "PersonsEditor->EditorTextArea",
+   "PersonsEditor->EditorTextField",
+   "PersonsEditor->EditorValidator",
+   "PersonsEditor->FieldEditorFX",
+   "PersonsEditor->PersonsEditorViewModel",
+   "PersonsEditorViewModel->AbstractEditorViewModel",
+   "SimpleEditor->EditorTextArea",
+   "SimpleEditor->EditorTextField",
+   "SimpleEditor->EditorValidator",
+   "SimpleEditor->FieldEditorFX",
+   "SimpleEditor->SimpleEditorViewModel",
+   "SimpleEditorViewModel->AbstractEditorViewModel",
+   "TypeEditorViewModel->MapBasedEditorViewModel",
+   "UrlEditor->EditorTextArea",
+   "UrlEditor->EditorValidator",
+   "UrlEditor->FieldEditorFX",
+   "UrlEditor->UrlEditorViewModel",
+   "UrlEditorViewModel->AbstractEditorViewModel",
+   "UrlEditorViewModel->URLUtil",
+   "YesNoEditorViewModel->MapBasedEditorViewModel"
+  ]
+ },
+ "arch-jabref-r4": {
+  "key": "jabref",
+  "components": {
+   "AbstractEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/AbstractEditorViewModel.java"
+   },
+   "EditorValidator": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorValidator.java"
+   },
+   "CitationKeyEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/CitationKeyEditor.java"
+   },
+   "CitationKeyEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/CitationKeyEditorViewModel.java"
+   },
+   "FieldEditorFX": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/FieldEditorFX.java"
+   },
+   "DateEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/DateEditor.java"
+   },
+   "DateEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/DateEditorViewModel.java"
+   },
+   "EditorTextArea": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTextArea.java"
+   },
+   "ContextMenuAddable": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/ContextMenuAddable.java"
+   },
+   "TextInputControlBehavior": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/TextInputControlBehavior.java"
+   },
+   "EditorTextField": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTextField.java"
+   },
+   "EditorTypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTypeEditorViewModel.java"
+   },
+   "MapBasedEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/MapBasedEditorViewModel.java"
+   },
+   "FieldEditors": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/FieldEditors.java"
+   },
+   "FieldNameLabel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/FieldNameLabel.java"
+   },
+   "GenderEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/GenderEditorViewModel.java"
+   },
+   "JournalEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/JournalEditor.java"
+   },
+   "JournalEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/JournalEditorViewModel.java"
+   },
+   "KeywordsEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/KeywordsEditor.java"
+   },
+   "SimpleEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/SimpleEditor.java"
+   },
+   "LinkedEntriesEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedEntriesEditor.java"
+   },
+   "LinkedEntriesEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedEntriesEditorViewModel.java"
+   },
+   "LinkedFileViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFileViewModel.java"
+   },
+   "WriteMetadataToPdfCommand": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/WriteMetadataToPdfCommand.java"
+   },
+   "LinkedFilesEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFilesEditor.java"
+   },
+   "LinkedFilesEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFilesEditorViewModel.java"
+   },
+   "OptionEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OptionEditorViewModel.java"
+   },
+   "MonthEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/MonthEditorViewModel.java"
+   },
+   "OptionEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OptionEditor.java"
+   },
+   "OwnerEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OwnerEditor.java"
+   },
+   "OwnerEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OwnerEditorViewModel.java"
+   },
+   "PaginationEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PaginationEditorViewModel.java"
+   },
+   "PatentTypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PatentTypeEditorViewModel.java"
+   },
+   "PersonsEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PersonsEditor.java"
+   },
+   "PersonsEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PersonsEditorViewModel.java"
+   },
+   "SimpleEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/SimpleEditorViewModel.java"
+   },
+   "TypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/TypeEditorViewModel.java"
+   },
+   "UrlEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/UrlEditor.java"
+   },
+   "UrlEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/UrlEditorViewModel.java"
+   },
+   "URLUtil": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/URLUtil.java"
+   },
+   "YesNoEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/YesNoEditorViewModel.java"
+   }
+  },
+  "edges": [
+   "AbstractEditorViewModel->EditorValidator",
+   "CitationKeyEditor->CitationKeyEditorViewModel",
+   "CitationKeyEditor->FieldEditorFX",
+   "CitationKeyEditorViewModel->AbstractEditorViewModel",
+   "DateEditor->DateEditorViewModel",
+   "DateEditor->FieldEditorFX",
+   "DateEditorViewModel->AbstractEditorViewModel",
+   "EditorTextArea->ContextMenuAddable",
+   "EditorTextArea->TextInputControlBehavior",
+   "EditorTextField->ContextMenuAddable",
+   "EditorTextField->TextInputControlBehavior",
+   "EditorTypeEditorViewModel->MapBasedEditorViewModel",
+   "FieldEditors->FieldEditorFX",
+   "FieldEditors->FieldNameLabel",
+   "GenderEditorViewModel->MapBasedEditorViewModel",
+   "JournalEditor->FieldEditorFX",
+   "JournalEditor->JournalEditorViewModel",
+   "JournalEditorViewModel->AbstractEditorViewModel",
+   "KeywordsEditor->SimpleEditor",
+   "LinkedEntriesEditor->FieldEditorFX",
+   "LinkedEntriesEditor->LinkedEntriesEditorViewModel",
+   "LinkedEntriesEditorViewModel->AbstractEditorViewModel",
+   "LinkedFileViewModel->WriteMetadataToPdfCommand",
+   "LinkedFilesEditor->FieldEditorFX",
+   "LinkedFilesEditor->LinkedFileViewModel",
+   "LinkedFilesEditor->LinkedFilesEditorViewModel",
+   "LinkedFilesEditorViewModel->AbstractEditorViewModel",
+   "LinkedFilesEditorViewModel->LinkedFileViewModel",
+   "MapBasedEditorViewModel->OptionEditorViewModel",
+   "MonthEditorViewModel->MapBasedEditorViewModel",
+   "OptionEditor->FieldEditorFX",
+   "OptionEditor->OptionEditorViewModel",
+   "OptionEditorViewModel->AbstractEditorViewModel",
+   "OwnerEditor->FieldEditorFX",
+   "OwnerEditor->OwnerEditorViewModel",
+   "OwnerEditorViewModel->AbstractEditorViewModel",
+   "PaginationEditorViewModel->MapBasedEditorViewModel",
+   "PatentTypeEditorViewModel->MapBasedEditorViewModel",
+   "PersonsEditor->FieldEditorFX",
+   "PersonsEditor->PersonsEditorViewModel",
+   "PersonsEditorViewModel->AbstractEditorViewModel",
+   "SimpleEditor->EditorTextArea",
+   "SimpleEditor->EditorTextField",
+   "SimpleEditor->FieldEditorFX",
+   "SimpleEditor->SimpleEditorViewModel",
+   "SimpleEditorViewModel->AbstractEditorViewModel",
+   "TypeEditorViewModel->MapBasedEditorViewModel",
+   "UrlEditor->FieldEditorFX",
+   "UrlEditor->UrlEditorViewModel",
+   "UrlEditorViewModel->AbstractEditorViewModel",
+   "UrlEditorViewModel->URLUtil",
+   "YesNoEditorViewModel->MapBasedEditorViewModel"
+  ]
+ },
+ "arch-jabref-r5": {
+  "key": "jabref",
+  "components": {
+   "CitationKeyEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/CitationKeyEditor.java"
+   },
+   "CitationKeyEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/CitationKeyEditorViewModel.java"
+   },
+   "EditorTextField": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTextField.java"
+   },
+   "FieldEditorFX": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/FieldEditorFX.java"
+   },
+   "AbstractEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/AbstractEditorViewModel.java"
+   },
+   "EditorValidator": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorValidator.java"
+   },
+   "DateEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/DateEditor.java"
+   },
+   "DateEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/DateEditorViewModel.java"
+   },
+   "EditorTextArea": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTextArea.java"
+   },
+   "ContextMenuAddable": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/ContextMenuAddable.java"
+   },
+   "TextInputControlBehavior": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/TextInputControlBehavior.java"
+   },
+   "EditorTypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTypeEditorViewModel.java"
+   },
+   "MapBasedEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/MapBasedEditorViewModel.java"
+   },
+   "FieldEditors": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/FieldEditors.java"
+   },
+   "FieldNameLabel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/FieldNameLabel.java"
+   },
+   "GenderEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/GenderEditorViewModel.java"
+   },
+   "JournalEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/JournalEditor.java"
+   },
+   "KeywordsEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/KeywordsEditor.java"
+   },
+   "LinkedEntriesEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedEntriesEditor.java"
+   },
+   "LinkedFilesEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFilesEditor.java"
+   },
+   "MonthEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/MonthEditorViewModel.java"
+   },
+   "OptionEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OptionEditor.java"
+   },
+   "OwnerEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OwnerEditor.java"
+   },
+   "PaginationEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PaginationEditorViewModel.java"
+   },
+   "PatentTypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PatentTypeEditorViewModel.java"
+   },
+   "PersonsEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PersonsEditor.java"
+   },
+   "SimpleEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/SimpleEditor.java"
+   },
+   "TypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/TypeEditorViewModel.java"
+   },
+   "UrlEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/UrlEditor.java"
+   },
+   "YesNoEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/YesNoEditorViewModel.java"
+   },
+   "JournalEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/JournalEditorViewModel.java"
+   },
+   "LinkedEntriesEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedEntriesEditorViewModel.java"
+   },
+   "LinkedFileViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFileViewModel.java"
+   },
+   "WriteMetadataToPdfCommand": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/WriteMetadataToPdfCommand.java"
+   },
+   "LinkedFilesEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFilesEditorViewModel.java"
+   },
+   "OptionEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OptionEditorViewModel.java"
+   },
+   "OwnerEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OwnerEditorViewModel.java"
+   },
+   "PersonsEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PersonsEditorViewModel.java"
+   },
+   "SimpleEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/SimpleEditorViewModel.java"
+   },
+   "UrlEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/UrlEditorViewModel.java"
+   },
+   "URLUtil": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/URLUtil.java"
+   }
+  },
+  "edges": [
+   "CitationKeyEditor->CitationKeyEditorViewModel",
+   "CitationKeyEditor->EditorTextField",
+   "CitationKeyEditor->FieldEditorFX",
+   "CitationKeyEditorViewModel->AbstractEditorViewModel",
+   "CitationKeyEditorViewModel->EditorValidator",
+   "DateEditor->DateEditorViewModel",
+   "DateEditor->EditorTextField",
+   "DateEditor->FieldEditorFX",
+   "DateEditorViewModel->AbstractEditorViewModel",
+   "EditorTextArea->ContextMenuAddable",
+   "EditorTextArea->TextInputControlBehavior",
+   "EditorTextField->ContextMenuAddable",
+   "EditorTextField->TextInputControlBehavior",
+   "EditorTypeEditorViewModel->MapBasedEditorViewModel",
+   "FieldEditors->CitationKeyEditor",
+   "FieldEditors->DateEditor",
+   "FieldEditors->EditorTypeEditorViewModel",
+   "FieldEditors->EditorValidator",
+   "FieldEditors->FieldEditorFX",
+   "FieldEditors->FieldNameLabel",
+   "FieldEditors->GenderEditorViewModel",
+   "FieldEditors->JournalEditor",
+   "FieldEditors->KeywordsEditor",
+   "FieldEditors->LinkedEntriesEditor",
+   "FieldEditors->LinkedFilesEditor",
+   "FieldEditors->MonthEditorViewModel",
+   "FieldEditors->OptionEditor",
+   "FieldEditors->OwnerEditor",
+   "FieldEditors->PaginationEditorViewModel",
+   "FieldEditors->PatentTypeEditorViewModel",
+   "FieldEditors->PersonsEditor",
+   "FieldEditors->SimpleEditor",
+   "FieldEditors->TypeEditorViewModel",
+   "FieldEditors->UrlEditor",
+   "FieldEditors->YesNoEditorViewModel",
+   "GenderEditorViewModel->MapBasedEditorViewModel",
+   "JournalEditor->EditorTextField",
+   "JournalEditor->FieldEditorFX",
+   "JournalEditor->JournalEditorViewModel",
+   "JournalEditorViewModel->AbstractEditorViewModel",
+   "KeywordsEditor->SimpleEditor",
+   "LinkedEntriesEditor->FieldEditorFX",
+   "LinkedEntriesEditor->LinkedEntriesEditorViewModel",
+   "LinkedEntriesEditorViewModel->AbstractEditorViewModel",
+   "LinkedFileViewModel->WriteMetadataToPdfCommand",
+   "LinkedFilesEditor->FieldEditorFX",
+   "LinkedFilesEditor->LinkedFileViewModel",
+   "LinkedFilesEditor->LinkedFilesEditorViewModel",
+   "LinkedFilesEditor->WriteMetadataToPdfCommand",
+   "LinkedFilesEditorViewModel->AbstractEditorViewModel",
+   "LinkedFilesEditorViewModel->LinkedFileViewModel",
+   "MapBasedEditorViewModel->OptionEditorViewModel",
+   "MonthEditorViewModel->OptionEditorViewModel",
+   "OptionEditor->FieldEditorFX",
+   "OptionEditor->OptionEditorViewModel",
+   "OptionEditorViewModel->AbstractEditorViewModel",
+   "OwnerEditor->EditorTextField",
+   "OwnerEditor->FieldEditorFX",
+   "OwnerEditor->OwnerEditorViewModel",
+   "OwnerEditorViewModel->AbstractEditorViewModel",
+   "PaginationEditorViewModel->MapBasedEditorViewModel",
+   "PatentTypeEditorViewModel->MapBasedEditorViewModel",
+   "PersonsEditor->FieldEditorFX",
+   "PersonsEditor->PersonsEditorViewModel",
+   "PersonsEditorViewModel->AbstractEditorViewModel",
+   "SimpleEditor->EditorTextArea",
+   "SimpleEditor->EditorTextField",
+   "SimpleEditor->FieldEditorFX",
+   "SimpleEditor->SimpleEditorViewModel",
+   "SimpleEditorViewModel->AbstractEditorViewModel",
+   "SimpleEditorViewModel->EditorValidator",
+   "TypeEditorViewModel->MapBasedEditorViewModel",
+   "UrlEditor->EditorTextField",
+   "UrlEditor->FieldEditorFX",
+   "UrlEditor->UrlEditorViewModel",
+   "UrlEditorViewModel->AbstractEditorViewModel",
+   "UrlEditorViewModel->URLUtil",
+   "YesNoEditorViewModel->MapBasedEditorViewModel"
+  ]
+ },
+ "arch-maven0-r2": {
+  "key": "maven0",
+  "components": {
+   "AbstractModelBuildingListener": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/AbstractModelBuildingListener.java"
+   },
+   "ModelBuildingListener": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingListener.java"
+   },
+   "DefaultModelBuilder": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java"
+   },
+   "DefaultModelBuildingEvent": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingEvent.java"
+   },
+   "DefaultModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java"
+   },
+   "DefaultModelBuildingResult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingResult.java"
+   },
+   "DefaultModelProblemCollector": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java"
+   },
+   "FileModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/FileModelSource.java"
+   },
+   "FilterModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java"
+   },
+   "ModelBuilder": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuilder.java"
+   },
+   "ModelBuildingEventCatapult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEventCatapult.java"
+   },
+   "ModelBuildingException": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java"
+   },
+   "ModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingRequest.java"
+   },
+   "ModelBuildingResult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingResult.java"
+   },
+   "ModelCache": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCache.java"
+   },
+   "ModelCacheTag": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCacheTag.java"
+   },
+   "ModelData": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelData.java"
+   },
+   "ModelProblemCollector": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollector.java"
+   },
+   "ModelProblemUtils": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemUtils.java"
+   },
+   "ModelProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProcessor.java"
+   },
+   "ModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelSource.java"
+   },
+   "Result": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/Result.java"
+   },
+   "DefaultModelBuilderFactory": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilderFactory.java"
+   },
+   "DefaultModelProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProcessor.java"
+   },
+   "ModelBuildingEvent": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEvent.java"
+   },
+   "ModelProblem": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblem.java"
+   },
+   "DefaultModelProblem": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblem.java"
+   },
+   "ModelProblemCollectorExt": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorExt.java"
+   },
+   "ModelProblemCollectorRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorRequest.java"
+   },
+   "ModelSource2": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelSource2.java"
+   },
+   "StringModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/StringModelSource.java"
+   },
+   "UrlModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/UrlModelSource.java"
+   }
+  },
+  "edges": [
+   "AbstractModelBuildingListener->ModelBuildingListener",
+   "DefaultModelBuilder->DefaultModelBuildingEvent",
+   "DefaultModelBuilder->DefaultModelBuildingRequest",
+   "DefaultModelBuilder->DefaultModelBuildingResult",
+   "DefaultModelBuilder->DefaultModelProblemCollector",
+   "DefaultModelBuilder->FileModelSource",
+   "DefaultModelBuilder->FilterModelBuildingRequest",
+   "DefaultModelBuilder->ModelBuilder",
+   "DefaultModelBuilder->ModelBuildingEventCatapult",
+   "DefaultModelBuilder->ModelBuildingException",
+   "DefaultModelBuilder->ModelBuildingListener",
+   "DefaultModelBuilder->ModelBuildingRequest",
+   "DefaultModelBuilder->ModelBuildingResult",
+   "DefaultModelBuilder->ModelCache",
+   "DefaultModelBuilder->ModelCacheTag",
+   "DefaultModelBuilder->ModelData",
+   "DefaultModelBuilder->ModelProblemCollector",
+   "DefaultModelBuilder->ModelProblemUtils",
+   "DefaultModelBuilder->ModelProcessor",
+   "DefaultModelBuilder->ModelSource",
+   "DefaultModelBuilder->Result",
+   "DefaultModelBuilderFactory->DefaultModelBuilder",
+   "DefaultModelBuilderFactory->DefaultModelProcessor",
+   "DefaultModelBuildingEvent->ModelBuildingEvent",
+   "DefaultModelBuildingEvent->ModelBuildingRequest",
+   "DefaultModelBuildingEvent->ModelProblemCollector",
+   "DefaultModelBuildingRequest->FileModelSource",
+   "DefaultModelBuildingRequest->ModelBuildingListener",
+   "DefaultModelBuildingRequest->ModelBuildingRequest",
+   "DefaultModelBuildingRequest->ModelCache",
+   "DefaultModelBuildingRequest->ModelSource",
+   "DefaultModelBuildingResult->ModelBuildingResult",
+   "DefaultModelBuildingResult->ModelProblem",
+   "DefaultModelProblem->ModelProblem",
+   "DefaultModelProblemCollector->DefaultModelBuildingResult",
+   "DefaultModelProblemCollector->DefaultModelProblem",
+   "DefaultModelProblemCollector->ModelProblemCollectorExt",
+   "DefaultModelProblemCollector->ModelProblemCollectorRequest",
+   "DefaultModelProcessor->ModelProcessor",
+   "DefaultModelProcessor->ModelSource",
+   "FileModelSource->ModelSource2",
+   "FilterModelBuildingRequest->ModelBuildingRequest",
+   "ModelBuilder->ModelBuildingException",
+   "ModelBuilder->ModelBuildingRequest",
+   "ModelBuilder->ModelBuildingResult",
+   "ModelBuilder->Result",
+   "ModelBuildingEvent->ModelBuildingRequest",
+   "ModelBuildingEvent->ModelProblemCollector",
+   "ModelBuildingEventCatapult->ModelBuildingEvent",
+   "ModelBuildingEventCatapult->ModelBuildingListener",
+   "ModelBuildingException->DefaultModelBuildingResult",
+   "ModelBuildingException->ModelBuildingResult",
+   "ModelBuildingException->ModelProblem",
+   "ModelBuildingListener->ModelBuildingEvent",
+   "ModelBuildingRequest->ModelBuildingListener",
+   "ModelBuildingRequest->ModelCache",
+   "ModelBuildingRequest->ModelSource",
+   "ModelBuildingResult->ModelProblem",
+   "ModelCacheTag->ModelCache",
+   "ModelCacheTag->ModelData",
+   "ModelData->ModelSource",
+   "ModelProblemCollectorExt->ModelProblemCollector",
+   "ModelProblemCollectorExt->ModelProblemCollectorRequest",
+   "ModelProblemCollectorRequest->ModelProblem",
+   "ModelProblemUtils->ModelProblem",
+   "ModelSource2->ModelSource",
+   "Result->ModelProblem",
+   "StringModelSource->ModelSource",
+   "UrlModelSource->ModelSource"
+  ]
+ },
+ "arch-maven0-r3": {
+  "key": "maven0",
+  "components": {
+   "AbstractModelBuildingListener": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/AbstractModelBuildingListener.java"
+   },
+   "ModelBuildingListener": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingListener.java"
+   },
+   "DefaultModelBuilder": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java"
+   },
+   "DefaultModelBuildingEvent": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingEvent.java"
+   },
+   "DefaultModelBuildingResult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingResult.java"
+   },
+   "DefaultModelProblemCollector": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java"
+   },
+   "FilterModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java"
+   },
+   "ModelBuilder": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuilder.java"
+   },
+   "ModelBuildingEventCatapult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEventCatapult.java"
+   },
+   "ModelBuildingException": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java"
+   },
+   "ModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingRequest.java"
+   },
+   "ModelBuildingResult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingResult.java"
+   },
+   "ModelCache": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCache.java"
+   },
+   "ModelCacheTag": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCacheTag.java"
+   },
+   "ModelData": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelData.java"
+   },
+   "ModelProblemCollectorExt": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorExt.java"
+   },
+   "ModelProblemUtils": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemUtils.java"
+   },
+   "ModelProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProcessor.java"
+   },
+   "ModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelSource.java"
+   },
+   "Result": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/Result.java"
+   },
+   "DefaultModelBuilderFactory": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilderFactory.java"
+   },
+   "ModelBuildingEvent": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEvent.java"
+   },
+   "ModelProblemCollector": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollector.java"
+   },
+   "DefaultModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java"
+   },
+   "ModelProblem": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblem.java"
+   },
+   "DefaultModelProblem": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblem.java"
+   },
+   "ModelProblemCollectorRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorRequest.java"
+   },
+   "DefaultModelProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProcessor.java"
+   },
+   "FileModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/FileModelSource.java"
+   },
+   "ModelSource2": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelSource2.java"
+   },
+   "StringModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/StringModelSource.java"
+   },
+   "UrlModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/UrlModelSource.java"
+   }
+  },
+  "edges": [
+   "AbstractModelBuildingListener->ModelBuildingListener",
+   "DefaultModelBuilder->DefaultModelBuildingEvent",
+   "DefaultModelBuilder->DefaultModelBuildingResult",
+   "DefaultModelBuilder->DefaultModelProblemCollector",
+   "DefaultModelBuilder->FilterModelBuildingRequest",
+   "DefaultModelBuilder->ModelBuilder",
+   "DefaultModelBuilder->ModelBuildingEventCatapult",
+   "DefaultModelBuilder->ModelBuildingException",
+   "DefaultModelBuilder->ModelBuildingListener",
+   "DefaultModelBuilder->ModelBuildingRequest",
+   "DefaultModelBuilder->ModelBuildingResult",
+   "DefaultModelBuilder->ModelCache",
+   "DefaultModelBuilder->ModelCacheTag",
+   "DefaultModelBuilder->ModelData",
+   "DefaultModelBuilder->ModelProblemCollectorExt",
+   "DefaultModelBuilder->ModelProblemUtils",
+   "DefaultModelBuilder->ModelProcessor",
+   "DefaultModelBuilder->ModelSource",
+   "DefaultModelBuilder->Result",
+   "DefaultModelBuilderFactory->DefaultModelBuilder",
+   "DefaultModelBuildingEvent->ModelBuildingEvent",
+   "DefaultModelBuildingEvent->ModelProblemCollector",
+   "DefaultModelBuildingRequest->ModelBuildingListener",
+   "DefaultModelBuildingRequest->ModelBuildingRequest",
+   "DefaultModelBuildingRequest->ModelCache",
+   "DefaultModelBuildingRequest->ModelSource",
+   "DefaultModelBuildingResult->ModelBuildingResult",
+   "DefaultModelBuildingResult->ModelProblem",
+   "DefaultModelProblem->ModelProblem",
+   "DefaultModelProblemCollector->DefaultModelProblem",
+   "DefaultModelProblemCollector->ModelBuildingRequest",
+   "DefaultModelProblemCollector->ModelProblem",
+   "DefaultModelProblemCollector->ModelProblemCollectorExt",
+   "DefaultModelProblemCollector->ModelProblemCollectorRequest",
+   "DefaultModelProcessor->FileModelSource",
+   "DefaultModelProcessor->ModelProcessor",
+   "DefaultModelProcessor->ModelSource",
+   "FileModelSource->ModelSource2",
+   "FilterModelBuildingRequest->ModelBuildingRequest",
+   "ModelBuilder->ModelBuildingException",
+   "ModelBuilder->ModelBuildingRequest",
+   "ModelBuilder->ModelBuildingResult",
+   "ModelBuildingEvent->ModelProblemCollector",
+   "ModelBuildingEventCatapult->ModelBuildingEvent",
+   "ModelBuildingEventCatapult->ModelBuildingListener",
+   "ModelBuildingException->ModelBuildingResult",
+   "ModelBuildingException->ModelProblem",
+   "ModelBuildingException->ModelProblemUtils",
+   "ModelBuildingListener->ModelBuildingEvent",
+   "ModelBuildingRequest->ModelBuildingListener",
+   "ModelBuildingRequest->ModelCache",
+   "ModelBuildingRequest->ModelSource",
+   "ModelBuildingResult->ModelProblem",
+   "ModelCacheTag->ModelData",
+   "ModelData->ModelSource",
+   "ModelProblemCollector->ModelProblemCollectorRequest",
+   "ModelProblemCollectorExt->ModelProblemCollector",
+   "ModelProblemCollectorRequest->ModelProblem",
+   "ModelProblemUtils->ModelBuildingResult",
+   "ModelProblemUtils->ModelProblem",
+   "ModelProcessor->ModelSource",
+   "ModelSource2->ModelSource",
+   "StringModelSource->ModelSource2",
+   "UrlModelSource->ModelSource2"
+  ]
+ },
+ "arch-maven0-r4": {
+  "key": "maven0",
+  "components": {
+   "AbstractModelBuildingListener": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/AbstractModelBuildingListener.java"
+   },
+   "ModelBuildingListener": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingListener.java"
+   },
+   "DefaultModelBuilder": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java"
+   },
+   "DefaultModelBuildingEvent": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingEvent.java"
+   },
+   "DefaultModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java"
+   },
+   "DefaultModelBuildingResult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingResult.java"
+   },
+   "DefaultModelProblemCollector": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java"
+   },
+   "FileModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/FileModelSource.java"
+   },
+   "FilterModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java"
+   },
+   "ModelBuilder": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuilder.java"
+   },
+   "ModelBuildingEventCatapult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEventCatapult.java"
+   },
+   "ModelBuildingException": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java"
+   },
+   "ModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingRequest.java"
+   },
+   "ModelBuildingResult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingResult.java"
+   },
+   "ModelCache": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCache.java"
+   },
+   "ModelData": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelData.java"
+   },
+   "ModelProblemUtils": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemUtils.java"
+   },
+   "ModelProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProcessor.java"
+   },
+   "ModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelSource.java"
+   },
+   "Result": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/Result.java"
+   },
+   "DefaultModelBuilderFactory": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilderFactory.java"
+   },
+   "DefaultModelProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProcessor.java"
+   },
+   "ModelBuildingEvent": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEvent.java"
+   },
+   "ModelProblem": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblem.java"
+   },
+   "DefaultModelProblem": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblem.java"
+   },
+   "ModelProblemCollectorExt": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorExt.java"
+   },
+   "ModelProblemCollectorRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorRequest.java"
+   },
+   "ModelSource2": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelSource2.java"
+   },
+   "ModelProblemCollector": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollector.java"
+   },
+   "ModelCacheTag": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCacheTag.java"
+   },
+   "StringModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/StringModelSource.java"
+   },
+   "UrlModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/UrlModelSource.java"
+   }
+  },
+  "edges": [
+   "AbstractModelBuildingListener->ModelBuildingListener",
+   "DefaultModelBuilder->DefaultModelBuildingEvent",
+   "DefaultModelBuilder->DefaultModelBuildingRequest",
+   "DefaultModelBuilder->DefaultModelBuildingResult",
+   "DefaultModelBuilder->DefaultModelProblemCollector",
+   "DefaultModelBuilder->FileModelSource",
+   "DefaultModelBuilder->FilterModelBuildingRequest",
+   "DefaultModelBuilder->ModelBuilder",
+   "DefaultModelBuilder->ModelBuildingEventCatapult",
+   "DefaultModelBuilder->ModelBuildingException",
+   "DefaultModelBuilder->ModelBuildingListener",
+   "DefaultModelBuilder->ModelBuildingRequest",
+   "DefaultModelBuilder->ModelBuildingResult",
+   "DefaultModelBuilder->ModelCache",
+   "DefaultModelBuilder->ModelData",
+   "DefaultModelBuilder->ModelProblemUtils",
+   "DefaultModelBuilder->ModelProcessor",
+   "DefaultModelBuilder->ModelSource",
+   "DefaultModelBuilder->Result",
+   "DefaultModelBuilderFactory->DefaultModelBuilder",
+   "DefaultModelBuilderFactory->DefaultModelProcessor",
+   "DefaultModelBuildingEvent->ModelBuildingEvent",
+   "DefaultModelBuildingRequest->FileModelSource",
+   "DefaultModelBuildingRequest->ModelBuildingListener",
+   "DefaultModelBuildingRequest->ModelBuildingRequest",
+   "DefaultModelBuildingRequest->ModelCache",
+   "DefaultModelBuildingRequest->ModelSource",
+   "DefaultModelBuildingResult->ModelBuildingResult",
+   "DefaultModelBuildingResult->ModelProblem",
+   "DefaultModelProblem->ModelProblem",
+   "DefaultModelProblemCollector->DefaultModelBuildingResult",
+   "DefaultModelProblemCollector->DefaultModelProblem",
+   "DefaultModelProblemCollector->ModelProblemCollectorExt",
+   "DefaultModelProblemCollector->ModelProblemCollectorRequest",
+   "DefaultModelProcessor->ModelProcessor",
+   "DefaultModelProcessor->ModelSource",
+   "FileModelSource->ModelSource2",
+   "FilterModelBuildingRequest->ModelBuildingRequest",
+   "ModelBuilder->ModelBuildingException",
+   "ModelBuilder->ModelBuildingRequest",
+   "ModelBuilder->ModelBuildingResult",
+   "ModelBuilder->Result",
+   "ModelBuildingEvent->ModelBuildingRequest",
+   "ModelBuildingEvent->ModelProblemCollector",
+   "ModelBuildingEventCatapult->ModelBuildingEvent",
+   "ModelBuildingEventCatapult->ModelBuildingListener",
+   "ModelBuildingException->DefaultModelBuildingResult",
+   "ModelBuildingException->ModelBuildingResult",
+   "ModelBuildingException->ModelProblem",
+   "ModelBuildingException->ModelProblemUtils",
+   "ModelBuildingListener->ModelBuildingEvent",
+   "ModelBuildingRequest->ModelBuildingListener",
+   "ModelBuildingRequest->ModelCache",
+   "ModelBuildingRequest->ModelSource",
+   "ModelBuildingResult->ModelProblem",
+   "ModelCache->ModelCacheTag",
+   "ModelCacheTag->ModelData",
+   "ModelData->ModelSource",
+   "ModelProblemCollector->ModelProblemCollectorRequest",
+   "ModelProblemCollectorExt->ModelProblemCollector",
+   "ModelProblemUtils->ModelBuildingResult",
+   "ModelProblemUtils->ModelProblem",
+   "ModelProcessor->ModelSource",
+   "ModelSource2->ModelSource",
+   "Result->ModelProblem",
+   "StringModelSource->ModelSource",
+   "UrlModelSource->ModelSource"
+  ]
+ },
+ "arch-maven0-r5": {
+  "key": "maven0",
+  "components": {
+   "AbstractModelBuildingListener": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/AbstractModelBuildingListener.java"
+   },
+   "ModelBuildingListener": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingListener.java"
+   },
+   "DefaultModelBuilder": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java"
+   },
+   "DefaultModelBuildingEvent": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingEvent.java"
+   },
+   "DefaultModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java"
+   },
+   "DefaultModelBuildingResult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingResult.java"
+   },
+   "DefaultModelProblemCollector": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java"
+   },
+   "FileModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/FileModelSource.java"
+   },
+   "FilterModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java"
+   },
+   "ModelBuilder": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuilder.java"
+   },
+   "ModelBuildingEventCatapult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEventCatapult.java"
+   },
+   "ModelBuildingException": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java"
+   },
+   "ModelCache": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCache.java"
+   },
+   "ModelCacheTag": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCacheTag.java"
+   },
+   "ModelData": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelData.java"
+   },
+   "ModelProblemUtils": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemUtils.java"
+   },
+   "ModelProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProcessor.java"
+   },
+   "DefaultModelBuilderFactory": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilderFactory.java"
+   },
+   "DefaultModelProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProcessor.java"
+   },
+   "ModelBuildingEvent": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEvent.java"
+   },
+   "ModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingRequest.java"
+   },
+   "ModelBuildingResult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingResult.java"
+   },
+   "ModelProblem": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblem.java"
+   },
+   "DefaultModelProblem": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblem.java"
+   },
+   "ModelProblemCollectorExt": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorExt.java"
+   },
+   "ModelSource2": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelSource2.java"
+   },
+   "ModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelSource.java"
+   },
+   "ModelProblemCollector": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollector.java"
+   },
+   "ModelProblemCollectorRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorRequest.java"
+   },
+   "StringModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/StringModelSource.java"
+   },
+   "UrlModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/UrlModelSource.java"
+   }
+  },
+  "edges": [
+   "AbstractModelBuildingListener->ModelBuildingListener",
+   "DefaultModelBuilder->DefaultModelBuildingEvent",
+   "DefaultModelBuilder->DefaultModelBuildingRequest",
+   "DefaultModelBuilder->DefaultModelBuildingResult",
+   "DefaultModelBuilder->DefaultModelProblemCollector",
+   "DefaultModelBuilder->FileModelSource",
+   "DefaultModelBuilder->FilterModelBuildingRequest",
+   "DefaultModelBuilder->ModelBuilder",
+   "DefaultModelBuilder->ModelBuildingEventCatapult",
+   "DefaultModelBuilder->ModelBuildingException",
+   "DefaultModelBuilder->ModelCache",
+   "DefaultModelBuilder->ModelCacheTag",
+   "DefaultModelBuilder->ModelData",
+   "DefaultModelBuilder->ModelProblemUtils",
+   "DefaultModelBuilder->ModelProcessor",
+   "DefaultModelBuilderFactory->DefaultModelBuilder",
+   "DefaultModelBuilderFactory->DefaultModelProcessor",
+   "DefaultModelBuildingEvent->ModelBuildingEvent",
+   "DefaultModelBuildingRequest->FileModelSource",
+   "DefaultModelBuildingRequest->ModelBuildingRequest",
+   "DefaultModelBuildingResult->ModelBuildingResult",
+   "DefaultModelBuildingResult->ModelProblem",
+   "DefaultModelProblem->ModelProblem",
+   "DefaultModelProblem->ModelProblemUtils",
+   "DefaultModelProblemCollector->DefaultModelBuildingResult",
+   "DefaultModelProblemCollector->DefaultModelProblem",
+   "DefaultModelProblemCollector->ModelProblemCollectorExt",
+   "DefaultModelProblemCollector->ModelProblemUtils",
+   "DefaultModelProcessor->ModelProcessor",
+   "FileModelSource->ModelSource2",
+   "FilterModelBuildingRequest->ModelBuildingRequest",
+   "ModelBuilder->ModelBuildingException",
+   "ModelBuilder->ModelBuildingRequest",
+   "ModelBuilder->ModelBuildingResult",
+   "ModelBuildingEventCatapult->ModelBuildingListener",
+   "ModelBuildingException->ModelBuildingResult",
+   "ModelBuildingException->ModelProblem",
+   "ModelBuildingException->ModelProblemUtils",
+   "ModelBuildingListener->ModelBuildingEvent",
+   "ModelBuildingRequest->ModelBuildingListener",
+   "ModelBuildingRequest->ModelCache",
+   "ModelBuildingRequest->ModelSource",
+   "ModelBuildingResult->ModelProblem",
+   "ModelCacheTag->ModelData",
+   "ModelProblemCollector->ModelProblemCollectorRequest",
+   "ModelProblemCollectorExt->ModelProblemCollector",
+   "ModelSource2->ModelSource",
+   "StringModelSource->ModelSource",
+   "UrlModelSource->ModelSource2"
+  ]
+ },
+ "arch-maven1-r2": {
+  "key": "maven1",
+  "components": {
+   "DefaultDependencyResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionRequest.java"
+   },
+   "DependencyResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionRequest.java"
+   },
+   "MavenProject": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+   },
+   "DefaultDependencyResolutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionResult.java"
+   },
+   "DependencyResolutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionResult.java"
+   },
+   "DefaultMavenProjectBuilder": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java"
+   },
+   "InvalidProjectModelException": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/InvalidProjectModelException.java"
+   },
+   "MavenProjectBuilder": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/MavenProjectBuilder.java"
+   },
+   "ProjectBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java"
+   },
+   "ProjectBuilderConfiguration": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ProjectBuilderConfiguration.java"
+   },
+   "ProjectBuildingException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingException.java"
+   },
+   "ProjectBuildingRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingRequest.java"
+   },
+   "DefaultMavenProjectHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultMavenProjectHelper.java"
+   },
+   "DuplicateArtifactAttachmentException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DuplicateArtifactAttachmentException.java"
+   },
+   "MavenProjectHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/MavenProjectHelper.java"
+   },
+   "DefaultModelBuildingListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java"
+   },
+   "ProjectBuildingHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingHelper.java"
+   },
+   "DefaultProjectBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java"
+   },
+   "DefaultProjectDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java"
+   },
+   "DependencyResolutionException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionException.java"
+   },
+   "ProjectBuildingResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingResult.java"
+   },
+   "ProjectModelResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectModelResolver.java"
+   },
+   "ReactorModelCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ReactorModelCache.java"
+   },
+   "ReactorModelPool": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ReactorModelPool.java"
+   },
+   "RepositorySessionDecorator": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/RepositorySessionDecorator.java"
+   },
+   "DefaultProjectBuilderConfiguration": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/DefaultProjectBuilderConfiguration.java"
+   },
+   "DefaultProjectBuildingHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java"
+   },
+   "ExtensionDescriptorBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptorBuilder.java"
+   },
+   "ProjectRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectRealmCache.java"
+   },
+   "DefaultProjectBuildingRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingRequest.java"
+   },
+   "DefaultProjectBuildingResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingResult.java"
+   },
+   "ProjectDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectDependenciesResolver.java"
+   },
+   "DefaultProjectRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectRealmCache.java"
+   },
+   "ExtensionDescriptor": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptor.java"
+   },
+   "InvalidProjectVersionException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/InvalidProjectVersionException.java"
+   },
+   "MissingRepositoryElementException": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/MissingRepositoryElementException.java"
+   },
+   "ModelUtils": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ModelUtils.java"
+   },
+   "ProjectSorter": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectSorter.java"
+   },
+   "DuplicateProjectException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DuplicateProjectException.java"
+   },
+   "ProjectUtils": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ProjectUtils.java"
+   }
+  },
+  "edges": [
+   "DefaultDependencyResolutionRequest->DependencyResolutionRequest",
+   "DefaultDependencyResolutionRequest->MavenProject",
+   "DefaultDependencyResolutionResult->DependencyResolutionResult",
+   "DefaultMavenProjectBuilder->InvalidProjectModelException",
+   "DefaultMavenProjectBuilder->MavenProject",
+   "DefaultMavenProjectBuilder->MavenProjectBuilder",
+   "DefaultMavenProjectBuilder->ProjectBuilder",
+   "DefaultMavenProjectBuilder->ProjectBuilderConfiguration",
+   "DefaultMavenProjectBuilder->ProjectBuildingException",
+   "DefaultMavenProjectBuilder->ProjectBuildingRequest",
+   "DefaultMavenProjectHelper->DuplicateArtifactAttachmentException",
+   "DefaultMavenProjectHelper->MavenProject",
+   "DefaultMavenProjectHelper->MavenProjectHelper",
+   "DefaultModelBuildingListener->MavenProject",
+   "DefaultModelBuildingListener->ProjectBuildingHelper",
+   "DefaultModelBuildingListener->ProjectBuildingRequest",
+   "DefaultProjectBuilder->DefaultModelBuildingListener",
+   "DefaultProjectBuilder->DefaultProjectDependenciesResolver",
+   "DefaultProjectBuilder->DependencyResolutionException",
+   "DefaultProjectBuilder->DependencyResolutionRequest",
+   "DefaultProjectBuilder->DependencyResolutionResult",
+   "DefaultProjectBuilder->MavenProject",
+   "DefaultProjectBuilder->ProjectBuilder",
+   "DefaultProjectBuilder->ProjectBuildingException",
+   "DefaultProjectBuilder->ProjectBuildingHelper",
+   "DefaultProjectBuilder->ProjectBuildingRequest",
+   "DefaultProjectBuilder->ProjectBuildingResult",
+   "DefaultProjectBuilder->ProjectModelResolver",
+   "DefaultProjectBuilder->ReactorModelCache",
+   "DefaultProjectBuilder->ReactorModelPool",
+   "DefaultProjectBuilder->RepositorySessionDecorator",
+   "DefaultProjectBuilderConfiguration->ProjectBuilderConfiguration",
+   "DefaultProjectBuildingHelper->ExtensionDescriptorBuilder",
+   "DefaultProjectBuildingHelper->MavenProject",
+   "DefaultProjectBuildingHelper->ProjectBuildingHelper",
+   "DefaultProjectBuildingHelper->ProjectRealmCache",
+   "DefaultProjectBuildingRequest->ProjectBuildingRequest",
+   "DefaultProjectBuildingResult->ProjectBuildingResult",
+   "DefaultProjectDependenciesResolver->DefaultDependencyResolutionResult",
+   "DefaultProjectDependenciesResolver->DependencyResolutionException",
+   "DefaultProjectDependenciesResolver->DependencyResolutionRequest",
+   "DefaultProjectDependenciesResolver->ProjectDependenciesResolver",
+   "DefaultProjectRealmCache->ProjectRealmCache",
+   "DependencyResolutionException->DependencyResolutionResult",
+   "ExtensionDescriptorBuilder->ExtensionDescriptor",
+   "InvalidProjectModelException->ProjectBuildingException",
+   "InvalidProjectVersionException->ProjectBuildingException",
+   "MavenProject->ProjectBuildingRequest",
+   "MavenProjectBuilder->MavenProject",
+   "MavenProjectBuilder->ProjectBuilderConfiguration",
+   "MavenProjectHelper->MavenProject",
+   "MissingRepositoryElementException->InvalidProjectModelException",
+   "ModelUtils->MavenProject",
+   "ProjectBuilder->ProjectBuildingException",
+   "ProjectBuilder->ProjectBuildingRequest",
+   "ProjectBuilder->ProjectBuildingResult",
+   "ProjectBuildingException->ProjectBuildingResult",
+   "ProjectBuildingHelper->MavenProject",
+   "ProjectBuildingResult->MavenProject",
+   "ProjectDependenciesResolver->DependencyResolutionException",
+   "ProjectDependenciesResolver->DependencyResolutionRequest",
+   "ProjectDependenciesResolver->DependencyResolutionResult",
+   "ProjectModelResolver->ProjectBuildingRequest",
+   "ProjectModelResolver->ReactorModelPool",
+   "ProjectSorter->DuplicateProjectException",
+   "ProjectSorter->MavenProject",
+   "ProjectUtils->ProjectBuilderConfiguration",
+   "ReactorModelCache->ReactorModelPool"
+  ]
+ },
+ "arch-maven1-r3": {
+  "key": "maven1",
+  "components": {
+   "DefaultDependencyResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionRequest.java"
+   },
+   "DependencyResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionRequest.java"
+   },
+   "MavenProject": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+   },
+   "DefaultDependencyResolutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionResult.java"
+   },
+   "DependencyResolutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionResult.java"
+   },
+   "DefaultMavenProjectBuilder": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java"
+   },
+   "DefaultProjectBuildingRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingRequest.java"
+   },
+   "MavenProjectBuilder": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/MavenProjectBuilder.java"
+   },
+   "ProjectBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java"
+   },
+   "ProjectBuilderConfiguration": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ProjectBuilderConfiguration.java"
+   },
+   "ProjectBuildingException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingException.java"
+   },
+   "DefaultMavenProjectHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultMavenProjectHelper.java"
+   },
+   "DuplicateArtifactAttachmentException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DuplicateArtifactAttachmentException.java"
+   },
+   "MavenProjectHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/MavenProjectHelper.java"
+   },
+   "DefaultModelBuildingListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java"
+   },
+   "ProjectBuildingHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingHelper.java"
+   },
+   "ProjectBuildingRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingRequest.java"
+   },
+   "DefaultProjectBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java"
+   },
+   "DefaultProjectBuildingResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingResult.java"
+   },
+   "DependencyResolutionException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionException.java"
+   },
+   "ProjectBuildingResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingResult.java"
+   },
+   "ProjectDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectDependenciesResolver.java"
+   },
+   "ProjectModelResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectModelResolver.java"
+   },
+   "ReactorModelCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ReactorModelCache.java"
+   },
+   "ReactorModelPool": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ReactorModelPool.java"
+   },
+   "RepositorySessionDecorator": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/RepositorySessionDecorator.java"
+   },
+   "DefaultProjectBuilderConfiguration": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/DefaultProjectBuilderConfiguration.java"
+   },
+   "DefaultProjectBuildingHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java"
+   },
+   "ExtensionDescriptor": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptor.java"
+   },
+   "ExtensionDescriptorBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptorBuilder.java"
+   },
+   "ProjectRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectRealmCache.java"
+   },
+   "DefaultProjectDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java"
+   },
+   "DefaultProjectRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectRealmCache.java"
+   },
+   "InvalidProjectModelException": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/InvalidProjectModelException.java"
+   },
+   "InvalidProjectVersionException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/InvalidProjectVersionException.java"
+   },
+   "MissingRepositoryElementException": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/MissingRepositoryElementException.java"
+   },
+   "ModelUtils": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ModelUtils.java"
+   },
+   "ProjectSorter": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectSorter.java"
+   },
+   "DuplicateProjectException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DuplicateProjectException.java"
+   },
+   "ProjectUtils": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ProjectUtils.java"
+   }
+  },
+  "edges": [
+   "DefaultDependencyResolutionRequest->DependencyResolutionRequest",
+   "DefaultDependencyResolutionRequest->MavenProject",
+   "DefaultDependencyResolutionResult->DependencyResolutionResult",
+   "DefaultMavenProjectBuilder->DefaultProjectBuildingRequest",
+   "DefaultMavenProjectBuilder->MavenProject",
+   "DefaultMavenProjectBuilder->MavenProjectBuilder",
+   "DefaultMavenProjectBuilder->ProjectBuilder",
+   "DefaultMavenProjectBuilder->ProjectBuilderConfiguration",
+   "DefaultMavenProjectBuilder->ProjectBuildingException",
+   "DefaultMavenProjectHelper->DuplicateArtifactAttachmentException",
+   "DefaultMavenProjectHelper->MavenProject",
+   "DefaultMavenProjectHelper->MavenProjectHelper",
+   "DefaultModelBuildingListener->MavenProject",
+   "DefaultModelBuildingListener->ProjectBuildingHelper",
+   "DefaultModelBuildingListener->ProjectBuildingRequest",
+   "DefaultProjectBuilder->DefaultDependencyResolutionRequest",
+   "DefaultProjectBuilder->DefaultModelBuildingListener",
+   "DefaultProjectBuilder->DefaultProjectBuildingResult",
+   "DefaultProjectBuilder->DependencyResolutionException",
+   "DefaultProjectBuilder->MavenProject",
+   "DefaultProjectBuilder->ProjectBuilder",
+   "DefaultProjectBuilder->ProjectBuildingException",
+   "DefaultProjectBuilder->ProjectBuildingHelper",
+   "DefaultProjectBuilder->ProjectBuildingRequest",
+   "DefaultProjectBuilder->ProjectBuildingResult",
+   "DefaultProjectBuilder->ProjectDependenciesResolver",
+   "DefaultProjectBuilder->ProjectModelResolver",
+   "DefaultProjectBuilder->ReactorModelCache",
+   "DefaultProjectBuilder->ReactorModelPool",
+   "DefaultProjectBuilder->RepositorySessionDecorator",
+   "DefaultProjectBuilderConfiguration->ProjectBuilderConfiguration",
+   "DefaultProjectBuildingHelper->ExtensionDescriptor",
+   "DefaultProjectBuildingHelper->ExtensionDescriptorBuilder",
+   "DefaultProjectBuildingHelper->MavenProject",
+   "DefaultProjectBuildingHelper->ProjectBuildingHelper",
+   "DefaultProjectBuildingHelper->ProjectBuildingRequest",
+   "DefaultProjectBuildingHelper->ProjectRealmCache",
+   "DefaultProjectBuildingRequest->ProjectBuildingRequest",
+   "DefaultProjectBuildingResult->MavenProject",
+   "DefaultProjectBuildingResult->ProjectBuildingResult",
+   "DefaultProjectDependenciesResolver->DefaultDependencyResolutionResult",
+   "DefaultProjectDependenciesResolver->DependencyResolutionException",
+   "DefaultProjectDependenciesResolver->DependencyResolutionRequest",
+   "DefaultProjectDependenciesResolver->DependencyResolutionResult",
+   "DefaultProjectDependenciesResolver->ProjectDependenciesResolver",
+   "DefaultProjectRealmCache->ProjectRealmCache",
+   "DependencyResolutionException->DependencyResolutionResult",
+   "DependencyResolutionRequest->MavenProject",
+   "DuplicateArtifactAttachmentException->MavenProject",
+   "ExtensionDescriptorBuilder->ExtensionDescriptor",
+   "InvalidProjectModelException->ProjectBuildingException",
+   "InvalidProjectVersionException->ProjectBuildingException",
+   "MavenProjectBuilder->MavenProject",
+   "MavenProjectBuilder->ProjectBuilderConfiguration",
+   "MavenProjectHelper->MavenProject",
+   "MissingRepositoryElementException->InvalidProjectModelException",
+   "ModelUtils->MavenProject",
+   "ProjectBuilder->ProjectBuildingException",
+   "ProjectBuilder->ProjectBuildingRequest",
+   "ProjectBuilder->ProjectBuildingResult",
+   "ProjectBuildingException->ProjectBuildingResult",
+   "ProjectBuildingHelper->MavenProject",
+   "ProjectBuildingHelper->ProjectRealmCache",
+   "ProjectBuildingRequest->MavenProject",
+   "ProjectBuildingResult->MavenProject",
+   "ProjectDependenciesResolver->DependencyResolutionException",
+   "ProjectDependenciesResolver->DependencyResolutionRequest",
+   "ProjectDependenciesResolver->DependencyResolutionResult",
+   "ProjectModelResolver->ProjectBuildingRequest",
+   "ProjectModelResolver->ReactorModelPool",
+   "ProjectSorter->DuplicateProjectException",
+   "ProjectSorter->MavenProject",
+   "ProjectUtils->ProjectBuilderConfiguration"
+  ]
+ },
+ "arch-maven1-r4": {
+  "key": "maven1",
+  "components": {
+   "DefaultDependencyResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionRequest.java"
+   },
+   "DependencyResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionRequest.java"
+   },
+   "DefaultDependencyResolutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionResult.java"
+   },
+   "DependencyResolutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionResult.java"
+   },
+   "DefaultMavenProjectBuilder": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java"
+   },
+   "InvalidProjectModelException": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/InvalidProjectModelException.java"
+   },
+   "MavenProject": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+   },
+   "MavenProjectBuilder": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/MavenProjectBuilder.java"
+   },
+   "ProjectBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java"
+   },
+   "ProjectBuilderConfiguration": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ProjectBuilderConfiguration.java"
+   },
+   "ProjectBuildingException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingException.java"
+   },
+   "DefaultMavenProjectHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultMavenProjectHelper.java"
+   },
+   "DuplicateArtifactAttachmentException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DuplicateArtifactAttachmentException.java"
+   },
+   "MavenProjectHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/MavenProjectHelper.java"
+   },
+   "DefaultModelBuildingListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java"
+   },
+   "ProjectBuildingHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingHelper.java"
+   },
+   "ProjectBuildingRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingRequest.java"
+   },
+   "DefaultProjectBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java"
+   },
+   "DefaultProjectBuildingResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingResult.java"
+   },
+   "DependencyResolutionException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionException.java"
+   },
+   "ProjectBuildingResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingResult.java"
+   },
+   "ProjectDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectDependenciesResolver.java"
+   },
+   "ProjectModelResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectModelResolver.java"
+   },
+   "ReactorModelCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ReactorModelCache.java"
+   },
+   "ReactorModelPool": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ReactorModelPool.java"
+   },
+   "RepositorySessionDecorator": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/RepositorySessionDecorator.java"
+   },
+   "DefaultProjectBuilderConfiguration": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/DefaultProjectBuilderConfiguration.java"
+   },
+   "DefaultProjectBuildingHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java"
+   },
+   "ExtensionDescriptor": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptor.java"
+   },
+   "ExtensionDescriptorBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptorBuilder.java"
+   },
+   "ProjectRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectRealmCache.java"
+   },
+   "DefaultProjectBuildingRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingRequest.java"
+   },
+   "DefaultProjectDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java"
+   },
+   "DefaultProjectRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectRealmCache.java"
+   },
+   "InvalidProjectVersionException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/InvalidProjectVersionException.java"
+   },
+   "MissingRepositoryElementException": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/MissingRepositoryElementException.java"
+   },
+   "ModelUtils": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ModelUtils.java"
+   },
+   "ProjectSorter": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectSorter.java"
+   },
+   "DuplicateProjectException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DuplicateProjectException.java"
+   },
+   "ProjectUtils": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ProjectUtils.java"
+   }
+  },
+  "edges": [
+   "DefaultDependencyResolutionRequest->DependencyResolutionRequest",
+   "DefaultDependencyResolutionResult->DependencyResolutionResult",
+   "DefaultMavenProjectBuilder->InvalidProjectModelException",
+   "DefaultMavenProjectBuilder->MavenProject",
+   "DefaultMavenProjectBuilder->MavenProjectBuilder",
+   "DefaultMavenProjectBuilder->ProjectBuilder",
+   "DefaultMavenProjectBuilder->ProjectBuilderConfiguration",
+   "DefaultMavenProjectBuilder->ProjectBuildingException",
+   "DefaultMavenProjectHelper->DuplicateArtifactAttachmentException",
+   "DefaultMavenProjectHelper->MavenProject",
+   "DefaultMavenProjectHelper->MavenProjectHelper",
+   "DefaultModelBuildingListener->MavenProject",
+   "DefaultModelBuildingListener->ProjectBuildingHelper",
+   "DefaultModelBuildingListener->ProjectBuildingRequest",
+   "DefaultProjectBuilder->DefaultModelBuildingListener",
+   "DefaultProjectBuilder->DefaultProjectBuildingResult",
+   "DefaultProjectBuilder->DependencyResolutionException",
+   "DefaultProjectBuilder->DependencyResolutionRequest",
+   "DefaultProjectBuilder->DependencyResolutionResult",
+   "DefaultProjectBuilder->MavenProject",
+   "DefaultProjectBuilder->ProjectBuilder",
+   "DefaultProjectBuilder->ProjectBuildingException",
+   "DefaultProjectBuilder->ProjectBuildingHelper",
+   "DefaultProjectBuilder->ProjectBuildingRequest",
+   "DefaultProjectBuilder->ProjectBuildingResult",
+   "DefaultProjectBuilder->ProjectDependenciesResolver",
+   "DefaultProjectBuilder->ProjectModelResolver",
+   "DefaultProjectBuilder->ReactorModelCache",
+   "DefaultProjectBuilder->ReactorModelPool",
+   "DefaultProjectBuilder->RepositorySessionDecorator",
+   "DefaultProjectBuilderConfiguration->ProjectBuilderConfiguration",
+   "DefaultProjectBuildingHelper->ExtensionDescriptor",
+   "DefaultProjectBuildingHelper->ExtensionDescriptorBuilder",
+   "DefaultProjectBuildingHelper->MavenProject",
+   "DefaultProjectBuildingHelper->ProjectBuildingHelper",
+   "DefaultProjectBuildingHelper->ProjectBuildingRequest",
+   "DefaultProjectBuildingHelper->ProjectRealmCache",
+   "DefaultProjectBuildingRequest->ProjectBuildingRequest",
+   "DefaultProjectBuildingResult->ProjectBuildingResult",
+   "DefaultProjectDependenciesResolver->DefaultDependencyResolutionResult",
+   "DefaultProjectDependenciesResolver->DependencyResolutionException",
+   "DefaultProjectDependenciesResolver->DependencyResolutionRequest",
+   "DefaultProjectDependenciesResolver->ProjectDependenciesResolver",
+   "DefaultProjectRealmCache->ProjectRealmCache",
+   "DependencyResolutionException->DependencyResolutionResult",
+   "DependencyResolutionRequest->MavenProject",
+   "DuplicateArtifactAttachmentException->MavenProject",
+   "ExtensionDescriptorBuilder->ExtensionDescriptor",
+   "InvalidProjectModelException->ProjectBuildingException",
+   "InvalidProjectVersionException->ProjectBuildingException",
+   "MavenProject->ProjectBuilder",
+   "MavenProjectBuilder->MavenProject",
+   "MavenProjectBuilder->ProjectBuilderConfiguration",
+   "MavenProjectHelper->MavenProject",
+   "MissingRepositoryElementException->InvalidProjectModelException",
+   "ModelUtils->MavenProject",
+   "ProjectBuilder->ProjectBuildingException",
+   "ProjectBuilder->ProjectBuildingRequest",
+   "ProjectBuilder->ProjectBuildingResult",
+   "ProjectBuilderConfiguration->ProjectBuildingRequest",
+   "ProjectBuildingException->ProjectBuildingResult",
+   "ProjectBuildingHelper->MavenProject",
+   "ProjectBuildingResult->MavenProject",
+   "ProjectDependenciesResolver->DependencyResolutionRequest",
+   "ProjectDependenciesResolver->DependencyResolutionResult",
+   "ProjectModelResolver->ProjectBuildingRequest",
+   "ProjectModelResolver->ReactorModelPool",
+   "ProjectModelResolver->RepositorySessionDecorator",
+   "ProjectSorter->DuplicateProjectException",
+   "ProjectSorter->MavenProject",
+   "ProjectUtils->MavenProject"
+  ]
+ },
+ "arch-maven1-r5": {
+  "key": "maven1",
+  "components": {
+   "DefaultDependencyResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionRequest.java"
+   },
+   "DependencyResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionRequest.java"
+   },
+   "MavenProject": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+   },
+   "DefaultDependencyResolutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionResult.java"
+   },
+   "DependencyResolutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionResult.java"
+   },
+   "DefaultMavenProjectBuilder": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java"
+   },
+   "MavenProjectBuilder": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/MavenProjectBuilder.java"
+   },
+   "ProjectBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java"
+   },
+   "ProjectBuilderConfiguration": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ProjectBuilderConfiguration.java"
+   },
+   "ProjectBuildingException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingException.java"
+   },
+   "DefaultMavenProjectHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultMavenProjectHelper.java"
+   },
+   "DuplicateArtifactAttachmentException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DuplicateArtifactAttachmentException.java"
+   },
+   "MavenProjectHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/MavenProjectHelper.java"
+   },
+   "DefaultModelBuildingListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java"
+   },
+   "ProjectBuildingHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingHelper.java"
+   },
+   "ProjectBuildingRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingRequest.java"
+   },
+   "DefaultProjectBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java"
+   },
+   "DefaultProjectBuildingResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingResult.java"
+   },
+   "ProjectBuildingResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingResult.java"
+   },
+   "ProjectDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectDependenciesResolver.java"
+   },
+   "ProjectModelResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectModelResolver.java"
+   },
+   "ReactorModelCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ReactorModelCache.java"
+   },
+   "ReactorModelPool": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ReactorModelPool.java"
+   },
+   "RepositorySessionDecorator": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/RepositorySessionDecorator.java"
+   },
+   "DefaultProjectBuilderConfiguration": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/DefaultProjectBuilderConfiguration.java"
+   },
+   "DefaultProjectBuildingHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java"
+   },
+   "ExtensionDescriptor": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptor.java"
+   },
+   "ExtensionDescriptorBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptorBuilder.java"
+   },
+   "ProjectRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectRealmCache.java"
+   },
+   "DefaultProjectBuildingRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingRequest.java"
+   },
+   "DefaultProjectDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java"
+   },
+   "DependencyResolutionException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionException.java"
+   },
+   "DefaultProjectRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectRealmCache.java"
+   },
+   "InvalidProjectModelException": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/InvalidProjectModelException.java"
+   },
+   "ModelUtils": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ModelUtils.java"
+   },
+   "ProjectSorter": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectSorter.java"
+   },
+   "DuplicateProjectException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DuplicateProjectException.java"
+   },
+   "ProjectUtils": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ProjectUtils.java"
+   }
+  },
+  "edges": [
+   "DefaultDependencyResolutionRequest->DependencyResolutionRequest",
+   "DefaultDependencyResolutionRequest->MavenProject",
+   "DefaultDependencyResolutionResult->DependencyResolutionResult",
+   "DefaultMavenProjectBuilder->MavenProject",
+   "DefaultMavenProjectBuilder->MavenProjectBuilder",
+   "DefaultMavenProjectBuilder->ProjectBuilder",
+   "DefaultMavenProjectBuilder->ProjectBuilderConfiguration",
+   "DefaultMavenProjectBuilder->ProjectBuildingException",
+   "DefaultMavenProjectHelper->DuplicateArtifactAttachmentException",
+   "DefaultMavenProjectHelper->MavenProject",
+   "DefaultMavenProjectHelper->MavenProjectHelper",
+   "DefaultModelBuildingListener->MavenProject",
+   "DefaultModelBuildingListener->ProjectBuildingHelper",
+   "DefaultModelBuildingListener->ProjectBuildingRequest",
+   "DefaultProjectBuilder->DefaultDependencyResolutionRequest",
+   "DefaultProjectBuilder->DefaultModelBuildingListener",
+   "DefaultProjectBuilder->DefaultProjectBuildingResult",
+   "DefaultProjectBuilder->MavenProject",
+   "DefaultProjectBuilder->ProjectBuilder",
+   "DefaultProjectBuilder->ProjectBuildingException",
+   "DefaultProjectBuilder->ProjectBuildingHelper",
+   "DefaultProjectBuilder->ProjectBuildingRequest",
+   "DefaultProjectBuilder->ProjectBuildingResult",
+   "DefaultProjectBuilder->ProjectDependenciesResolver",
+   "DefaultProjectBuilder->ProjectModelResolver",
+   "DefaultProjectBuilder->ReactorModelCache",
+   "DefaultProjectBuilder->ReactorModelPool",
+   "DefaultProjectBuilder->RepositorySessionDecorator",
+   "DefaultProjectBuilderConfiguration->ProjectBuilderConfiguration",
+   "DefaultProjectBuildingHelper->ExtensionDescriptor",
+   "DefaultProjectBuildingHelper->ExtensionDescriptorBuilder",
+   "DefaultProjectBuildingHelper->MavenProject",
+   "DefaultProjectBuildingHelper->ProjectBuildingHelper",
+   "DefaultProjectBuildingHelper->ProjectRealmCache",
+   "DefaultProjectBuildingRequest->ProjectBuildingRequest",
+   "DefaultProjectBuildingResult->ProjectBuildingResult",
+   "DefaultProjectDependenciesResolver->DefaultDependencyResolutionResult",
+   "DefaultProjectDependenciesResolver->DependencyResolutionException",
+   "DefaultProjectDependenciesResolver->DependencyResolutionRequest",
+   "DefaultProjectDependenciesResolver->MavenProject",
+   "DefaultProjectDependenciesResolver->ProjectDependenciesResolver",
+   "DefaultProjectRealmCache->ProjectRealmCache",
+   "ExtensionDescriptorBuilder->ExtensionDescriptor",
+   "InvalidProjectModelException->ProjectBuildingException",
+   "MavenProject->ProjectRealmCache",
+   "MavenProjectBuilder->MavenProject",
+   "MavenProjectBuilder->ProjectBuilderConfiguration",
+   "ModelUtils->MavenProject",
+   "ProjectBuilder->ProjectBuildingRequest",
+   "ProjectBuilder->ProjectBuildingResult",
+   "ProjectBuildingException->ProjectBuildingResult",
+   "ProjectBuildingRequest->RepositorySessionDecorator",
+   "ProjectBuildingResult->MavenProject",
+   "ProjectDependenciesResolver->DependencyResolutionRequest",
+   "ProjectDependenciesResolver->DependencyResolutionResult",
+   "ProjectSorter->DuplicateProjectException",
+   "ProjectSorter->MavenProject",
+   "ProjectUtils->MavenProject"
+  ]
+ },
+ "arch-apollo": {
+  "key": "apollo",
+  "components": {
+   "AccessKeyService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AccessKeyService.java"
+   },
+   "AuditService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AuditService.java"
+   },
+   "AdminService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AdminService.java"
+   },
+   "AppNamespaceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AppNamespaceService.java"
+   },
+   "AppService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AppService.java"
+   },
+   "ClusterService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ClusterService.java"
+   },
+   "NamespaceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceService.java"
+   },
+   "ItemService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemService.java"
+   },
+   "ItemSetService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemSetService.java"
+   },
+   "CommitService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/CommitService.java"
+   },
+   "NamespaceBranchService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceBranchService.java"
+   },
+   "ReleaseHistoryService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ReleaseHistoryService.java"
+   },
+   "ReleaseService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ReleaseService.java"
+   },
+   "InstanceService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/InstanceService.java"
+   },
+   "NamespaceLockService": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/NamespaceLockService.java"
+   }
+  },
+  "edges": [
+   "AccessKeyService->AuditService",
+   "AdminService->AppNamespaceService",
+   "AdminService->AppService",
+   "AdminService->ClusterService",
+   "AdminService->NamespaceService",
+   "AppNamespaceService->AuditService",
+   "AppNamespaceService->ClusterService",
+   "AppNamespaceService->NamespaceService",
+   "AppService->AuditService",
+   "ClusterService->AuditService",
+   "ClusterService->NamespaceService",
+   "ItemService->AppNamespaceService",
+   "ItemService->AuditService",
+   "ItemService->NamespaceService",
+   "ItemSetService->AuditService",
+   "ItemSetService->CommitService",
+   "ItemSetService->ItemService",
+   "ItemSetService->NamespaceService",
+   "NamespaceBranchService->AuditService",
+   "NamespaceBranchService->ClusterService",
+   "NamespaceBranchService->NamespaceService",
+   "NamespaceBranchService->ReleaseHistoryService",
+   "NamespaceBranchService->ReleaseService",
+   "NamespaceService->AppNamespaceService",
+   "NamespaceService->AuditService",
+   "NamespaceService->ClusterService",
+   "NamespaceService->CommitService",
+   "NamespaceService->InstanceService",
+   "NamespaceService->ItemService",
+   "NamespaceService->NamespaceBranchService",
+   "NamespaceService->NamespaceLockService",
+   "NamespaceService->ReleaseHistoryService",
+   "NamespaceService->ReleaseService",
+   "ReleaseHistoryService->AuditService",
+   "ReleaseService->AuditService",
+   "ReleaseService->ItemService",
+   "ReleaseService->ItemSetService",
+   "ReleaseService->NamespaceBranchService",
+   "ReleaseService->NamespaceLockService",
+   "ReleaseService->NamespaceService",
+   "ReleaseService->ReleaseHistoryService"
+  ]
+ },
+ "arch-jabref": {
+  "key": "jabref",
+  "components": {
+   "AbstractEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/AbstractEditorViewModel.java"
+   },
+   "EditorValidator": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorValidator.java"
+   },
+   "CitationKeyEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/CitationKeyEditor.java"
+   },
+   "CitationKeyEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/CitationKeyEditorViewModel.java"
+   },
+   "EditorTextField": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTextField.java"
+   },
+   "FieldEditorFX": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/FieldEditorFX.java"
+   },
+   "DateEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/DateEditor.java"
+   },
+   "DateEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/DateEditorViewModel.java"
+   },
+   "EditorTextArea": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTextArea.java"
+   },
+   "ContextMenuAddable": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/ContextMenuAddable.java"
+   },
+   "TextInputControlBehavior": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/TextInputControlBehavior.java"
+   },
+   "EditorTypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/EditorTypeEditorViewModel.java"
+   },
+   "MapBasedEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/MapBasedEditorViewModel.java"
+   },
+   "FieldEditors": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/FieldEditors.java"
+   },
+   "FieldNameLabel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/FieldNameLabel.java"
+   },
+   "GenderEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/GenderEditorViewModel.java"
+   },
+   "JournalEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/JournalEditor.java"
+   },
+   "KeywordsEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/KeywordsEditor.java"
+   },
+   "LinkedEntriesEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedEntriesEditor.java"
+   },
+   "LinkedFilesEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFilesEditor.java"
+   },
+   "MonthEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/MonthEditorViewModel.java"
+   },
+   "OptionEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OptionEditor.java"
+   },
+   "OwnerEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OwnerEditor.java"
+   },
+   "PaginationEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PaginationEditorViewModel.java"
+   },
+   "PatentTypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PatentTypeEditorViewModel.java"
+   },
+   "PersonsEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PersonsEditor.java"
+   },
+   "SimpleEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/SimpleEditor.java"
+   },
+   "TypeEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/TypeEditorViewModel.java"
+   },
+   "UrlEditor": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/UrlEditor.java"
+   },
+   "YesNoEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/YesNoEditorViewModel.java"
+   },
+   "JournalEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/JournalEditorViewModel.java"
+   },
+   "LinkedEntriesEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedEntriesEditorViewModel.java"
+   },
+   "LinkedFileViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFileViewModel.java"
+   },
+   "URLUtil": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/URLUtil.java"
+   },
+   "LinkedFilesEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/LinkedFilesEditorViewModel.java"
+   },
+   "WriteMetadataToPdfCommand": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/WriteMetadataToPdfCommand.java"
+   },
+   "OptionEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OptionEditorViewModel.java"
+   },
+   "OwnerEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/OwnerEditorViewModel.java"
+   },
+   "PersonsEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/PersonsEditorViewModel.java"
+   },
+   "SimpleEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/SimpleEditorViewModel.java"
+   },
+   "UrlEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/fieldeditors/UrlEditorViewModel.java"
+   }
+  },
+  "edges": [
+   "AbstractEditorViewModel->EditorValidator",
+   "CitationKeyEditor->CitationKeyEditorViewModel",
+   "CitationKeyEditor->EditorTextField",
+   "CitationKeyEditor->FieldEditorFX",
+   "CitationKeyEditorViewModel->AbstractEditorViewModel",
+   "DateEditor->DateEditorViewModel",
+   "DateEditor->FieldEditorFX",
+   "DateEditorViewModel->AbstractEditorViewModel",
+   "EditorTextArea->ContextMenuAddable",
+   "EditorTextArea->TextInputControlBehavior",
+   "EditorTextField->ContextMenuAddable",
+   "EditorTextField->TextInputControlBehavior",
+   "EditorTypeEditorViewModel->MapBasedEditorViewModel",
+   "FieldEditors->CitationKeyEditor",
+   "FieldEditors->DateEditor",
+   "FieldEditors->EditorTypeEditorViewModel",
+   "FieldEditors->FieldEditorFX",
+   "FieldEditors->FieldNameLabel",
+   "FieldEditors->GenderEditorViewModel",
+   "FieldEditors->JournalEditor",
+   "FieldEditors->KeywordsEditor",
+   "FieldEditors->LinkedEntriesEditor",
+   "FieldEditors->LinkedFilesEditor",
+   "FieldEditors->MonthEditorViewModel",
+   "FieldEditors->OptionEditor",
+   "FieldEditors->OwnerEditor",
+   "FieldEditors->PaginationEditorViewModel",
+   "FieldEditors->PatentTypeEditorViewModel",
+   "FieldEditors->PersonsEditor",
+   "FieldEditors->SimpleEditor",
+   "FieldEditors->TypeEditorViewModel",
+   "FieldEditors->UrlEditor",
+   "FieldEditors->YesNoEditorViewModel",
+   "GenderEditorViewModel->MapBasedEditorViewModel",
+   "JournalEditor->EditorTextField",
+   "JournalEditor->FieldEditorFX",
+   "JournalEditor->JournalEditorViewModel",
+   "JournalEditorViewModel->AbstractEditorViewModel",
+   "KeywordsEditor->SimpleEditor",
+   "LinkedEntriesEditor->FieldEditorFX",
+   "LinkedEntriesEditor->LinkedEntriesEditorViewModel",
+   "LinkedEntriesEditorViewModel->AbstractEditorViewModel",
+   "LinkedFileViewModel->URLUtil",
+   "LinkedFilesEditor->FieldEditorFX",
+   "LinkedFilesEditor->LinkedFileViewModel",
+   "LinkedFilesEditor->LinkedFilesEditorViewModel",
+   "LinkedFilesEditor->WriteMetadataToPdfCommand",
+   "LinkedFilesEditorViewModel->AbstractEditorViewModel",
+   "LinkedFilesEditorViewModel->LinkedFileViewModel",
+   "MapBasedEditorViewModel->OptionEditorViewModel",
+   "MonthEditorViewModel->OptionEditorViewModel",
+   "OptionEditor->FieldEditorFX",
+   "OptionEditor->OptionEditorViewModel",
+   "OptionEditorViewModel->AbstractEditorViewModel",
+   "OwnerEditor->FieldEditorFX",
+   "OwnerEditor->OwnerEditorViewModel",
+   "OwnerEditorViewModel->AbstractEditorViewModel",
+   "PaginationEditorViewModel->MapBasedEditorViewModel",
+   "PatentTypeEditorViewModel->MapBasedEditorViewModel",
+   "PersonsEditor->FieldEditorFX",
+   "PersonsEditor->PersonsEditorViewModel",
+   "PersonsEditorViewModel->AbstractEditorViewModel",
+   "SimpleEditor->EditorTextArea",
+   "SimpleEditor->EditorTextField",
+   "SimpleEditor->FieldEditorFX",
+   "SimpleEditor->SimpleEditorViewModel",
+   "SimpleEditorViewModel->AbstractEditorViewModel",
+   "TypeEditorViewModel->MapBasedEditorViewModel",
+   "UrlEditor->EditorTextField",
+   "UrlEditor->FieldEditorFX",
+   "UrlEditor->UrlEditorViewModel",
+   "UrlEditorViewModel->AbstractEditorViewModel",
+   "UrlEditorViewModel->URLUtil",
+   "YesNoEditorViewModel->MapBasedEditorViewModel"
+  ]
+ },
+ "arch-maven0": {
+  "key": "maven0",
+  "components": {
+   "AbstractModelBuildingListener": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/AbstractModelBuildingListener.java"
+   },
+   "ModelBuildingListener": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingListener.java"
+   },
+   "DefaultModelBuilder": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilder.java"
+   },
+   "DefaultModelBuildingResult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingResult.java"
+   },
+   "DefaultModelProblemCollector": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblemCollector.java"
+   },
+   "FilterModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/FilterModelBuildingRequest.java"
+   },
+   "ModelBuilder": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuilder.java"
+   },
+   "ModelBuildingEventCatapult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEventCatapult.java"
+   },
+   "ModelBuildingException": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingException.java"
+   },
+   "ModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingRequest.java"
+   },
+   "ModelCache": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCache.java"
+   },
+   "ModelData": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelData.java"
+   },
+   "ModelProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProcessor.java"
+   },
+   "ModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelSource.java"
+   },
+   "Result": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/Result.java"
+   },
+   "DefaultModelBuilderFactory": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuilderFactory.java"
+   },
+   "DefaultModelBuildingEvent": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingEvent.java"
+   },
+   "ModelBuildingEvent": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingEvent.java"
+   },
+   "ModelProblemCollector": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollector.java"
+   },
+   "DefaultModelBuildingRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelBuildingRequest.java"
+   },
+   "ModelBuildingResult": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelBuildingResult.java"
+   },
+   "ModelProblem": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblem.java"
+   },
+   "DefaultModelProblem": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProblem.java"
+   },
+   "ModelProblemCollectorExt": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorExt.java"
+   },
+   "ModelProblemCollectorRequest": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemCollectorRequest.java"
+   },
+   "DefaultModelProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/DefaultModelProcessor.java"
+   },
+   "FileModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/FileModelSource.java"
+   },
+   "ModelSource2": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelSource2.java"
+   },
+   "ModelProblemUtils": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelProblemUtils.java"
+   },
+   "ModelCacheTag": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/ModelCacheTag.java"
+   },
+   "StringModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/StringModelSource.java"
+   },
+   "UrlModelSource": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/building/UrlModelSource.java"
+   }
+  },
+  "edges": [
+   "AbstractModelBuildingListener->ModelBuildingListener",
+   "DefaultModelBuilder->DefaultModelBuildingResult",
+   "DefaultModelBuilder->DefaultModelProblemCollector",
+   "DefaultModelBuilder->FilterModelBuildingRequest",
+   "DefaultModelBuilder->ModelBuilder",
+   "DefaultModelBuilder->ModelBuildingEventCatapult",
+   "DefaultModelBuilder->ModelBuildingException",
+   "DefaultModelBuilder->ModelBuildingListener",
+   "DefaultModelBuilder->ModelBuildingRequest",
+   "DefaultModelBuilder->ModelCache",
+   "DefaultModelBuilder->ModelData",
+   "DefaultModelBuilder->ModelProcessor",
+   "DefaultModelBuilder->ModelSource",
+   "DefaultModelBuilder->Result",
+   "DefaultModelBuilderFactory->DefaultModelBuilder",
+   "DefaultModelBuildingEvent->ModelBuildingEvent",
+   "DefaultModelBuildingEvent->ModelProblemCollector",
+   "DefaultModelBuildingRequest->ModelBuildingListener",
+   "DefaultModelBuildingRequest->ModelBuildingRequest",
+   "DefaultModelBuildingRequest->ModelCache",
+   "DefaultModelBuildingRequest->ModelSource",
+   "DefaultModelBuildingResult->ModelBuildingResult",
+   "DefaultModelBuildingResult->ModelProblem",
+   "DefaultModelProblem->ModelProblem",
+   "DefaultModelProblemCollector->DefaultModelProblem",
+   "DefaultModelProblemCollector->ModelProblemCollectorExt",
+   "DefaultModelProblemCollector->ModelProblemCollectorRequest",
+   "DefaultModelProcessor->ModelProcessor",
+   "DefaultModelProcessor->ModelSource",
+   "FileModelSource->ModelSource2",
+   "FilterModelBuildingRequest->ModelBuildingRequest",
+   "ModelBuilder->ModelBuildingException",
+   "ModelBuilder->ModelBuildingRequest",
+   "ModelBuilder->ModelBuildingResult",
+   "ModelBuildingEventCatapult->ModelBuildingEvent",
+   "ModelBuildingEventCatapult->ModelBuildingListener",
+   "ModelBuildingException->ModelBuildingResult",
+   "ModelBuildingException->ModelProblem",
+   "ModelBuildingException->ModelProblemUtils",
+   "ModelBuildingListener->ModelBuildingEvent",
+   "ModelBuildingRequest->ModelBuildingListener",
+   "ModelBuildingRequest->ModelCache",
+   "ModelBuildingRequest->ModelSource",
+   "ModelBuildingResult->ModelProblem",
+   "ModelCache->ModelCacheTag",
+   "ModelProblemCollector->ModelProblem",
+   "ModelProblemCollectorExt->ModelProblemCollector",
+   "ModelProblemCollectorExt->ModelProblemCollectorRequest",
+   "ModelProblemCollectorRequest->ModelProblem",
+   "ModelProblemUtils->ModelBuildingResult",
+   "ModelProblemUtils->ModelProblem",
+   "ModelProcessor->ModelSource",
+   "ModelSource2->ModelSource",
+   "StringModelSource->ModelSource",
+   "UrlModelSource->ModelSource2"
+  ]
+ },
+ "arch-maven1": {
+  "key": "maven1",
+  "components": {
+   "DefaultDependencyResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionRequest.java"
+   },
+   "DependencyResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionRequest.java"
+   },
+   "MavenProject": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+   },
+   "DefaultDependencyResolutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultDependencyResolutionResult.java"
+   },
+   "DependencyResolutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionResult.java"
+   },
+   "DefaultMavenProjectBuilder": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/DefaultMavenProjectBuilder.java"
+   },
+   "InvalidProjectModelException": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/InvalidProjectModelException.java"
+   },
+   "MavenProjectBuilder": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/MavenProjectBuilder.java"
+   },
+   "ProjectBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuilder.java"
+   },
+   "ProjectBuilderConfiguration": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ProjectBuilderConfiguration.java"
+   },
+   "DefaultMavenProjectHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultMavenProjectHelper.java"
+   },
+   "DuplicateArtifactAttachmentException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DuplicateArtifactAttachmentException.java"
+   },
+   "MavenProjectHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/MavenProjectHelper.java"
+   },
+   "DefaultModelBuildingListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultModelBuildingListener.java"
+   },
+   "ProjectBuildingHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingHelper.java"
+   },
+   "DefaultProjectBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuilder.java"
+   },
+   "DefaultProjectBuildingResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingResult.java"
+   },
+   "ProjectBuildingException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingException.java"
+   },
+   "ProjectBuildingRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingRequest.java"
+   },
+   "ProjectBuildingResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectBuildingResult.java"
+   },
+   "ProjectDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectDependenciesResolver.java"
+   },
+   "ProjectModelResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectModelResolver.java"
+   },
+   "ReactorModelCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ReactorModelCache.java"
+   },
+   "ReactorModelPool": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ReactorModelPool.java"
+   },
+   "RepositorySessionDecorator": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/RepositorySessionDecorator.java"
+   },
+   "DefaultProjectBuilderConfiguration": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/DefaultProjectBuilderConfiguration.java"
+   },
+   "DefaultProjectBuildingHelper": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingHelper.java"
+   },
+   "ExtensionDescriptor": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptor.java"
+   },
+   "ExtensionDescriptorBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ExtensionDescriptorBuilder.java"
+   },
+   "ProjectRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectRealmCache.java"
+   },
+   "DefaultProjectBuildingRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectBuildingRequest.java"
+   },
+   "DefaultProjectDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectDependenciesResolver.java"
+   },
+   "DependencyResolutionException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DependencyResolutionException.java"
+   },
+   "DefaultProjectRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DefaultProjectRealmCache.java"
+   },
+   "MissingRepositoryElementException": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/MissingRepositoryElementException.java"
+   },
+   "ModelUtils": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ModelUtils.java"
+   },
+   "ProjectSorter": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/ProjectSorter.java"
+   },
+   "DuplicateProjectException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/DuplicateProjectException.java"
+   },
+   "InvalidProjectVersionException": {
+    "file": "maven-core/src/main/java/org/apache/maven/project/InvalidProjectVersionException.java"
+   },
+   "ProjectUtils": {
+    "file": "maven-compat/src/main/java/org/apache/maven/project/ProjectUtils.java"
+   }
+  },
+  "edges": [
+   "DefaultDependencyResolutionRequest->DependencyResolutionRequest",
+   "DefaultDependencyResolutionRequest->MavenProject",
+   "DefaultDependencyResolutionResult->DependencyResolutionResult",
+   "DefaultMavenProjectBuilder->InvalidProjectModelException",
+   "DefaultMavenProjectBuilder->MavenProject",
+   "DefaultMavenProjectBuilder->MavenProjectBuilder",
+   "DefaultMavenProjectBuilder->ProjectBuilder",
+   "DefaultMavenProjectBuilder->ProjectBuilderConfiguration",
+   "DefaultMavenProjectHelper->DuplicateArtifactAttachmentException",
+   "DefaultMavenProjectHelper->MavenProject",
+   "DefaultMavenProjectHelper->MavenProjectHelper",
+   "DefaultModelBuildingListener->MavenProject",
+   "DefaultModelBuildingListener->ProjectBuildingHelper",
+   "DefaultProjectBuilder->DefaultModelBuildingListener",
+   "DefaultProjectBuilder->DefaultProjectBuildingResult",
+   "DefaultProjectBuilder->MavenProject",
+   "DefaultProjectBuilder->ProjectBuilder",
+   "DefaultProjectBuilder->ProjectBuildingException",
+   "DefaultProjectBuilder->ProjectBuildingHelper",
+   "DefaultProjectBuilder->ProjectBuildingRequest",
+   "DefaultProjectBuilder->ProjectBuildingResult",
+   "DefaultProjectBuilder->ProjectDependenciesResolver",
+   "DefaultProjectBuilder->ProjectModelResolver",
+   "DefaultProjectBuilder->ReactorModelCache",
+   "DefaultProjectBuilder->ReactorModelPool",
+   "DefaultProjectBuilder->RepositorySessionDecorator",
+   "DefaultProjectBuilderConfiguration->ProjectBuilderConfiguration",
+   "DefaultProjectBuildingHelper->ExtensionDescriptor",
+   "DefaultProjectBuildingHelper->ExtensionDescriptorBuilder",
+   "DefaultProjectBuildingHelper->MavenProject",
+   "DefaultProjectBuildingHelper->ProjectBuildingHelper",
+   "DefaultProjectBuildingHelper->ProjectRealmCache",
+   "DefaultProjectBuildingRequest->ProjectBuildingRequest",
+   "DefaultProjectBuildingResult->MavenProject",
+   "DefaultProjectBuildingResult->ProjectBuildingResult",
+   "DefaultProjectDependenciesResolver->DefaultDependencyResolutionResult",
+   "DefaultProjectDependenciesResolver->DependencyResolutionException",
+   "DefaultProjectDependenciesResolver->DependencyResolutionRequest",
+   "DefaultProjectDependenciesResolver->DependencyResolutionResult",
+   "DefaultProjectDependenciesResolver->ProjectDependenciesResolver",
+   "DefaultProjectRealmCache->ProjectRealmCache",
+   "ExtensionDescriptorBuilder->ExtensionDescriptor",
+   "InvalidProjectModelException->MissingRepositoryElementException",
+   "InvalidProjectModelException->ProjectBuildingException",
+   "MavenProjectBuilder->MavenProject",
+   "MavenProjectBuilder->ProjectBuilderConfiguration",
+   "ModelUtils->MavenProject",
+   "ProjectBuilder->ProjectBuildingRequest",
+   "ProjectBuilder->ProjectBuildingResult",
+   "ProjectBuildingException->ProjectBuildingResult",
+   "ProjectBuildingResult->MavenProject",
+   "ProjectDependenciesResolver->DependencyResolutionRequest",
+   "ProjectDependenciesResolver->DependencyResolutionResult",
+   "ProjectModelResolver->ProjectBuildingRequest",
+   "ProjectModelResolver->ReactorModelPool",
+   "ProjectSorter->DuplicateProjectException",
+   "ProjectSorter->InvalidProjectVersionException",
+   "ProjectSorter->MavenProject",
+   "ProjectUtils->MavenProject"
+  ]
+ }
+}

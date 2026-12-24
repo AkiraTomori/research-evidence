@@ -11,9 +11,9 @@
 |---|---|
 | Ngày tạo | 2026-12-11 |
 | Cập nhật lần cuối | 2026-12-24 |
-| Đề tài | **Đã đăng ký** (2026-11-05): "Hệ thống đa tác tử có kiểm chứng bằng bằng chứng để sinh và đánh giá sơ đồ kiến trúc phần mềm từ mã nguồn và đặc tả ngôn ngữ tự nhiên". Domain này **đã khép lại** (2026-12-24, người dùng quyết định) vì agent kiểm sơ đồ đúng 97–99%. Đề tài đã đăng ký tạm gác lại. Xem [01](01-boi-canh-va-uu-tien.md) |
-| Baseline đã chạy | Của domain sơ đồ (đã lưu trữ): [báo cáo baseline](luu-tru/architecture-recovery/bao-cao-baseline-architecture-recovery-2026-12-23.md). Hướng mới: chưa chạy gì |
-| Giai đoạn | Tìm hướng mới. Đang khảo sát bề nổi H1 (agent xây web app): [kham-pha/agent-web-app](kham-pha/agent-web-app/00-tom-tat.md). Ứng viên khác: [06](06-huong-nghien-cuu.md) |
+| Đề tài | **Đã đăng ký** (2026-11-05): "Hệ thống đa tác tử có kiểm chứng bằng bằng chứng để sinh và đánh giá sơ đồ kiến trúc phần mềm từ mã nguồn và đặc tả ngôn ngữ tự nhiên". Người dùng khép domain này sáng 2026-12-24 (agent kiểm sơ đồ đúng 97–99%), rồi quay lại khảo sát trong cùng ngày: 3 ngách và failure case F1–F5. Chưa quyết định giữ, thu hẹp hay đổi đề tài. Toàn bộ kết quả: [tổng hợp domain sơ đồ](kham-pha/00-tong-hop-so-do-kien-truc.md). Xem thêm [01](01-boi-canh-va-uu-tien.md) |
+| Baseline đã chạy | Domain sơ đồ: B1, B2, CIAO, Code2DFD ([báo cáo baseline](luu-tru/architecture-recovery/bao-cao-baseline-architecture-recovery-2026-12-23.md)) và V0 (agent kiểm sơ đồ), tổng hợp ở [mục 3](kham-pha/00-tong-hop-so-do-kien-truc.md). H1: Web-Bench, chạm trần |
+| Giai đoạn | Đi sâu failure case của agent trong domain sơ đồ. Tập test 2026-12-24 ([tap-test](kham-pha/tap-test/README.md)): F1 tái lập 10/20 lần trên dữ liệu mới, cơ chế cứu 9/10 lần hỏng (83.58% → 97.20%); F5 đạt; theo luật đã chốt: thu hẹp claim. Phạm vi ứng viên: [tổng hợp, mục 5](kham-pha/00-tong-hop-so-do-kien-truc.md). Hướng khác đã xét: [06](06-huong-nghien-cuu.md) |
 | Nguồn thông tin | Khung làm việc ở `tham-khao/` lấy từ [training của giảng viên trên Notion](https://app.notion.com/p/tdquang7/Training-l-c-b-t-u-n-kh-a-lu-n-4238139672a080aca969fd05a0176cab) (truy cập 2026-12-11). Kết quả chạy của các domain đã khép nằm trong `luu-tru/`; dữ liệu tải về ở `artifacts/` (không commit) |
 
 ## Bản đồ tài liệu
@@ -24,9 +24,11 @@
 | [06-huong-nghien-cuu.md](06-huong-nghien-cuu.md) | Bài học từ domain sơ đồ, ứng viên hướng mới (H1–H3) kèm số liệu công bố | Khi có bằng chứng mới |
 | [07-nhat-ky-quyet-dinh.md](07-nhat-ky-quyet-dinh.md) | Nhật ký quyết định (Research Decision Log) | **Thường xuyên** |
 | [08-cau-hoi-mo-va-buoc-tiep.md](08-cau-hoi-mo-va-buoc-tiep.md) | Quyết định còn mở, câu hỏi kỹ thuật, bước tiếp theo | **Thường xuyên** |
+| [kham-pha/00-tong-hop-so-do-kien-truc.md](kham-pha/00-tong-hop-so-do-kien-truc.md) | **Tổng hợp domain sơ đồ kiến trúc**: hành trình, mọi phát hiện kèm link, failure case F1–F5, đồ đang có, phạm vi ứng viên | Khi có thí nghiệm mới |
+| `kham-pha/` (các thư mục thí nghiệm) | sinh-so-do-class, bang-chung-ngoai-repo, cap-nhat-so-do-pr, di-sau-f1-f2, di-sau-f3-f5, chan-f3-f5, tap-test: mỗi thư mục có README, script, đóng băng SHA-256 | Khi làm thêm |
 | [kham-pha/agent-web-app/](kham-pha/agent-web-app/00-tom-tat.md) | Khảo sát bề nổi H1 (agent xây web app): benchmark, giải pháp đã có, lỗi thường gặp | Khi làm thêm |
 | [tham-khao/](tham-khao/05-danh-gia-khoa-luan.md) | Khung training của giảng viên (file 02–05: năng lực, quy trình chọn đề tài, tiêu chí paper/baseline, đánh giá khóa luận) và mẫu trong `tham-khao/mau/` | Hiếm |
-| [luu-tru/](luu-tru/architecture-recovery/00-tom-tat.md) | Đã khép lại, không cập nhật: domain sơ đồ kiến trúc (`architecture-recovery/`, gồm tóm tắt nhanh, báo cáo baseline, hướng và câu hỏi mở cũ), khảo sát Repository Understanding, báo cáo checkpoint cũ, bản tiếng Anh cũ của file này | Không |
+| [luu-tru/](luu-tru/architecture-recovery/00-tom-tat.md) | Không cập nhật: bằng chứng gốc của domain sơ đồ kiến trúc đến 2026-12-24 (`architecture-recovery/`, gồm tóm tắt nhanh, báo cáo baseline, hướng và câu hỏi mở cũ), khảo sát Repository Understanding, báo cáo checkpoint cũ, bản tiếng Anh cũ của file này | Không |
 | [CLAUDE.md](CLAUDE.md) | Hướng dẫn ngắn, Claude Code tự nạp khi mở phiên | Hiếm |
 
 ## Cách đọc

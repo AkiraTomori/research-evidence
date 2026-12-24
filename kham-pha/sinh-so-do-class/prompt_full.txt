@@ -1,0 +1,10 @@
+You are recovering the class-level dependency structure of one Java package from the source code in the current working directory. Use your tools to read the code before answering.
+
+Convention: an edge A->B means the source code of class A directly refers to class B (field, parameter, return or local variable type, generic type argument, object creation, static call, extends/implements, throws/catch, annotation). Only report edges where BOTH A and B are in the class list below. Do not report self-edges. Do not report indirect dependencies (A->X->B).
+
+List ALL such edges. Give evidence as one file:line location you actually opened for each edge.
+
+Answer with ONLY this JSON, no other text:
+{"edges":[{"edge":"A->B","evidence":"path:line"}]}
+
+Package and classes (class name: file):

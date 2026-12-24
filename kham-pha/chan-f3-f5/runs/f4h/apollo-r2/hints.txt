@@ -1,0 +1,80 @@
+apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java:48: @ConditionalOnProperty(prefix = "apollo.audit.log", name = "enabled", havingValue = "true")
+apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java:37: @ConditionalOnProperty(prefix = "apollo.audit.log", name = "enabled", havingValue = "false",
+apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/ApolloBizAssemblyConfiguration.java:26: @Profile("assembly")
+apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/eureka/ApolloEurekaClientConfig.java:34: @ConditionalOnProperty(value = {"eureka.client.enabled"}, havingValue = "true",
+apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java:34: @ConditionalOnProperty(prefix = ApolloServiceDiscoveryProperties.PREFIX, value = "enabled")
+apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java:33: @ConditionalOnProperty(prefix = ApolloServiceRegistryProperties.PREFIX, value = "enabled")
+apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServerEurekaServerConfigure.java:40: @ConditionalOnProperty(name = "apollo.eureka.server.enabled", havingValue = "true",
+apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAssemblyConfiguration.java:28: @Profile("assembly")
+apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/controller/HomePageController.java:32: @Profile({"kubernetes", "nacos-discovery", "consul-discovery", "zookeeper-discovery",
+apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DatabaseDiscoveryService.java:31: @Profile("database-discovery")
+apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/KubernetesDiscoveryService.java:41: @Profile({"kubernetes", "custom-defined-discovery"})
+apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/SpringCloudInnerDiscoveryService.java:34: @Profile({"consul-discovery", "zookeeper-discovery", "nacos-discovery"})
+apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/PortalAssemblyConfiguration.java:30: @Profile("assembly")
+apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/audit/ApolloAuditLogQueryApiPortalPreAuthorizer.java:25: @ConditionalOnProperty(prefix = "apollo.audit.log", name = "enabled", havingValue = "true")
+apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/audit/ApolloAuditOperatorPortalSupplier.java:26: @ConditionalOnProperty(prefix = "apollo.audit.log", name = "enabled", havingValue = "true")
+apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/SpringSessionConfig.java:43: @ConditionalOnProperty(prefix = "spring.session", name = "store-type", havingValue = "jdbc")
+apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/SpringSessionConfig.java:70: @ConditionalOnProperty(prefix = "spring.session", name = "store-type", havingValue = "redis")
+apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:195: @Profile("auth")
+apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:280: @Profile("auth")
+apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:307: @Profile("ldap")
+apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:372: @Profile("ldap")
+apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:442: @Profile("oidc")
+apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java:495: @Profile("oidc")
+apollo-adminservice/src/main/docker/Dockerfile:20: #    Add -e SPRING_PROFILES_ACTIVE=github if you need legacy Eureka behavior after upgrading.
+apollo-configservice/src/main/docker/Dockerfile:20: #    Add -e SPRING_PROFILES_ACTIVE=github if you need legacy Eureka behavior after upgrading.
+apollo-adminservice/pom.xml:160: <id>nacos-discovery</id>
+apollo-build-sql-converter/pom.xml:48: <id>sql-converter</id>
+apollo-configservice/pom.xml:161: <id>nacos-discovery</id>
+pom.xml:616: <id>github</id>
+apollo-adminservice/src/main/resources/application-consul-discovery.properties:16: eureka.client.enabled=false
+apollo-adminservice/src/main/resources/application-consul-discovery.properties:18: spring.cloud.consul.enabled=true
+apollo-adminservice/src/main/resources/application-consul-discovery.properties:19: spring.cloud.consul.discovery.enabled=true
+apollo-adminservice/src/main/resources/application-consul-discovery.properties:22: spring.cloud.consul.service-registry.enabled=true
+apollo-adminservice/src/main/resources/application-consul-discovery.properties:23: spring.cloud.consul.service-registry.auto-registration.enabled=true
+apollo-adminservice/src/main/resources/application-consul-discovery.properties:24: spring.cloud.consul.discovery.heartbeat.enabled=true
+apollo-adminservice/src/main/resources/application-custom-defined-discovery.properties:16: eureka.client.enabled=false
+apollo-adminservice/src/main/resources/application-custom-defined-discovery.properties:17: spring.cloud.discovery.enabled=false
+apollo-adminservice/src/main/resources/application-database-discovery.properties:16: eureka.client.enabled=false
+apollo-adminservice/src/main/resources/application-database-discovery.properties:17: spring.cloud.discovery.enabled=false
+apollo-adminservice/src/main/resources/application-database-discovery.properties:19: apollo.service.registry.enabled=true
+apollo-adminservice/src/main/resources/application-kubernetes.properties:16: eureka.client.enabled=false
+apollo-adminservice/src/main/resources/application-kubernetes.properties:17: spring.cloud.discovery.enabled=false
+apollo-adminservice/src/main/resources/application-nacos-discovery.properties:16: eureka.client.enabled=false
+apollo-adminservice/src/main/resources/application-nacos-discovery.properties:17: spring.cloud.discovery.enabled=true
+apollo-adminservice/src/main/resources/application-nacos-discovery.properties:19: spring.cloud.nacos.discovery.register-enabled=true
+apollo-adminservice/src/main/resources/application-zookeeper-discovery.properties:16: eureka.client.enabled=false
+apollo-adminservice/src/main/resources/application-zookeeper-discovery.properties:19: spring.cloud.zookeeper.enabled=true
+apollo-adminservice/src/main/resources/application-zookeeper-discovery.properties:20: spring.cloud.zookeeper.discovery.enabled=true
+apollo-adminservice/src/main/resources/application.properties:30: apollo.audit.log.enabled = true
+apollo-adminservice/src/main/resources/application.yml:23: enabled: false
+apollo-adminservice/src/main/resources/application.yml:25: enabled: false
+apollo-adminservice/src/main/resources/application.yml:53: enabled: true
+apollo-assembly/src/main/resources/application-database-discovery.properties:16: apollo.eureka.server.enabled=false
+apollo-assembly/src/main/resources/application-database-discovery.properties:17: eureka.client.enabled=false
+apollo-assembly/src/main/resources/application-database-discovery.properties:18: spring.cloud.discovery.enabled=false
+apollo-assembly/src/main/resources/application-database-discovery.properties:20: apollo.service.registry.enabled=true
+apollo-assembly/src/main/resources/application-database-discovery.properties:24: apollo.service.discovery.enabled=true
+apollo-assembly/src/main/resources/application-github.properties:37: spring.h2.console.enabled=true
+apollo-assembly/src/main/resources/application.properties:28: apollo.audit.log.enabled = true
+apollo-assembly/src/main/resources/application.yml:21: enabled: false
+apollo-assembly/src/main/resources/application.yml:23: enabled: false
+apollo-assembly/src/main/resources/application.yml:42: enabled: false
+apollo-assembly/src/main/resources/application.yml:52: enable-self-preservation: false
+apollo-assembly/src/main/resources/application.yml:60: enabled: false
+apollo-assembly/src/main/resources/application.yml:62: enabled: true
+apollo-assembly/src/main/resources/application.yml:70: enabled: true
+apollo-configservice/src/main/resources/application-consul-discovery.properties:16: apollo.eureka.server.enabled=false
+apollo-configservice/src/main/resources/application-consul-discovery.properties:17: eureka.client.enabled=false
+apollo-configservice/src/main/resources/application-consul-discovery.properties:20: spring.cloud.consul.enabled=true
+apollo-configservice/src/main/resources/application-consul-discovery.properties:21: spring.cloud.consul.discovery.enabled=true
+apollo-configservice/src/main/resources/application-consul-discovery.properties:24: spring.cloud.consul.service-registry.enabled=true
+apollo-configservice/src/main/resources/application-consul-discovery.properties:25: spring.cloud.consul.service-registry.auto-registration.enabled=true
+apollo-configservice/src/main/resources/application-consul-discovery.properties:26: spring.cloud.consul.discovery.heartbeat.enabled=true
+apollo-configservice/src/main/resources/application-custom-defined-discovery.properties:16: apollo.eureka.server.enabled=false
+apollo-configservice/src/main/resources/application-custom-defined-discovery.properties:17: eureka.client.enabled=false
+apollo-configservice/src/main/resources/application-custom-defined-discovery.properties:18: spring.cloud.discovery.enabled=false
+apollo-configservice/src/main/resources/application-database-discovery.properties:16: apollo.eureka.server.enabled=false
+apollo-configservice/src/main/resources/application-database-discovery.properties:17: eureka.client.enabled=false
+apollo-configservice/src/main/resources/application-database-discovery.properties:18: spring.cloud.discovery.enabled=false
+apollo-configservice/src/main/resources/application-database-discovery.properties:20: apollo.service.registry.enabled=true

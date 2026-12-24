@@ -1,0 +1,974 @@
+== jabref_t: 1982 file java, 971 ứng viên | {'verified': 971} | hit trong file không thuộc component nào: {'DialogService': 634, 'AbbreviationType': 8, 'UndoableAbbreviator': 11, 'StateManager': 289, 'TaskExecutor': 118, 'SidePaneType': 51, 'SidePaneViewModel': 10, 'KeyBinding': 86, 'KeyBindingRepository': 77, 'KeyBindingViewModel': 31, 'ContentSelectorViewModel': 17, 'ExternalFileType': 54, 'ExternalFileTypes': 40, 'StandardExternalFileType': 19, 'BackgroundTask': 86, 'JabRefFrame': 103, 'LibraryTab': 112, 'ControlHelper': 29, 'FileDialogConfiguration': 43, 'MainTableColumnModel': 94, 'GroupTreeViewModel': 16, 'GroupViewMode': 22, 'GroupNodeViewModel': 59, 'DroppingMouseLocation': 5, 'SuggestionProviders': 18, 'DefaultTaskExecutor': 20, 'GlobalSearchBar': 2, 'GrammarBasedSearchRuleDescriber': 3, 'ImportHandler': 16, 'FileFilterUtils': 9, 'FileNodeViewModel': 25, 'ExternalFileSorter': 5, 'UnlinkedFilesCrawler': 4, 'FileExtensionViewModel': 5, 'RenameFieldViewModel': 18, 'ClipBoardManager': 35, 'JabRefDialogService': 11, 'StandardActions': 127, 'ReplaceStringViewModel': 16, 'CopyOrMoveFieldContentTabViewModel': 25, 'EditFieldContentViewModel': 44, 'FieldRowViewModel': 16, 'FieldMergerFactory': 3, 'ThreeWayMergeViewModel': 5, 'IconTheme': 134, 'Theme': 55, 'ThemeManager': 60, 'StyleSheet': 10, 'CopyCitationAction': 4, 'SaveDatabaseAction': 20, 'StudyDatabaseItem': 42, 'KeyBindingCategory': 4, 'SourceTab': 3, 'JabRefDesktop': 42, 'Globals': 164, 'NameDisplayPreferences': 37, 'MainApplication': 3, 'NamedCompound': 51, 'BaseDialog': 53, 'JabRefGUI': 10, 'ActionHelper': 36, 'SimpleCommand': 112, 'SidePaneContentFactory': 4, 'GroupModeViewModel': 4, 'TogglePaneAction': 1, 'PreferencesTab': 35, 'PreferenceTabViewModel': 36, 'ActionFactory': 109, 'HelpAction': 18, 'AbstractPreferenceTabView': 24, 'ExporterViewModel': 18, 'JabRefIcon': 52, 'BindingsHelper': 42, 'ProtectedTermsTabViewModel': 2, 'AbstractViewModel': 24, 'DirectoryDialogConfiguration': 12, 'PreviewViewer': 34, 'PreviewTabViewModel': 2, 'PushToApplicationSettings': 9, 'PushToEmacs': 3, 'ExternalFileTypeItemViewModel': 11, 'EditExternalFileTypeEntryDialog': 1, 'EntryEditorTabViewModel': 2, 'CitationKeyPatternPanel': 12, 'CitationKeyPatternPanelViewModel': 4, 'PropertiesTab': 8, 'PropertiesTabViewModel': 5, 'ConstantsPropertiesView': 2, 'GeneralPropertiesView': 2, 'SavingPropertiesView': 2, 'UnknownExternalFileType': 6, 'AttachFileFromURLAction': 2, 'GrobidOptInDialogHelper': 4, 'UndoableFieldChange': 20, 'Action': 8, 'CopyDoiUrlAction': 3, 'ImportAction': 1, 'BackupUIManager': 2, 'FileHistoryMenu': 3, 'CheckForNewEntryTypesAction': 1, 'SpecialFieldViewModel': 19, 'BibEntryTableViewModel': 18, 'MainTableColumn': 2, 'MainTableColumnFactory': 3, 'DocumentViewerView': 7, 'EntryEditor': 4, 'SharedDatabaseLoginDialogView': 2, 'ViewModelTreeCellFactory': 2, 'UnlinkedFilesDialogViewModel': 28, 'AutomaticFieldEditorViewModel': 6, 'AutomaticFieldEditorTab': 2, 'PushToLyx': 1, 'PushToTexmaker': 1, 'PushToWinEdt': 1, 'AbstractPushToApplication': 2, 'ThreeWayMergeView': 17, 'ThreeWayMergeToolbar': 3, 'ThreeWayMergeCell': 7, 'UndoableInsertEntries': 4, 'DatabaseChangesResolverDialog': 1, 'EntryAdd': 2, 'MetadataChange': 4, 'BibTexStringAdd': 2, 'BibTexStringDelete': 5, 'BibTexStringRename': 2, 'ParseLatexResultView': 1, 'ParseLatexDialogView': 1, 'CreateModifyExporterDialogViewModel': 7, 'SlrStudyAndDirectory': 2, 'FXDialog': 2, 'LinkedFilesEditDialogViewModel': 8, 'AboutDialogViewModel': 12, 'OptionalFieldsTabBase': 1, 'LatexCitationsTabViewModel': 10, 'FileAnnotationTabViewModel': 10, 'OpenExternalFileAction': 2, 'OpenFolderAction': 2, 'GenerateCitationKeyAction': 1}
+  verified           AboutDialogViewModel->AbstractViewModel      {'import': 1, 'use': 1}               chi_code_scan
+  verified           AboutDialogViewModel->ClipBoardManager       {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           AboutDialogViewModel->DialogService          {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           AboutDialogViewModel->JabRefDesktop          {'import': 1, 'use': 1}               chi_code_scan
+  verified           AbstractAutomaticFieldEditorTabViewModel->AbstractViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           AbstractAutomaticFieldEditorTabViewModel->StateManager{'import': 1, 'use': 2}               chi_code_scan
+  verified           AbstractPreferenceTabView->DialogService     {'import': 1, 'use': 1}               chi_code_scan
+  verified           AbstractPreferenceTabView->PreferenceTabViewModel{'use': 1}                            chi_code_scan
+  verified           AbstractPreferenceTabView->PreferencesTab    {'use': 1}                            chi_code_scan
+  verified           AbstractPreferenceTabView->TaskExecutor      {'import': 1, 'use': 1}               chi_code_scan
+  verified           AbstractPushToApplication->Action            {'import': 1, 'use': 2}               chi_code_scan
+  verified           AbstractPushToApplication->DialogService     {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           AbstractPushToApplication->IconTheme         {'import': 1, 'use': 1}               chi_code_scan
+  verified           AbstractPushToApplication->JabRefIcon        {'import': 1, 'use': 2}               chi_code_scan
+  verified           AbstractPushToApplication->KeyBinding        {'import': 1, 'use': 2}               chi_code_scan
+  verified           AbstractPushToApplication->PushToApplicationSettings{'use': 2}                            chi_code_scan
+  verified           Action->JabRefIcon                           {'import': 1, 'use': 1}               chi_code_scan
+  verified           Action->KeyBinding                           {'import': 1, 'use': 1}               chi_code_scan
+  verified           ActionFactory->Action                        {'use': 9, 'var_use': 3}              chi_code_scan
+  verified           ActionFactory->JabRefAction                  {'use': 6}                            chi_code_scan
+  verified           ActionFactory->KeyBindingRepository          {'import': 1, 'use': 2}               chi_code_scan
+  verified           ActionFactory->SimpleCommand                 {'use': 2}                            chi_code_scan
+  verified           ActionFactory->Sources                       {'use': 5}                            chi_code_scan
+  verified           ActionHelper->StateManager                   {'import': 1, 'use': 9, 'var_use': 11}chi_code_scan
+  verified           ApplicationInsightsWriter->ApplicationInsightsLogEvent{'use': 1, 'var_use': 6}              chi_code_scan
+  verified           ApplicationInsightsWriter->Globals           {'import': 1, 'use': 1}               chi_code_scan
+  verified           AttachFileFromURLAction->ActionHelper        {'import': 1, 'use': 1}               chi_code_scan
+  verified           AttachFileFromURLAction->ClipBoardManager    {'import': 1, 'use': 1}               chi_code_scan
+  verified           AttachFileFromURLAction->DialogService       {'import': 1, 'use': 3, 'var_use': 6} chi_code_scan
+  verified           AttachFileFromURLAction->SimpleCommand       {'import': 1, 'use': 1}               chi_code_scan
+  verified           AttachFileFromURLAction->StateManager        {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           AttachFileFromURLAction->TaskExecutor        {'import': 1, 'use': 2}               chi_code_scan
+  verified           AutomaticFieldEditorAction->ActionHelper     {'import': 2}                         chi_code_scan
+  verified           AutomaticFieldEditorAction->DialogService    {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           AutomaticFieldEditorAction->SimpleCommand    {'import': 1, 'use': 1}               chi_code_scan
+  verified           AutomaticFieldEditorAction->StateManager     {'import': 1, 'use': 2}               chi_code_scan
+  verified           AutomaticFieldEditorViewModel->AbstractViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           AutomaticFieldEditorViewModel->AutomaticFieldEditorTab{'use': 2}                            chi_code_scan
+  verified           AutomaticFieldEditorViewModel->CopyOrMoveFieldContentTabView{'import': 1, 'use': 1}               chi_code_scan
+  verified           AutomaticFieldEditorViewModel->NamedCompound {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           AutomaticFieldEditorViewModel->RenameFieldTabView{'import': 1, 'use': 1}               chi_code_scan
+  verified           AutomaticFieldEditorViewModel->StateManager  {'import': 1, 'use': 1}               chi_code_scan
+  verified           BackgroundTask->IconTheme                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           BackgroundTask->TaskExecutor                 {'use': 2, 'var_use': 2}              chi_code_scan
+  verified           BackupUIManager->DatabaseChangesResolverDialog{'import': 1, 'use': 1}               chi_code_scan
+  verified           BackupUIManager->DefaultTaskExecutor         {'import': 1, 'use': 2}               chi_code_scan
+  verified           BackupUIManager->DialogService               {'import': 1, 'use': 3, 'var_use': 2} chi_code_scan
+  verified           BackupUIManager->Globals                     {'import': 1, 'use': 2}               chi_code_scan
+  verified           BaseDialog->Globals                          {'import': 1, 'use': 1}               chi_code_scan
+  verified           BaseDialog->IconTheme                        {'import': 1, 'use': 1}               chi_code_scan
+  verified           BaseDialog->KeyBinding                       {'import': 1, 'use': 2}               chi_code_scan
+  verified           BaseDialog->KeyBindingRepository             {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           BibTexStringAdd->NamedCompound               {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           BibTexStringAddDetailsView->BibTexStringAdd  {'use': 1, 'var_use': 2}              chi_code_scan
+  verified           BibTexStringDelete->NamedCompound            {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           BibTexStringRename->NamedCompound            {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           BibTexStringRenameDetailsView->BibTexStringRename{'use': 1, 'var_use': 1}              chi_code_scan
+  verified           CheckForNewEntryTypesAction->DialogService   {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           CheckForNewEntryTypesAction->Globals         {'import': 1, 'use': 2}               chi_code_scan
+  verified           CheckForNewEntryTypesAction->LibraryTab      {'import': 1, 'use': 1}               chi_code_scan
+  verified           CitationKeyPatternPanel->CitationKeyPatternPanelViewModel{'use': 4, 'var_use': 7}              chi_code_scan
+  verified           CitationKeyPatternPanel->IconTheme           {'import': 1, 'use': 1}               chi_code_scan
+  verified           CleanupAction->ActionHelper                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           CleanupAction->BackgroundTask                {'import': 1, 'use': 1}               chi_code_scan
+  verified           CleanupAction->DialogService                 {'import': 1, 'use': 2, 'var_use': 7} chi_code_scan
+  verified           CleanupAction->Globals                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           CleanupAction->JabRefFrame                   {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           CleanupAction->NamedCompound                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           CleanupAction->SimpleCommand                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           CleanupAction->StateManager                  {'import': 1, 'use': 2, 'var_use': 6} chi_code_scan
+  verified           CleanupAction->UndoableFieldChange           {'import': 1, 'use': 1}               chi_code_scan
+  verified           CleanupSingleAction->ActionHelper            {'import': 1, 'use': 1}               chi_code_scan
+  verified           CleanupSingleAction->DialogService           {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           CleanupSingleAction->NamedCompound           {'import': 1, 'use': 2}               chi_code_scan
+  verified           CleanupSingleAction->SimpleCommand           {'import': 1, 'use': 1}               chi_code_scan
+  verified           CleanupSingleAction->StateManager            {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           CleanupSingleAction->UndoableFieldChange     {'import': 1, 'use': 1}               chi_code_scan
+  verified           ClipBoardManager->Globals                    {'use': 1}                            chi_code_scan
+  verified           ConstantsPropertiesView->ConstantsPropertiesViewModel{'use': 2}                            chi_code_scan
+  verified           ConstantsPropertiesView->DialogService       {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ConstantsPropertiesView->IconTheme           {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConstantsPropertiesView->PropertiesTab       {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConstantsPropertiesViewModel->DialogService  {'import': 1, 'use': 2}               chi_code_scan
+  verified           ConstantsPropertiesViewModel->HelpAction     {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConstantsPropertiesViewModel->PropertiesTabViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           ContentSelectorViewModel->DialogService      {'import': 1, 'use': 2, 'var_use': 7} chi_code_scan
+  verified           ContentSelectorViewModel->PropertiesTabViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           ControlHelper->DroppingMouseLocation         {'use': 4}                            chi_code_scan
+  verified           CopyCitationAction->ActionHelper             {'import': 1, 'use': 1}               chi_code_scan
+  verified           CopyCitationAction->BackgroundTask           {'import': 1, 'use': 1}               chi_code_scan
+  verified           CopyCitationAction->ClipBoardManager         {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           CopyCitationAction->DialogService            {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           CopyCitationAction->Globals                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           CopyCitationAction->SimpleCommand            {'import': 1, 'use': 1}               chi_code_scan
+  verified           CopyCitationAction->StateManager             {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           CopyCitationAction->TaskExecutor             {'import': 1, 'use': 2}               chi_code_scan
+  verified           CopyDoiUrlAction->Globals                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           CopyDoiUrlAction->JabRefGUI                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           CopyDoiUrlAction->SimpleCommand              {'import': 1, 'use': 1}               chi_code_scan
+  verified           CopyDoiUrlAction->StandardActions            {'import': 1, 'use': 3}               chi_code_scan
+  verified           CopyOrMoveFieldContentTabView->AutomaticFieldEditorTab{'import': 1, 'use': 1}               chi_code_scan
+  verified           CopyOrMoveFieldContentTabView->CopyOrMoveFieldContentTabViewModel{'use': 2, 'var_use': 13}             chi_code_scan
+  verified           CopyOrMoveFieldContentTabView->StateManager  {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           CopyOrMoveFieldContentTabViewModel->AbstractAutomaticFieldEditorTabViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           CopyOrMoveFieldContentTabViewModel->LastAutomaticFieldEditorEdit{'import': 1, 'use': 3}               chi_code_scan
+  verified           CopyOrMoveFieldContentTabViewModel->NamedCompound{'import': 1, 'use': 3, 'var_use': 9} chi_code_scan
+  verified           CopyOrMoveFieldContentTabViewModel->StateManager{'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           CopyOrMoveFieldContentTabViewModel->UndoableFieldChange{'import': 1, 'use': 3}               chi_code_scan
+  verified           CreateModifyExporterDialogViewModel->AbstractViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           CreateModifyExporterDialogViewModel->DialogService{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           CreateModifyExporterDialogViewModel->ExporterViewModel{'use': 3, 'var_use': 3}              chi_code_scan
+  verified           CreateModifyExporterDialogViewModel->FileDialogConfiguration{'import': 1, 'use': 1}               chi_code_scan
+  verified           CustomEntryTypesTab->AbstractPreferenceTabView{'import': 1, 'use': 1}               chi_code_scan
+  verified           CustomEntryTypesTab->ControlHelper           {'import': 1, 'use': 2}               chi_code_scan
+  verified           CustomEntryTypesTab->IconTheme               {'import': 1, 'use': 2}               chi_code_scan
+  verified           CustomEntryTypesTab->PreferencesTab          {'import': 1, 'use': 1}               chi_code_scan
+  verified           CustomEntryTypesTab->StateManager            {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           DatabaseChange->BibTexStringAdd              {'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChange->BibTexStringDelete           {'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChange->BibTexStringRename           {'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChange->EntryAdd                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChange->MetadataChange               {'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChange->NamedCompound                {'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangeDetailsView->BibTexStringAddDetailsView{'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangeDetailsView->BibTexStringRenameDetailsView{'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangeDetailsView->PreambleChangeDetailsView{'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangeDetailsViewFactory->BibTexStringAdd{'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangeDetailsViewFactory->BibTexStringAddDetailsView{'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangeDetailsViewFactory->BibTexStringDelete{'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangeDetailsViewFactory->BibTexStringRename{'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangeDetailsViewFactory->BibTexStringRenameDetailsView{'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangeDetailsViewFactory->DialogService{'import': 1, 'use': 2}               chi_code_scan
+  verified           DatabaseChangeDetailsViewFactory->EntryAdd   {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           DatabaseChangeDetailsViewFactory->MetadataChange{'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangeDetailsViewFactory->PreambleChangeDetailsView{'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangeDetailsViewFactory->PreviewViewer{'import': 1, 'use': 2}               chi_code_scan
+  verified           DatabaseChangeDetailsViewFactory->StateManager{'import': 1, 'use': 2}               chi_code_scan
+  verified           DatabaseChangeDetailsViewFactory->ThemeManager{'import': 1, 'use': 2}               chi_code_scan
+  verified           DatabaseChangeResolver->DialogService        {'import': 1, 'use': 2}               chi_code_scan
+  verified           DatabaseChangesResolverDialog->BaseDialog    {'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangesResolverDialog->DatabaseChangeDetailsViewFactory{'use': 1}                            chi_code_scan
+  verified           DatabaseChangesResolverDialog->DialogService {'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangesResolverDialog->PreviewViewer {'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangesResolverDialog->StateManager  {'import': 1, 'use': 1}               chi_code_scan
+  verified           DatabaseChangesResolverDialog->ThemeManager  {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultDesktop->DialogService                {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultDesktop->NativeDesktop                {'use': 2}                            chi_code_scan
+  verified           DefaultTaskExecutor->BackgroundTask          {'var_use': 14, 'use': 3}             chi_code_scan
+  verified           DefaultTaskExecutor->BindingsHelper          {'use': 4}                            chi_code_scan
+  verified           DefaultTaskExecutor->StateManager            {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           DefaultTaskExecutor->TaskExecutor            {'use': 1}                            chi_code_scan
+  verified           DeprecatedFieldsTab->DialogService           {'import': 1, 'use': 1}               chi_code_scan
+  verified           DeprecatedFieldsTab->IconTheme               {'import': 1, 'use': 1}               chi_code_scan
+  verified           DeprecatedFieldsTab->StateManager            {'import': 1, 'use': 1}               chi_code_scan
+  verified           DeprecatedFieldsTab->SuggestionProviders     {'import': 1, 'use': 1}               chi_code_scan
+  verified           DeprecatedFieldsTab->TaskExecutor            {'import': 1, 'use': 1}               chi_code_scan
+  verified           DeprecatedFieldsTab->ThemeManager            {'import': 1, 'use': 1}               chi_code_scan
+  verified           DetectOpenOfficeInstallation->DialogService  {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           DetectOpenOfficeInstallation->DirectoryDialogConfiguration{'import': 1, 'use': 1}               chi_code_scan
+  verified           DetectOpenOfficeInstallation->JabRefDesktop  {'import': 1, 'use': 1}               chi_code_scan
+  verified           DetectOpenOfficeInstallation->NativeDesktop  {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           DialogService->BaseDialog                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           DialogService->Dialog                        {'use': 1}                            chi_code_scan
+  verified           DialogService->DirectoryDialogConfiguration  {'import': 1, 'use': 1}               chi_code_scan
+  verified           DialogService->FileDialogConfiguration       {'import': 1, 'use': 3}               chi_code_scan
+  verified           DialogService->StateManager                  {'use': 1}                            chi_code_scan
+  verified           DocumentViewerView->BaseDialog               {'import': 1, 'use': 1}               chi_code_scan
+  verified           DocumentViewerView->DocumentViewerViewModel  {'use': 2, 'var_use': 10}             chi_code_scan
+  verified           DocumentViewerView->StateManager             {'import': 1, 'use': 1}               chi_code_scan
+  verified           DocumentViewerView->TaskExecutor             {'import': 1, 'use': 1}               chi_code_scan
+  verified           DocumentViewerViewModel->AbstractViewModel   {'import': 1, 'use': 1}               chi_code_scan
+  verified           DocumentViewerViewModel->StateManager        {'import': 1, 'use': 2, 'var_use': 6} chi_code_scan
+  verified           DownloadFullTextAction->ActionHelper         {'import': 1, 'use': 1}               chi_code_scan
+  verified           DownloadFullTextAction->DialogService        {'import': 1, 'use': 2, 'var_use': 7} chi_code_scan
+  verified           DownloadFullTextAction->Globals              {'import': 1, 'use': 2}               chi_code_scan
+  verified           DownloadFullTextAction->SimpleCommand        {'import': 1, 'use': 1}               chi_code_scan
+  verified           DownloadFullTextAction->StateManager         {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           EditExistingStudyAction->ActionHelper        {'import': 1, 'use': 1}               chi_code_scan
+  verified           EditExistingStudyAction->DialogService       {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           EditExistingStudyAction->ManageStudyDefinitionView{'use': 1}                            chi_code_scan
+  verified           EditExistingStudyAction->SimpleCommand       {'import': 1, 'use': 1}               chi_code_scan
+  verified           EditExistingStudyAction->StateManager        {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           EditExternalFileTypeEntryDialog->BaseDialog  {'import': 1, 'use': 1}               chi_code_scan
+  verified           EditExternalFileTypeEntryDialog->DialogService{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           EditExternalFileTypeEntryDialog->EditExternalFileTypeViewModel{'use': 2, 'var_use': 11}             chi_code_scan
+  verified           EditExternalFileTypeEntryDialog->ExternalFileTypeItemViewModel{'use': 2}                            chi_code_scan
+  verified           EditExternalFileTypeEntryDialog->FileDialogConfiguration{'import': 1, 'use': 1}               chi_code_scan
+  verified           EditExternalFileTypeEntryDialog->JabRefDesktop{'import': 1, 'use': 1}               chi_code_scan
+  verified           EditExternalFileTypeEntryDialog->NativeDesktop{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           EditExternalFileTypeViewModel->ExternalFileTypeItemViewModel{'use': 2, 'var_use': 11}             chi_code_scan
+  verified           EditFieldContentViewModel->AbstractAutomaticFieldEditorTabViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           EditFieldContentViewModel->LastAutomaticFieldEditorEdit{'import': 1, 'use': 3}               chi_code_scan
+  verified           EditFieldContentViewModel->NamedCompound     {'import': 1, 'use': 3, 'var_use': 9} chi_code_scan
+  verified           EditFieldContentViewModel->StateManager      {'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           EditFieldContentViewModel->UndoableFieldChange{'import': 1, 'use': 3}               chi_code_scan
+  verified           EntryAdd->NamedCompound                      {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           EntryAdd->UndoableInsertEntries              {'import': 1, 'use': 1}               chi_code_scan
+  verified           EntryEditor->CleanupSingleAction             {'import': 1, 'var_use': 2, 'use': 1} chi_code_scan
+  verified           EntryEditor->DefaultTaskExecutor             {'import': 1, 'use': 1}               chi_code_scan
+  verified           EntryEditor->DeprecatedFieldsTab             {'use': 1}                            chi_code_scan
+  verified           EntryEditor->DialogService                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           EntryEditor->GrobidOptInDialogHelper         {'import': 1, 'use': 1}               chi_code_scan
+  verified           EntryEditor->HelpAction                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           EntryEditor->KeyBinding                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           EntryEditor->KeyBindingRepository            {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           EntryEditor->LibraryTab                      {'import': 1, 'use': 2, 'var_use': 17}chi_code_scan
+  verified           EntryEditor->OptionalFieldsTab               {'use': 1}                            chi_code_scan
+  verified           EntryEditor->OtherFieldsTab                  {'use': 1}                            chi_code_scan
+  verified           EntryEditor->SourceTab                       {'use': 2}                            chi_code_scan
+  verified           EntryEditor->StateManager                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           EntryEditor->TaskExecutor                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           EntryEditor->ThemeManager                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           EntryEditor->UserDefinedFieldsTab            {'use': 1}                            chi_code_scan
+  verified           EntryEditorTabViewModel->PreferenceTabViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           EntryTab->AbstractPreferenceTabView          {'import': 1, 'use': 1}               chi_code_scan
+  verified           EntryTab->ActionFactory                      {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           EntryTab->HelpAction                         {'import': 1, 'use': 1}               chi_code_scan
+  verified           EntryTab->KeyBindingRepository               {'import': 1, 'use': 1}               chi_code_scan
+  verified           EntryTab->PreferencesTab                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           EntryTab->StandardActions                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExistingStudySearchAction->ActionHelper      {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExistingStudySearchAction->BackgroundTask    {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExistingStudySearchAction->DialogService     {'import': 1, 'use': 3, 'var_use': 5} chi_code_scan
+  verified           ExistingStudySearchAction->JabRefFrame       {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           ExistingStudySearchAction->SimpleCommand     {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExistingStudySearchAction->StateManager      {'import': 1, 'use': 3, 'var_use': 2} chi_code_scan
+  verified           ExistingStudySearchAction->TaskExecutor      {'import': 1, 'use': 3}               chi_code_scan
+  verified           ExportCommand->ActionHelper                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           ExportCommand->BackgroundTask                {'import': 1, 'use': 2}               chi_code_scan
+  verified           ExportCommand->DialogService                 {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           ExportCommand->FileDialogConfiguration       {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ExportCommand->Globals                       {'import': 1, 'use': 3}               chi_code_scan
+  verified           ExportCommand->IconTheme                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExportCommand->JabRefDesktop                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExportCommand->JabRefFrame                   {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ExportCommand->LibraryTab                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExportCommand->SimpleCommand                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExportCommand->StateManager                  {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           ExternalFileType->JabRefIcon                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExternalFileTypeItemViewModel->ExternalFileType{'import': 1, 'use': 2, 'var_use': 5} chi_code_scan
+  verified           ExternalFileTypeItemViewModel->IconTheme     {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExternalFileTypeItemViewModel->JabRefIcon    {'import': 1, 'use': 2}               chi_code_scan
+  verified           ExternalFileTypes->ExternalFileType          {'use': 31, 'var_use': 14}            chi_code_scan
+  verified           ExternalFileTypes->StandardExternalFileType  {'use': 2}                            chi_code_scan
+  verified           ExternalFileTypes->UnknownExternalFileType   {'use': 2}                            chi_code_scan
+  verified           ExternalFileTypesTab->AbstractPreferenceTabView{'import': 1, 'use': 1}               chi_code_scan
+  verified           ExternalFileTypesTab->BindingsHelper         {'import': 1, 'use': 2}               chi_code_scan
+  verified           ExternalFileTypesTab->ExternalFileTypeItemViewModel{'use': 16}                           chi_code_scan
+  verified           ExternalFileTypesTab->IconTheme              {'import': 1, 'use': 2}               chi_code_scan
+  verified           ExternalFileTypesTab->JabRefIcon             {'import': 1, 'use': 5}               chi_code_scan
+  verified           ExternalFileTypesTab->PreferencesTab         {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExternalTab->AbstractPreferenceTabView       {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExternalTab->PreferencesTab                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           FXDialog->Globals                            {'use': 1}                            chi_code_scan
+  verified           FXDialog->IconTheme                          {'import': 1, 'use': 1}               chi_code_scan
+  verified           FXDialog->KeyBinding                         {'import': 1, 'use': 1}               chi_code_scan
+  verified           FXDialog->KeyBindingRepository               {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           FieldColumn->BibEntryTableViewModel          {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           FieldColumn->MainTableColumn                 {'use': 1}                            chi_code_scan
+  verified           FieldColumn->MainTableColumnModel            {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           FieldNameCell->ThreeWayMergeCell             {'use': 1}                            chi_code_scan
+  verified           FieldRowView->FieldMergerFactory             {'import': 1, 'use': 2}               chi_code_scan
+  verified           FieldRowView->FieldNameCell                  {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           FieldRowView->FieldRowViewModel              {'import': 1, 'use': 5, 'var_use': 21}chi_code_scan
+  verified           FieldRowView->ThreeWayMergeToolbar           {'import': 1, 'use': 1}               chi_code_scan
+  verified           FieldRowView->ToggleMergeUnmergeButton       {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           FieldRowViewModel->FieldMergerFactory        {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           FileAnnotationTabViewModel->AbstractViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           FileAnnotationTabViewModel->DefaultTaskExecutor{'import': 1, 'use': 1}               chi_code_scan
+  verified           FileAnnotationTabViewModel->Globals          {'import': 1, 'use': 1}               chi_code_scan
+  verified           FileExtensionViewModel->ExternalFileType     {'import': 1, 'use': 1}               chi_code_scan
+  verified           FileExtensionViewModel->ExternalFileTypes    {'import': 1, 'use': 1}               chi_code_scan
+  verified           FileExtensionViewModel->JabRefIcon           {'import': 1, 'use': 1}               chi_code_scan
+  verified           FileFilterUtils->ExternalFileSorter          {'use': 1}                            chi_code_scan
+  verified           FileHistoryMenu->DialogService               {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           FileTab->AbstractPreferenceTabView           {'import': 1, 'use': 1}               chi_code_scan
+  verified           FileTab->ActionFactory                       {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           FileTab->Globals                             {'import': 1, 'use': 1}               chi_code_scan
+  verified           FileTab->HelpAction                          {'import': 1, 'use': 1}               chi_code_scan
+  verified           FileTab->PreferencesTab                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           FileTab->StandardActions                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           GeneralTab->AbstractPreferenceTabView        {'import': 1, 'use': 1}               chi_code_scan
+  verified           GeneralTab->GeneralTabViewModel              {'use': 2}                            chi_code_scan
+  verified           GeneralTab->PreferencesTab                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           GeneralTabViewModel->DialogService           {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           GeneralTabViewModel->PreferenceTabViewModel  {'import': 1, 'use': 1}               chi_code_scan
+  verified           GenerateCitationKeyAction->ActionHelper      {'import': 1, 'use': 1}               chi_code_scan
+  verified           GenerateCitationKeyAction->BackgroundTask    {'import': 1, 'use': 4, 'var_use': 4} chi_code_scan
+  verified           GenerateCitationKeyAction->DefaultTaskExecutor{'import': 1, 'use': 2}               chi_code_scan
+  verified           GenerateCitationKeyAction->DialogService     {'import': 1, 'use': 3, 'var_use': 4} chi_code_scan
+  verified           GenerateCitationKeyAction->JabRefFrame       {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           GenerateCitationKeyAction->NamedCompound     {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           GenerateCitationKeyAction->SimpleCommand     {'import': 1, 'use': 1}               chi_code_scan
+  verified           GenerateCitationKeyAction->StateManager      {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           GenerateCitationKeyAction->TaskExecutor      {'import': 1, 'use': 2}               chi_code_scan
+  verified           GenerateEntryFromIdDialog->DialogService     {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           GenerateEntryFromIdDialog->IconTheme         {'import': 1, 'use': 1}               chi_code_scan
+  verified           GenerateEntryFromIdDialog->LibraryTab        {'import': 1, 'use': 2}               chi_code_scan
+  verified           GenerateEntryFromIdDialog->StateManager      {'import': 1, 'use': 2}               chi_code_scan
+  verified           GenerateEntryFromIdDialog->TaskExecutor      {'import': 1, 'use': 2}               chi_code_scan
+  verified           GlobalSearchBar->ActionHelper                {'import': 1}                         chi_code_scan
+  verified           GlobalSearchBar->BindingsHelper              {'import': 1, 'use': 1}               chi_code_scan
+  verified           GlobalSearchBar->ClipBoardManager            {'import': 1, 'use': 1}               chi_code_scan
+  verified           GlobalSearchBar->DefaultTaskExecutor         {'import': 1, 'use': 1}               chi_code_scan
+  verified           GlobalSearchBar->DialogService               {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           GlobalSearchBar->GlobalSearchResultDialog    {'use': 2}                            chi_code_scan
+  verified           GlobalSearchBar->IconTheme                   {'import': 1, 'use': 5}               chi_code_scan
+  verified           GlobalSearchBar->JabRefFrame                 {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           GlobalSearchBar->KeyBinding                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           GlobalSearchBar->KeyBindingRepository        {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           GlobalSearchBar->SearchDescribers            {'import': 1, 'use': 1}               chi_code_scan
+  verified           GlobalSearchBar->StateManager                {'import': 1, 'use': 2, 'var_use': 9} chi_code_scan
+  verified           GlobalSearchResultDialog->BaseDialog         {'import': 1, 'use': 1}               chi_code_scan
+  verified           GlobalSearchResultDialog->DialogService      {'import': 1, 'use': 1}               chi_code_scan
+  verified           GlobalSearchResultDialog->IconTheme          {'import': 1, 'use': 2}               chi_code_scan
+  verified           GlobalSearchResultDialog->PreviewViewer      {'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  verified           GlobalSearchResultDialog->SearchResultsTable {'use': 1, 'var_use': 5}              chi_code_scan
+  verified           GlobalSearchResultDialog->SearchResultsTableDataModel{'use': 1}                            chi_code_scan
+  verified           GlobalSearchResultDialog->SpecialFieldColumn {'import': 1, 'use': 1}               chi_code_scan
+  verified           GlobalSearchResultDialog->StateManager       {'import': 1, 'use': 1}               chi_code_scan
+  verified           GlobalSearchResultDialog->ThemeManager       {'import': 1, 'use': 1}               chi_code_scan
+  verified           Globals->ClipBoardManager                    {'use': 3}                            chi_code_scan
+  verified           Globals->DefaultTaskExecutor                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           Globals->KeyBindingRepository                {'import': 1, 'use': 2}               chi_code_scan
+  verified           Globals->StateManager                        {'use': 1}                            chi_code_scan
+  verified           Globals->TaskExecutor                        {'import': 1, 'use': 1}               chi_code_scan
+  verified           Globals->ThemeManager                        {'import': 1, 'use': 3}               chi_code_scan
+  verified           GrobidOptInDialogHelper->DialogService       {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           GroupModeViewModel->GroupViewMode            {'use': 6}                            chi_code_scan
+  verified           GroupModeViewModel->IconTheme                {'import': 1}                         chi_code_scan
+  verified           GroupNodeViewModel->BackgroundTask           {'import': 1, 'use': 1}               chi_code_scan
+  verified           GroupNodeViewModel->DefaultTaskExecutor      {'import': 1, 'use': 1}               chi_code_scan
+  verified           GroupNodeViewModel->DroppingMouseLocation    {'import': 1, 'use': 1}               chi_code_scan
+  verified           GroupNodeViewModel->IconTheme                {'import': 1, 'use': 4}               chi_code_scan
+  verified           GroupNodeViewModel->JabRefIcon               {'import': 1, 'use': 3}               chi_code_scan
+  verified           GroupNodeViewModel->StateManager             {'import': 1, 'use': 4, 'var_use': 2} chi_code_scan
+  verified           GroupNodeViewModel->TaskExecutor             {'import': 1, 'use': 4}               chi_code_scan
+  verified           GroupTreeView->ActionFactory                 {'import': 1, 'use': 1, 'var_use': 10}chi_code_scan
+  verified           GroupTreeView->BindingsHelper                {'import': 1, 'use': 4}               chi_code_scan
+  verified           GroupTreeView->ControlHelper                 {'import': 1, 'use': 4}               chi_code_scan
+  verified           GroupTreeView->DialogService                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           GroupTreeView->Globals                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           GroupTreeView->GroupNodeViewModel            {'use': 37, 'var_use': 33}            chi_code_scan
+  verified           GroupTreeView->GroupTreeViewModel            {'use': 2}                            chi_code_scan
+  verified           GroupTreeView->SimpleCommand                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           GroupTreeView->StandardActions               {'import': 1, 'use': 14}              chi_code_scan
+  verified           GroupTreeView->StateManager                  {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           GroupTreeView->TaskExecutor                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           GroupTreeViewModel->AbstractViewModel        {'import': 1, 'use': 1}               chi_code_scan
+  verified           GroupTreeViewModel->DialogService            {'import': 1, 'use': 2, 'var_use': 21}chi_code_scan
+  verified           GroupTreeViewModel->GroupNodeViewModel       {'use': 31, 'var_use': 62}            chi_code_scan
+  verified           GroupTreeViewModel->StateManager             {'import': 1, 'use': 2, 'var_use': 10}chi_code_scan
+  verified           GroupTreeViewModel->TaskExecutor             {'import': 1, 'use': 2}               chi_code_scan
+  verified           GroupsTab->AbstractPreferenceTabView         {'import': 1, 'use': 1}               chi_code_scan
+  verified           GroupsTab->PreferencesTab                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           HelpAction->DialogService                    {'import': 1, 'use': 2}               chi_code_scan
+  verified           HelpAction->JabRefDesktop                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           HelpAction->SimpleCommand                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           IconTheme->JabRefIcon                        {'use': 5, 'var_use': 5}              chi_code_scan
+  verified           ImportAction->BackgroundTask                 {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ImportAction->DefaultTaskExecutor            {'import': 1, 'use': 3}               chi_code_scan
+  verified           ImportAction->DialogService                  {'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  verified           ImportAction->Globals                        {'import': 1, 'use': 6}               chi_code_scan
+  verified           ImportAction->GrobidOptInDialogHelper        {'use': 2}                            chi_code_scan
+  verified           ImportAction->JabRefFrame                    {'import': 1, 'use': 2, 'var_use': 7} chi_code_scan
+  verified           ImportAction->LibraryTab                     {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ImportAction->TaskExecutor                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportCommand->ActionHelper                  {'import': 1}                         chi_code_scan
+  verified           ImportCommand->DialogService                 {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           ImportCommand->FileDialogConfiguration       {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ImportCommand->Globals                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportCommand->ImportAction                  {'use': 1, 'var_use': 1}              chi_code_scan
+  verified           ImportCommand->JabRefFrame                   {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ImportCommand->SimpleCommand                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportCommand->StateManager                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportExportTab->AbstractPreferenceTabView   {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportExportTab->PreferencesTab              {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportHandler->BackgroundTask                {'import': 1, 'use': 2}               chi_code_scan
+  verified           ImportHandler->DefaultTaskExecutor           {'import': 1, 'use': 3}               chi_code_scan
+  verified           ImportHandler->DialogService                 {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ImportHandler->Globals                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           ImportHandler->StateManager                  {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ImportHandler->TaskExecutor                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           ImportHandler->UndoableInsertEntries         {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefAction->Action                         {'use': 5, 'var_use': 7}              chi_code_scan
+  verified           JabRefAction->Globals                        {'import': 1, 'use': 2}               chi_code_scan
+  verified           JabRefAction->KeyBindingRepository           {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           JabRefAction->SimpleCommand                  {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           JabRefAction->Sources                        {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           JabRefDesktop->DefaultDesktop                {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefDesktop->DialogService                 {'import': 1, 'use': 5, 'var_use': 8} chi_code_scan
+  verified           JabRefDesktop->ExternalFileType              {'import': 1, 'use': 3}               chi_code_scan
+  verified           JabRefDesktop->ExternalFileTypes             {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefDesktop->Globals                       {'import': 1, 'use': 2}               chi_code_scan
+  verified           JabRefDesktop->Linux                         {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefDesktop->NativeDesktop                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           JabRefDesktop->OSX                           {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefDesktop->Windows                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefDialogService->BackgroundTask          {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefDialogService->BaseDialog              {'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           JabRefDialogService->DefaultTaskExecutor     {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefDialogService->Dialog                  {'use': 2, 'var_use': 10}             chi_code_scan
+  verified           JabRefDialogService->DialogService           {'use': 1}                            chi_code_scan
+  verified           JabRefDialogService->DirectoryDialogConfiguration{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           JabRefDialogService->FXDialog                {'use': 16, 'var_use': 43}            chi_code_scan
+  verified           JabRefDialogService->FileDialogConfiguration {'import': 1, 'use': 4, 'var_use': 4} chi_code_scan
+  verified           JabRefDialogService->IconTheme               {'import': 1, 'use': 2}               chi_code_scan
+  verified           JabRefDialogService->StateManager            {'use': 1, 'var_use': 2}              chi_code_scan
+  verified           JabRefDialogService->ThemeManager            {'import': 1, 'use': 2}               chi_code_scan
+  verified           JabRefFrame->ActionFactory                   {'import': 1, 'use': 3, 'var_use': 107}chi_code_scan
+  verified           JabRefFrame->ActionHelper                    {'import': 1, 'use': 2}               chi_code_scan
+  verified           JabRefFrame->AutomaticFieldEditorAction      {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->BackgroundTask                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           JabRefFrame->CleanupAction                   {'import': 1, 'use': 2}               chi_code_scan
+  verified           JabRefFrame->CopyCitationAction              {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->DefaultTaskExecutor             {'import': 1, 'use': 3}               chi_code_scan
+  verified           JabRefFrame->DialogService                   {'use': 2, 'var_use': 9}              chi_code_scan
+  verified           JabRefFrame->DownloadFullTextAction          {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->EditExistingStudyAction         {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->ExistingStudySearchAction       {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->ExportCommand                   {'import': 1, 'use': 2}               chi_code_scan
+  verified           JabRefFrame->FileHistoryMenu                 {'import': 1, 'use': 3, 'var_use': 3} chi_code_scan
+  verified           JabRefFrame->GenerateCitationKeyAction       {'import': 1, 'use': 2}               chi_code_scan
+  verified           JabRefFrame->GenerateEntryFromIdDialog       {'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           JabRefFrame->GlobalSearchBar                 {'import': 1, 'use': 3}               chi_code_scan
+  verified           JabRefFrame->Globals                         {'use': 25}                           chi_code_scan
+  verified           JabRefFrame->HelpAction                      {'import': 1, 'use': 2}               chi_code_scan
+  verified           JabRefFrame->IconTheme                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->ImportCommand                   {'import': 1, 'use': 2}               chi_code_scan
+  verified           JabRefFrame->JabRefDesktop                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->JabRefDialogService             {'use': 1}                            chi_code_scan
+  verified           JabRefFrame->KeyBinding                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->KeyBindingRepository            {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->LibraryTab                      {'var_use': 33, 'use': 37}            chi_code_scan
+  verified           JabRefFrame->LookupIdentifierAction          {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           JabRefFrame->ManageKeywordsAction            {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->MergeEntriesAction              {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->NewSubLibraryAction             {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->OpenEntryEditorAction           {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->PushToApplicationCommand        {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           JabRefFrame->ReplaceStringAction             {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->SaveAction                      {'import': 1, 'use': 4}               chi_code_scan
+  verified           JabRefFrame->SaveDatabaseAction              {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           JabRefFrame->SendAsEMailAction               {'use': 1}                            chi_code_scan
+  verified           JabRefFrame->ShowPreferencesAction           {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->SidePaneType                    {'import': 1, 'use': 3, 'var_use': 3} chi_code_scan
+  verified           JabRefFrame->SimpleCommand                   {'import': 1, 'use': 5}               chi_code_scan
+  verified           JabRefFrame->StandardActions                 {'import': 1, 'use': 101}             chi_code_scan
+  verified           JabRefFrame->StartNewStudyAction             {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->StateManager                    {'use': 1, 'var_use': 16}             chi_code_scan
+  verified           JabRefFrame->TaskExecutor                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->ThemeManager                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefFrame->WriteMetadataToPdfAction        {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefGUI->DialogService                     {'use': 1, 'var_use': 1}              chi_code_scan
+  verified           JabRefGUI->Globals                           {'use': 4}                            chi_code_scan
+  verified           JabRefGUI->IconTheme                         {'import': 1, 'use': 1}               chi_code_scan
+  verified           JabRefGUI->JabRefFrame                       {'use': 4, 'var_use': 9}              chi_code_scan
+  verified           JabRefGUI->LibraryTab                        {'use': 1}                            chi_code_scan
+  verified           KeyBinding->KeyBindingCategory               {'use': 106}                          chi_code_scan
+  verified           KeyBindingRepository->KeyBinding             {'use': 15, 'var_use': 3}             chi_code_scan
+  verified           KeyBindingViewModel->IconTheme               {'import': 1, 'use': 2}               chi_code_scan
+  verified           KeyBindingViewModel->JabRefIcon              {'import': 1, 'use': 2}               chi_code_scan
+  verified           KeyBindingViewModel->KeyBinding              {'import': 1, 'use': 3, 'var_use': 2} chi_code_scan
+  verified           KeyBindingViewModel->KeyBindingCategory      {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           KeyBindingViewModel->KeyBindingRepository    {'import': 1, 'use': 3, 'var_use': 4} chi_code_scan
+  verified           LastAutomaticFieldEditorEdit->NamedCompound  {'import': 1, 'use': 3, 'var_use': 2} chi_code_scan
+  verified           LatexCitationsTabViewModel->AbstractViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           LatexCitationsTabViewModel->BackgroundTask   {'import': 1, 'use': 1}               chi_code_scan
+  verified           LatexCitationsTabViewModel->DialogService    {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           LatexCitationsTabViewModel->DirectoryDialogConfiguration{'import': 1, 'use': 1}               chi_code_scan
+  verified           LatexCitationsTabViewModel->TaskExecutor     {'import': 1, 'use': 2}               chi_code_scan
+  verified           LibraryTab->BackgroundTask                   {'import': 1, 'use': 3, 'var_use': 2} chi_code_scan
+  verified           LibraryTab->DefaultTaskExecutor              {'import': 1, 'use': 4}               chi_code_scan
+  verified           LibraryTab->DialogService                    {'use': 1, 'var_use': 3}              chi_code_scan
+  verified           LibraryTab->EntryEditor                      {'import': 1, 'use': 4, 'var_use': 5} chi_code_scan
+  verified           LibraryTab->Globals                          {'use': 10}                           chi_code_scan
+  verified           LibraryTab->JabRefFrame                      {'use': 4, 'var_use': 7}              chi_code_scan
+  verified           LibraryTab->MainTable                        {'import': 1, 'use': 3, 'var_use': 13}chi_code_scan
+  verified           LibraryTab->NamedCompound                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           LibraryTab->StateManager                     {'use': 3, 'var_use': 9}              chi_code_scan
+  verified           LibraryTab->SuggestionProviders              {'import': 1, 'use': 4}               chi_code_scan
+  verified           LibraryTab->ThemeManager                     {'import': 1, 'use': 3}               chi_code_scan
+  verified           LibraryTab->UndoableFieldChange              {'import': 1, 'use': 1}               chi_code_scan
+  verified           LibraryTab->UndoableInsertEntries            {'import': 1, 'use': 1}               chi_code_scan
+  verified           LinkedFilesEditDialogViewModel->AbstractViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           LinkedFilesEditDialogViewModel->DialogService{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           LinkedFilesEditDialogViewModel->ExternalFileType{'import': 1, 'use': 7}               chi_code_scan
+  verified           LinkedFilesEditDialogViewModel->ExternalFileTypes{'import': 1, 'use': 3}               chi_code_scan
+  verified           LinkedFilesEditDialogViewModel->FileDialogConfiguration{'import': 1, 'use': 1}               chi_code_scan
+  verified           LinkedFilesEditDialogViewModel->UnknownExternalFileType{'import': 1, 'use': 1}               chi_code_scan
+  verified           LinkedFilesTab->AbstractPreferenceTabView    {'import': 1, 'use': 1}               chi_code_scan
+  verified           LinkedFilesTab->ActionFactory                {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           LinkedFilesTab->Globals                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           LinkedFilesTab->HelpAction                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           LinkedFilesTab->PreferencesTab               {'import': 1, 'use': 1}               chi_code_scan
+  verified           LinkedFilesTab->StandardActions              {'import': 1, 'use': 1}               chi_code_scan
+  verified           LinkedIdentifierColumn->BibEntryTableViewModel{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           LinkedIdentifierColumn->ControlHelper        {'import': 1, 'use': 1}               chi_code_scan
+  verified           LinkedIdentifierColumn->DialogService        {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           LinkedIdentifierColumn->IconTheme            {'import': 1, 'use': 3}               chi_code_scan
+  verified           LinkedIdentifierColumn->JabRefDesktop        {'import': 1, 'use': 1}               chi_code_scan
+  verified           LinkedIdentifierColumn->MainTableColumn      {'use': 1}                            chi_code_scan
+  verified           LinkedIdentifierColumn->MainTableColumnFactory{'import': 1, 'use': 2}               chi_code_scan
+  verified           LinkedIdentifierColumn->MainTableColumnModel {'import': 1, 'use': 1}               chi_code_scan
+  verified           LinkedIdentifierColumn->OpenUrlAction        {'import': 1, 'use': 1}               chi_code_scan
+  verified           LinkedIdentifierColumn->StateManager         {'import': 1, 'use': 1}               chi_code_scan
+  verified           Linux->DialogService                         {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           Linux->ExternalFileType                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           Linux->ExternalFileTypes                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           Linux->Globals                               {'import': 1, 'use': 1}               chi_code_scan
+  verified           Linux->NativeDesktop                         {'use': 1}                            chi_code_scan
+  verified           LookupIdentifierAction->Action               {'import': 1, 'use': 2}               chi_code_scan
+  verified           LookupIdentifierAction->ActionHelper         {'import': 2}                         chi_code_scan
+  verified           LookupIdentifierAction->BackgroundTask       {'import': 1, 'use': 1}               chi_code_scan
+  verified           LookupIdentifierAction->BindingsHelper       {'import': 1, 'use': 1}               chi_code_scan
+  verified           LookupIdentifierAction->DefaultTaskExecutor  {'import': 1, 'use': 2}               chi_code_scan
+  verified           LookupIdentifierAction->Globals              {'import': 1, 'use': 1}               chi_code_scan
+  verified           LookupIdentifierAction->JabRefFrame          {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           LookupIdentifierAction->JabRefIcon           {'import': 1, 'use': 1}               chi_code_scan
+  verified           LookupIdentifierAction->KeyBinding           {'import': 1, 'use': 1}               chi_code_scan
+  verified           LookupIdentifierAction->NamedCompound        {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           LookupIdentifierAction->SimpleCommand        {'import': 1, 'use': 1}               chi_code_scan
+  verified           LookupIdentifierAction->StateManager         {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           LookupIdentifierAction->UndoableFieldChange  {'import': 1, 'use': 1}               chi_code_scan
+  verified           MainApplication->Globals                     {'use': 3}                            chi_code_scan
+  verified           MainApplication->JabRefGUI                   {'use': 1}                            chi_code_scan
+  verified           MainTable->BibEntryTableViewModel            {'use': 13, 'var_use': 4}             chi_code_scan
+  verified           MainTable->ClipBoardManager                  {'import': 1, 'use': 3, 'var_use': 2} chi_code_scan
+  verified           MainTable->ControlHelper                     {'import': 1, 'use': 3}               chi_code_scan
+  verified           MainTable->DefaultTaskExecutor               {'import': 1, 'use': 1}               chi_code_scan
+  verified           MainTable->DialogService                     {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           MainTable->Globals                           {'import': 1, 'use': 5}               chi_code_scan
+  verified           MainTable->ImportHandler                     {'import': 1, 'use': 2, 'var_use': 8} chi_code_scan
+  verified           MainTable->KeyBinding                        {'import': 1, 'use': 1}               chi_code_scan
+  verified           MainTable->KeyBindingRepository              {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           MainTable->LibraryTab                        {'import': 1, 'use': 2, 'var_use': 12}chi_code_scan
+  verified           MainTable->MainTableColumn                   {'import': 1, 'use': 2}               chi_code_scan
+  verified           MainTable->MainTableColumnFactory            {'use': 2}                            chi_code_scan
+  verified           MainTable->MainTableHeaderContextMenu        {'use': 1}                            chi_code_scan
+  verified           MainTable->PersistenceVisualStateTable       {'use': 1}                            chi_code_scan
+  verified           MainTable->RightClickMenu                    {'use': 1}                            chi_code_scan
+  verified           MainTable->StandardActions                   {'import': 1, 'use': 4}               chi_code_scan
+  verified           MainTable->StateManager                      {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           MainTable->TaskExecutor                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           MainTableColumn->BibEntryTableViewModel      {'import': 1, 'use': 1}               chi_code_scan
+  verified           MainTableColumn->BindingsHelper              {'import': 1, 'use': 2}               chi_code_scan
+  verified           MainTableColumn->MainTableColumnModel        {'import': 1, 'use': 3, 'var_use': 7} chi_code_scan
+  verified           MainTableColumnFactory->BibEntryTableViewModel{'use': 17}                           chi_code_scan
+  verified           MainTableColumnFactory->DialogService        {'import': 1, 'use': 2}               chi_code_scan
+  verified           MainTableColumnFactory->FieldColumn          {'import': 1, 'use': 1}               chi_code_scan
+  verified           MainTableColumnFactory->IconTheme            {'import': 1, 'use': 1}               chi_code_scan
+  verified           MainTableColumnFactory->LinkedIdentifierColumn{'import': 1, 'use': 1}               chi_code_scan
+  verified           MainTableColumnFactory->MainTableColumn      {'import': 1, 'use': 2}               chi_code_scan
+  verified           MainTableColumnFactory->MainTableColumnModel {'use': 10, 'var_use': 20}            chi_code_scan
+  verified           MainTableColumnFactory->SpecialFieldColumn   {'import': 1, 'use': 1}               chi_code_scan
+  verified           MainTableColumnFactory->StateManager         {'import': 1, 'use': 2}               chi_code_scan
+  verified           MainTableHeaderContextMenu->BibEntryTableViewModel{'use': 11}                           chi_code_scan
+  verified           MainTableHeaderContextMenu->MainTable        {'use': 3, 'var_use': 7}              chi_code_scan
+  verified           MainTableHeaderContextMenu->MainTableColumn  {'import': 1, 'use': 12, 'var_use': 5}chi_code_scan
+  verified           MainTableHeaderContextMenu->MainTableColumnFactory{'use': 2, 'var_use': 1}              chi_code_scan
+  verified           MainTableHeaderContextMenu->MainTableColumnModel{'use': 15, 'var_use': 2}             chi_code_scan
+  verified           ManageKeywordsAction->ActionHelper           {'import': 2}                         chi_code_scan
+  verified           ManageKeywordsAction->BindingsHelper         {'import': 1, 'use': 1}               chi_code_scan
+  verified           ManageKeywordsAction->DialogService          {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ManageKeywordsAction->SimpleCommand          {'import': 1, 'use': 1}               chi_code_scan
+  verified           ManageKeywordsAction->StateManager           {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ManageStudyDefinitionView->BaseDialog        {'import': 1, 'use': 1}               chi_code_scan
+  verified           ManageStudyDefinitionView->DialogService     {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ManageStudyDefinitionView->DirectoryDialogConfiguration{'import': 1, 'use': 1}               chi_code_scan
+  verified           ManageStudyDefinitionView->IconTheme         {'import': 1, 'use': 1}               chi_code_scan
+  verified           ManageStudyDefinitionView->SlrStudyAndDirectory{'use': 1}                            chi_code_scan
+  verified           ManageStudyDefinitionView->StudyDatabaseItem {'use': 4}                            chi_code_scan
+  verified           ManageStudyDefinitionView->ThemeManager      {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           MergeEntriesAction->ActionHelper             {'import': 1, 'use': 1}               chi_code_scan
+  verified           MergeEntriesAction->DialogService            {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           MergeEntriesAction->MergeTwoEntriesAction    {'use': 1}                            chi_code_scan
+  verified           MergeEntriesAction->SimpleCommand            {'import': 1, 'use': 1}               chi_code_scan
+  verified           MergeEntriesAction->StateManager             {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           MergeTwoEntriesAction->Globals               {'import': 1, 'use': 1}               chi_code_scan
+  verified           MergeTwoEntriesAction->NamedCompound         {'import': 1, 'use': 1}               chi_code_scan
+  verified           MergeTwoEntriesAction->SimpleCommand         {'import': 1, 'use': 1}               chi_code_scan
+  verified           MergeTwoEntriesAction->StateManager          {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           MergeTwoEntriesAction->UndoableInsertEntries {'import': 1, 'use': 1}               chi_code_scan
+  verified           MergeWithFetchedEntryAction->ActionHelper    {'import': 1, 'use': 2}               chi_code_scan
+  verified           MergeWithFetchedEntryAction->DialogService   {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           MergeWithFetchedEntryAction->LibraryTab      {'import': 1, 'use': 2}               chi_code_scan
+  verified           MergeWithFetchedEntryAction->SimpleCommand   {'import': 1, 'use': 1}               chi_code_scan
+  verified           MergeWithFetchedEntryAction->StateManager    {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           MergeWithFetchedEntryAction->TaskExecutor    {'import': 1, 'use': 2}               chi_code_scan
+  verified           MetadataChange->NamedCompound                {'import': 1, 'use': 1}               chi_code_scan
+  verified           NativeDesktop->DialogService                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           NewSubLibraryAction->ActionHelper            {'import': 1}                         chi_code_scan
+  verified           NewSubLibraryAction->DialogService           {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           NewSubLibraryAction->JabRefFrame             {'import': 1, 'use': 2}               chi_code_scan
+  verified           NewSubLibraryAction->SimpleCommand           {'import': 1, 'use': 1}               chi_code_scan
+  verified           NewSubLibraryAction->StateManager            {'import': 1, 'use': 1}               chi_code_scan
+  verified           OSX->DialogService                           {'import': 1, 'use': 1}               chi_code_scan
+  verified           OSX->ExternalFileType                        {'import': 1, 'use': 1}               chi_code_scan
+  verified           OSX->ExternalFileTypes                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           OSX->Globals                                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           OSX->NativeDesktop                           {'use': 1}                            chi_code_scan
+  verified           OpenEntryEditorAction->ActionHelper          {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenEntryEditorAction->JabRefFrame           {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           OpenEntryEditorAction->SimpleCommand         {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenEntryEditorAction->StateManager          {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           OpenExternalFileAction->ActionHelper         {'import': 1, 'use': 2}               chi_code_scan
+  verified           OpenExternalFileAction->DialogService        {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           OpenExternalFileAction->Globals              {'import': 1, 'use': 2}               chi_code_scan
+  verified           OpenExternalFileAction->SimpleCommand        {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenExternalFileAction->StateManager         {'import': 1, 'use': 3, 'var_use': 2} chi_code_scan
+  verified           OpenFolderAction->ActionHelper               {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenFolderAction->DialogService              {'import': 1, 'use': 3}               chi_code_scan
+  verified           OpenFolderAction->Globals                    {'import': 1, 'use': 2}               chi_code_scan
+  verified           OpenFolderAction->SimpleCommand              {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenFolderAction->StateManager               {'import': 1, 'use': 3, 'var_use': 2} chi_code_scan
+  verified           OpenOfficePanel->ActionFactory               {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           OpenOfficePanel->BackgroundTask              {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenOfficePanel->DetectOpenOfficeInstallation{'use': 2, 'var_use': 5}              chi_code_scan
+  verified           OpenOfficePanel->DialogService               {'import': 1, 'use': 2, 'var_use': 16}chi_code_scan
+  verified           OpenOfficePanel->DirectoryDialogConfiguration{'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenOfficePanel->Globals                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenOfficePanel->HelpAction                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenOfficePanel->IconTheme                   {'import': 1, 'use': 4}               chi_code_scan
+  verified           OpenOfficePanel->JabRefGUI                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenOfficePanel->KeyBindingRepository        {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenOfficePanel->NamedCompound               {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           OpenOfficePanel->StandardActions             {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenOfficePanel->StateManager                {'import': 1, 'use': 2, 'var_use': 7} chi_code_scan
+  verified           OpenOfficePanel->StyleSelectDialogView       {'use': 1}                            chi_code_scan
+  verified           OpenOfficePanel->TaskExecutor                {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           OpenUrlAction->ActionHelper                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           OpenUrlAction->DialogService                 {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           OpenUrlAction->JabRefDesktop                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           OpenUrlAction->SimpleCommand                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           OpenUrlAction->StateManager                  {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           OptionalFieldsTab->DialogService             {'import': 1, 'use': 1}               chi_code_scan
+  verified           OptionalFieldsTab->OptionalFieldsTabBase     {'use': 1}                            chi_code_scan
+  verified           OptionalFieldsTab->StateManager              {'import': 1, 'use': 1}               chi_code_scan
+  verified           OptionalFieldsTab->SuggestionProviders       {'import': 1, 'use': 1}               chi_code_scan
+  verified           OptionalFieldsTab->TaskExecutor              {'import': 1, 'use': 1}               chi_code_scan
+  verified           OptionalFieldsTab->ThemeManager              {'import': 1, 'use': 1}               chi_code_scan
+  verified           OptionalFieldsTabBase->DialogService         {'import': 1, 'use': 1}               chi_code_scan
+  verified           OptionalFieldsTabBase->IconTheme             {'import': 1, 'use': 1}               chi_code_scan
+  verified           OptionalFieldsTabBase->StateManager          {'import': 1, 'use': 1}               chi_code_scan
+  verified           OptionalFieldsTabBase->SuggestionProviders   {'import': 1, 'use': 1}               chi_code_scan
+  verified           OptionalFieldsTabBase->TaskExecutor          {'import': 1, 'use': 1}               chi_code_scan
+  verified           OptionalFieldsTabBase->ThemeManager          {'import': 1, 'use': 1}               chi_code_scan
+  verified           OtherFieldsTab->DialogService                {'import': 1, 'use': 1}               chi_code_scan
+  verified           OtherFieldsTab->IconTheme                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           OtherFieldsTab->StateManager                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           OtherFieldsTab->SuggestionProviders          {'import': 1, 'use': 1}               chi_code_scan
+  verified           OtherFieldsTab->TaskExecutor                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           OtherFieldsTab->ThemeManager                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           ParseLatexDialogView->BaseDialog             {'import': 1, 'use': 1}               chi_code_scan
+  verified           ParseLatexDialogView->ControlHelper          {'import': 1, 'use': 1}               chi_code_scan
+  verified           ParseLatexDialogView->DialogService          {'import': 1, 'use': 1}               chi_code_scan
+  verified           ParseLatexDialogView->FileNodeViewModel      {'import': 1, 'use': 5}               chi_code_scan
+  verified           ParseLatexDialogView->TaskExecutor           {'import': 1, 'use': 1}               chi_code_scan
+  verified           ParseLatexDialogView->ThemeManager           {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ParseLatexDialogView->ViewModelTreeCellFactory{'import': 1, 'use': 1}               chi_code_scan
+  verified           ParseLatexResultView->BaseDialog             {'import': 1, 'use': 1}               chi_code_scan
+  verified           ParseLatexResultView->ControlHelper          {'import': 1, 'use': 1}               chi_code_scan
+  verified           ParseLatexResultView->ThemeManager           {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           PersistenceVisualStateTable->BibEntryTableViewModel{'use': 2}                            chi_code_scan
+  verified           PersistenceVisualStateTable->MainTableColumn {'import': 1, 'use': 6}               chi_code_scan
+  verified           PersonsNameFieldRowView->FieldMergerFactory  {'import': 1, 'use': 1}               chi_code_scan
+  verified           PersonsNameFieldRowView->FieldRowView        {'use': 1}                            chi_code_scan
+  verified           PreferencesDialogView->AbstractPreferenceTabView{'use': 1, 'var_use': 3}              chi_code_scan
+  verified           PreferencesDialogView->BaseDialog            {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogView->ControlHelper         {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogView->DialogService         {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogView->IconTheme             {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogView->JabRefFrame           {'import': 1, 'use': 2}               chi_code_scan
+  verified           PreferencesDialogView->KeyBinding            {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogView->PreferencesDialogViewModel{'use': 4, 'var_use': 9}              chi_code_scan
+  verified           PreferencesDialogView->PreferencesTab        {'use': 3}                            chi_code_scan
+  verified           PreferencesDialogView->ThemeManager          {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           PreferencesDialogViewModel->AbstractViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogViewModel->CustomEntryTypesTab{'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogViewModel->DialogService    {'import': 1, 'use': 2, 'var_use': 11}chi_code_scan
+  verified           PreferencesDialogViewModel->EntryTab         {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogViewModel->ExternalFileTypesTab{'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogViewModel->ExternalTab      {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogViewModel->FileDialogConfiguration{'import': 1, 'use': 2}               chi_code_scan
+  verified           PreferencesDialogViewModel->FileTab          {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogViewModel->GeneralTab       {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogViewModel->Globals          {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogViewModel->GroupsTab        {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogViewModel->ImportExportTab  {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogViewModel->JabRefFrame      {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           PreferencesDialogViewModel->LinkedFilesTab   {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogViewModel->PreferencesTab   {'use': 5}                            chi_code_scan
+  verified           PreferencesDialogViewModel->TableTab         {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreferencesDialogViewModel->XmpPrivacyTab    {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreviewTabViewModel->BackgroundTask          {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreviewTabViewModel->DialogService           {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           PreviewTabViewModel->Globals                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreviewTabViewModel->PreferenceTabViewModel  {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreviewTabViewModel->StateManager            {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           PreviewTabViewModel->TaskExecutor            {'import': 1, 'use': 2}               chi_code_scan
+  verified           PreviewViewer->BackgroundTask                {'import': 1, 'use': 2}               chi_code_scan
+  verified           PreviewViewer->ClipBoardManager              {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           PreviewViewer->DialogService                 {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           PreviewViewer->Globals                       {'import': 1, 'use': 2}               chi_code_scan
+  verified           PreviewViewer->JabRefDesktop                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreviewViewer->StateManager                  {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           PreviewViewer->TaskExecutor                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           PreviewViewer->ThemeManager                  {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ProtectedTermsTabViewModel->DialogService    {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           ProtectedTermsTabViewModel->ExternalFileType {'import': 1, 'use': 1}               chi_code_scan
+  verified           ProtectedTermsTabViewModel->ExternalFileTypes{'import': 1, 'use': 2}               chi_code_scan
+  verified           ProtectedTermsTabViewModel->FileDialogConfiguration{'import': 1, 'use': 1}               chi_code_scan
+  verified           ProtectedTermsTabViewModel->JabRefDesktop    {'import': 1, 'use': 1}               chi_code_scan
+  verified           ProtectedTermsTabViewModel->PreferenceTabViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToApplicationCommand->Action             {'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToApplicationCommand->ActionFactory      {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           PushToApplicationCommand->ActionHelper       {'import': 2}                         chi_code_scan
+  verified           PushToApplicationCommand->BackgroundTask     {'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToApplicationCommand->BindingsHelper     {'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToApplicationCommand->DialogService      {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           PushToApplicationCommand->Globals            {'import': 1, 'use': 2}               chi_code_scan
+  verified           PushToApplicationCommand->PushToEmacs        {'use': 1}                            chi_code_scan
+  verified           PushToApplicationCommand->SimpleCommand      {'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToApplicationCommand->StateManager       {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           PushToApplicationSettings->AbstractPushToApplication{'use': 2, 'var_use': 5}              chi_code_scan
+  verified           PushToApplicationSettings->DialogService     {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           PushToApplicationSettings->FileDialogConfiguration{'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToApplicationSettings->IconTheme         {'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToEmacs->AbstractPushToApplication       {'use': 1}                            chi_code_scan
+  verified           PushToEmacs->DialogService                   {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           PushToEmacs->IconTheme                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToEmacs->JabRefIcon                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToEmacs->PushToApplicationSettings       {'use': 1}                            chi_code_scan
+  verified           PushToLyx->AbstractPushToApplication         {'use': 1}                            chi_code_scan
+  verified           PushToLyx->DialogService                     {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           PushToLyx->IconTheme                         {'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToLyx->JabRefIcon                        {'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToLyx->PushToApplicationSettings         {'use': 1}                            chi_code_scan
+  verified           PushToTexmaker->AbstractPushToApplication    {'use': 1}                            chi_code_scan
+  verified           PushToTexmaker->DialogService                {'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToTexmaker->IconTheme                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToTexmaker->JabRefIcon                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToWinEdt->AbstractPushToApplication      {'use': 1}                            chi_code_scan
+  verified           PushToWinEdt->DialogService                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToWinEdt->IconTheme                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           PushToWinEdt->JabRefIcon                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           RenameFieldTabView->AutomaticFieldEditorTab  {'import': 1, 'use': 1}               chi_code_scan
+  verified           RenameFieldTabView->RenameFieldViewModel     {'use': 2, 'var_use': 6}              chi_code_scan
+  verified           RenameFieldTabView->StateManager             {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           RenameFieldViewModel->AbstractAutomaticFieldEditorTabViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           RenameFieldViewModel->LastAutomaticFieldEditorEdit{'import': 1, 'use': 1}               chi_code_scan
+  verified           RenameFieldViewModel->NamedCompound          {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           RenameFieldViewModel->StateManager           {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ReplaceStringAction->ActionHelper            {'import': 1, 'use': 1}               chi_code_scan
+  verified           ReplaceStringAction->DialogService           {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ReplaceStringAction->JabRefFrame             {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ReplaceStringAction->SimpleCommand           {'import': 1, 'use': 1}               chi_code_scan
+  verified           ReplaceStringAction->StateManager            {'import': 1, 'use': 1}               chi_code_scan
+  verified           ReplaceStringViewModel->AbstractViewModel    {'import': 1, 'use': 1}               chi_code_scan
+  verified           ReplaceStringViewModel->LibraryTab           {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ReplaceStringViewModel->NamedCompound        {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           ReplaceStringViewModel->UndoableFieldChange  {'import': 1, 'use': 1}               chi_code_scan
+  verified           RightClickMenu->ActionFactory                {'import': 1, 'use': 2, 'var_use': 25}chi_code_scan
+  verified           RightClickMenu->AttachFileFromURLAction      {'import': 1, 'use': 1}               chi_code_scan
+  verified           RightClickMenu->BibEntryTableViewModel       {'use': 1}                            chi_code_scan
+  verified           RightClickMenu->ClipBoardManager             {'import': 1, 'use': 2}               chi_code_scan
+  verified           RightClickMenu->CopyCitationAction           {'import': 1, 'use': 3}               chi_code_scan
+  verified           RightClickMenu->DialogService                {'import': 1, 'use': 2}               chi_code_scan
+  verified           RightClickMenu->KeyBindingRepository         {'import': 1, 'use': 1}               chi_code_scan
+  verified           RightClickMenu->LibraryTab                   {'import': 1, 'use': 1, 'var_use': 11}chi_code_scan
+  verified           RightClickMenu->MergeEntriesAction           {'import': 1, 'use': 1}               chi_code_scan
+  verified           RightClickMenu->MergeWithFetchedEntryAction  {'import': 1, 'use': 1}               chi_code_scan
+  verified           RightClickMenu->OpenExternalFileAction       {'use': 1}                            chi_code_scan
+  verified           RightClickMenu->OpenFolderAction             {'use': 1}                            chi_code_scan
+  verified           RightClickMenu->OpenUrlAction                {'use': 1}                            chi_code_scan
+  verified           RightClickMenu->SendAsEMailAction            {'import': 1, 'use': 1}               chi_code_scan
+  verified           RightClickMenu->StandardActions              {'import': 1, 'use': 25}              chi_code_scan
+  verified           RightClickMenu->StateManager                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           RightClickMenu->TaskExecutor                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           SaveAction->ActionHelper                     {'import': 1, 'use': 2}               chi_code_scan
+  verified           SaveAction->Globals                          {'import': 1, 'use': 1}               chi_code_scan
+  verified           SaveAction->JabRefFrame                      {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           SaveAction->SaveDatabaseAction               {'use': 1, 'var_use': 3}              chi_code_scan
+  verified           SaveAction->SimpleCommand                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           SaveAction->StateManager                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           SaveDatabaseAction->BackgroundTask           {'import': 1}                         chi_code_scan
+  verified           SaveDatabaseAction->DialogService            {'import': 1, 'use': 1, 'var_use': 8} chi_code_scan
+  verified           SaveDatabaseAction->FileDialogConfiguration  {'import': 1, 'use': 1}               chi_code_scan
+  verified           SaveDatabaseAction->JabRefFrame              {'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           SaveDatabaseAction->LibraryTab               {'import': 1, 'use': 2, 'var_use': 18}chi_code_scan
+  verified           SavingPropertiesView->PropertiesTab          {'import': 1, 'use': 1}               chi_code_scan
+  verified           SavingPropertiesView->SavingPropertiesViewModel{'use': 2}                            chi_code_scan
+  verified           SavingPropertiesViewModel->PropertiesTabViewModel{'import': 1, 'use': 1}               chi_code_scan
+  verified           SearchDescribers->GrammarBasedSearchRuleDescriber{'use': 1}                            chi_code_scan
+  verified           SearchResultsTable->BibEntryTableViewModel   {'import': 1, 'use': 2}               chi_code_scan
+  verified           SearchResultsTable->DialogService            {'import': 1, 'use': 1}               chi_code_scan
+  verified           SearchResultsTable->MainTable                {'import': 1, 'use': 1}               chi_code_scan
+  verified           SearchResultsTable->MainTableColumn          {'import': 1, 'use': 1}               chi_code_scan
+  verified           SearchResultsTable->MainTableColumnFactory   {'import': 1, 'use': 1}               chi_code_scan
+  verified           SearchResultsTable->PersistenceVisualStateTable{'import': 1, 'use': 1}               chi_code_scan
+  verified           SearchResultsTable->SearchResultsTableDataModel{'use': 1, 'var_use': 2}              chi_code_scan
+  verified           SearchResultsTable->StateManager             {'import': 1, 'use': 1}               chi_code_scan
+  verified           SearchResultsTableDataModel->BibEntryTableViewModel{'import': 1, 'use': 6, 'var_use': 1} chi_code_scan
+  verified           SearchResultsTableDataModel->NameDisplayPreferences{'import': 1, 'use': 1}               chi_code_scan
+  verified           SearchResultsTableDataModel->StateManager    {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           SendAsEMailAction->ActionHelper              {'import': 1, 'use': 1}               chi_code_scan
+  verified           SendAsEMailAction->BackgroundTask            {'import': 1, 'use': 1}               chi_code_scan
+  verified           SendAsEMailAction->DialogService             {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           SendAsEMailAction->Globals                   {'use': 2}                            chi_code_scan
+  verified           SendAsEMailAction->JabRefDesktop             {'import': 1, 'use': 1}               chi_code_scan
+  verified           SendAsEMailAction->SimpleCommand             {'import': 1, 'use': 1}               chi_code_scan
+  verified           SendAsEMailAction->StateManager              {'use': 2, 'var_use': 4}              chi_code_scan
+  verified           SharedDatabaseLoginDialogView->BaseDialog    {'import': 1, 'use': 1}               chi_code_scan
+  verified           SharedDatabaseLoginDialogView->ControlHelper {'import': 1, 'use': 1}               chi_code_scan
+  verified           SharedDatabaseLoginDialogView->DialogService {'import': 1, 'use': 1}               chi_code_scan
+  verified           SharedDatabaseLoginDialogView->JabRefFrame   {'import': 1, 'use': 2}               chi_code_scan
+  verified           ShowPreferencesAction->DialogService         {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ShowPreferencesAction->JabRefFrame           {'import': 1, 'use': 2}               chi_code_scan
+  verified           ShowPreferencesAction->PreferencesDialogView {'use': 1}                            chi_code_scan
+  verified           ShowPreferencesAction->SimpleCommand         {'import': 1, 'use': 1}               chi_code_scan
+  verified           ShowPreferencesAction->TaskExecutor          {'import': 1, 'use': 2}               chi_code_scan
+  verified           SidePaneContentFactory->DialogService        {'import': 1, 'use': 2}               chi_code_scan
+  verified           SidePaneContentFactory->GroupTreeView        {'import': 1, 'use': 1}               chi_code_scan
+  verified           SidePaneContentFactory->OpenOfficePanel      {'import': 1, 'use': 1}               chi_code_scan
+  verified           SidePaneContentFactory->SidePaneType         {'use': 1}                            chi_code_scan
+  verified           SidePaneContentFactory->StateManager         {'import': 1, 'use': 2}               chi_code_scan
+  verified           SidePaneContentFactory->TaskExecutor         {'import': 1, 'use': 2}               chi_code_scan
+  verified           SidePaneType->Action                         {'import': 1, 'use': 3}               chi_code_scan
+  verified           SidePaneType->IconTheme                      {'import': 1, 'use': 3}               chi_code_scan
+  verified           SidePaneType->JabRefIcon                     {'import': 1, 'use': 3}               chi_code_scan
+  verified           SidePaneType->StandardActions                {'import': 1, 'use': 3}               chi_code_scan
+  verified           SidePaneViewModel->AbstractViewModel         {'import': 1, 'use': 1}               chi_code_scan
+  verified           SidePaneViewModel->DialogService             {'import': 1, 'use': 2}               chi_code_scan
+  verified           SidePaneViewModel->SidePaneContentFactory    {'use': 2}                            chi_code_scan
+  verified           SidePaneViewModel->SidePaneType              {'use': 17, 'var_use': 4}             chi_code_scan
+  verified           SidePaneViewModel->SimpleCommand             {'import': 1, 'use': 3}               chi_code_scan
+  verified           SidePaneViewModel->StateManager              {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           SidePaneViewModel->TaskExecutor              {'import': 1, 'use': 1}               chi_code_scan
+  verified           SimpleCommand->BindingsHelper                {'import': 1, 'use': 1}               chi_code_scan
+  verified           SourceTab->ActionFactory                     {'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  verified           SourceTab->DefaultTaskExecutor               {'import': 1, 'use': 1}               chi_code_scan
+  verified           SourceTab->DialogService                     {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           SourceTab->Globals                           {'import': 1, 'use': 1}               chi_code_scan
+  verified           SourceTab->IconTheme                         {'import': 1, 'use': 1}               chi_code_scan
+  verified           SourceTab->KeyBindingRepository              {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           SourceTab->NamedCompound                     {'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  verified           SourceTab->SimpleCommand                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           SourceTab->StandardActions                   {'import': 1, 'use': 6}               chi_code_scan
+  verified           SourceTab->StateManager                      {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           SourceTab->UndoableFieldChange               {'import': 1, 'use': 2}               chi_code_scan
+  verified           SpecialFieldAction->ActionHelper             {'import': 1, 'use': 1}               chi_code_scan
+  verified           SpecialFieldAction->DialogService            {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           SpecialFieldAction->JabRefFrame              {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           SpecialFieldAction->NamedCompound            {'import': 1, 'use': 1}               chi_code_scan
+  verified           SpecialFieldAction->SimpleCommand            {'import': 1, 'use': 1}               chi_code_scan
+  verified           SpecialFieldAction->SpecialFieldViewModel    {'use': 1, 'var_use': 3}              chi_code_scan
+  verified           SpecialFieldAction->StateManager             {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           SpecialFieldAction->UndoableFieldChange      {'import': 1, 'use': 1}               chi_code_scan
+  verified           SpecialFieldColumn->BibEntryTableViewModel   {'import': 1, 'use': 4, 'var_use': 3} chi_code_scan
+  verified           SpecialFieldColumn->JabRefIcon               {'import': 1, 'use': 2}               chi_code_scan
+  verified           SpecialFieldColumn->MainTableColumn          {'use': 1}                            chi_code_scan
+  verified           SpecialFieldColumn->MainTableColumnFactory   {'import': 1, 'use': 3}               chi_code_scan
+  verified           SpecialFieldColumn->MainTableColumnModel     {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           SpecialFieldColumn->SpecialFieldViewModel    {'import': 1, 'use': 4, 'var_use': 7} chi_code_scan
+  verified           SpecialFieldViewModel->Action                {'import': 1, 'use': 1}               chi_code_scan
+  verified           SpecialFieldViewModel->DialogService         {'import': 1, 'use': 1}               chi_code_scan
+  verified           SpecialFieldViewModel->JabRefFrame           {'import': 1, 'use': 1}               chi_code_scan
+  verified           SpecialFieldViewModel->JabRefIcon            {'import': 1, 'use': 2}               chi_code_scan
+  verified           SpecialFieldViewModel->SpecialFieldAction    {'use': 2}                            chi_code_scan
+  verified           SpecialFieldViewModel->StandardActions       {'import': 1, 'use': 6}               chi_code_scan
+  verified           SpecialFieldViewModel->StateManager          {'import': 1, 'use': 1}               chi_code_scan
+  verified           SpecialFieldViewModel->UndoableFieldChange   {'import': 1, 'use': 1}               chi_code_scan
+  verified           StandardActions->Action                      {'use': 1}                            chi_code_scan
+  verified           StandardActions->IconTheme                   {'import': 1, 'use': 98}              chi_code_scan
+  verified           StandardActions->JabRefIcon                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           StandardActions->KeyBinding                  {'import': 1, 'use': 71}              chi_code_scan
+  verified           StandardExternalFileType->ExternalFileType   {'use': 1}                            chi_code_scan
+  verified           StandardExternalFileType->IconTheme          {'import': 1, 'use': 24}              chi_code_scan
+  verified           StandardExternalFileType->JabRefIcon         {'import': 1, 'use': 3}               chi_code_scan
+  verified           StartNewStudyAction->ExistingStudySearchAction{'use': 1}                            chi_code_scan
+  verified           StartNewStudyAction->JabRefFrame             {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           StartNewStudyAction->ManageStudyDefinitionView{'use': 1}                            chi_code_scan
+  verified           StartNewStudyAction->SlrStudyAndDirectory    {'use': 1}                            chi_code_scan
+  verified           StartNewStudyAction->StateManager            {'import': 1, 'use': 1}               chi_code_scan
+  verified           StartNewStudyAction->TaskExecutor            {'import': 1, 'use': 1}               chi_code_scan
+  verified           StateManager->BackgroundTask                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           StateManager->LastAutomaticFieldEditorEdit   {'import': 1, 'use': 4}               chi_code_scan
+  verified           StateManager->SidePaneType                   {'import': 1, 'use': 2}               chi_code_scan
+  verified           StyleSelectDialogView->BaseDialog            {'import': 1, 'use': 1}               chi_code_scan
+  verified           StyleSelectDialogView->DialogService         {'import': 1, 'use': 1}               chi_code_scan
+  verified           StyleSelectDialogView->IconTheme             {'import': 1, 'use': 2}               chi_code_scan
+  verified           StyleSelectDialogView->PreviewViewer         {'import': 1, 'use': 4, 'var_use': 4} chi_code_scan
+  verified           StyleSelectDialogView->StateManager          {'import': 1, 'use': 1}               chi_code_scan
+  verified           StyleSelectDialogView->ThemeManager          {'import': 1, 'use': 1}               chi_code_scan
+  verified           StyleSheet->JabRefFrame                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           StyleSheet->StyleSheetDataUrl                {'use': 1}                            chi_code_scan
+  verified           StyleSheetDataUrl->StyleSheet                {'use': 2}                            chi_code_scan
+  verified           TableTab->AbstractPreferenceTabView          {'import': 1, 'use': 1}               chi_code_scan
+  verified           TableTab->ActionFactory                      {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           TableTab->HelpAction                         {'import': 1, 'use': 1}               chi_code_scan
+  verified           TableTab->IconTheme                          {'import': 1, 'use': 1}               chi_code_scan
+  verified           TableTab->MainTableColumnModel               {'import': 1, 'use': 8}               chi_code_scan
+  verified           TableTab->PreferencesTab                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           TableTab->StandardActions                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           TaskExecutor->BackgroundTask                 {'use': 2}                            chi_code_scan
+  verified           Theme->StyleSheet                            {'use': 4}                            chi_code_scan
+  verified           ThemeManager->DefaultTaskExecutor            {'import': 1, 'use': 3}               chi_code_scan
+  verified           ThemeManager->StyleSheet                     {'use': 4, 'var_use': 9}              chi_code_scan
+  verified           ThemeManager->Theme                          {'use': 5, 'var_use': 6}              chi_code_scan
+  verified           ThreeWayMergeView->FieldMergerFactory        {'import': 1, 'use': 2}               chi_code_scan
+  verified           ThreeWayMergeView->FieldRowView              {'use': 8, 'var_use': 4}              chi_code_scan
+  verified           ThreeWayMergeView->PersonsNameFieldRowView   {'use': 1}                            chi_code_scan
+  verified           ThreeWayMergeView->ThreeWayMergeToolbar      {'import': 1, 'use': 2, 'var_use': 14}chi_code_scan
+  verified           ThreeWayMergeView->ThreeWayMergeViewModel    {'use': 2, 'var_use': 5}              chi_code_scan
+  verified           ThreeWayMergeViewModel->AbstractViewModel    {'import': 1, 'use': 1}               chi_code_scan
+  verified           ToggleMergeUnmergeButton->Action             {'import': 1, 'use': 2}               chi_code_scan
+  verified           ToggleMergeUnmergeButton->ActionFactory      {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           ToggleMergeUnmergeButton->Globals            {'import': 1, 'use': 1}               chi_code_scan
+  verified           ToggleMergeUnmergeButton->IconTheme          {'import': 1, 'use': 2}               chi_code_scan
+  verified           ToggleMergeUnmergeButton->JabRefIcon         {'import': 1, 'use': 2}               chi_code_scan
+  verified           ToggleMergeUnmergeButton->SimpleCommand      {'import': 1, 'use': 1}               chi_code_scan
+  verified           TogglePaneAction->SidePaneType               {'use': 2}                            chi_code_scan
+  verified           TogglePaneAction->SidePaneViewModel          {'use': 1}                            chi_code_scan
+  verified           TogglePaneAction->SimpleCommand              {'import': 1, 'use': 1}               chi_code_scan
+  verified           TogglePaneAction->StateManager               {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           UndoableAbbreviator->AbbreviationType        {'use': 2}                            chi_code_scan
+  verified           UndoableAbbreviator->UndoableFieldChange     {'import': 1, 'use': 2}               chi_code_scan
+  verified           UnknownExternalFileType->ExternalFileType    {'use': 1}                            chi_code_scan
+  verified           UnknownExternalFileType->IconTheme           {'import': 1, 'use': 1}               chi_code_scan
+  verified           UnknownExternalFileType->JabRefIcon          {'import': 1, 'use': 1}               chi_code_scan
+  verified           UnlinkedFilesCrawler->BackgroundTask         {'import': 1, 'use': 1}               chi_code_scan
+  verified           UnlinkedFilesCrawler->ExternalFileSorter     {'use': 2}                            chi_code_scan
+  verified           UnlinkedFilesCrawler->FileFilterUtils        {'use': 2}                            chi_code_scan
+  verified           UnlinkedFilesCrawler->FileNodeViewModel      {'import': 1, 'use': 6, 'var_use': 5} chi_code_scan
+  verified           UnlinkedFilesDialogViewModel->BackgroundTask {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           UnlinkedFilesDialogViewModel->DialogService  {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           UnlinkedFilesDialogViewModel->DirectoryDialogConfiguration{'import': 1, 'use': 1}               chi_code_scan
+  verified           UnlinkedFilesDialogViewModel->ExternalFileSorter{'use': 6}                            chi_code_scan
+  verified           UnlinkedFilesDialogViewModel->FileDialogConfiguration{'import': 1, 'use': 1}               chi_code_scan
+  verified           UnlinkedFilesDialogViewModel->FileExtensionViewModel{'use': 8}                            chi_code_scan
+  verified           UnlinkedFilesDialogViewModel->FileNodeViewModel{'import': 1, 'use': 5}               chi_code_scan
+  verified           UnlinkedFilesDialogViewModel->ImportHandler  {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           UnlinkedFilesDialogViewModel->StateManager   {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           UnlinkedFilesDialogViewModel->TaskExecutor   {'import': 1, 'use': 2}               chi_code_scan
+  verified           UnlinkedFilesDialogViewModel->UnlinkedFilesCrawler{'use': 1}                            chi_code_scan
+  verified           UserDefinedFieldsTab->DialogService          {'import': 1, 'use': 1}               chi_code_scan
+  verified           UserDefinedFieldsTab->IconTheme              {'import': 1, 'use': 1}               chi_code_scan
+  verified           UserDefinedFieldsTab->StateManager           {'import': 1, 'use': 1}               chi_code_scan
+  verified           UserDefinedFieldsTab->SuggestionProviders    {'import': 1, 'use': 1}               chi_code_scan
+  verified           UserDefinedFieldsTab->TaskExecutor           {'import': 1, 'use': 1}               chi_code_scan
+  verified           UserDefinedFieldsTab->ThemeManager           {'import': 1, 'use': 1}               chi_code_scan
+  verified           ViewModelTreeCellFactory->JabRefIcon         {'import': 1, 'use': 1}               chi_code_scan
+  verified           Windows->DialogService                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           Windows->ExternalFileType                    {'import': 1, 'use': 1}               chi_code_scan
+  verified           Windows->ExternalFileTypes                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           Windows->Globals                             {'import': 1, 'use': 1}               chi_code_scan
+  verified           Windows->NativeDesktop                       {'use': 1}                            chi_code_scan
+  verified           WriteMetadataToPdfAction->ActionHelper       {'import': 1}                         chi_code_scan
+  verified           WriteMetadataToPdfAction->BackgroundTask     {'import': 1, 'use': 1}               chi_code_scan
+  verified           WriteMetadataToPdfAction->DialogService      {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           WriteMetadataToPdfAction->FXDialog           {'import': 1, 'use': 1}               chi_code_scan
+  verified           WriteMetadataToPdfAction->SimpleCommand      {'import': 1, 'use': 1}               chi_code_scan
+  verified           WriteMetadataToPdfAction->StateManager       {'import': 1, 'use': 2, 'var_use': 6} chi_code_scan
+  verified           WriteMetadataToPdfAction->TaskExecutor       {'import': 1, 'use': 2}               chi_code_scan
+  verified           XmpPrivacyTab->AbstractPreferenceTabView     {'import': 1, 'use': 1}               chi_code_scan
+  verified           XmpPrivacyTab->BindingsHelper                {'import': 1, 'use': 2}               chi_code_scan
+  verified           XmpPrivacyTab->IconTheme                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           XmpPrivacyTab->PreferencesTab                {'import': 1, 'use': 1}               chi_code_scan
+  verified           XmpPrivacyTab->XmpPrivacyTabViewModel        {'use': 2}                            chi_code_scan
+  verified           XmpPrivacyTabViewModel->DialogService        {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           XmpPrivacyTabViewModel->PreferenceTabViewModel{'import': 1, 'use': 1}               chi_code_scan
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  -- P/R so với GT verified (971 mũi tên):

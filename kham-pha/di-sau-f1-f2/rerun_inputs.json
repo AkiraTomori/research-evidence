@@ -1,0 +1,1680 @@
+{
+ "apollo-r1": {
+  "key": "apollo",
+  "components": {
+   "AdditionalUserInfoEnrichServiceImpl": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java"
+   },
+   "NamespaceTextSyntaxChecker": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/NamespaceTextSyntaxChecker.java"
+   },
+   "AppNamespaceCreationEvent": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/AppNamespaceCreationEvent.java"
+   },
+   "ConfigsImportService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java"
+   },
+   "UserTokenAuditUtil": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/UserTokenAuditUtil.java"
+   },
+   "ConfigReleaseWebhookNotifier": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/ConfigReleaseWebhookNotifier.java"
+   },
+   "AdditionalUserInfoEnricher": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/AdditionalUserInfoEnricher.java"
+   },
+   "ConsumerController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java"
+   },
+   "DefaultRolePermissionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java"
+   },
+   "DefaultUserService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultUserService.java"
+   },
+   "RetryableRestTemplate": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java"
+   },
+   "FavoriteController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/FavoriteController.java"
+   },
+   "AdminServiceAddressLocator": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java"
+   },
+   "RoleUtils": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/RoleUtils.java"
+   },
+   "RolePermissionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java"
+   },
+   "PortalSettings": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/PortalSettings.java"
+   }
+  },
+  "edges": [
+   "AdditionalUserInfoEnrichServiceImpl->NamespaceTextSyntaxChecker",
+   "AppNamespaceCreationEvent->ConfigsImportService",
+   "AppNamespaceCreationEvent->UserTokenAuditUtil",
+   "ConfigReleaseWebhookNotifier->AdditionalUserInfoEnricher",
+   "ConfigReleaseWebhookNotifier->ConsumerController",
+   "DefaultRolePermissionService->NamespaceTextSyntaxChecker",
+   "DefaultUserService->RetryableRestTemplate",
+   "FavoriteController->AdminServiceAddressLocator",
+   "NamespaceTextSyntaxChecker->RoleUtils",
+   "RolePermissionService->PortalSettings"
+  ]
+ },
+ "apollo-r4": {
+  "key": "apollo",
+  "components": {
+   "AppDeletionEvent": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/AppDeletionEvent.java"
+   },
+   "NamespaceIdentifier": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceIdentifier.java"
+   },
+   "AppNamespaceCreationEvent": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/AppNamespaceCreationEvent.java"
+   },
+   "ConfigsImportService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java"
+   },
+   "UserTokenAuditUtil": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/UserTokenAuditUtil.java"
+   },
+   "AuthConfiguration": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java"
+   },
+   "ConfigFileUtils": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/ConfigFileUtils.java"
+   },
+   "AuthFilterConfiguration": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthFilterConfiguration.java"
+   },
+   "UserInfoController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/UserInfoController.java"
+   },
+   "AuthUserPasswordChecker": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/checker/AuthUserPasswordChecker.java"
+   },
+   "Authority": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/po/Authority.java"
+   },
+   "ConfigPublishEmailBuilder": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/ConfigPublishEmailBuilder.java"
+   },
+   "Change": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/Change.java"
+   },
+   "ReleaseCompareResult": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/ReleaseCompareResult.java"
+   },
+   "ChangeType": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enums/ChangeType.java"
+   },
+   "SpringSecurityUserInfoHolder": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserInfoHolder.java"
+   },
+   "AbstractPermissionValidator": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AbstractPermissionValidator.java"
+   },
+   "ConfigReleaseWebhookNotifier": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/ConfigReleaseWebhookNotifier.java"
+   },
+   "AdditionalUserInfoEnricher": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/AdditionalUserInfoEnricher.java"
+   },
+   "ConsumerController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java"
+   },
+   "UserInfo": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/UserInfo.java"
+   },
+   "DefaultEmailService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultEmailService.java"
+   },
+   "DefaultPortalMetaServerProvider": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DefaultPortalMetaServerProvider.java"
+   },
+   "DefaultRolePermissionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultRolePermissionService.java"
+   },
+   "NamespaceTextSyntaxChecker": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/NamespaceTextSyntaxChecker.java"
+   },
+   "DefaultUserInfoHolder": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultUserInfoHolder.java"
+   },
+   "GrayPublishEmailBuilder": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/GrayPublishEmailBuilder.java"
+   },
+   "DeletionListener": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/DeletionListener.java"
+   },
+   "ConfigBO": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/ConfigBO.java"
+   },
+   "Email": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/Email.java"
+   },
+   "Verifiable": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/Verifiable.java"
+   },
+   "Env": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/Env.java"
+   },
+   "PortalMetaDomainService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/PortalMetaDomainService.java"
+   },
+   "Favorite": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/po/Favorite.java"
+   },
+   "AppNamespaceDeletionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java"
+   },
+   "FavoriteController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/FavoriteController.java"
+   },
+   "AdminServiceAddressLocator": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java"
+   },
+   "GlobalSearchController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/GlobalSearchController.java"
+   },
+   "UserPasswordChecker": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/checker/UserPasswordChecker.java"
+   },
+   "PortalConfig": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/config/PortalConfig.java"
+   },
+   "KVEntity": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/KVEntity.java"
+   },
+   "UserDisplayNameEnricher": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/impl/UserDisplayNameEnricher.java"
+   },
+   "MQService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/MQService.java"
+   },
+   "OidcExtendProperties": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/OidcExtendProperties.java"
+   },
+   "MergeEmailBuilder": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/emailbuilder/MergeEmailBuilder.java"
+   },
+   "NamespaceBO": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/NamespaceBO.java"
+   },
+   "NamespaceEnvRolesAssignedUsers": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceEnvRolesAssignedUsers.java"
+   },
+   "NamespaceRolesAssignedUsers": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/NamespaceRolesAssignedUsers.java"
+   },
+   "NamespaceSyncModel": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceSyncModel.java"
+   },
+   "ConfigPublishListener": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/ConfigPublishListener.java"
+   },
+   "NamespaceTextModel": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/model/NamespaceTextModel.java"
+   },
+   "EmailConfiguration": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/EmailConfiguration.java"
+   },
+   "RoleUtils": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/RoleUtils.java"
+   },
+   "OidcAuthenticationSuccessEventListener": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcAuthenticationSuccessEventListener.java"
+   },
+   "UserService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/UserService.java"
+   },
+   "OidcUserInfoUtil": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoUtil.java"
+   },
+   "OidcLocalUserService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserService.java"
+   },
+   "OidcLogoutHandler": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLogoutHandler.java"
+   },
+   "OidcUserInfoHolder": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcUserInfoHolder.java"
+   },
+   "AppNamespaceDeletionEvent": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/AppNamespaceDeletionEvent.java"
+   },
+   "UnifiedPermissionValidator": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java"
+   },
+   "PasswordEncoderAdapter": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/PasswordEncoderAdapter.java"
+   },
+   "Permission": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/po/Permission.java"
+   },
+   "RolePermissionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java"
+   },
+   "PermissionRepository": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/PermissionRepository.java"
+   },
+   "SystemInfoController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/SystemInfoController.java"
+   },
+   "RetryableRestTemplate": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RetryableRestTemplate.java"
+   },
+   "PortalSettings": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/PortalSettings.java"
+   },
+   "ReleaseHistoryBO": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/ReleaseHistoryBO.java"
+   },
+   "RoleInitializationService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RoleInitializationService.java"
+   },
+   "UserToken": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/po/UserToken.java"
+   },
+   "RolePermissionRepository": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/RolePermissionRepository.java"
+   },
+   "AppInfoChangedListener": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/listener/AppInfoChangedListener.java"
+   },
+   "RoleConfiguration": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/RoleConfiguration.java"
+   },
+   "RoleRepository": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/RoleRepository.java"
+   },
+   "SystemInfo": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/SystemInfo.java"
+   },
+   "UserInfoEnrichedAdapter": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/adapter/UserInfoEnrichedAdapter.java"
+   },
+   "GlobalSearchService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/GlobalSearchService.java"
+   },
+   "UserInfoHolder": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/UserInfoHolder.java"
+   },
+   "UserRoleRepository": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/repository/UserRoleRepository.java"
+   },
+   "DefaultUserService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/defaultimpl/DefaultUserService.java"
+   },
+   "OidcLocalUserServiceImpl": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/oidc/OidcLocalUserServiceImpl.java"
+   },
+   "OpenAppDtoUserInfoEnrichedAdapter": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/enricher/adapter/OpenAppDtoUserInfoEnrichedAdapter.java"
+   },
+   "UserTokenAuthUtil": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/UserTokenAuthUtil.java"
+   },
+   "UserTokenAuthenticationFilter": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/filter/UserTokenAuthenticationFilter.java"
+   },
+   "UserTokenScope": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/vo/usertoken/UserTokenScope.java"
+   },
+   "UserPermissionValidator": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java"
+   }
+  },
+  "edges": [
+   "AppDeletionEvent->NamespaceIdentifier",
+   "AppNamespaceCreationEvent->ConfigsImportService",
+   "AppNamespaceCreationEvent->UserTokenAuditUtil",
+   "AuthConfiguration->ConfigFileUtils",
+   "AuthFilterConfiguration->UserInfoController",
+   "AuthUserPasswordChecker->Authority",
+   "Authority->ConfigPublishEmailBuilder",
+   "Change->ReleaseCompareResult",
+   "ChangeType->SpringSecurityUserInfoHolder",
+   "ConfigFileUtils->AbstractPermissionValidator",
+   "ConfigReleaseWebhookNotifier->AdditionalUserInfoEnricher",
+   "ConfigReleaseWebhookNotifier->ConsumerController",
+   "ConfigsImportService->UserInfoController",
+   "ConsumerController->UserInfo",
+   "DefaultEmailService->ConfigsImportService",
+   "DefaultPortalMetaServerProvider->UserInfoController",
+   "DefaultRolePermissionService->NamespaceTextSyntaxChecker",
+   "DefaultUserInfoHolder->GrayPublishEmailBuilder",
+   "DeletionListener->ConfigBO",
+   "Email->Verifiable",
+   "Env->PortalMetaDomainService",
+   "Favorite->AppNamespaceDeletionService",
+   "FavoriteController->AdminServiceAddressLocator",
+   "GlobalSearchController->UserPasswordChecker",
+   "GrayPublishEmailBuilder->PortalConfig",
+   "KVEntity->UserDisplayNameEnricher",
+   "MQService->OidcExtendProperties",
+   "MergeEmailBuilder->UserPasswordChecker",
+   "NamespaceBO->UserInfoController",
+   "NamespaceEnvRolesAssignedUsers->PortalMetaDomainService",
+   "NamespaceIdentifier->Email",
+   "NamespaceRolesAssignedUsers->Email",
+   "NamespaceRolesAssignedUsers->NamespaceEnvRolesAssignedUsers",
+   "NamespaceSyncModel->ConfigPublishListener",
+   "NamespaceTextModel->EmailConfiguration",
+   "NamespaceTextSyntaxChecker->RoleUtils",
+   "OidcAuthenticationSuccessEventListener->NamespaceRolesAssignedUsers",
+   "OidcAuthenticationSuccessEventListener->UserService",
+   "OidcExtendProperties->OidcUserInfoUtil",
+   "OidcLocalUserService->OidcAuthenticationSuccessEventListener",
+   "OidcLogoutHandler->NamespaceEnvRolesAssignedUsers",
+   "OidcUserInfoHolder->AppNamespaceDeletionEvent",
+   "OidcUserInfoHolder->UnifiedPermissionValidator",
+   "PasswordEncoderAdapter->ConsumerController",
+   "Permission->RolePermissionService",
+   "PermissionRepository->DefaultEmailService",
+   "PermissionRepository->SystemInfoController",
+   "PortalConfig->GrayPublishEmailBuilder",
+   "PortalConfig->PasswordEncoderAdapter",
+   "PortalConfig->RetryableRestTemplate",
+   "PortalMetaDomainService->PortalSettings",
+   "ReleaseHistoryBO->MergeEmailBuilder",
+   "RetryableRestTemplate->ReleaseCompareResult",
+   "RoleInitializationService->UserToken",
+   "RolePermissionRepository->AppInfoChangedListener",
+   "RolePermissionService->PortalSettings",
+   "RolePermissionService->RoleConfiguration",
+   "RoleRepository->PortalMetaDomainService",
+   "SystemInfo->ConfigReleaseWebhookNotifier",
+   "UserInfoEnrichedAdapter->GlobalSearchService",
+   "UserInfoHolder->AdditionalUserInfoEnricher",
+   "UserRoleRepository->Authority",
+   "UserService->SpringSecurityUserInfoHolder",
+   "UserTokenAuditUtil->AppDeletionEvent",
+   "UserTokenAuditUtil->DefaultUserService",
+   "UserTokenAuditUtil->OidcLocalUserServiceImpl",
+   "UserTokenAuditUtil->OpenAppDtoUserInfoEnrichedAdapter",
+   "UserTokenAuthUtil->AuthUserPasswordChecker",
+   "UserTokenAuthenticationFilter->MQService",
+   "UserTokenScope->OidcAuthenticationSuccessEventListener",
+   "UserTokenScope->UserPermissionValidator"
+  ]
+ },
+ "apollo-r5": {
+  "key": "apollo",
+  "components": {
+   "AdditionalUserInfoEnrichServiceImpl": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java"
+   },
+   "NamespaceTextSyntaxChecker": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/util/NamespaceTextSyntaxChecker.java"
+   },
+   "ConsumerController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java"
+   },
+   "UserInfo": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/entity/bo/UserInfo.java"
+   },
+   "FavoriteController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/FavoriteController.java"
+   },
+   "AdminServiceAddressLocator": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java"
+   }
+  },
+  "edges": [
+   "AdditionalUserInfoEnrichServiceImpl->NamespaceTextSyntaxChecker",
+   "ConsumerController->UserInfo",
+   "FavoriteController->AdminServiceAddressLocator"
+  ]
+ },
+ "jabref-r1": {
+  "key": "jabref",
+  "components": {
+   "GrobidService": {
+    "file": "src/main/java/org/jabref/logic/importer/util/GrobidService.java"
+   },
+   "Parser": {
+    "file": "src/main/java/org/jabref/logic/importer/Parser.java"
+   },
+   "INSPIREFetcher": {
+    "file": "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java"
+   },
+   "ParserResult": {
+    "file": "src/main/java/org/jabref/logic/importer/ParserResult.java"
+   },
+   "WebFetchers": {
+    "file": "src/main/java/org/jabref/logic/importer/WebFetchers.java"
+   },
+   "PagedSearchBasedParserFetcher": {
+    "file": "src/main/java/org/jabref/logic/importer/PagedSearchBasedParserFetcher.java"
+   }
+  },
+  "edges": [
+   "GrobidService->Parser",
+   "INSPIREFetcher->ParserResult",
+   "WebFetchers->PagedSearchBasedParserFetcher"
+  ]
+ },
+ "jabref-r2": {
+  "key": "jabref",
+  "components": {
+   "INSPIREFetcher": {
+    "file": "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java"
+   },
+   "ParserResult": {
+    "file": "src/main/java/org/jabref/logic/importer/ParserResult.java"
+   },
+   "WebFetchers": {
+    "file": "src/main/java/org/jabref/logic/importer/WebFetchers.java"
+   },
+   "PagedSearchBasedParserFetcher": {
+    "file": "src/main/java/org/jabref/logic/importer/PagedSearchBasedParserFetcher.java"
+   }
+  },
+  "edges": [
+   "INSPIREFetcher->ParserResult",
+   "WebFetchers->PagedSearchBasedParserFetcher"
+  ]
+ },
+ "jabref-r3": {
+  "key": "jabref",
+  "components": {
+   "AstrophysicsDataSystem": {
+    "file": "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java"
+   },
+   "ArXivFetcher": {
+    "file": "src/main/java/org/jabref/logic/importer/fetcher/ArXivFetcher.java"
+   },
+   "GrobidService": {
+    "file": "src/main/java/org/jabref/logic/importer/util/GrobidService.java"
+   },
+   "Parser": {
+    "file": "src/main/java/org/jabref/logic/importer/Parser.java"
+   },
+   "INSPIREFetcher": {
+    "file": "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java"
+   },
+   "ParserResult": {
+    "file": "src/main/java/org/jabref/logic/importer/ParserResult.java"
+   }
+  },
+  "edges": [
+   "AstrophysicsDataSystem->ArXivFetcher",
+   "GrobidService->Parser",
+   "INSPIREFetcher->ParserResult"
+  ]
+ },
+ "jabref-r4": {
+  "key": "jabref",
+  "components": {
+   "PagedSearchBasedParserFetcher": {
+    "file": "src/main/java/org/jabref/logic/importer/PagedSearchBasedParserFetcher.java"
+   },
+   "AbstractQueryTransformer": {
+    "file": "src/main/java/org/jabref/logic/importer/fetcher/transformers/AbstractQueryTransformer.java"
+   },
+   "ParserResult": {
+    "file": "src/main/java/org/jabref/logic/importer/ParserResult.java"
+   },
+   "BiblioscapeImporter": {
+    "file": "src/main/java/org/jabref/logic/importer/fileformat/BiblioscapeImporter.java"
+   }
+  },
+  "edges": [
+   "PagedSearchBasedParserFetcher->AbstractQueryTransformer",
+   "ParserResult->BiblioscapeImporter"
+  ]
+ },
+ "jabref-r5": {
+  "key": "jabref",
+  "components": {
+   "AstrophysicsDataSystem": {
+    "file": "src/main/java/org/jabref/logic/importer/fetcher/AstrophysicsDataSystem.java"
+   },
+   "BiblioscapeImporter": {
+    "file": "src/main/java/org/jabref/logic/importer/fileformat/BiblioscapeImporter.java"
+   },
+   "INSPIREFetcher": {
+    "file": "src/main/java/org/jabref/logic/importer/fetcher/INSPIREFetcher.java"
+   },
+   "ParserResult": {
+    "file": "src/main/java/org/jabref/logic/importer/ParserResult.java"
+   },
+   "ImportException": {
+    "file": "src/main/java/org/jabref/logic/importer/ImportException.java"
+   },
+   "BvbFetcher": {
+    "file": "src/main/java/org/jabref/logic/importer/fetcher/BvbFetcher.java"
+   },
+   "PdfVerbatimBibTextImporter": {
+    "file": "src/main/java/org/jabref/logic/importer/fileformat/PdfVerbatimBibTextImporter.java"
+   },
+   "JstorFetcher": {
+    "file": "src/main/java/org/jabref/logic/importer/fetcher/JstorFetcher.java"
+   },
+   "MetaDataParser": {
+    "file": "src/main/java/org/jabref/logic/importer/util/MetaDataParser.java"
+   },
+   "Parser": {
+    "file": "src/main/java/org/jabref/logic/importer/Parser.java"
+   },
+   "ACMPortalFetcher": {
+    "file": "src/main/java/org/jabref/logic/importer/fetcher/ACMPortalFetcher.java"
+   },
+   "SearchBasedParserFetcher": {
+    "file": "src/main/java/org/jabref/logic/importer/SearchBasedParserFetcher.java"
+   },
+   "BiodiversityLibrary": {
+    "file": "src/main/java/org/jabref/logic/importer/fetcher/BiodiversityLibrary.java"
+   },
+   "MathSciNet": {
+    "file": "src/main/java/org/jabref/logic/importer/fetcher/MathSciNet.java"
+   }
+  },
+  "edges": [
+   "AstrophysicsDataSystem->BiblioscapeImporter",
+   "INSPIREFetcher->ParserResult",
+   "ImportException->BvbFetcher",
+   "ImportException->PdfVerbatimBibTextImporter",
+   "JstorFetcher->MetaDataParser",
+   "Parser->ACMPortalFetcher",
+   "SearchBasedParserFetcher->BiodiversityLibrary",
+   "SearchBasedParserFetcher->MathSciNet"
+  ]
+ },
+ "mall-r1": {
+  "key": "mall",
+  "components": {
+   "CmsHelpCategoryExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/CmsHelpCategoryExample.java"
+   },
+   "CmsHelpCategoryMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/CmsHelpCategoryMapper.java"
+   },
+   "CmsSubjectController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java"
+   },
+   "SmsFlashPromotionSessionService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionSessionService.java"
+   },
+   "CommonPage": {
+    "file": "mall-common/src/main/java/com/macro/mall/common/api/CommonPage.java"
+   },
+   "OmsPortalOrderService": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/OmsPortalOrderService.java"
+   },
+   "CommonResult": {
+    "file": "mall-common/src/main/java/com/macro/mall/common/api/CommonResult.java"
+   },
+   "PmsProductAttributeCategoryController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java"
+   },
+   "ConfirmOrderResult": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/domain/ConfirmOrderResult.java"
+   },
+   "OmsCartItem": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/OmsCartItem.java"
+   },
+   "OmsCartItemServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java"
+   },
+   "OmsOrderItem": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/OmsOrderItem.java"
+   },
+   "OmsOrderItemMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/OmsOrderItemMapper.java"
+   },
+   "OmsOrderOperateHistory": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/OmsOrderOperateHistory.java"
+   },
+   "OmsOrderServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java"
+   },
+   "OmsOrderReturnApplyMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/OmsOrderReturnApplyMapper.java"
+   },
+   "PmsProductCategoryAttributeRelation": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsProductCategoryAttributeRelation.java"
+   },
+   "OmsPromotionServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java"
+   },
+   "PmsProduct": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsProduct.java"
+   },
+   "OrderParam": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/domain/OrderParam.java"
+   },
+   "OmsPortalOrderServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java"
+   },
+   "PmsBrandController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/PmsBrandController.java"
+   },
+   "DynamicAuthorizationManager": {
+    "file": "mall-security/src/main/java/com/macro/mall/security/component/DynamicAuthorizationManager.java"
+   },
+   "PmsCommentReplay": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsCommentReplay.java"
+   },
+   "PmsCommentReplayMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/PmsCommentReplayMapper.java"
+   },
+   "PmsMemberPriceDao": {
+    "file": "mall-admin/src/main/java/com/macro/mall/dao/PmsMemberPriceDao.java"
+   },
+   "PmsProductServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductServiceImpl.java"
+   },
+   "PmsPortalProductController": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java"
+   },
+   "SmsHomeRecommendSubjectMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeRecommendSubjectMapper.java"
+   },
+   "PmsProductAttribute": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsProductAttribute.java"
+   },
+   "PmsProductAttributeServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeServiceImpl.java"
+   },
+   "PmsProductCategoryExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsProductCategoryExample.java"
+   },
+   "PmsProductCategoryMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductCategoryMapper.java"
+   },
+   "PmsProductExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsProductExample.java"
+   },
+   "PmsPortalBrandServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java"
+   },
+   "PmsProductMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductMapper.java"
+   },
+   "MemberCollectionServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java"
+   },
+   "PmsSkuStock": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsSkuStock.java"
+   },
+   "PmsSkuStockService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/PmsSkuStockService.java"
+   },
+   "PmsSkuStockController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/PmsSkuStockController.java"
+   },
+   "SmsCouponHistoryMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponHistoryMapper.java"
+   },
+   "SmsCouponHistoryServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponHistoryServiceImpl.java"
+   },
+   "UmsMemberCouponServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java"
+   },
+   "SmsFlashPromotion": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotion.java"
+   },
+   "SmsFlashPromotionController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java"
+   },
+   "SmsFlashPromotionService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionService.java"
+   },
+   "SmsFlashPromotionSession": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionSession.java"
+   },
+   "SmsFlashPromotionSessionController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionSessionController.java"
+   },
+   "SmsFlashPromotionSessionExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionSessionExample.java"
+   },
+   "HomeServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/HomeServiceImpl.java"
+   },
+   "SmsHomeAdvertise": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsHomeAdvertise.java"
+   },
+   "SmsHomeAdvertiseMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeAdvertiseMapper.java"
+   },
+   "SmsHomeNewProductExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsHomeNewProductExample.java"
+   },
+   "SmsHomeNewProductMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeNewProductMapper.java"
+   },
+   "SmsHomeRecommendProduct": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsHomeRecommendProduct.java"
+   },
+   "SmsHomeRecommendProductMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeRecommendProductMapper.java"
+   },
+   "SmsHomeRecommendProductServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendProductServiceImpl.java"
+   },
+   "UmsAdminService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/UmsAdminService.java"
+   },
+   "UmsAdminCacheServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminCacheServiceImpl.java"
+   },
+   "SmsCouponProductCategoryRelation": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsCouponProductCategoryRelation.java"
+   },
+   "UmsAdminController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java"
+   },
+   "CmsTopicCategoryExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/CmsTopicCategoryExample.java"
+   },
+   "UmsAdminExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsAdminExample.java"
+   },
+   "UmsAdminServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java"
+   },
+   "UmsAdminParam": {
+    "file": "mall-admin/src/main/java/com/macro/mall/dto/UmsAdminParam.java"
+   },
+   "UmsMember": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsMember.java"
+   },
+   "MemberReadHistoryServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java"
+   },
+   "UmsMemberCouponService": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberCouponService.java"
+   },
+   "UmsMemberExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsMemberExample.java"
+   },
+   "UmsMemberMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberMapper.java"
+   },
+   "UmsMemberLevelMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberLevelMapper.java"
+   },
+   "UmsMemberLevelService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/UmsMemberLevelService.java"
+   },
+   "UmsMemberRuleSetting": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsMemberRuleSetting.java"
+   },
+   "UmsMemberRuleSettingMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberRuleSettingMapper.java"
+   },
+   "UmsMenuService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/UmsMenuService.java"
+   },
+   "MemberAttentionService": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/MemberAttentionService.java"
+   },
+   "SmsCoupon": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsCoupon.java"
+   },
+   "UmsPermission": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsPermission.java"
+   },
+   "UmsPermissionMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/UmsPermissionMapper.java"
+   },
+   "UmsRoleResourceRelation": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsRoleResourceRelation.java"
+   },
+   "UmsRoleResourceRelationMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/UmsRoleResourceRelationMapper.java"
+   },
+   "UmsRoleService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/UmsRoleService.java"
+   },
+   "PmsBrandMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/PmsBrandMapper.java"
+   },
+   "UmsRoleServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java"
+   },
+   "PortalOrderItemDao": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/dao/PortalOrderItemDao.java"
+   }
+  },
+  "edges": [
+   "CmsHelpCategoryExample->CmsHelpCategoryMapper",
+   "CmsSubjectController->SmsFlashPromotionSessionService",
+   "CommonPage->OmsPortalOrderService",
+   "CommonResult->PmsProductAttributeCategoryController",
+   "ConfirmOrderResult->OmsPortalOrderService",
+   "OmsCartItem->OmsCartItemServiceImpl",
+   "OmsOrderItem->OmsOrderItemMapper",
+   "OmsOrderOperateHistory->OmsOrderServiceImpl",
+   "OmsOrderReturnApplyMapper->PmsProductCategoryAttributeRelation",
+   "OmsPromotionServiceImpl->PmsProduct",
+   "OrderParam->OmsPortalOrderServiceImpl",
+   "PmsBrandController->DynamicAuthorizationManager",
+   "PmsCommentReplay->PmsCommentReplayMapper",
+   "PmsMemberPriceDao->PmsProductServiceImpl",
+   "PmsPortalProductController->SmsHomeRecommendSubjectMapper",
+   "PmsProduct->OmsPortalOrderServiceImpl",
+   "PmsProductAttribute->PmsProductAttributeServiceImpl",
+   "PmsProductCategoryExample->PmsProductCategoryMapper",
+   "PmsProductExample->PmsPortalBrandServiceImpl",
+   "PmsProductMapper->MemberCollectionServiceImpl",
+   "PmsSkuStock->PmsProductServiceImpl",
+   "PmsSkuStockService->PmsSkuStockController",
+   "SmsCouponHistoryMapper->OmsPortalOrderServiceImpl",
+   "SmsCouponHistoryMapper->SmsCouponHistoryServiceImpl",
+   "SmsCouponHistoryMapper->UmsMemberCouponServiceImpl",
+   "SmsFlashPromotion->SmsFlashPromotionController",
+   "SmsFlashPromotion->SmsFlashPromotionService",
+   "SmsFlashPromotionService->SmsFlashPromotionController",
+   "SmsFlashPromotionSession->SmsFlashPromotionSessionController",
+   "SmsFlashPromotionSessionExample->HomeServiceImpl",
+   "SmsHomeAdvertise->SmsHomeAdvertiseMapper",
+   "SmsHomeNewProductExample->SmsHomeNewProductMapper",
+   "SmsHomeRecommendProduct->SmsHomeRecommendProductMapper",
+   "SmsHomeRecommendProductServiceImpl->UmsAdminService",
+   "UmsAdminCacheServiceImpl->SmsCouponProductCategoryRelation",
+   "UmsAdminController->CmsTopicCategoryExample",
+   "UmsAdminExample->UmsAdminServiceImpl",
+   "UmsAdminParam->UmsAdminService",
+   "UmsMember->MemberReadHistoryServiceImpl",
+   "UmsMemberCouponService->SmsFlashPromotion",
+   "UmsMemberExample->UmsMemberMapper",
+   "UmsMemberLevelMapper->UmsMemberLevelService",
+   "UmsMemberRuleSetting->UmsMemberRuleSettingMapper",
+   "UmsMenuService->MemberAttentionService",
+   "UmsMenuService->SmsCoupon",
+   "UmsPermission->UmsPermissionMapper",
+   "UmsRoleResourceRelation->UmsRoleResourceRelationMapper",
+   "UmsRoleService->PmsBrandMapper",
+   "UmsRoleServiceImpl->PortalOrderItemDao"
+  ]
+ },
+ "mall-r2": {
+  "key": "mall",
+  "components": {
+   "AlipayServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java"
+   },
+   "SmsCouponDao": {
+    "file": "mall-admin/src/main/java/com/macro/mall/dao/SmsCouponDao.java"
+   },
+   "MemberAttentionServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java"
+   },
+   "PmsBrandController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/PmsBrandController.java"
+   },
+   "OmsCartItemService": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/OmsCartItemService.java"
+   },
+   "PmsCommentMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/PmsCommentMapper.java"
+   },
+   "UmsAdminService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/UmsAdminService.java"
+   },
+   "OmsOrderSettingController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderSettingController.java"
+   },
+   "PmsPortalProductController": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java"
+   },
+   "DynamicAuthorizationManager": {
+    "file": "mall-security/src/main/java/com/macro/mall/security/component/DynamicAuthorizationManager.java"
+   },
+   "SmsHomeRecommendSubjectMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeRecommendSubjectMapper.java"
+   },
+   "PmsProductCategoryServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductCategoryServiceImpl.java"
+   },
+   "SmsFlashPromotionSessionServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java"
+   },
+   "PmsProductController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java"
+   },
+   "MemberReadHistoryServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java"
+   },
+   "PmsPortalProductServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalProductServiceImpl.java"
+   },
+   "SmsFlashPromotionController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java"
+   },
+   "OssServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/OssServiceImpl.java"
+   },
+   "SmsHomeBrandController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java"
+   },
+   "UmsMemberCouponServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java"
+   },
+   "SmsHomeRecommendProductServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendProductServiceImpl.java"
+   },
+   "UmsAdminCacheServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminCacheServiceImpl.java"
+   },
+   "SmsCouponProductCategoryRelation": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsCouponProductCategoryRelation.java"
+   },
+   "UmsAdminController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java"
+   },
+   "CmsTopicCategoryExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/CmsTopicCategoryExample.java"
+   },
+   "UmsMenuService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/UmsMenuService.java"
+   },
+   "MemberAttentionService": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/MemberAttentionService.java"
+   },
+   "SmsCoupon": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsCoupon.java"
+   },
+   "UmsRoleService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/UmsRoleService.java"
+   },
+   "PmsBrandMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/PmsBrandMapper.java"
+   },
+   "UmsRoleServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java"
+   },
+   "PortalOrderItemDao": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/dao/PortalOrderItemDao.java"
+   }
+  },
+  "edges": [
+   "AlipayServiceImpl->SmsCouponDao",
+   "MemberAttentionServiceImpl->PmsBrandController",
+   "OmsCartItemService->PmsCommentMapper",
+   "OmsCartItemService->UmsAdminService",
+   "OmsOrderSettingController->PmsPortalProductController",
+   "PmsBrandController->DynamicAuthorizationManager",
+   "PmsPortalProductController->SmsHomeRecommendSubjectMapper",
+   "PmsProductCategoryServiceImpl->SmsFlashPromotionSessionServiceImpl",
+   "PmsProductController->MemberReadHistoryServiceImpl",
+   "PmsProductController->PmsPortalProductServiceImpl",
+   "SmsFlashPromotionController->OssServiceImpl",
+   "SmsHomeBrandController->UmsMemberCouponServiceImpl",
+   "SmsHomeRecommendProductServiceImpl->UmsAdminService",
+   "UmsAdminCacheServiceImpl->SmsCouponProductCategoryRelation",
+   "UmsAdminController->CmsTopicCategoryExample",
+   "UmsMenuService->MemberAttentionService",
+   "UmsMenuService->SmsCoupon",
+   "UmsRoleService->PmsBrandMapper",
+   "UmsRoleServiceImpl->PortalOrderItemDao"
+  ]
+ },
+ "mall-r3": {
+  "key": "mall",
+  "components": {
+   "CmsSubjectController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java"
+   },
+   "SmsFlashPromotionSessionService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionSessionService.java"
+   },
+   "MemberProductCollectionController": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/controller/MemberProductCollectionController.java"
+   },
+   "UmsMemberController": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberController.java"
+   },
+   "OmsPromotionServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java"
+   },
+   "PmsProduct": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsProduct.java"
+   }
+  },
+  "edges": [
+   "CmsSubjectController->SmsFlashPromotionSessionService",
+   "MemberProductCollectionController->UmsMemberController",
+   "OmsPromotionServiceImpl->PmsProduct"
+  ]
+ },
+ "mall-r4": {
+  "key": "mall",
+  "components": {
+   "CommonPage": {
+    "file": "mall-common/src/main/java/com/macro/mall/common/api/CommonPage.java"
+   },
+   "OmsPortalOrderService": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/OmsPortalOrderService.java"
+   },
+   "OmsOrderSettingController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderSettingController.java"
+   },
+   "PmsPortalProductController": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java"
+   },
+   "PmsPortalProductServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalProductServiceImpl.java"
+   },
+   "SmsCouponService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/SmsCouponService.java"
+   },
+   "PmsProductController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java"
+   },
+   "MemberReadHistoryServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java"
+   },
+   "SmsHomeBrandController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java"
+   },
+   "UmsMemberCouponServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java"
+   },
+   "SmsCouponServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java"
+   },
+   "UmsRoleServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java"
+   },
+   "PortalOrderItemDao": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/dao/PortalOrderItemDao.java"
+   }
+  },
+  "edges": [
+   "CommonPage->OmsPortalOrderService",
+   "OmsOrderSettingController->PmsPortalProductController",
+   "PmsPortalProductServiceImpl->SmsCouponService",
+   "PmsProductController->MemberReadHistoryServiceImpl",
+   "PmsProductController->PmsPortalProductServiceImpl",
+   "SmsHomeBrandController->UmsMemberCouponServiceImpl",
+   "UmsMemberCouponServiceImpl->SmsCouponServiceImpl",
+   "UmsRoleServiceImpl->PortalOrderItemDao"
+  ]
+ },
+ "mall-r5": {
+  "key": "mall",
+  "components": {
+   "AlipayServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/AlipayServiceImpl.java"
+   },
+   "SmsCouponDao": {
+    "file": "mall-admin/src/main/java/com/macro/mall/dao/SmsCouponDao.java"
+   },
+   "Asserts": {
+    "file": "mall-common/src/main/java/com/macro/mall/common/exception/Asserts.java"
+   },
+   "UmsMemberCouponServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java"
+   },
+   "CmsHelpCategoryExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/CmsHelpCategoryExample.java"
+   },
+   "CmsHelpCategoryMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/CmsHelpCategoryMapper.java"
+   },
+   "CmsSubjectController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/CmsSubjectController.java"
+   },
+   "SmsFlashPromotionSessionService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionSessionService.java"
+   },
+   "CmsSubjectExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/CmsSubjectExample.java"
+   },
+   "UmsResourceCategoryService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/UmsResourceCategoryService.java"
+   },
+   "CmsSubjectMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/CmsSubjectMapper.java"
+   },
+   "CmsSubjectServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/CmsSubjectServiceImpl.java"
+   },
+   "CmsTopicCategoryExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/CmsTopicCategoryExample.java"
+   },
+   "SmsCoupon": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsCoupon.java"
+   },
+   "CmsTopicExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/CmsTopicExample.java"
+   },
+   "CmsTopicMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/CmsTopicMapper.java"
+   },
+   "CommonPage": {
+    "file": "mall-common/src/main/java/com/macro/mall/common/api/CommonPage.java"
+   },
+   "OmsPortalOrderService": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/OmsPortalOrderService.java"
+   },
+   "CommonResult": {
+    "file": "mall-common/src/main/java/com/macro/mall/common/api/CommonResult.java"
+   },
+   "PmsProductAttributeCategoryController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/PmsProductAttributeCategoryController.java"
+   },
+   "CommonSecurityConfig": {
+    "file": "mall-security/src/main/java/com/macro/mall/security/config/CommonSecurityConfig.java"
+   },
+   "RestAuthenticationEntryPoint": {
+    "file": "mall-security/src/main/java/com/macro/mall/security/component/RestAuthenticationEntryPoint.java"
+   },
+   "ConfirmOrderResult": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/domain/ConfirmOrderResult.java"
+   },
+   "DemoService": {
+    "file": "mall-demo/src/main/java/com/macro/mall/demo/service/DemoService.java"
+   },
+   "DynamicAuthorizationManager": {
+    "file": "mall-security/src/main/java/com/macro/mall/security/component/DynamicAuthorizationManager.java"
+   },
+   "UmsAdminServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java"
+   },
+   "DynamicSecurityMetadataSource": {
+    "file": "mall-security/src/main/java/com/macro/mall/security/component/DynamicSecurityMetadataSource.java"
+   },
+   "OmsOrderService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/OmsOrderService.java"
+   },
+   "HomeServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/HomeServiceImpl.java"
+   },
+   "SmsHomeAdvertiseMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeAdvertiseMapper.java"
+   },
+   "MemberAttentionServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberAttentionServiceImpl.java"
+   },
+   "PmsBrandController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/PmsBrandController.java"
+   },
+   "MemberProductCollectionController": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/controller/MemberProductCollectionController.java"
+   },
+   "UmsMemberController": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/controller/UmsMemberController.java"
+   },
+   "MemberReadHistory": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/domain/MemberReadHistory.java"
+   },
+   "MemberReadHistoryService": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/MemberReadHistoryService.java"
+   },
+   "OmsCartItem": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/OmsCartItem.java"
+   },
+   "OmsCartItemServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsCartItemServiceImpl.java"
+   },
+   "OmsCartItemService": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/OmsCartItemService.java"
+   },
+   "PmsCommentMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/PmsCommentMapper.java"
+   },
+   "UmsAdminService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/UmsAdminService.java"
+   },
+   "OmsCompanyAddressService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/OmsCompanyAddressService.java"
+   },
+   "SmsFlashPromotionSessionExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionSessionExample.java"
+   },
+   "OmsOrderItem": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/OmsOrderItem.java"
+   },
+   "OmsOrderItemMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/OmsOrderItemMapper.java"
+   },
+   "OmsOrderOperateHistory": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/OmsOrderOperateHistory.java"
+   },
+   "OmsOrderServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/OmsOrderServiceImpl.java"
+   },
+   "OmsOrderReturnApplyMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/OmsOrderReturnApplyMapper.java"
+   },
+   "PmsProductCategoryAttributeRelation": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsProductCategoryAttributeRelation.java"
+   },
+   "SmsHomeNewProductServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeNewProductServiceImpl.java"
+   },
+   "OmsOrderSettingController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/OmsOrderSettingController.java"
+   },
+   "PmsPortalProductController": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/controller/PmsPortalProductController.java"
+   },
+   "OmsPortalOrderServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java"
+   },
+   "OmsOrderSettingExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/OmsOrderSettingExample.java"
+   },
+   "SmsCouponProductRelation": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsCouponProductRelation.java"
+   },
+   "OmsPromotionServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPromotionServiceImpl.java"
+   },
+   "PmsProduct": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsProduct.java"
+   },
+   "OrderParam": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/domain/OrderParam.java"
+   },
+   "PmsBrand": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsBrand.java"
+   },
+   "PmsBrandMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/PmsBrandMapper.java"
+   },
+   "UmsMemberLevelMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberLevelMapper.java"
+   },
+   "PmsCommentReplay": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsCommentReplay.java"
+   },
+   "PmsCommentReplayMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/PmsCommentReplayMapper.java"
+   },
+   "PmsMemberPriceDao": {
+    "file": "mall-admin/src/main/java/com/macro/mall/dao/PmsMemberPriceDao.java"
+   },
+   "PmsProductServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductServiceImpl.java"
+   },
+   "SmsHomeRecommendSubjectMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeRecommendSubjectMapper.java"
+   },
+   "PmsPortalProductDetail": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/domain/PmsPortalProductDetail.java"
+   },
+   "PmsPortalProductService": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/PmsPortalProductService.java"
+   },
+   "PmsPortalProductServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalProductServiceImpl.java"
+   },
+   "PmsProductLadderExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsProductLadderExample.java"
+   },
+   "PmsSkuStockExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsSkuStockExample.java"
+   },
+   "PmsSkuStockMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/PmsSkuStockMapper.java"
+   },
+   "SmsCouponService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/SmsCouponService.java"
+   },
+   "UmsRoleMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/UmsRoleMapper.java"
+   },
+   "PmsProductAttribute": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsProductAttribute.java"
+   },
+   "PmsProductAttributeServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductAttributeServiceImpl.java"
+   },
+   "PmsProductCategory": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsProductCategory.java"
+   },
+   "PmsFeightTemplate": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsFeightTemplate.java"
+   },
+   "PmsProductCategoryExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsProductCategoryExample.java"
+   },
+   "PmsProductCategoryMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductCategoryMapper.java"
+   },
+   "UmsResourceCategoryMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/UmsResourceCategoryMapper.java"
+   },
+   "PmsProductCategoryServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/PmsProductCategoryServiceImpl.java"
+   },
+   "SmsFlashPromotionSessionServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/SmsFlashPromotionSessionServiceImpl.java"
+   },
+   "PmsProductController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/PmsProductController.java"
+   },
+   "MemberReadHistoryServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberReadHistoryServiceImpl.java"
+   },
+   "PmsProductExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsProductExample.java"
+   },
+   "PmsPortalBrandServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/PmsPortalBrandServiceImpl.java"
+   },
+   "SmsFlashPromotionSessionController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionSessionController.java"
+   },
+   "PmsProductMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductMapper.java"
+   },
+   "MemberCollectionServiceImpl": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/MemberCollectionServiceImpl.java"
+   },
+   "SmsFlashPromotionLogMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionLogMapper.java"
+   },
+   "PmsProductAttributeValueDao": {
+    "file": "mall-admin/src/main/java/com/macro/mall/dao/PmsProductAttributeValueDao.java"
+   },
+   "PmsSkuStock": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/PmsSkuStock.java"
+   },
+   "PmsSkuStockService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/PmsSkuStockService.java"
+   },
+   "PmsSkuStockController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/PmsSkuStockController.java"
+   },
+   "PortalOrderItemDao": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/dao/PortalOrderItemDao.java"
+   },
+   "UmsResourceCategory": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsResourceCategory.java"
+   },
+   "SmsCouponHistoryDao": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/dao/SmsCouponHistoryDao.java"
+   },
+   "SmsFlashPromotion": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotion.java"
+   },
+   "SmsCouponHistoryExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsCouponHistoryExample.java"
+   },
+   "OmsOrder": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/OmsOrder.java"
+   },
+   "SmsCouponHistoryMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/SmsCouponHistoryMapper.java"
+   },
+   "SmsCouponHistoryServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponHistoryServiceImpl.java"
+   },
+   "SmsCouponParam": {
+    "file": "mall-admin/src/main/java/com/macro/mall/dto/SmsCouponParam.java"
+   },
+   "SmsCouponServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/SmsCouponServiceImpl.java"
+   },
+   "SmsCouponProductCategoryRelation": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsCouponProductCategoryRelation.java"
+   },
+   "UmsMemberLoginLogExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsMemberLoginLogExample.java"
+   },
+   "SmsFlashPromotionController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/SmsFlashPromotionController.java"
+   },
+   "SmsFlashPromotionService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/SmsFlashPromotionService.java"
+   },
+   "OssServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/OssServiceImpl.java"
+   },
+   "SmsFlashPromotionMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/SmsFlashPromotionMapper.java"
+   },
+   "BaseRedisConfig": {
+    "file": "mall-common/src/main/java/com/macro/mall/common/config/BaseRedisConfig.java"
+   },
+   "SmsFlashPromotionProductRelation": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionProductRelation.java"
+   },
+   "UmsRoleService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/UmsRoleService.java"
+   },
+   "SmsFlashPromotionSession": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionSession.java"
+   },
+   "SmsHomeAdvertise": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsHomeAdvertise.java"
+   },
+   "SmsHomeBrand": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsHomeBrand.java"
+   },
+   "SmsHomeBrandController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/SmsHomeBrandController.java"
+   },
+   "SmsHomeBrandService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/SmsHomeBrandService.java"
+   },
+   "SmsHomeNewProductExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsHomeNewProductExample.java"
+   },
+   "SmsHomeNewProductMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeNewProductMapper.java"
+   },
+   "SmsHomeRecommendProduct": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/SmsHomeRecommendProduct.java"
+   },
+   "SmsHomeRecommendProductMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/SmsHomeRecommendProductMapper.java"
+   },
+   "SmsHomeRecommendProductServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/SmsHomeRecommendProductServiceImpl.java"
+   },
+   "UmsAdminCacheServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminCacheServiceImpl.java"
+   },
+   "UmsAdminController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/UmsAdminController.java"
+   },
+   "UmsAdminExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsAdminExample.java"
+   },
+   "PmsProductAttributeValueMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/PmsProductAttributeValueMapper.java"
+   },
+   "UmsAdminParam": {
+    "file": "mall-admin/src/main/java/com/macro/mall/dto/UmsAdminParam.java"
+   },
+   "UmsAdmin": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsAdmin.java"
+   },
+   "UmsMember": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsMember.java"
+   },
+   "UmsMemberCouponService": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberCouponService.java"
+   },
+   "UmsMemberExample": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsMemberExample.java"
+   },
+   "UmsMemberMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberMapper.java"
+   },
+   "UmsMemberLevelService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/UmsMemberLevelService.java"
+   },
+   "UmsMemberLevelServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/UmsMemberLevelServiceImpl.java"
+   },
+   "UmsMemberReceiveAddress": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsMemberReceiveAddress.java"
+   },
+   "HomeDao": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/dao/HomeDao.java"
+   },
+   "UmsMemberRuleSetting": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsMemberRuleSetting.java"
+   },
+   "UmsMemberRuleSettingMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/UmsMemberRuleSettingMapper.java"
+   },
+   "UmsMemberService": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/UmsMemberService.java"
+   },
+   "UmsMenuController": {
+    "file": "mall-admin/src/main/java/com/macro/mall/controller/UmsMenuController.java"
+   },
+   "UmsMenuService": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/UmsMenuService.java"
+   },
+   "MemberAttentionService": {
+    "file": "mall-portal/src/main/java/com/macro/mall/portal/service/MemberAttentionService.java"
+   },
+   "UmsPermission": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsPermission.java"
+   },
+   "UmsPermissionMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/UmsPermissionMapper.java"
+   },
+   "UmsRoleResourceRelation": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsRoleResourceRelation.java"
+   },
+   "UmsRoleResourceRelationMapper": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/mapper/UmsRoleResourceRelationMapper.java"
+   },
+   "UmsRoleServiceImpl": {
+    "file": "mall-admin/src/main/java/com/macro/mall/service/impl/UmsRoleServiceImpl.java"
+   },
+   "UmsRole": {
+    "file": "mall-mbg/src/main/java/com/macro/mall/model/UmsRole.java"
+   }
+  },
+  "edges": [
+   "AlipayServiceImpl->SmsCouponDao",
+   "Asserts->UmsMemberCouponServiceImpl",
+   "CmsHelpCategoryExample->CmsHelpCategoryMapper",
+   "CmsSubjectController->SmsFlashPromotionSessionService",
+   "CmsSubjectExample->UmsResourceCategoryService",
+   "CmsSubjectMapper->CmsSubjectServiceImpl",
+   "CmsTopicCategoryExample->SmsCoupon",
+   "CmsTopicExample->CmsTopicMapper",
+   "CommonPage->OmsPortalOrderService",
+   "CommonResult->PmsProductAttributeCategoryController",
+   "CommonSecurityConfig->RestAuthenticationEntryPoint",
+   "ConfirmOrderResult->OmsPortalOrderService",
+   "DemoService->CmsSubjectMapper",
+   "DynamicAuthorizationManager->UmsAdminServiceImpl",
+   "DynamicSecurityMetadataSource->OmsOrderService",
+   "HomeServiceImpl->SmsHomeAdvertiseMapper",
+   "MemberAttentionServiceImpl->PmsBrandController",
+   "MemberProductCollectionController->UmsMemberController",
+   "MemberReadHistory->MemberReadHistoryService",
+   "OmsCartItem->OmsCartItemServiceImpl",
+   "OmsCartItemService->PmsCommentMapper",
+   "OmsCartItemService->UmsAdminService",
+   "OmsCompanyAddressService->SmsFlashPromotionSessionExample",
+   "OmsOrderItem->OmsOrderItemMapper",
+   "OmsOrderOperateHistory->OmsOrderServiceImpl",
+   "OmsOrderReturnApplyMapper->PmsProductCategoryAttributeRelation",
+   "OmsOrderReturnApplyMapper->SmsHomeNewProductServiceImpl",
+   "OmsOrderSettingController->PmsPortalProductController",
+   "OmsPortalOrderServiceImpl->OmsOrderSettingExample",
+   "OmsPortalOrderServiceImpl->SmsCouponProductRelation",
+   "OmsPromotionServiceImpl->PmsProduct",
+   "OrderParam->OmsPortalOrderServiceImpl",
+   "PmsBrand->OmsOrderSettingExample",
+   "PmsBrandController->DynamicAuthorizationManager",
+   "PmsBrandMapper->UmsMemberLevelMapper",
+   "PmsCommentReplay->PmsCommentReplayMapper",
+   "PmsMemberPriceDao->PmsProductServiceImpl",
+   "PmsPortalProductController->SmsHomeRecommendSubjectMapper",
+   "PmsPortalProductDetail->PmsPortalProductService",
+   "PmsPortalProductServiceImpl->PmsProductLadderExample",
+   "PmsPortalProductServiceImpl->PmsSkuStockExample",
+   "PmsPortalProductServiceImpl->PmsSkuStockMapper",
+   "PmsPortalProductServiceImpl->SmsCouponService",
+   "PmsProduct->OmsPortalOrderServiceImpl",
+   "PmsProduct->UmsRoleMapper",
+   "PmsProductAttribute->PmsProductAttributeServiceImpl",
+   "PmsProductCategory->PmsFeightTemplate",
+   "PmsProductCategory->PmsProductLadderExample",
+   "PmsProductCategoryExample->PmsProductCategoryMapper",
+   "PmsProductCategoryMapper->UmsResourceCategoryMapper",
+   "PmsProductCategoryServiceImpl->PmsProductCategoryAttributeRelation",
+   "PmsProductCategoryServiceImpl->SmsFlashPromotionSessionServiceImpl",
+   "PmsProductController->MemberReadHistoryServiceImpl",
+   "PmsProductController->PmsPortalProductServiceImpl",
+   "PmsProductExample->PmsPortalBrandServiceImpl",
+   "PmsProductLadderExample->SmsFlashPromotionSessionController",
+   "PmsProductMapper->MemberCollectionServiceImpl",
+   "PmsProductMapper->SmsFlashPromotionLogMapper",
+   "PmsProductServiceImpl->PmsProductAttributeValueDao",
+   "PmsProductServiceImpl->PmsProductMapper",
+   "PmsProductServiceImpl->PmsSkuStock",
+   "PmsProductServiceImpl->PmsSkuStockMapper",
+   "PmsSkuStock->PmsProductServiceImpl",
+   "PmsSkuStockExample->SmsHomeAdvertiseMapper",
+   "PmsSkuStockService->PmsSkuStockController",
+   "PortalOrderItemDao->OmsCartItemService",
+   "RestAuthenticationEntryPoint->UmsResourceCategory",
+   "SmsCouponHistoryDao->SmsFlashPromotion",
+   "SmsCouponHistoryExample->OmsOrder",
+   "SmsCouponHistoryMapper->OmsPortalOrderServiceImpl",
+   "SmsCouponHistoryMapper->SmsCouponHistoryServiceImpl",
+   "SmsCouponHistoryMapper->UmsMemberCouponServiceImpl",
+   "SmsCouponParam->CmsSubjectMapper",
+   "SmsCouponServiceImpl->SmsCouponProductCategoryRelation",
+   "SmsCouponServiceImpl->UmsMemberLoginLogExample",
+   "SmsFlashPromotion->SmsFlashPromotionController",
+   "SmsFlashPromotion->SmsFlashPromotionService",
+   "SmsFlashPromotionController->OssServiceImpl",
+   "SmsFlashPromotionMapper->BaseRedisConfig",
+   "SmsFlashPromotionProductRelation->UmsRoleService",
+   "SmsFlashPromotionService->SmsFlashPromotionController",
+   "SmsFlashPromotionSession->SmsFlashPromotionSessionController",
+   "SmsFlashPromotionSessionExample->HomeServiceImpl",
+   "SmsHomeAdvertise->SmsHomeAdvertiseMapper",
+   "SmsHomeBrand->OrderParam",
+   "SmsHomeBrandController->UmsMemberCouponServiceImpl",
+   "SmsHomeBrandService->OssServiceImpl",
+   "SmsHomeNewProductExample->SmsHomeNewProductMapper",
+   "SmsHomeRecommendProduct->SmsHomeRecommendProductMapper",
+   "SmsHomeRecommendProductServiceImpl->UmsAdminService",
+   "UmsAdminCacheServiceImpl->SmsCouponProductCategoryRelation",
+   "UmsAdminController->CmsTopicCategoryExample",
+   "UmsAdminExample->PmsProductAttributeValueMapper",
+   "UmsAdminExample->UmsAdminServiceImpl",
+   "UmsAdminParam->UmsAdminService",
+   "UmsAdminServiceImpl->SmsCouponProductRelation",
+   "UmsAdminServiceImpl->UmsAdmin",
+   "UmsMember->MemberReadHistoryServiceImpl",
+   "UmsMember->PmsPortalProductServiceImpl",
+   "UmsMemberCouponService->SmsFlashPromotion",
+   "UmsMemberCouponServiceImpl->PmsProductMapper",
+   "UmsMemberCouponServiceImpl->SmsCoupon",
+   "UmsMemberCouponServiceImpl->SmsCouponServiceImpl",
+   "UmsMemberCouponServiceImpl->UmsMember",
+   "UmsMemberExample->UmsMemberMapper",
+   "UmsMemberLevelMapper->UmsMemberLevelService",
+   "UmsMemberLevelService->UmsMemberLevelServiceImpl",
+   "UmsMemberReceiveAddress->HomeDao",
+   "UmsMemberReceiveAddress->UmsMemberCouponService",
+   "UmsMemberRuleSetting->UmsMemberRuleSettingMapper",
+   "UmsMemberService->UmsMenuController",
+   "UmsMenuService->MemberAttentionService",
+   "UmsMenuService->SmsCoupon",
+   "UmsPermission->SmsCouponProductRelation",
+   "UmsPermission->UmsPermissionMapper",
+   "UmsRoleResourceRelation->UmsRoleResourceRelationMapper",
+   "UmsRoleService->PmsBrandMapper",
+   "UmsRoleServiceImpl->PortalOrderItemDao",
+   "UmsRoleServiceImpl->UmsRole"
+  ]
+ }
+}

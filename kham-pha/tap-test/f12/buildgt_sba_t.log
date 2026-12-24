@@ -1,0 +1,374 @@
+== sba_t: 426 file java, 371 ứng viên | {'verified': 365, 'weak_exception_only': 6} | hit trong file không thuộc component nào: {'AdminServerProperties': 125, 'InstanceRepository': 331, 'HttpHeadersProvider': 7, 'InstanceExchangeFilterFunction': 48, 'Instance': 685, 'InstanceEvent': 261, 'InstanceStatusChangedEvent': 218, 'AdminServerHazelcastAutoConfiguration': 15, 'InstanceId': 370, 'Registration': 384, 'StatusInfo': 322, 'InstanceWebClient': 55, 'InstanceExchangeFilterFunctions': 45, 'InfoTools': 12, 'ActuatorClient': 31, 'HttpExchangesTools': 11, 'LoggersTools': 19, 'RestartTools': 22, 'MetricsTools': 11, 'CachesTools': 10, 'LogsTools': 11, 'ApplicationTools': 11, 'RefreshTools': 23, 'ScheduledTasksTools': 10, 'Endpoint': 37, 'Endpoints': 64, 'HealthTools': 17, 'McpAutoConfiguration': 2, 'DefaultServiceInstanceConverter': 19, 'KubernetesServiceInstanceConverter': 4, 'ServiceInstanceConverter': 6, 'AdminServerAutoConfiguration': 8, 'AdminServerDiscoveryAutoConfiguration': 1, 'EventsourcingInstanceRepository': 13, 'InMemoryEventStore': 32, 'HashingInstanceUrlIdGenerator': 6, 'InstanceRegistry': 84, 'InstanceDiscoveryListener': 41, 'StatusUpdater': 31, 'InstanceDeregisteredEvent': 57, 'InstanceRegisteredEvent': 80, 'BasicAuthHttpHeaderProvider': 13, 'LegacyEndpointConverter': 42, 'AdminServerInstanceWebClientConfiguration': 3, 'InstanceEventStore': 42, 'SnapshottingInstanceRepository': 40, 'ConcurrentMapEventStore': 7, 'SsrfUrlValidator': 59, 'CloudFoundryInstanceIdGenerator': 5, 'InstanceIdGenerator': 5, 'AdminServerCloudFoundryAutoConfiguration': 1, 'SpringBootAdminServerEnabledCondition': 15, 'PathUtils': 12, 'LegacyEndpointConverters': 10, 'CompositeHttpHeadersProvider': 2, 'ResolveEndpointException': 3, 'CompositeReactiveHttpHeadersProvider': 4, 'ReactiveHttpHeadersProvider': 1, 'CookieStoreCleanupTrigger': 2, 'AdminServerModule': 15, 'InstanceInfoChangedEvent': 47, 'InstanceRegistrationUpdatedEvent': 41, 'Tags': 30, 'BuildVersion': 26, 'Info': 52, 'OptimisticLockingException': 4, 'EndpointDetectionStrategy': 7, 'EndpointDetector': 10, 'InfoUpdater': 14, 'InfoUpdateTrigger': 19, 'HealthGroupsCache': 25, 'InMemoryHealthGroupsCache': 3, 'ApiMediaTypeHandler': 4, 'IntervalCheck': 39, 'AbstractEventHandler': 3, 'InstanceEventPublisher': 2, 'ApplicationRegistry': 14, 'EndpointDetectionTrigger': 4, 'HealthGroupsCacheCleanupListener': 4, 'StatusUpdateTrigger': 20, 'ChainingStrategy': 8, 'ProbeEndpointsStrategy': 8, 'QueryIndexEndpointStrategy': 27, 'InstanceWebProxy': 22, 'InstanceWebClientException': 4, 'AdminServerUiAutoConfiguration': 12, 'AdminServerUiProperties': 42, 'CssColorUtils': 13, 'UiExtension': 6, 'UiExtensions': 13, 'UiController': 17, 'UiExtensionsScanner': 3, 'BuildVersionMixin': 2, 'EndpointMixin': 2, 'EndpointsMixin': 2, 'InstanceDeregisteredEventMixin': 2, 'InstanceEndpointsDetectedEventMixin': 2, 'InstanceIdMixin': 2, 'InstanceRegisteredEventMixin': 2, 'InstanceRegistrationUpdatedEventMixin': 2, 'InstanceStatusChangedEventMixin': 2, 'StatusInfoMixin': 2, 'TagsMixin': 2, 'AdminServerWebConfiguration': 2}
+  verified           AbstractEventHandler->InstanceEvent          {'import': 1, 'use': 3}               chi_code_scan
+  verified           ActuatorClient->Instance                     {'import': 1, 'use': 6, 'var_use': 1} chi_code_scan
+  verified           ActuatorClient->InstanceId                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           ActuatorClient->InstanceRepository           {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ActuatorClient->InstanceWebClient            {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           AdminServerAutoConfiguration->AdminServerInstanceWebClientConfiguration{'use': 1}                            chi_code_scan
+  verified           AdminServerAutoConfiguration->AdminServerProperties{'use': 6, 'var_use': 18}             chi_code_scan
+  verified           AdminServerAutoConfiguration->AdminServerWebConfiguration{'use': 1}                            chi_code_scan
+  verified           AdminServerAutoConfiguration->ApiMediaTypeHandler{'import': 1, 'use': 3}               chi_code_scan
+  verified           AdminServerAutoConfiguration->ApplicationRegistry{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerAutoConfiguration->ChainingStrategy{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerAutoConfiguration->EndpointDetectionTrigger{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerAutoConfiguration->EndpointDetector{'import': 1, 'use': 3}               chi_code_scan
+  verified           AdminServerAutoConfiguration->HashingInstanceUrlIdGenerator{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerAutoConfiguration->HealthGroupsCache{'import': 1, 'use': 3}               chi_code_scan
+  verified           AdminServerAutoConfiguration->HealthGroupsCacheCleanupListener{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerAutoConfiguration->InMemoryEventStore{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerAutoConfiguration->InMemoryHealthGroupsCache{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerAutoConfiguration->InfoUpdateTrigger{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerAutoConfiguration->InfoUpdater    {'import': 1, 'use': 3}               chi_code_scan
+  verified           AdminServerAutoConfiguration->Instance       {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerAutoConfiguration->InstanceEvent  {'import': 1, 'use': 4}               chi_code_scan
+  verified           AdminServerAutoConfiguration->InstanceEventPublisher{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerAutoConfiguration->InstanceEventStore{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerAutoConfiguration->InstanceId     {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerAutoConfiguration->InstanceIdGenerator{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerAutoConfiguration->InstanceRegistry{'import': 1, 'use': 6, 'var_use': 1} chi_code_scan
+  verified           AdminServerAutoConfiguration->InstanceRepository{'import': 1, 'use': 5}               chi_code_scan
+  verified           AdminServerAutoConfiguration->InstanceWebClient{'import': 1, 'use': 4}               chi_code_scan
+  verified           AdminServerAutoConfiguration->ProbeEndpointsStrategy{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerAutoConfiguration->QueryIndexEndpointStrategy{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerAutoConfiguration->SnapshottingInstanceRepository{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerAutoConfiguration->SpringBootAdminServerEnabledCondition{'use': 1}                            chi_code_scan
+  verified           AdminServerAutoConfiguration->SsrfUrlValidator{'import': 1, 'use': 3}               chi_code_scan
+  verified           AdminServerAutoConfiguration->StatusUpdateTrigger{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerAutoConfiguration->StatusUpdater  {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           AdminServerCloudFoundryAutoConfiguration->AdminServerAutoConfiguration{'use': 1}                            chi_code_scan
+  verified           AdminServerCloudFoundryAutoConfiguration->CloudFoundryInstanceIdGenerator{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerCloudFoundryAutoConfiguration->HashingInstanceUrlIdGenerator{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerCloudFoundryAutoConfiguration->InstanceIdGenerator{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerDiscoveryAutoConfiguration->AdminServerAutoConfiguration{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerDiscoveryAutoConfiguration->DefaultServiceInstanceConverter{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerDiscoveryAutoConfiguration->InstanceDiscoveryListener{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           AdminServerDiscoveryAutoConfiguration->InstanceRegistry{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerDiscoveryAutoConfiguration->InstanceRepository{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerDiscoveryAutoConfiguration->KubernetesServiceInstanceConverter{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerDiscoveryAutoConfiguration->ServiceInstanceConverter{'import': 1, 'use': 4}               chi_code_scan
+  verified           AdminServerHazelcastAutoConfiguration->AdminServerAutoConfiguration{'use': 1}                            chi_code_scan
+  verified           AdminServerHazelcastAutoConfiguration->AdminServerProperties{'use': 2, 'var_use': 3}              chi_code_scan
+  verified           AdminServerHazelcastAutoConfiguration->InMemoryEventStore{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerHazelcastAutoConfiguration->InstanceEvent{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerHazelcastAutoConfiguration->InstanceEventStore{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerHazelcastAutoConfiguration->InstanceId{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerInstanceWebClientConfiguration->AdminServerProperties{'use': 8, 'var_use': 13}             chi_code_scan
+  verified           AdminServerInstanceWebClientConfiguration->BasicAuthHttpHeaderProvider{'import': 1, 'use': 3}               chi_code_scan
+  verified           AdminServerInstanceWebClientConfiguration->CompositeHttpHeadersProvider{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerInstanceWebClientConfiguration->CompositeReactiveHttpHeadersProvider{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerInstanceWebClientConfiguration->CookieStoreCleanupTrigger{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerInstanceWebClientConfiguration->HttpHeadersProvider{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerInstanceWebClientConfiguration->InstanceEvent{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerInstanceWebClientConfiguration->InstanceExchangeFilterFunction{'import': 1, 'use': 11}              chi_code_scan
+  verified           AdminServerInstanceWebClientConfiguration->InstanceExchangeFilterFunctions{'import': 1, 'use': 9}               chi_code_scan
+  verified           AdminServerInstanceWebClientConfiguration->InstanceWebClient{'import': 1, 'use': 3}               chi_code_scan
+  verified           AdminServerInstanceWebClientConfiguration->InstanceWebClientCustomizer{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerInstanceWebClientConfiguration->LegacyEndpointConverter{'import': 1, 'use': 13}              chi_code_scan
+  verified           AdminServerInstanceWebClientConfiguration->LegacyEndpointConverters{'import': 1, 'use': 11}              chi_code_scan
+  verified           AdminServerInstanceWebClientConfiguration->ReactiveHttpHeadersProvider{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerModule->BuildVersion              {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerModule->BuildVersionMixin         {'use': 1}                            chi_code_scan
+  verified           AdminServerModule->Endpoint                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerModule->EndpointMixin             {'use': 1}                            chi_code_scan
+  verified           AdminServerModule->Endpoints                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerModule->EndpointsMixin            {'use': 1}                            chi_code_scan
+  verified           AdminServerModule->InstanceDeregisteredEvent {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerModule->InstanceDeregisteredEventMixin{'use': 1}                            chi_code_scan
+  verified           AdminServerModule->InstanceEndpointsDetectedEventMixin{'use': 1}                            chi_code_scan
+  verified           AdminServerModule->InstanceEvent             {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerModule->InstanceId                {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerModule->InstanceIdMixin           {'use': 1}                            chi_code_scan
+  verified           AdminServerModule->InstanceInfoChangedEvent  {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerModule->InstanceRegisteredEvent   {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerModule->InstanceRegisteredEventMixin{'use': 1}                            chi_code_scan
+  verified           AdminServerModule->InstanceRegistrationUpdatedEvent{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerModule->InstanceRegistrationUpdatedEventMixin{'use': 1}                            chi_code_scan
+  verified           AdminServerModule->InstanceStatusChangedEvent{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerModule->InstanceStatusChangedEventMixin{'use': 1}                            chi_code_scan
+  verified           AdminServerModule->Registration              {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerModule->RegistrationBeanSerializerModifier{'use': 1}                            chi_code_scan
+  verified           AdminServerModule->RegistrationDeserializer  {'use': 1}                            chi_code_scan
+  verified           AdminServerModule->SanitizingMapSerializer   {'use': 1}                            chi_code_scan
+  verified           AdminServerModule->StatusInfo                {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerModule->StatusInfoMixin           {'use': 1}                            chi_code_scan
+  verified           AdminServerModule->Tags                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerModule->TagsMixin                 {'use': 1}                            chi_code_scan
+  verified           AdminServerProperties->BasicAuthHttpHeaderProvider{'import': 1}                         chi_code_scan
+  verified           AdminServerProperties->ConcurrentMapEventStore{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerProperties->PathUtils             {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerProperties->StatusInfo            {'import': 1, 'use': 4, 'var_use': 1} chi_code_scan
+  verified           AdminServerUiAutoConfiguration->AdminServerProperties{'import': 1, 'use': 6, 'var_use': 10}chi_code_scan
+  verified           AdminServerUiAutoConfiguration->AdminServerUiProperties{'use': 7, 'var_use': 32}             chi_code_scan
+  verified           AdminServerUiAutoConfiguration->AdminServerWebConfiguration{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerUiAutoConfiguration->PathUtils    {'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerUiAutoConfiguration->SpringBootAdminServerEnabledCondition{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerUiAutoConfiguration->UiController {'import': 2, 'use': 2}               chi_code_scan
+  verified           AdminServerUiAutoConfiguration->UiExtensions {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           AdminServerUiAutoConfiguration->UiExtensionsScanner{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           AdminServerUiProperties->UiController        {'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerWebConfiguration->AdminServerModule{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerWebConfiguration->AdminServerProperties{'use': 6, 'var_use': 7}              chi_code_scan
+  verified           AdminServerWebConfiguration->ApplicationRegistry{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerWebConfiguration->ApplicationsController{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerWebConfiguration->HealthGroupsCache{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerWebConfiguration->InstanceEventStore{'import': 1, 'use': 1}               chi_code_scan
+  verified           AdminServerWebConfiguration->InstanceRegistry{'import': 1, 'use': 3}               chi_code_scan
+  verified           AdminServerWebConfiguration->InstanceWebClient{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerWebConfiguration->InstancesController{'import': 1, 'use': 2}               chi_code_scan
+  verified           AdminServerWebConfiguration->SsrfUrlValidator{'import': 1, 'use': 2}               chi_code_scan
+  verified           ApplicationRegistry->BuildVersion            {'import': 1, 'use': 3}               chi_code_scan
+  verified           ApplicationRegistry->Instance                {'import': 1, 'use': 9, 'var_use': 4} chi_code_scan
+  verified           ApplicationRegistry->InstanceEventPublisher  {'import': 1, 'use': 2}               chi_code_scan
+  verified           ApplicationRegistry->InstanceId              {'import': 1, 'use': 1}               chi_code_scan
+  verified           ApplicationRegistry->InstanceRegistry        {'use': 2, 'var_use': 6}              chi_code_scan
+  verified           ApplicationRegistry->StatusInfo              {'import': 2, 'use': 5}               chi_code_scan
+  verified           ApplicationTools->Instance                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           ApplicationTools->InstanceRepository         {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ApplicationsController->ApplicationRegistry  {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           BasicAuthHttpHeaderProvider->HttpHeadersProvider{'use': 1}                            chi_code_scan
+  verified           BasicAuthHttpHeaderProvider->Instance        {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           BuildVersionMixin->BuildVersion              {'import': 1, 'use': 2}               chi_code_scan
+  verified           CachesTools->ActuatorClient                  {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           ChainingStrategy->EndpointDetectionStrategy  {'use': 4}                            chi_code_scan
+  verified           ChainingStrategy->Endpoints                  {'import': 1, 'use': 3}               chi_code_scan
+  verified           ChainingStrategy->Instance                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           CloudFoundryInstanceIdGenerator->InstanceId  {'import': 1, 'use': 2}               chi_code_scan
+  verified           CloudFoundryInstanceIdGenerator->InstanceIdGenerator{'use': 3, 'var_use': 1}              chi_code_scan
+  verified           CloudFoundryInstanceIdGenerator->Registration{'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           CompositeHttpHeadersProvider->HttpHeadersProvider{'use': 3}                            chi_code_scan
+  verified           CompositeHttpHeadersProvider->Instance       {'import': 1, 'use': 1}               chi_code_scan
+  verified           CompositeReactiveHttpHeadersProvider->Instance{'import': 1, 'use': 1}               chi_code_scan
+  verified           CompositeReactiveHttpHeadersProvider->ReactiveHttpHeadersProvider{'use': 3}                            chi_code_scan
+  verified           ConcurrentMapEventStore->InstanceEvent       {'import': 1, 'use': 21, 'var_use': 3}chi_code_scan
+  verified           ConcurrentMapEventStore->InstanceEventPublisher{'use': 1}                            chi_code_scan
+  verified           ConcurrentMapEventStore->InstanceEventStore  {'use': 1}                            chi_code_scan
+  verified           ConcurrentMapEventStore->InstanceId          {'import': 1, 'use': 5}               chi_code_scan
+  verified           ConcurrentMapEventStore->InstanceInfoChangedEvent{'import': 1, 'use': 2}               chi_code_scan
+  verified           ConcurrentMapEventStore->InstanceStatusChangedEvent{'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyConcurrentMapEventStore->OptimisticLockingException{'use': 2}                            chi_code_scan
+  verified           CookieStoreCleanupTrigger->AbstractEventHandler{'import': 1, 'use': 1}               chi_code_scan
+  verified           CookieStoreCleanupTrigger->InstanceDeregisteredEvent{'import': 1, 'use': 4, 'var_use': 1} chi_code_scan
+  verified           CookieStoreCleanupTrigger->InstanceEvent     {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultServiceInstanceConverter->Instance    {'import': 1}                         chi_code_scan
+  verified           DefaultServiceInstanceConverter->Registration{'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultServiceInstanceConverter->ServiceInstanceConverter{'use': 1}                            chi_code_scan
+  verified           EndpointDetectionStrategy->Endpoints         {'import': 1, 'use': 1}               chi_code_scan
+  verified           EndpointDetectionStrategy->Instance          {'import': 1, 'use': 1}               chi_code_scan
+  verified           EndpointDetectionTrigger->AbstractEventHandler{'use': 1}                            chi_code_scan
+  verified           EndpointDetectionTrigger->EndpointDetector   {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           EndpointDetectionTrigger->InstanceEvent      {'import': 1, 'use': 5, 'var_use': 3} chi_code_scan
+  verified           EndpointDetectionTrigger->InstanceRegistrationUpdatedEvent{'import': 1, 'use': 1}               chi_code_scan
+  verified           EndpointDetectionTrigger->InstanceStatusChangedEvent{'import': 1, 'use': 1}               chi_code_scan
+  verified           EndpointDetectionTrigger->QueryIndexEndpointStrategy{'import': 1, 'use': 1}               chi_code_scan
+  verified           EndpointDetector->EndpointDetectionStrategy  {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           EndpointDetector->Instance                   {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           EndpointDetector->InstanceId                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           EndpointDetector->InstanceRepository         {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           EndpointMixin->Endpoint                      {'import': 1, 'use': 2}               chi_code_scan
+  verified           Endpoints->Endpoint                          {'use': 11, 'var_use': 1}             chi_code_scan
+  verified           EndpointsMixin->Endpoint                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           EndpointsMixin->Endpoints                    {'import': 1, 'use': 2}               chi_code_scan
+  verified           EventsourcingInstanceRepository->Instance    {'use': 9, 'var_use': 1}              chi_code_scan
+  verified           EventsourcingInstanceRepository->InstanceEvent{'import': 1, 'use': 2}               chi_code_scan
+  verified           EventsourcingInstanceRepository->InstanceEventStore{'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           EventsourcingInstanceRepository->InstanceId  {'import': 1, 'use': 4}               chi_code_scan
+  verified           EventsourcingInstanceRepository->InstanceRepository{'use': 1}                            chi_code_scan
+  weak_exception_onlyEventsourcingInstanceRepository->OptimisticLockingException{'import': 1, 'use': 2}               chi_code_scan
+  verified           HashingInstanceUrlIdGenerator->InstanceId    {'import': 1, 'use': 2}               chi_code_scan
+  verified           HashingInstanceUrlIdGenerator->InstanceIdGenerator{'use': 1}                            chi_code_scan
+  verified           HashingInstanceUrlIdGenerator->Registration  {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           HealthGroupsCache->InstanceId                {'import': 1, 'use': 3}               chi_code_scan
+  verified           HealthGroupsCacheCleanupListener->HealthGroupsCache{'use': 2, 'var_use': 1}              chi_code_scan
+  verified           HealthGroupsCacheCleanupListener->InstanceDeregisteredEvent{'import': 1, 'use': 1}               chi_code_scan
+  verified           HealthGroupsCacheCleanupListener->InstanceEvent{'import': 1, 'use': 2}               chi_code_scan
+  verified           HealthTools->ActuatorClient                  {'use': 2, 'var_use': 2}              chi_code_scan
+  verified           HealthTools->Endpoint                        {'import': 1, 'use': 1}               chi_code_scan
+  verified           HttpExchangesTools->ActuatorClient           {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           HttpHeadersProvider->Instance                {'import': 1, 'use': 1}               chi_code_scan
+  verified           InMemoryEventStore->ConcurrentMapEventStore  {'use': 1}                            chi_code_scan
+  verified           InMemoryEventStore->InstanceEvent            {'import': 1, 'use': 1}               chi_code_scan
+  verified           InMemoryHealthGroupsCache->HealthGroupsCache {'use': 1}                            chi_code_scan
+  verified           InMemoryHealthGroupsCache->InstanceId        {'import': 1, 'use': 4}               chi_code_scan
+  verified           InfoTools->ActuatorClient                    {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           InfoUpdateTrigger->AbstractEventHandler      {'use': 1}                            chi_code_scan
+  verified           InfoUpdateTrigger->InfoUpdater               {'use': 3, 'var_use': 1}              chi_code_scan
+  verified           InfoUpdateTrigger->InstanceDeregisteredEvent {'import': 1, 'use': 1}               chi_code_scan
+  verified           InfoUpdateTrigger->InstanceEvent             {'import': 1, 'use': 5}               chi_code_scan
+  verified           InfoUpdateTrigger->InstanceId                {'import': 1, 'use': 3}               chi_code_scan
+  verified           InfoUpdateTrigger->InstanceRegistrationUpdatedEvent{'import': 1, 'use': 1}               chi_code_scan
+  verified           InfoUpdateTrigger->InstanceStatusChangedEvent{'import': 1, 'use': 1}               chi_code_scan
+  verified           InfoUpdateTrigger->IntervalCheck             {'use': 2, 'var_use': 7}              chi_code_scan
+  verified           InfoUpdater->ApiMediaTypeHandler             {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           InfoUpdater->Endpoint                        {'import': 1, 'use': 2}               chi_code_scan
+  verified           InfoUpdater->Info                            {'import': 1, 'use': 5}               chi_code_scan
+  verified           InfoUpdater->Instance                        {'import': 1, 'use': 3, 'var_use': 2} chi_code_scan
+  verified           InfoUpdater->InstanceId                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           InfoUpdater->InstanceRepository              {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           InfoUpdater->InstanceWebClient               {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           Instance->BuildVersion                       {'import': 1, 'use': 4}               chi_code_scan
+  verified           Instance->Endpoint                           {'import': 1, 'use': 2}               chi_code_scan
+  verified           Instance->Endpoints                          {'import': 1, 'use': 9, 'var_use': 2} chi_code_scan
+  verified           Instance->Info                               {'import': 1, 'use': 7, 'var_use': 4} chi_code_scan
+  verified           Instance->InstanceDeregisteredEvent          {'import': 1, 'use': 2}               chi_code_scan
+  verified           Instance->InstanceEvent                      {'import': 1, 'use': 10, 'var_use': 12}chi_code_scan
+  verified           Instance->InstanceId                         {'import': 1, 'use': 4}               chi_code_scan
+  verified           Instance->InstanceInfoChangedEvent           {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           Instance->InstanceRegisteredEvent            {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           Instance->InstanceRegistrationUpdatedEvent   {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           Instance->InstanceStatusChangedEvent         {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           Instance->Registration                       {'import': 1, 'use': 6, 'var_use': 8} chi_code_scan
+  verified           Instance->StatusInfo                         {'import': 1, 'use': 10, 'var_use': 1}chi_code_scan
+  verified           Instance->Tags                               {'import': 1, 'use': 6}               chi_code_scan
+  verified           InstanceDeregisteredEvent->InstanceEvent     {'use': 1}                            chi_code_scan
+  verified           InstanceDeregisteredEvent->InstanceId        {'import': 1, 'use': 2}               chi_code_scan
+  verified           InstanceDeregisteredEventMixin->InstanceDeregisteredEvent{'import': 1}                         chi_code_scan
+  verified           InstanceDeregisteredEventMixin->InstanceId   {'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceDiscoveryListener->DefaultServiceInstanceConverter{'use': 1}                            chi_code_scan
+  verified           InstanceDiscoveryListener->Instance          {'import': 1, 'use': 3}               chi_code_scan
+  verified           InstanceDiscoveryListener->InstanceId        {'import': 1, 'use': 2}               chi_code_scan
+  verified           InstanceDiscoveryListener->InstanceRegistry  {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           InstanceDiscoveryListener->InstanceRepository{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           InstanceDiscoveryListener->Registration      {'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceDiscoveryListener->ServiceInstanceConverter{'use': 2, 'var_use': 1}              chi_code_scan
+  verified           InstanceEndpointsDetectedEventMixin->Endpoints{'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceEndpointsDetectedEventMixin->InstanceId{'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceEvent->InstanceId                    {'import': 1, 'use': 2}               chi_code_scan
+  verified           InstanceEventPublisher->InstanceEvent        {'import': 1, 'use': 5}               chi_code_scan
+  verified           InstanceEventStore->InstanceEvent            {'import': 1, 'use': 4}               chi_code_scan
+  verified           InstanceEventStore->InstanceId               {'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceExchangeFilterFunction->Instance     {'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceExchangeFilterFunctions->Endpoint    {'import': 1, 'use': 6}               chi_code_scan
+  verified           InstanceExchangeFilterFunctions->HttpHeadersProvider{'use': 1}                            chi_code_scan
+  verified           InstanceExchangeFilterFunctions->InstanceExchangeFilterFunction{'use': 9}                            chi_code_scan
+  verified           InstanceExchangeFilterFunctions->InstanceId  {'import': 1, 'use': 2}               chi_code_scan
+  verified           InstanceExchangeFilterFunctions->LegacyEndpointConverter{'use': 3, 'var_use': 1}              chi_code_scan
+  verified           InstanceExchangeFilterFunctions->ReactiveHttpHeadersProvider{'import': 1, 'var_use': 2, 'use': 1} chi_code_scan
+  weak_exception_onlyInstanceExchangeFilterFunctions->ResolveEndpointException{'import': 1, 'use': 2}               chi_code_scan
+  verified           InstanceIdGenerator->InstanceId              {'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceIdGenerator->Registration            {'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceIdMixin->InstanceId                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           InstanceInfoChangedEvent->Info               {'import': 1, 'use': 3}               chi_code_scan
+  verified           InstanceInfoChangedEvent->InstanceEvent      {'use': 1}                            chi_code_scan
+  verified           InstanceInfoChangedEvent->InstanceId         {'import': 1, 'use': 2}               chi_code_scan
+  verified           InstanceRegisteredEvent->InstanceEvent       {'use': 1}                            chi_code_scan
+  verified           InstanceRegisteredEvent->InstanceId          {'import': 1, 'use': 2}               chi_code_scan
+  verified           InstanceRegisteredEvent->Registration        {'import': 1, 'use': 3}               chi_code_scan
+  verified           InstanceRegisteredEventMixin->InstanceId     {'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceRegisteredEventMixin->InstanceRegisteredEvent{'import': 1}                         chi_code_scan
+  verified           InstanceRegisteredEventMixin->Registration   {'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceRegistrationUpdatedEvent->InstanceEvent{'use': 1}                            chi_code_scan
+  verified           InstanceRegistrationUpdatedEvent->InstanceId {'import': 1, 'use': 2}               chi_code_scan
+  verified           InstanceRegistrationUpdatedEvent->Registration{'import': 1, 'use': 3}               chi_code_scan
+  verified           InstanceRegistrationUpdatedEventMixin->InstanceId{'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceRegistrationUpdatedEventMixin->InstanceRegistrationUpdatedEvent{'import': 1}                         chi_code_scan
+  verified           InstanceRegistrationUpdatedEventMixin->Registration{'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceRegistry->AdminServerProperties      {'import': 1}                         chi_code_scan
+  verified           InstanceRegistry->Instance                   {'import': 1, 'use': 6}               chi_code_scan
+  verified           InstanceRegistry->InstanceId                 {'import': 1, 'use': 4}               chi_code_scan
+  verified           InstanceRegistry->InstanceIdGenerator        {'use': 3, 'var_use': 1}              chi_code_scan
+  verified           InstanceRegistry->InstanceRepository         {'import': 1, 'use': 3, 'var_use': 5} chi_code_scan
+  verified           InstanceRegistry->Registration               {'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           InstanceRegistry->SsrfUrlValidator           {'import': 1, 'use': 3, 'var_use': 3} chi_code_scan
+  verified           InstanceRepository->Instance                 {'use': 6}                            chi_code_scan
+  verified           InstanceRepository->InstanceId               {'import': 1, 'use': 3}               chi_code_scan
+  verified           InstanceStatusChangedEvent->InstanceEvent    {'use': 1}                            chi_code_scan
+  verified           InstanceStatusChangedEvent->InstanceId       {'import': 1, 'use': 2}               chi_code_scan
+  verified           InstanceStatusChangedEvent->StatusInfo       {'import': 1, 'use': 3}               chi_code_scan
+  verified           InstanceStatusChangedEventMixin->InstanceId  {'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceStatusChangedEventMixin->InstanceStatusChangedEvent{'import': 1}                         chi_code_scan
+  verified           InstanceStatusChangedEventMixin->StatusInfo  {'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceWebClient->Instance                  {'import': 1, 'use': 6}               chi_code_scan
+  verified           InstanceWebClient->InstanceExchangeFilterFunction{'use': 4, 'var_use': 1}              chi_code_scan
+  verified           InstanceWebClientCustomizer->InstanceWebClient{'use': 1}                            chi_code_scan
+  verified           InstanceWebProxy->Instance                   {'import': 1, 'use': 4, 'var_use': 7} chi_code_scan
+  verified           InstanceWebProxy->InstanceId                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           InstanceWebProxy->InstanceWebClient          {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  weak_exception_onlyInstanceWebProxy->ResolveEndpointException   {'import': 1, 'use': 1}               chi_code_scan
+  verified           InstanceWebProxy->SsrfUrlValidator           {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           InstancesController->HealthGroupsCache       {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           InstancesController->Instance                {'import': 1, 'use': 7}               chi_code_scan
+  verified           InstancesController->InstanceEvent           {'import': 1, 'use': 2}               chi_code_scan
+  verified           InstancesController->InstanceEventStore      {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           InstancesController->InstanceId              {'import': 1, 'use': 5}               chi_code_scan
+  verified           InstancesController->InstanceRegistry        {'import': 1, 'use': 2, 'var_use': 7} chi_code_scan
+  verified           InstancesController->Registration            {'import': 1, 'use': 2}               chi_code_scan
+  verified           IntervalCheck->InstanceId                    {'import': 1, 'use': 9}               chi_code_scan
+  verified           KubernetesServiceInstanceConverter->DefaultServiceInstanceConverter{'use': 1}                            chi_code_scan
+  verified           LegacyEndpointConverters->Endpoint           {'import': 1, 'use': 11}              chi_code_scan
+  verified           LegacyEndpointConverters->LegacyEndpointConverter{'use': 22}                           chi_code_scan
+  verified           LoggersTools->ActuatorClient                 {'use': 2, 'var_use': 2}              chi_code_scan
+  verified           LogsTools->ActuatorClient                    {'use': 2, 'var_use': 2}              chi_code_scan
+  verified           McpAutoConfiguration->ActuatorClient         {'import': 1, 'use': 16}              chi_code_scan
+  verified           McpAutoConfiguration->ApplicationTools       {'import': 1, 'use': 2}               chi_code_scan
+  verified           McpAutoConfiguration->CachesTools            {'import': 1, 'use': 2}               chi_code_scan
+  verified           McpAutoConfiguration->HealthTools            {'import': 1, 'use': 2}               chi_code_scan
+  verified           McpAutoConfiguration->HttpExchangesTools     {'import': 1, 'use': 2}               chi_code_scan
+  verified           McpAutoConfiguration->InfoTools              {'import': 1, 'use': 2}               chi_code_scan
+  verified           McpAutoConfiguration->InstanceRepository     {'import': 1, 'use': 2}               chi_code_scan
+  verified           McpAutoConfiguration->InstanceWebClient      {'import': 1, 'use': 1}               chi_code_scan
+  verified           McpAutoConfiguration->LoggersTools           {'import': 1, 'use': 2}               chi_code_scan
+  verified           McpAutoConfiguration->LogsTools              {'import': 1, 'use': 2}               chi_code_scan
+  verified           McpAutoConfiguration->MetricsTools           {'import': 1, 'use': 2}               chi_code_scan
+  verified           McpAutoConfiguration->RefreshTools           {'import': 1, 'use': 2}               chi_code_scan
+  verified           McpAutoConfiguration->RestartTools           {'import': 1, 'use': 2}               chi_code_scan
+  verified           McpAutoConfiguration->ScheduledTasksTools    {'import': 1, 'use': 2}               chi_code_scan
+  verified           MetricsTools->ActuatorClient                 {'use': 2, 'var_use': 2}              chi_code_scan
+  verified           ProbeEndpointsStrategy->Endpoint             {'import': 1, 'use': 8, 'var_use': 1} chi_code_scan
+  verified           ProbeEndpointsStrategy->EndpointDetectionStrategy{'use': 1}                            chi_code_scan
+  verified           ProbeEndpointsStrategy->Endpoints            {'import': 1, 'use': 3}               chi_code_scan
+  verified           ProbeEndpointsStrategy->Instance             {'import': 1, 'use': 2, 'var_use': 7} chi_code_scan
+  verified           ProbeEndpointsStrategy->InstanceId           {'import': 1, 'use': 1}               chi_code_scan
+  verified           ProbeEndpointsStrategy->InstanceWebClient    {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           QueryIndexEndpointStrategy->ApiMediaTypeHandler{'import': 1, 'use': 2}               chi_code_scan
+  verified           QueryIndexEndpointStrategy->Endpoint         {'import': 1, 'use': 3}               chi_code_scan
+  verified           QueryIndexEndpointStrategy->EndpointDetectionStrategy{'use': 1}                            chi_code_scan
+  verified           QueryIndexEndpointStrategy->Endpoints        {'import': 1, 'use': 7}               chi_code_scan
+  verified           QueryIndexEndpointStrategy->Instance         {'import': 1, 'use': 2, 'var_use': 8} chi_code_scan
+  verified           QueryIndexEndpointStrategy->InstanceId       {'import': 1, 'use': 1}               chi_code_scan
+  verified           QueryIndexEndpointStrategy->InstanceWebClient{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           QueryIndexEndpointStrategy->Registration     {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           ReactiveHttpHeadersProvider->Instance        {'import': 1, 'use': 1}               chi_code_scan
+  verified           RefreshTools->ActuatorClient                 {'use': 2, 'var_use': 2}              chi_code_scan
+  verified           RegistrationBeanSerializerModifier->Registration{'import': 1, 'use': 1}               chi_code_scan
+  verified           RegistrationBeanSerializerModifier->SanitizingMapSerializer{'use': 1}                            chi_code_scan
+  verified           RegistrationDeserializer->Registration       {'import': 1, 'use': 4}               chi_code_scan
+  weak_exception_onlyResolveEndpointException->InstanceWebClientException{'use': 1}                            chi_code_scan
+  verified           RestartTools->ActuatorClient                 {'use': 2, 'var_use': 2}              chi_code_scan
+  verified           ScheduledTasksTools->ActuatorClient          {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           ServiceInstanceConverter->Instance           {'import': 1}                         chi_code_scan
+  verified           ServiceInstanceConverter->Registration       {'import': 1, 'use': 1}               chi_code_scan
+  verified           SnapshottingInstanceRepository->EventsourcingInstanceRepository{'use': 1}                            chi_code_scan
+  verified           SnapshottingInstanceRepository->Instance     {'use': 6, 'var_use': 4}              chi_code_scan
+  verified           SnapshottingInstanceRepository->InstanceEvent{'import': 1, 'use': 5, 'var_use': 2} chi_code_scan
+  verified           SnapshottingInstanceRepository->InstanceEventStore{'import': 1, 'use': 2}               chi_code_scan
+  verified           SnapshottingInstanceRepository->InstanceId   {'import': 1, 'use': 4}               chi_code_scan
+  weak_exception_onlySnapshottingInstanceRepository->OptimisticLockingException{'import': 1, 'use': 1}               chi_code_scan
+  verified           SpringBootAdminServerEnabledCondition->AdminServerProperties{'use': 3, 'var_use': 1}              chi_code_scan
+  verified           SsrfUrlValidator->AdminServerProperties      {'import': 1}                         chi_code_scan
+  verified           StatusInfoMixin->StatusInfo                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           StatusUpdateTrigger->AbstractEventHandler    {'use': 1}                            chi_code_scan
+  verified           StatusUpdateTrigger->InstanceDeregisteredEvent{'import': 1, 'use': 1}               chi_code_scan
+  verified           StatusUpdateTrigger->InstanceEvent           {'import': 1, 'use': 5}               chi_code_scan
+  verified           StatusUpdateTrigger->InstanceId              {'import': 1, 'use': 3}               chi_code_scan
+  verified           StatusUpdateTrigger->InstanceRegisteredEvent {'import': 1, 'use': 1}               chi_code_scan
+  verified           StatusUpdateTrigger->InstanceRegistrationUpdatedEvent{'import': 1, 'use': 1}               chi_code_scan
+  verified           StatusUpdateTrigger->IntervalCheck           {'use': 2, 'var_use': 8}              chi_code_scan
+  verified           StatusUpdateTrigger->StatusUpdater           {'use': 3, 'var_use': 1}              chi_code_scan
+  verified           StatusUpdater->ApiMediaTypeHandler           {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           StatusUpdater->Endpoint                      {'import': 1, 'use': 1}               chi_code_scan
+  verified           StatusUpdater->HealthGroupsCache             {'use': 2, 'var_use': 2}              chi_code_scan
+  verified           StatusUpdater->Instance                      {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           StatusUpdater->InstanceId                    {'import': 1, 'use': 3}               chi_code_scan
+  verified           StatusUpdater->InstanceRepository            {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           StatusUpdater->InstanceWebClient             {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           StatusUpdater->StatusInfo                    {'import': 1, 'use': 10}              chi_code_scan
+  verified           TagsMixin->Tags                              {'import': 1, 'use': 2}               chi_code_scan
+  verified           UiController->AdminServerUiProperties        {'import': 3}                         chi_code_scan
+  verified           UiController->CssColorUtils                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           UiController->UiExtension                    {'import': 1, 'use': 2}               chi_code_scan
+  verified           UiController->UiExtensions                   {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           UiExtensions->UiExtension                    {'use': 6}                            chi_code_scan
+  verified           UiExtensionsScanner->UiExtension             {'use': 3}                            chi_code_scan
+  verified           UiExtensionsScanner->UiExtensions            {'use': 2}                            chi_code_scan
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  -- P/R so với GT verified (365 mũi tên):

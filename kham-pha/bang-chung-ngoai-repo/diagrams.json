@@ -1,0 +1,385 @@
+{
+ "anilallewar_microservices-basics-spring-boot": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/anilallewar_microservices-basics-spring-boot",
+  "config_repo_dir": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/anilallewar_microservices-basics-cloud-config",
+  "components": {
+   "api_gateway": {
+    "dir": "app/api-gateway"
+   },
+   "auth_server": {
+    "dir": "app/auth-server"
+   },
+   "comments_webservice": {
+    "dir": "app/comments-webservice"
+   },
+   "configserver": {
+    "dir": "app/config-server"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "mysqldb": {
+    "kind": "database, plaintext_credentials"
+   },
+   "task_webservice": {
+    "dir": "app/task-webservice"
+   },
+   "user": {
+    "dir": "app/user-webservice"
+   },
+   "user_webservice": {
+    "dir": "app/user-webservice"
+   },
+   "web_portal": {
+    "dir": "app/web-portal"
+   },
+   "webservice_registry": {
+    "dir": "app/webservice-registry"
+   },
+   "zipkin_tracing": {
+    "dir": "app/zipkin-server"
+   }
+  },
+  "edges": [
+   "zipkin_tracing->configserver",
+   "auth_server->mysqldb",
+   "comments_webservice->user",
+   "api_gateway->user_webservice",
+   "webservice_registry->configserver",
+   "api_gateway->webservice_registry",
+   "task_webservice->webservice_registry",
+   "configserver->github_repository",
+   "web_portal->configserver",
+   "api_gateway->zipkin_tracing",
+   "web_portal->auth_server",
+   "comments_webservice->zipkin_tracing",
+   "api_gateway->configserver",
+   "web_portal->task_webservice",
+   "user_webservice->webservice_registry",
+   "user->api_gateway",
+   "user_webservice->auth_server",
+   "web_portal->webservice_registry",
+   "task_webservice->configserver",
+   "task_webservice->zipkin_tracing",
+   "user_webservice->configserver",
+   "task_webservice->auth_server",
+   "auth_server->webservice_registry",
+   "task_webservice->comments_webservice",
+   "zipkin_tracing->user",
+   "api_gateway->auth_server",
+   "user_webservice->zipkin_tracing",
+   "webservice_registry->zipkin_tracing",
+   "comments_webservice->webservice_registry",
+   "comments_webservice->configserver",
+   "auth_server->configserver",
+   "user->auth_server",
+   "api_gateway->task_webservice"
+  ]
+ },
+ "rohitghatol_spring-boot-microservices": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/rohitghatol_spring-boot-microservices",
+  "config_repo_dir": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/anilallewar_sample-config",
+  "components": {
+   "api_gateway": {
+    "dir": "app/api-gateway"
+   },
+   "auth_server": {
+    "dir": "app/auth-server"
+   },
+   "comments_webservice": {
+    "dir": "app/comments-webservice"
+   },
+   "configserver": {
+    "dir": "app/config-server"
+   },
+   "database_auth_server": {
+    "kind": "external_database, plaintext_credentials"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "task_webservice": {
+    "dir": "app/task-webservice"
+   },
+   "user": {
+    "dir": "app/user-webservice"
+   },
+   "user_webservice": {
+    "dir": "app/user-webservice"
+   },
+   "web_portal": {
+    "dir": "app/web-portal"
+   },
+   "webservice_registry": {
+    "dir": "app/webservice-registry"
+   }
+  },
+  "edges": [
+   "comments_webservice->auth_server",
+   "task_webservice->configserver",
+   "api_gateway->configserver",
+   "user_webservice->configserver",
+   "user->auth_server",
+   "user_webservice->webservice_registry",
+   "auth_server->webservice_registry",
+   "task_webservice->auth_server",
+   "web_portal->comments_webservice",
+   "web_portal->configserver",
+   "api_gateway->web_portal",
+   "api_gateway->auth_server",
+   "comments_webservice->webservice_registry",
+   "comments_webservice->configserver",
+   "api_gateway->database_auth_server",
+   "web_portal->webservice_registry",
+   "configserver->github_repository",
+   "task_webservice->user_webservice",
+   "api_gateway->comments_webservice",
+   "auth_server->configserver",
+   "webservice_registry->configserver",
+   "auth_server->database_auth_server",
+   "task_webservice->webservice_registry",
+   "api_gateway->webservice_registry",
+   "user->comments_webservice",
+   "api_gateway->task_webservice",
+   "task_webservice->comments_webservice",
+   "user->api_gateway",
+   "user_webservice->auth_server",
+   "api_gateway->user_webservice"
+  ]
+ },
+ "callistaenterprise_blog-microservices": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/callistaenterprise_blog-microservices",
+  "config_repo_dir": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/callistaenterprise_blog-microservices-config",
+  "components": {
+   "auth_server": {
+    "dir": "app/microservices/support/auth-server"
+   },
+   "composite_service": {
+    "dir": "app/microservices/composite/product-composite-service"
+   },
+   "config_server": {
+    "dir": "app/microservices/support/config-server"
+   },
+   "discovery_server": {
+    "dir": "app/microservices/support/discovery-server"
+   },
+   "edge_server": {
+    "dir": "app/microservices/support/edge-server"
+   },
+   "elasticsearch": {
+    "kind": "infrastructural, search_engine"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "kibana": {
+    "kind": "infrastructural, monitoring_dashboard"
+   },
+   "logstash": {
+    "kind": "infrastructural, logging_server"
+   },
+   "monitor_dashboard": {
+    "dir": "app/microservices/support/monitor-dashboard"
+   },
+   "product_service": {
+    "dir": "app/microservices/core/product-service"
+   },
+   "rabbitmq": {
+    "kind": "infrastructural, message_broker"
+   },
+   "recommendation_service": {
+    "dir": "app/microservices/core/recommendation-service"
+   },
+   "review_service": {
+    "dir": "app/microservices/core/review-service"
+   },
+   "turbine_server": {
+    "dir": "app/microservices/support/turbine"
+   },
+   "user": {
+    "kind": "user_stereotype"
+   },
+   "zipkin_server": {
+    "dir": "app/microservices/support/zipkin-server"
+   }
+  },
+  "edges": [
+   "composite_service->logstash",
+   "recommendation_service->discovery_server",
+   "monitor_dashboard->logstash",
+   "recommendation_service->config_server",
+   "monitor_dashboard->config_server",
+   "config_server->discovery_server",
+   "composite_service->recommendation_service",
+   "composite_service->review_service",
+   "zipkin_server->logstash",
+   "config_server->zipkin_server",
+   "auth_server->config_server",
+   "review_service->discovery_server",
+   "product_service->discovery_server",
+   "composite_service->rabbitmq",
+   "auth_server->discovery_server",
+   "auth_server->logstash",
+   "composite_service->discovery_server",
+   "turbine_server->discovery_server",
+   "turbine_server->rabbitmq",
+   "composite_service->product_service",
+   "edge_server->discovery_server",
+   "zipkin_server->rabbitmq",
+   "composite_service->auth_server",
+   "edge_server->config_server",
+   "user->edge_server",
+   "turbine_server->config_server",
+   "edge_server->auth_server",
+   "recommendation_service->logstash",
+   "monitor_dashboard->discovery_server",
+   "edge_server->composite_service",
+   "product_service->config_server",
+   "config_server->logstash",
+   "product_service->auth_server",
+   "config_server->github_repository",
+   "product_service->logstash",
+   "edge_server->logstash",
+   "config_server->rabbitmq",
+   "discovery_server->logstash",
+   "monitor_dashboard->edge_server",
+   "kibana->elasticsearch",
+   "review_service->logstash",
+   "turbine_server->monitor_dashboard",
+   "review_service->config_server",
+   "logstash->elasticsearch",
+   "user->auth_server",
+   "composite_service->config_server"
+  ]
+ },
+ "fernandoabcampos_spring-netflix-oss-microservices": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/fernandoabcampos_spring-netflix-oss-microservices",
+  "config_repo_dir": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/fernandoabcampos_microservices-config",
+  "components": {
+   "card_service": {
+    "dir": "app/card-service"
+   },
+   "card_statement_composite": {
+    "dir": "app/card-statement-composite"
+   },
+   "config_server": {
+    "dir": "app/config-server"
+   },
+   "discovery_service": {
+    "dir": "app/discovery-service"
+   },
+   "edge_server": {
+    "dir": "app/edge-server"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "monitor_dashboard": {
+    "dir": "app/monitor-dashboard"
+   },
+   "rabbitmq": {
+    "dir": "app/rabbit-mq-server"
+   },
+   "statement_service": {
+    "dir": "app/statement-service"
+   },
+   "turbine": {
+    "dir": "app/turbine"
+   },
+   "user": {
+    "kind": "user_stereotype"
+   }
+  },
+  "edges": [
+   "card_statement_composite->card_service",
+   "turbine->monitor_dashboard",
+   "monitor_dashboard->config_server",
+   "card_statement_composite->config_server",
+   "statement_service->card_service",
+   "edge_server->discovery_service",
+   "statement_service->config_server",
+   "card_service->config_server",
+   "edge_server->card_service",
+   "discovery_service->rabbitmq",
+   "turbine->config_server",
+   "turbine->discovery_service",
+   "statement_service->monitor_dashboard",
+   "edge_server->card_statement_composite",
+   "edge_server->config_server",
+   "turbine->card_statement_composite",
+   "edge_server->statement_service",
+   "config_server->github_repository",
+   "monitor_dashboard->discovery_service",
+   "card_service->discovery_service",
+   "card_statement_composite->discovery_service",
+   "card_statement_composite->statement_service",
+   "user->edge_server",
+   "turbine->rabbitmq",
+   "statement_service->discovery_service",
+   "card_statement_composite->rabbitmq",
+   "discovery_service->config_server"
+  ]
+ },
+ "mdeket_spring-cloud-movie-recommendation": {
+  "app_dir": "/Users/thaiminhhuy/docs/Research/artifacts/apps/mdeket_spring-cloud-movie-recommendation",
+  "config_repo_dir": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/mdeket_spring-cloud-example-config-repo",
+  "components": {
+   "config_service": {
+    "dir": "app/config-service"
+   },
+   "database_movie_service": {
+    "kind": "external_database"
+   },
+   "database_recommendation_service": {
+    "kind": "external_database, plaintext_credentials"
+   },
+   "database_user_service": {
+    "kind": "external_database, plaintext_credentials"
+   },
+   "eureka_service": {
+    "dir": "app/eureka-service"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "movie_service": {
+    "dir": "app/movie-service"
+   },
+   "recommendation_client": {
+    "dir": "app/recommendation-client"
+   },
+   "recommendation_service": {
+    "dir": "app/recommendation-service"
+   },
+   "user": {
+    "dir": "app/user-service"
+   },
+   "user_service": {
+    "dir": "app/user-service"
+   }
+  },
+  "edges": [
+   "config_service->github_repository",
+   "recommendation_client->recommendation_service",
+   "movie_service->user_service",
+   "recommendation_client->user_service",
+   "recommendation_service->eureka_service",
+   "recommendation_client->config_service",
+   "user_service->config_service",
+   "movie_service->eureka_service",
+   "config_service->eureka_service",
+   "user->recommendation_client",
+   "user_service->recommendation_service",
+   "user->eureka_service",
+   "user_service->database_user_service",
+   "movie_service->config_service",
+   "recommendation_service->config_service",
+   "user->config_service",
+   "recommendation_client->eureka_service",
+   "recommendation_client->movie_service",
+   "movie_service->database_movie_service",
+   "recommendation_service->database_recommendation_service",
+   "user_service->eureka_service"
+  ]
+ }
+}

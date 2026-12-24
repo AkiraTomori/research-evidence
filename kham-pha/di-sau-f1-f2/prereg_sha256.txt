@@ -1,0 +1,9 @@
+# Đóng băng trước khi chạy agent, 2026-12-24T02:15:44Z
+# 4 sơ đồ x 5 lần mới, prompt V0 gốc (không sửa), sonnet. Luật: lần chạy 'đi tắt' nếu sót >= 3 quan hệ T mà build_gt xác nhận. Bảng quyết định F1: >= 1/5 lần chạy đi tắt -> failure case mạnh; có nhưng hiếm -> failure case độ tin cậy; 0 lần -> không có. F2: so tỉ lệ sót cùng/khác package, không ngưỡng.
+# Lần chạy cũ (TN3, P1 r2-r3, P2 r1) chỉ báo phụ, không gộp vào tỉ lệ chính.
+14fbcd0fa8ebf5974e49fc36f9121d150038962f314a9d5a34378425a5fc7d4b  make_inputs.py
+632de7acc4e7780fc5cb5f02e2e6ef3df3565e7a61da76333ec1ed66d554c6ab  score.py
+d3b5abeab016ec8d4b82df49e821c2030a4582f11f487f31c294a6660a1f38da  run_v0p.sh
+2c57781b5471644e4ac4c2c36d7c95711ef140ad13d44fe5391e52be712c34d0  prompt_v0.txt
+c4b8f924fd1fe49cfb07ba7f62d4c452d5cb7a9b8d238d93e25ca23a2e9a4252  inputs.json
+6f0157e7ebd147e1120f69404375db3cc516c5303163f15e91998f2e9a130cc6  diagrams.json

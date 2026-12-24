@@ -1,0 +1,561 @@
+== maven_t: 1030 file java, 558 ứng viên | {'verified': 503, 'weak_exception_only': 55} | hit trong file không thuộc component nào: {'SettingsProblem': 27, 'DefaultSettingsValidator': 15, 'SettingsBuilder': 6, 'DefaultSettingsBuildingRequest': 6, 'SettingsBuildingResult': 4, 'SettingsSource': 2, 'Source': 32, 'SettingsBuildingRequest': 15, 'DefaultSettingsProblemCollector': 13, 'ArtifactRepository': 553, 'Artifact': 1201, 'ArtifactResolutionRequest': 40, 'ArtifactResolutionResult': 139, 'DefaultMavenExecutionRequest': 30, 'MavenSession': 506, 'LegacyRepositorySystem': 3, 'RepositorySystem': 64, 'ArtifactHandler': 49, 'ArtifactRepositoryLayout': 52, 'ArtifactRepositoryMetadata': 12, 'RepositoryMetadata': 17, 'DefaultUpdateCheckManager': 38, 'DefaultArtifact': 39, 'ArtifactRepositoryPolicy': 73, 'VersionRange': 309, 'ArtifactResolutionException': 105, 'CyclicDependencyException': 8, 'ResolutionListener': 6, 'ArtifactFilter': 50, 'ArtifactVersion': 72, 'InvalidVersionSpecificationException': 86, 'OverConstrainedVersionException': 9, 'LegacyArtifactCollector': 5, 'ResolutionNode': 57, 'ConflictResolver': 8, 'GraphConflictResolutionPolicy': 7, 'MetadataGraphEdge': 64, 'ArtifactScopeEnum': 50, 'ClasspathTransformation': 7, 'MetadataGraphVertex': 50, 'GraphConflictResolver': 12, 'DefaultArtifactDescriptorReader': 7, 'LifecycleExecutor': 7, 'MavenExecutionPlan': 91, 'MojoExecution': 272, 'ArtifactResolver': 15, 'DefaultArtifactResolver': 5, 'MavenArtifactRepository': 10, 'ArtifactInstaller': 2, 'MavenWorkspaceReader': 7, 'AbstractArtifactResolutionException': 4, 'IncludesArtifactFilter': 3, 'RepositoryUtils': 34, 'MetadataGraphNode': 9, 'MavenArtifactMetadata': 5, 'LocalArtifactRepository': 13, 'ArtifactUtils': 53, 'ArtifactTransferListener': 10, 'ArtifactTransferResource': 9, 'MavenArtifact': 1, 'UpdateCheckManager': 6, 'RepositoryRequest': 49, 'RepositoryMetadataManager': 7, 'SnapshotArtifactRepositoryMetadata': 8, 'MetadataTreeNode': 23, 'GraphConflictResolutionException': 6, 'MavenExecutionRequest': 102, 'LegacyLocalRepositoryManager': 4, 'MetadataBridge': 2, 'Proxy': 5, 'ProfileSelector': 12, 'UrlNormalizer': 9, 'ProfileActivationContext': 42, 'DefaultModelVersionProcessor': 7, 'ModelVersionProcessor': 9, 'UrlNormalizingPostProcessor': 1, 'DefaultModelUrlNormalizer': 2, 'DefaultPluginConfigurationExpander': 2, 'DefaultReportingConverter': 2, 'PluginConfigurationExpander': 6, 'ReportingConverter': 6, 'UrlSource': 9, 'DefaultModelResolver': 1, 'RemoteSnapshotMetadata': 13, 'LocalSnapshotMetadata': 5, 'MavenMetadata': 4, 'DefaultVersionRangeResolver': 2, 'SnapshotMetadataGeneratorFactory': 2, 'Restriction': 209, 'MavenCli': 71, 'ExecutionEvent': 100, 'ExecutionEventLogger': 7, 'MojoExecutionException': 58, 'MojoFailureException': 36, 'CoreExports': 14, 'DefaultRepositorySystemSessionFactory': 4, 'DefaultPluginDependenciesResolver': 4, 'TransferResourceIdentifier': 8, 'Slf4jConfiguration': 2, 'BaseSlf4jConfiguration': 8, 'PluginDescriptor': 105, 'PluginDescriptorBuilder': 1, 'MojoDescriptor': 194, 'Parameter': 48, 'ContextEnabled': 1, 'MavenRepositorySystem': 41, 'ExceptionHandler': 5, 'MavenExecutionResult': 27, 'MavenExecutionException': 5, 'DefaultBeanConfigurationRequest': 7, 'BeanConfigurationPathTranslator': 5, 'ProjectDependencyGraph': 47, 'FilteredProjectDependencyGraph': 2, 'DefaultProjectDependencyGraph': 8, 'PluginParameterExpressionEvaluator': 5, 'PluginParameterException': 12, 'ReverseTreeRepositoryListener': 7, 'ProjectExecutionEvent': 61, 'ProjectExecutionListener': 32, 'MojoExecutionEvent': 24, 'PluginPrefixResult': 20, 'PluginVersionRequest': 8, 'PluginVersionResolver': 13, 'PluginVersionResult': 5, 'ExcludesArtifactFilter': 3, 'MavenExecutionRequestPopulator': 2, 'ExclusionArtifactFilter': 20, 'DefaultExceptionHandler': 9, 'ToolchainFactory': 12, 'ToolchainPrivate': 16, 'DefaultToolchainManager': 11, 'Toolchain': 7, 'DefaultJavaToolChain': 3, 'DefaultToolchain': 18, 'BeanConfigurationRequest': 13, 'CacheUtils': 4, 'PluginRealmCache': 30, 'PluginManagerException': 15, 'DefaultPluginPrefixResult': 2, 'PluginValidationManager': 31, 'AbstractMavenPluginDescriptorSourcedParametersValidator': 2, 'DependencyResolutionRequiredException': 5, 'ArtifactHandlerManager': 7, 'DefaultMetadataResolutionRequest': 4, 'ClassRealmRequest': 9, 'DefaultClassRealmRequest': 1, 'BuildSummary': 7, 'AbstractScopeArtifactFilter': 2, 'ToolchainManagerPrivate': 2}
+  verified           AbstractArtifactResolutionException->Artifact{'import': 1, 'use': 5, 'var_use': 6} chi_code_scan
+  verified           AbstractArtifactResolutionException->ArtifactRepository{'import': 1, 'use': 9, 'var_use': 4} chi_code_scan
+  verified           AbstractArtifactResolutionException->ArtifactRepositoryPolicy{'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           AbstractMavenPluginDescriptorSourcedParametersValidator->AbstractMavenPluginParametersValidator{'use': 1}                            chi_code_scan
+  verified           AbstractMavenPluginDescriptorSourcedParametersValidator->PluginValidationManager{'import': 1, 'use': 1}               chi_code_scan
+  verified           AbstractMavenPluginParametersValidator->MavenSession{'import': 1, 'use': 2}               chi_code_scan
+  verified           AbstractMavenPluginParametersValidator->MojoDescriptor{'import': 1, 'use': 2}               chi_code_scan
+  verified           AbstractMavenPluginParametersValidator->Parameter{'import': 1, 'use': 3, 'var_use': 3} chi_code_scan
+  verified           AbstractMavenPluginParametersValidator->PluginValidationManager{'import': 1, 'use': 2}               chi_code_scan
+  verified           AbstractRepositoryMetadata->Artifact         {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           AbstractRepositoryMetadata->ArtifactRepository{'import': 1, 'use': 4, 'var_use': 7} chi_code_scan
+  verified           AbstractRepositoryMetadata->ArtifactRepositoryPolicy{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           AbstractRepositoryMetadata->RepositoryMetadata{'use': 3}                            chi_code_scan
+  verified           AbstractScopeArtifactFilter->Artifact        {'import': 1, 'use': 11, 'var_use': 5}chi_code_scan
+  verified           AbstractScopeArtifactFilter->ArtifactFilter  {'use': 1}                            chi_code_scan
+  verified           Artifact->ArtifactFilter                     {'import': 1, 'use': 2}               chi_code_scan
+  verified           Artifact->ArtifactHandler                    {'import': 1, 'use': 2}               chi_code_scan
+  verified           Artifact->ArtifactRepository                 {'import': 1, 'use': 3}               chi_code_scan
+  verified           Artifact->ArtifactVersion                    {'import': 1, 'use': 3}               chi_code_scan
+  weak_exception_onlyArtifact->OverConstrainedVersionException    {'import': 1, 'use': 2}               chi_code_scan
+  verified           Artifact->VersionRange                       {'import': 1, 'use': 2}               chi_code_scan
+  verified           ArtifactFilter->Artifact                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           ArtifactHandlerManager->ArtifactHandler      {'import': 1, 'use': 2}               chi_code_scan
+  verified           ArtifactInstaller->Artifact                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           ArtifactInstaller->ArtifactRepository        {'import': 1, 'use': 2}               chi_code_scan
+  verified           ArtifactRepository->Artifact                 {'import': 1, 'use': 3}               chi_code_scan
+  verified           ArtifactRepository->ArtifactRepositoryLayout {'import': 1, 'use': 2}               chi_code_scan
+  verified           ArtifactRepository->ArtifactRepositoryPolicy {'use': 4}                            chi_code_scan
+  verified           ArtifactRepository->Proxy                    {'import': 1, 'use': 2}               chi_code_scan
+  verified           ArtifactRepositoryLayout->Artifact           {'import': 1, 'use': 1}               chi_code_scan
+  verified           ArtifactRepositoryLayout->ArtifactRepository {'import': 1, 'use': 1}               chi_code_scan
+  verified           ArtifactRepositoryMetadata->AbstractRepositoryMetadata{'use': 1}                            chi_code_scan
+  verified           ArtifactRepositoryMetadata->Artifact         {'import': 1, 'use': 3, 'var_use': 6} chi_code_scan
+  verified           ArtifactRepositoryMetadata->ArtifactRepository{'import': 1, 'use': 2}               chi_code_scan
+  verified           ArtifactRepositoryMetadata->ArtifactUtils    {'import': 1, 'use': 1}               chi_code_scan
+  verified           ArtifactRepositoryMetadata->ArtifactVersion  {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ArtifactRepositoryMetadata->Restriction      {'import': 1, 'use': 1}               chi_code_scan
+  verified           ArtifactRepositoryMetadata->VersionRange     {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  weak_exception_onlyArtifactResolutionException->AbstractArtifactResolutionException{'use': 1}                            chi_code_scan
+  verified           ArtifactResolutionException->Artifact        {'import': 1, 'use': 4}               chi_code_scan
+  verified           ArtifactResolutionException->ArtifactRepository{'import': 1, 'use': 3}               chi_code_scan
+  verified           ArtifactResolutionRequest->Artifact          {'import': 1, 'use': 9}               chi_code_scan
+  verified           ArtifactResolutionRequest->ArtifactFilter    {'import': 1, 'use': 6}               chi_code_scan
+  verified           ArtifactResolutionRequest->ArtifactRepository{'import': 1, 'use': 6}               chi_code_scan
+  verified           ArtifactResolutionRequest->RepositoryRequest {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           ArtifactResolutionRequest->ResolutionListener{'use': 4}                            chi_code_scan
+  verified           ArtifactResolutionResult->Artifact           {'import': 1, 'use': 13}              chi_code_scan
+  verified           ArtifactResolutionResult->ArtifactRepository {'import': 1, 'use': 3}               chi_code_scan
+  weak_exception_onlyArtifactResolutionResult->ArtifactResolutionException{'use': 8}                            chi_code_scan
+  weak_exception_onlyArtifactResolutionResult->CyclicDependencyException{'use': 4}                            chi_code_scan
+  weak_exception_onlyArtifactResolutionResult->OverConstrainedVersionException{'import': 1, 'use': 2}               chi_code_scan
+  verified           ArtifactResolutionResult->ResolutionNode     {'use': 3}                            chi_code_scan
+  verified           ArtifactResolver->Artifact                   {'import': 1, 'use': 18}              chi_code_scan
+  verified           ArtifactResolver->ArtifactFilter             {'import': 1, 'use': 3}               chi_code_scan
+  verified           ArtifactResolver->ArtifactRepository         {'import': 1, 'use': 16}              chi_code_scan
+  weak_exception_onlyArtifactResolver->ArtifactResolutionException{'use': 9}                            chi_code_scan
+  verified           ArtifactResolver->ArtifactResolutionRequest  {'use': 1}                            chi_code_scan
+  verified           ArtifactResolver->ArtifactResolutionResult   {'use': 7}                            chi_code_scan
+  verified           ArtifactResolver->ResolutionListener         {'use': 2}                            chi_code_scan
+  verified           ArtifactScopeEnum->Artifact                  {'use': 6}                            chi_code_scan
+  verified           ArtifactUtils->Artifact                      {'use': 17, 'var_use': 22}            chi_code_scan
+  verified           ArtifactUtils->DefaultArtifact               {'use': 1, 'var_use': 10}             chi_code_scan
+  verified           ArtifactUtils->VersionRange                  {'import': 1, 'use': 2}               chi_code_scan
+  verified           BaseSlf4jConfiguration->Slf4jConfiguration   {'use': 2}                            chi_code_scan
+  verified           BeanConfigurationRequest->BeanConfigurationPathTranslator{'use': 2}                            chi_code_scan
+  verified           ClasspathTransformation->ArtifactScopeEnum   {'import': 1, 'use': 1}               chi_code_scan
+  verified           CompoundMojoExecutionListener->MojoExecutionEvent{'import': 1, 'use': 3}               chi_code_scan
+  weak_exception_onlyCompoundMojoExecutionListener->MojoExecutionException{'use': 2}                            chi_code_scan
+  verified           ConflictResolver->ResolutionNode             {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConflictResolverFactory->ConflictResolver    {'use': 1}                            chi_code_scan
+  verified           ConsoleMavenTransferListener->TransferResourceIdentifier{'use': 5}                            chi_code_scan
+  verified           CyclicDependencyException->Artifact          {'import': 1, 'use': 3}               chi_code_scan
+  weak_exception_onlyCyclicDependencyException->ArtifactResolutionException{'use': 1}                            chi_code_scan
+  verified           DebugResolutionListener->Artifact            {'import': 1, 'use': 15, 'var_use': 19}chi_code_scan
+  verified           DebugResolutionListener->ResolutionListener  {'use': 1}                            chi_code_scan
+  verified           DebugResolutionListener->ResolutionListenerForDepMgmt{'use': 1}                            chi_code_scan
+  verified           DebugResolutionListener->VersionRange        {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultArtifact->Artifact                    {'use': 4}                            chi_code_scan
+  verified           DefaultArtifact->ArtifactFilter              {'import': 1, 'use': 3}               chi_code_scan
+  verified           DefaultArtifact->ArtifactHandler             {'import': 1, 'use': 6, 'var_use': 1} chi_code_scan
+  verified           DefaultArtifact->ArtifactRepository          {'import': 1, 'use': 4, 'var_use': 1} chi_code_scan
+  verified           DefaultArtifact->ArtifactUtils               {'use': 1}                            chi_code_scan
+  verified           DefaultArtifact->ArtifactVersion             {'import': 1, 'use': 4}               chi_code_scan
+  weak_exception_onlyDefaultArtifact->OverConstrainedVersionException{'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultArtifact->VersionRange                {'import': 1, 'use': 6, 'var_use': 5} chi_code_scan
+  verified           DefaultArtifactDescriptorReader->DefaultModelResolver{'use': 1}                            chi_code_scan
+  verified           DefaultArtifactDescriptorReader->MavenWorkspaceReader{'use': 2}                            chi_code_scan
+  verified           DefaultArtifactFactory->Artifact             {'import': 1, 'use': 27}              chi_code_scan
+  verified           DefaultArtifactFactory->ArtifactHandler      {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultArtifactFactory->ArtifactHandlerManager{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           DefaultArtifactFactory->DefaultArtifact      {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultArtifactFactory->VersionRange         {'import': 1, 'use': 10}              chi_code_scan
+  verified           DefaultArtifactFilterManager->ArtifactFilter {'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultArtifactFilterManager->CoreExports    {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           DefaultArtifactInstaller->Artifact           {'import': 1, 'use': 4, 'var_use': 12}chi_code_scan
+  verified           DefaultArtifactInstaller->ArtifactInstaller  {'use': 2}                            chi_code_scan
+  verified           DefaultArtifactInstaller->ArtifactRepository {'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultArtifactInstaller->ArtifactRepositoryMetadata{'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultArtifactInstaller->LegacyLocalRepositoryManager{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultArtifactInstaller->MetadataBridge     {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultArtifactInstaller->RepositoryUtils    {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultArtifactInstaller->SnapshotArtifactRepositoryMetadata{'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultArtifactResolver->Artifact            {'import': 1, 'var_use': 17, 'use': 37}chi_code_scan
+  verified           DefaultArtifactResolver->ArtifactFilter      {'import': 1, 'use': 6, 'var_use': 1} chi_code_scan
+  verified           DefaultArtifactResolver->ArtifactRepository  {'import': 1, 'use': 22}              chi_code_scan
+  weak_exception_onlyDefaultArtifactResolver->ArtifactResolutionException{'use': 18}                           chi_code_scan
+  verified           DefaultArtifactResolver->ArtifactResolutionRequest{'var_use': 22, 'use': 6}             chi_code_scan
+  verified           DefaultArtifactResolver->ArtifactResolutionResult{'var_use': 17, 'use': 13}            chi_code_scan
+  verified           DefaultArtifactResolver->ArtifactResolver    {'use': 2}                            chi_code_scan
+  verified           DefaultArtifactResolver->ConflictResolver    {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultArtifactResolver->DebugResolutionListener{'use': 1}                            chi_code_scan
+  verified           DefaultArtifactResolver->DefaultMetadataResolutionRequest{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultArtifactResolver->LegacyLocalRepositoryManager{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultArtifactResolver->MavenSession        {'import': 1, 'use': 2, 'var_use': 6} chi_code_scan
+  verified           DefaultArtifactResolver->RepositoryRequest   {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultArtifactResolver->RepositoryUtils     {'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultArtifactResolver->ResolutionListener  {'use': 4}                            chi_code_scan
+  verified           DefaultArtifactResolver->ResolutionNode      {'use': 1}                            chi_code_scan
+  verified           DefaultArtifactResolver->SnapshotArtifactRepositoryMetadata{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultArtifactResolver->WarningResolutionListener{'use': 1}                            chi_code_scan
+  verified           DefaultBeanConfigurationRequest->BeanConfigurationPathTranslator{'use': 3}                            chi_code_scan
+  verified           DefaultBeanConfigurationRequest->BeanConfigurationRequest{'use': 1}                            chi_code_scan
+  verified           DefaultBuildPluginManager->CompoundMojoExecutionListener{'use': 1}                            chi_code_scan
+  verified           DefaultBuildPluginManager->MavenSession      {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           DefaultBuildPluginManager->MojoDescriptor    {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           DefaultBuildPluginManager->MojoExecution     {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           DefaultBuildPluginManager->MojoExecutionEvent{'import': 1, 'use': 6}               chi_code_scan
+  weak_exception_onlyDefaultBuildPluginManager->MojoExecutionException{'use': 1}                            chi_code_scan
+  weak_exception_onlyDefaultBuildPluginManager->MojoFailureException{'use': 1}                            chi_code_scan
+  verified           DefaultBuildPluginManager->PluginDescriptor  {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  weak_exception_onlyDefaultBuildPluginManager->PluginManagerException{'use': 2}                            chi_code_scan
+  verified           DefaultClassRealmRequest->ClassRealmRequest  {'use': 4}                            chi_code_scan
+  verified           DefaultClasspathTransformation->ArtifactScopeEnum{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultClasspathTransformation->ClasspathTransformation{'use': 2}                            chi_code_scan
+  weak_exception_onlyDefaultClasspathTransformation->GraphConflictResolutionException{'use': 1}                            chi_code_scan
+  verified           DefaultClasspathTransformation->GraphConflictResolver{'use': 1, 'var_use': 1}              chi_code_scan
+  verified           DefaultClasspathTransformation->MetadataGraphEdge{'use': 5}                            chi_code_scan
+  verified           DefaultClasspathTransformation->MetadataGraphVertex{'use': 4, 'var_use': 3}              chi_code_scan
+  verified           DefaultConflictResolverFactory->ConflictResolver{'use': 2}                            chi_code_scan
+  verified           DefaultConflictResolverFactory->ConflictResolverFactory{'use': 2}                            chi_code_scan
+  weak_exception_onlyDefaultExceptionHandler->AbstractMojoExecutionException{'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultExceptionHandler->ExceptionHandler    {'use': 2}                            chi_code_scan
+  weak_exception_onlyDefaultExceptionHandler->MojoExecutionException{'import': 1, 'use': 2}               chi_code_scan
+  weak_exception_onlyDefaultExceptionHandler->MojoFailureException{'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultGraphBuilder->ArtifactUtils           {'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultGraphBuilder->DefaultMaven            {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultGraphBuilder->DefaultProjectDependencyGraph{'use': 2}                            chi_code_scan
+  verified           DefaultGraphBuilder->FilteredProjectDependencyGraph{'use': 2}                            chi_code_scan
+  weak_exception_onlyDefaultGraphBuilder->MavenExecutionException {'import': 1, 'use': 9}               chi_code_scan
+  verified           DefaultGraphBuilder->MavenExecutionRequest   {'import': 1, 'use': 8, 'var_use': 27}chi_code_scan
+  verified           DefaultGraphBuilder->MavenSession            {'import': 1, 'use': 4, 'var_use': 9} chi_code_scan
+  verified           DefaultGraphBuilder->ProjectDependencyGraph  {'import': 1, 'use': 8, 'var_use': 4} chi_code_scan
+  verified           DefaultGraphConflictResolutionPolicy->ArtifactVersion{'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultGraphConflictResolutionPolicy->GraphConflictResolutionPolicy{'use': 2}                            chi_code_scan
+  verified           DefaultGraphConflictResolutionPolicy->MetadataGraphEdge{'use': 1}                            chi_code_scan
+  verified           DefaultJavaToolChain->JavaToolchainImpl      {'use': 2}                            chi_code_scan
+  verified           DefaultLegacyArtifactCollector->Artifact     {'import': 1, 'use': 30, 'var_use': 43}chi_code_scan
+  verified           DefaultLegacyArtifactCollector->ArtifactFilter{'import': 1, 'use': 6}               chi_code_scan
+  verified           DefaultLegacyArtifactCollector->ArtifactRepository{'import': 1, 'use': 7}               chi_code_scan
+  weak_exception_onlyDefaultLegacyArtifactCollector->ArtifactResolutionException{'import': 1, 'use': 7}               chi_code_scan
+  verified           DefaultLegacyArtifactCollector->ArtifactResolutionRequest{'import': 1, 'use': 5, 'var_use': 13}chi_code_scan
+  verified           DefaultLegacyArtifactCollector->ArtifactResolutionResult{'import': 1, 'use': 6, 'var_use': 14}chi_code_scan
+  verified           DefaultLegacyArtifactCollector->ArtifactVersion{'import': 1, 'use': 4, 'var_use': 2} chi_code_scan
+  verified           DefaultLegacyArtifactCollector->ConflictResolver{'import': 1, 'use': 6, 'var_use': 1} chi_code_scan
+  weak_exception_onlyDefaultLegacyArtifactCollector->CyclicDependencyException{'import': 1, 'use': 3}               chi_code_scan
+  verified           DefaultLegacyArtifactCollector->DefaultMetadataResolutionRequest{'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultLegacyArtifactCollector->LegacyArtifactCollector{'use': 2}                            chi_code_scan
+  verified           DefaultLegacyArtifactCollector->MavenSession {'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  weak_exception_onlyDefaultLegacyArtifactCollector->OverConstrainedVersionException{'import': 1, 'use': 8}               chi_code_scan
+  verified           DefaultLegacyArtifactCollector->ResolutionListener{'import': 1, 'use': 39}              chi_code_scan
+  verified           DefaultLegacyArtifactCollector->ResolutionListenerForDepMgmt{'import': 1, 'use': 6, 'var_use': 3} chi_code_scan
+  verified           DefaultLegacyArtifactCollector->ResolutionNode{'import': 1, 'use': 21, 'var_use': 58}chi_code_scan
+  verified           DefaultLegacyArtifactCollector->VersionRange {'import': 1, 'use': 5, 'var_use': 4} chi_code_scan
+  verified           DefaultLifecycleExecutor->LifecycleExecutor  {'use': 2}                            chi_code_scan
+  verified           DefaultLifecycleExecutor->MavenExecutionPlan {'use': 2}                            chi_code_scan
+  verified           DefaultLifecycleExecutor->MavenSession       {'import': 1, 'use': 6, 'var_use': 2} chi_code_scan
+  verified           DefaultLifecycleExecutor->MojoDescriptor     {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultLifecycleExecutor->MojoExecution      {'import': 1, 'use': 2}               chi_code_scan
+  weak_exception_onlyDefaultLifecycleExecutor->PluginManagerException{'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultMaven->ArtifactUtils                  {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultMaven->DefaultRepositorySystemSessionFactory{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           DefaultMaven->ExecutionEvent                 {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyDefaultMaven->InternalErrorException         {'use': 1}                            chi_code_scan
+  weak_exception_onlyDefaultMaven->LocalRepositoryNotAccessibleException{'import': 1, 'use': 3}               chi_code_scan
+  verified           DefaultMaven->MavenChainedWorkspaceReader    {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyDefaultMaven->MavenExecutionException        {'use': 4}                            chi_code_scan
+  verified           DefaultMaven->MavenExecutionRequest          {'import': 1, 'use': 5, 'var_use': 4} chi_code_scan
+  verified           DefaultMaven->MavenExecutionResult           {'import': 1, 'use': 8, 'var_use': 5} chi_code_scan
+  verified           DefaultMaven->MavenSession                   {'import': 1, 'use': 6, 'var_use': 14}chi_code_scan
+  verified           DefaultMaven->ProjectDependencyGraph         {'import': 1, 'use': 4, 'var_use': 2} chi_code_scan
+  verified           DefaultMaven->ReactorReader                  {'use': 1}                            chi_code_scan
+  verified           DefaultMavenExecutionRequest->ArtifactRepository{'import': 1, 'use': 13, 'var_use': 3}chi_code_scan
+  verified           DefaultMavenExecutionRequest->MavenExecutionRequest{'use': 63, 'var_use': 38}            chi_code_scan
+  verified           DefaultMavenExecutionRequestPopulator->ArtifactRepository{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultMavenExecutionRequestPopulator->MavenExecutionRequest{'use': 9, 'var_use': 26}             chi_code_scan
+  verified           DefaultMavenExecutionRequestPopulator->MavenExecutionRequestPopulator{'use': 1}                            chi_code_scan
+  verified           DefaultMavenExecutionRequestPopulator->MavenRepositorySystem{'import': 1, 'use': 2, 'var_use': 7} chi_code_scan
+  verified           DefaultMavenExecutionRequestPopulator->RepositorySystem{'import': 1, 'use': 3}               chi_code_scan
+  verified           DefaultMavenPluginManager->Artifact          {'import': 1, 'use': 14, 'var_use': 6}chi_code_scan
+  verified           DefaultMavenPluginManager->ContextEnabled    {'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultMavenPluginManager->MavenSession      {'import': 1, 'use': 3, 'var_use': 7} chi_code_scan
+  verified           DefaultMavenPluginManager->MojoDescriptor    {'import': 1, 'use': 5, 'var_use': 20}chi_code_scan
+  verified           DefaultMavenPluginManager->MojoExecution     {'import': 1, 'use': 2, 'var_use': 6} chi_code_scan
+  verified           DefaultMavenPluginManager->Parameter         {'import': 1, 'use': 3}               chi_code_scan
+  verified           DefaultMavenPluginManager->PluginDescriptor  {'import': 1, 'use': 14, 'var_use': 26}chi_code_scan
+  verified           DefaultMavenPluginManager->PluginDescriptorBuilder{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           DefaultMavenPluginManager->PluginDescriptorCache{'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  weak_exception_onlyDefaultMavenPluginManager->PluginManagerException{'import': 1, 'use': 5}               chi_code_scan
+  weak_exception_onlyDefaultMavenPluginManager->PluginParameterException{'import': 1, 'use': 3}               chi_code_scan
+  verified           DefaultMavenPluginManager->PluginParameterExpressionEvaluator{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultMavenPluginManager->PluginRealmCache  {'import': 1, 'use': 4, 'var_use': 3} chi_code_scan
+  verified           DefaultMavenPluginManager->PluginValidationManager{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           DefaultMavenPluginManager->PluginVersionRequest{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultMavenPluginManager->PluginVersionResolver{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           DefaultMavenPluginManager->RepositoryUtils   {'import': 1, 'use': 4}               chi_code_scan
+  verified           DefaultMetadataResolutionRequest->Artifact   {'import': 1, 'use': 3}               chi_code_scan
+  verified           DefaultMetadataResolutionRequest->ArtifactRepository{'import': 1, 'use': 4}               chi_code_scan
+  verified           DefaultMetadataResolutionRequest->ArtifactResolutionRequest{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultMetadataResolutionRequest->RepositoryRequest{'import': 1, 'use': 2, 'var_use': 8} chi_code_scan
+  verified           DefaultModelUrlNormalizer->UrlNormalizer     {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           DefaultModelVersionProcessor->ModelVersionProcessor{'use': 1}                            chi_code_scan
+  verified           DefaultPluginConfigurationExpander->PluginConfigurationExpander{'use': 1}                            chi_code_scan
+  verified           DefaultPluginDependenciesResolver->RepositoryUtils{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultPluginDescriptorCache->ArtifactUtils  {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultPluginDescriptorCache->MojoDescriptor {'import': 1, 'var_use': 16, 'use': 3}chi_code_scan
+  verified           DefaultPluginDescriptorCache->PluginDescriptor{'import': 1, 'use': 9, 'var_use': 15}chi_code_scan
+  verified           DefaultPluginDescriptorCache->PluginDescriptorCache{'use': 3, 'var_use': 1}              chi_code_scan
+  verified           DefaultPluginDescriptorCache->RepositoryUtils{'import': 1, 'use': 3}               chi_code_scan
+  verified           DefaultPluginManager->ArtifactRepository     {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyDefaultPluginManager->ArtifactResolutionException{'import': 1, 'use': 4}               chi_code_scan
+  weak_exception_onlyDefaultPluginManager->InvalidVersionSpecificationException{'import': 1, 'use': 3}               chi_code_scan
+  verified           DefaultPluginManager->MavenSession           {'import': 1, 'use': 8, 'var_use': 6} chi_code_scan
+  verified           DefaultPluginManager->MojoExecution          {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyDefaultPluginManager->MojoExecutionException {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyDefaultPluginManager->MojoFailureException   {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultPluginManager->PluginDescriptor       {'import': 1, 'use': 7, 'var_use': 2} chi_code_scan
+  verified           DefaultPluginManager->PluginManager          {'import': 1, 'use': 2}               chi_code_scan
+  weak_exception_onlyDefaultPluginManager->PluginManagerException {'import': 1, 'use': 10}              chi_code_scan
+  verified           DefaultPluginManager->PluginPrefixResult     {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           DefaultPluginManager->PluginVersionRequest   {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultPluginManager->PluginVersionResolver  {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           DefaultPluginPrefixResult->PluginPrefixResult{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultPluginRealmCache->Artifact            {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultPluginRealmCache->CacheUtils          {'use': 4}                            chi_code_scan
+  verified           DefaultPluginRealmCache->PluginRealmCache    {'use': 9, 'var_use': 2}              chi_code_scan
+  verified           DefaultPluginRealmCache->RepositoryUtils     {'import': 1, 'use': 3}               chi_code_scan
+  verified           DefaultPluginVersionResolver->PluginDescriptor{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultPluginVersionResolver->PluginVersionRequest{'import': 1, 'use': 8, 'var_use': 32}chi_code_scan
+  verified           DefaultPluginVersionResolver->PluginVersionResolver{'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultPluginVersionResolver->PluginVersionResult{'import': 1, 'use': 9, 'var_use': 5} chi_code_scan
+  verified           DefaultProjectDependencyGraph->ProjectDependencyGraph{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultReportingConverter->ReportingConverter{'use': 1}                            chi_code_scan
+  verified           DefaultRepositoryMetadataManager->ArtifactRepository{'import': 1, 'use': 22, 'var_use': 12}chi_code_scan
+  verified           DefaultRepositoryMetadataManager->ArtifactRepositoryPolicy{'import': 1, 'use': 3, 'var_use': 4} chi_code_scan
+  verified           DefaultRepositoryMetadataManager->RepositoryMetadata{'use': 11, 'var_use': 21}            chi_code_scan
+  verified           DefaultRepositoryMetadataManager->RepositoryMetadataManager{'use': 2}                            chi_code_scan
+  verified           DefaultRepositoryMetadataManager->RepositoryRequest{'import': 1, 'use': 2, 'var_use': 6} chi_code_scan
+  verified           DefaultRepositoryMetadataManager->UpdateCheckManager{'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           DefaultRepositorySystemSessionFactory->ArtifactHandlerManager{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultRepositorySystemSessionFactory->MavenExecutionRequest{'import': 1, 'use': 3, 'var_use': 29}chi_code_scan
+  verified           DefaultRepositorySystemSessionFactory->MavenRepositorySystem{'import': 1, 'use': 1, 'var_use': 6} chi_code_scan
+  verified           DefaultRepositorySystemSessionFactory->RepositoryUtils{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultRepositorySystemSessionFactory->ReverseTreeRepositoryListener{'use': 1}                            chi_code_scan
+  verified           DefaultRepositorySystemSessionFactory->SettingsProblem{'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultSettingsBuildingRequest->SettingsBuildingRequest{'use': 1}                            chi_code_scan
+  verified           DefaultSettingsBuildingRequest->SettingsSource{'use': 6}                            chi_code_scan
+  verified           DefaultSettingsDecrypter->DefaultSettingsDecryptionResult{'use': 1}                            chi_code_scan
+  verified           DefaultSettingsDecrypter->SettingsProblem    {'import': 2, 'use': 1}               chi_code_scan
+  verified           DefaultSettingsDecryptionResult->SettingsProblem{'import': 1, 'use': 4}               chi_code_scan
+  verified           DefaultSettingsProblemCollector->SettingsProblem{'use': 6}                            chi_code_scan
+  verified           DefaultSettingsValidator->SettingsProblem    {'import': 1}                         chi_code_scan
+  verified           DefaultToolchain->Toolchain                  {'use': 3}                            chi_code_scan
+  verified           DefaultToolchain->ToolchainPrivate           {'use': 1}                            chi_code_scan
+  verified           DefaultToolchainManager->MavenSession        {'import': 1, 'use': 3, 'var_use': 3} chi_code_scan
+  verified           DefaultToolchainManager->PluginDescriptor    {'import': 1, 'use': 3, 'var_use': 2} chi_code_scan
+  verified           DefaultToolchainManager->Toolchain           {'use': 5}                            chi_code_scan
+  verified           DefaultToolchainManager->ToolchainFactory    {'use': 3, 'var_use': 1}              chi_code_scan
+  verified           DefaultToolchainManager->ToolchainManager    {'use': 2}                            chi_code_scan
+  verified           DefaultToolchainManager->ToolchainPrivate    {'use': 1, 'var_use': 2}              chi_code_scan
+  verified           DefaultUpdateCheckManager->Artifact          {'import': 1, 'use': 4, 'var_use': 9} chi_code_scan
+  verified           DefaultUpdateCheckManager->ArtifactRepository{'import': 1, 'use': 8, 'var_use': 11}chi_code_scan
+  verified           DefaultUpdateCheckManager->ArtifactRepositoryPolicy{'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           DefaultUpdateCheckManager->Proxy             {'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           DefaultUpdateCheckManager->RepositoryMetadata{'import': 1, 'use': 4, 'var_use': 3} chi_code_scan
+  verified           DefaultUpdateCheckManager->UpdateCheckManager{'use': 2}                            chi_code_scan
+  verified           DefaultVersionRangeResolver->ArtifactUtils   {'import': 1, 'use': 1}               chi_code_scan
+  verified           DependencyResolutionRequiredException->Artifact{'use': 1}                            chi_code_scan
+  verified           DeprecatedCoreExpressionValidator->AbstractMavenPluginParametersValidator{'use': 1}                            chi_code_scan
+  verified           DeprecatedCoreExpressionValidator->MavenSession{'import': 1, 'use': 1}               chi_code_scan
+  verified           DeprecatedCoreExpressionValidator->MojoDescriptor{'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           DeprecatedCoreExpressionValidator->Parameter {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           DeprecatedCoreExpressionValidator->PluginValidationManager{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           EventDispatcher->EventMonitor                {'use': 1}                            chi_code_scan
+  verified           ExcludesArtifactFilter->Artifact             {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExcludesArtifactFilter->IncludesArtifactFilter{'use': 1}                            chi_code_scan
+  verified           ExclusionArtifactFilter->Artifact            {'import': 1, 'use': 4, 'var_use': 2} chi_code_scan
+  verified           ExclusionArtifactFilter->ArtifactFilter      {'use': 1}                            chi_code_scan
+  verified           ExecutionEvent->MavenSession                 {'use': 1}                            chi_code_scan
+  verified           ExecutionEvent->MojoExecution                {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExecutionEventLogger->BuildSummary           {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           ExecutionEventLogger->ExecutionEvent         {'import': 1, 'use': 10, 'var_use': 23}chi_code_scan
+  verified           ExecutionEventLogger->MavenExecutionResult   {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ExecutionEventLogger->MavenSession           {'import': 1, 'use': 5, 'var_use': 10}chi_code_scan
+  verified           ExecutionEventLogger->MojoDescriptor         {'import': 1, 'use': 1}               chi_code_scan
+  verified           ExecutionEventLogger->MojoExecution          {'import': 1, 'use': 1}               chi_code_scan
+  verified           FilteredProjectDependencyGraph->ProjectDependencyGraph{'import': 1, 'use': 3, 'var_use': 4} chi_code_scan
+  verified           FlatRepositoryLayout->Artifact               {'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  verified           FlatRepositoryLayout->ArtifactHandler        {'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           FlatRepositoryLayout->ArtifactRepository     {'import': 1, 'use': 1}               chi_code_scan
+  verified           FlatRepositoryLayout->ArtifactRepositoryLayout{'use': 2}                            chi_code_scan
+  verified           GraphConflictResolutionPolicy->MetadataGraphEdge{'use': 1}                            chi_code_scan
+  verified           GraphConflictResolver->ArtifactScopeEnum     {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyGraphConflictResolver->GraphConflictResolutionException{'use': 1}                            chi_code_scan
+  verified           GroupRepositoryMetadata->AbstractRepositoryMetadata{'use': 1}                            chi_code_scan
+  verified           GroupRepositoryMetadata->ArtifactRepository  {'import': 1, 'use': 2}               chi_code_scan
+  verified           IncludesArtifactFilter->Artifact             {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           IncludesArtifactFilter->ArtifactFilter       {'use': 1}                            chi_code_scan
+  weak_exception_onlyInternalErrorException->MavenExecutionException{'use': 1}                            chi_code_scan
+  verified           InversionArtifactFilter->Artifact            {'import': 1, 'use': 1}               chi_code_scan
+  verified           InversionArtifactFilter->ArtifactFilter      {'use': 3, 'var_use': 3}              chi_code_scan
+  verified           JavaToolchain->Toolchain                     {'import': 1, 'use': 1}               chi_code_scan
+  verified           JavaToolchainFactory->DefaultJavaToolChain   {'use': 1}                            chi_code_scan
+  verified           JavaToolchainFactory->JavaToolchainImpl      {'use': 3, 'var_use': 2}              chi_code_scan
+  verified           JavaToolchainFactory->ToolchainFactory       {'import': 1, 'use': 2}               chi_code_scan
+  verified           JavaToolchainFactory->ToolchainPrivate       {'import': 1, 'use': 2}               chi_code_scan
+  verified           JavaToolchainImpl->DefaultToolchain          {'import': 1, 'use': 1}               chi_code_scan
+  verified           JavaToolchainImpl->JavaToolchain             {'use': 1}                            chi_code_scan
+  weak_exception_onlyJdkPrefixProfileActivator->InvalidVersionSpecificationException{'import': 1, 'use': 2}               chi_code_scan
+  verified           JdkPrefixProfileActivator->VersionRange      {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           LegacyArtifactCollector->Artifact            {'import': 1, 'use': 9}               chi_code_scan
+  verified           LegacyArtifactCollector->ArtifactFilter      {'import': 1, 'use': 3}               chi_code_scan
+  verified           LegacyArtifactCollector->ArtifactRepository  {'import': 1, 'use': 4}               chi_code_scan
+  verified           LegacyArtifactCollector->ArtifactResolutionRequest{'import': 1, 'use': 1}               chi_code_scan
+  verified           LegacyArtifactCollector->ArtifactResolutionResult{'import': 1, 'use': 3}               chi_code_scan
+  verified           LegacyArtifactCollector->ConflictResolver    {'import': 1, 'use': 2}               chi_code_scan
+  verified           LegacyArtifactCollector->ResolutionListener  {'import': 1, 'use': 3}               chi_code_scan
+  verified           LegacyLocalRepositoryManager->ArtifactRepository{'use': 9, 'var_use': 15}             chi_code_scan
+  verified           LegacyLocalRepositoryManager->ArtifactRepositoryLayout{'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           LegacyLocalRepositoryManager->ArtifactRepositoryPolicy{'use': 4}                            chi_code_scan
+  verified           LegacyLocalRepositoryManager->Proxy          {'import': 1, 'use': 2}               chi_code_scan
+  verified           LegacyLocalRepositoryManager->RepositoryUtils{'import': 1, 'use': 3}               chi_code_scan
+  verified           LegacyRepositorySystem->Artifact             {'import': 1, 'use': 11, 'var_use': 4}chi_code_scan
+  verified           LegacyRepositorySystem->ArtifactRepository   {'import': 1, 'use': 42, 'var_use': 37}chi_code_scan
+  verified           LegacyRepositorySystem->ArtifactRepositoryLayout{'import': 1, 'use': 8, 'var_use': 3} chi_code_scan
+  verified           LegacyRepositorySystem->ArtifactRepositoryPolicy{'import': 1, 'use': 28, 'var_use': 1}chi_code_scan
+  verified           LegacyRepositorySystem->ArtifactResolutionRequest{'import': 1, 'use': 1, 'var_use': 5} chi_code_scan
+  verified           LegacyRepositorySystem->ArtifactResolutionResult{'import': 1, 'use': 1}               chi_code_scan
+  verified           LegacyRepositorySystem->ArtifactResolver     {'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           LegacyRepositorySystem->ArtifactTransferListener{'import': 1, 'use': 2}               chi_code_scan
+  verified           LegacyRepositorySystem->ExcludesArtifactFilter{'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyLegacyRepositorySystem->InvalidVersionSpecificationException{'import': 1, 'use': 3}               chi_code_scan
+  verified           LegacyRepositorySystem->LocalArtifactRepository{'import': 1, 'use': 3}               chi_code_scan
+  verified           LegacyRepositorySystem->Proxy                {'import': 1, 'use': 9, 'var_use': 13}chi_code_scan
+  verified           LegacyRepositorySystem->RepositorySystem     {'import': 1, 'use': 6}               chi_code_scan
+  verified           LegacyRepositorySystem->RepositoryUtils      {'import': 1, 'use': 3}               chi_code_scan
+  verified           LegacyRepositorySystem->SettingsProblem      {'import': 1, 'use': 2}               chi_code_scan
+  verified           LegacyRepositorySystem->VersionRange         {'import': 1, 'use': 6}               chi_code_scan
+  verified           LifecycleExecutor->MavenExecutionPlan        {'use': 2}                            chi_code_scan
+  verified           LifecycleExecutor->MavenSession              {'import': 1, 'use': 5}               chi_code_scan
+  verified           LifecycleExecutor->MojoExecution             {'import': 1, 'use': 2}               chi_code_scan
+  weak_exception_onlyLifecycleExecutor->PluginManagerException    {'import': 1, 'use': 2}               chi_code_scan
+  verified           LocalArtifactRepository->Artifact            {'import': 1, 'use': 1}               chi_code_scan
+  verified           LocalArtifactRepository->MavenArtifactRepository{'import': 1, 'use': 1}               chi_code_scan
+  verified           LocalSnapshotMetadata->MavenMetadata         {'use': 2}                            chi_code_scan
+  verified           MavenArtifact->ArtifactTransferResource      {'import': 1, 'use': 1}               chi_code_scan
+  verified           MavenArtifactRepository->Artifact            {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           MavenArtifactRepository->ArtifactRepository  {'use': 6, 'var_use': 1}              chi_code_scan
+  verified           MavenArtifactRepository->ArtifactRepositoryLayout{'import': 1, 'use': 4, 'var_use': 3} chi_code_scan
+  verified           MavenArtifactRepository->ArtifactRepositoryPolicy{'use': 8, 'var_use': 4}              chi_code_scan
+  verified           MavenArtifactRepository->Proxy               {'import': 1, 'use': 3, 'var_use': 2} chi_code_scan
+  verified           MavenChainedWorkspaceReader->MavenWorkspaceReader{'import': 1, 'use': 3}               chi_code_scan
+  verified           MavenCli->ConsoleMavenTransferListener       {'import': 1, 'use': 1}               chi_code_scan
+  verified           MavenCli->CoreExports                        {'import': 1, 'use': 2}               chi_code_scan
+  verified           MavenCli->DefaultExceptionHandler            {'import': 1, 'use': 1}               chi_code_scan
+  verified           MavenCli->DefaultMavenExecutionRequest       {'import': 1, 'use': 1}               chi_code_scan
+  verified           MavenCli->ExceptionHandler                   {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           MavenCli->ExecutionEventLogger               {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyMavenCli->InternalErrorException             {'import': 1, 'use': 1}               chi_code_scan
+  verified           MavenCli->MavenExecutionRequest              {'import': 1, 'use': 18, 'var_use': 34}chi_code_scan
+  verified           MavenCli->MavenExecutionRequestPopulator     {'import': 1, 'use': 3, 'var_use': 3} chi_code_scan
+  verified           MavenCli->MavenExecutionResult               {'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  verified           MavenCli->SettingsXmlConfigurationProcessor  {'import': 1, 'use': 3}               chi_code_scan
+  verified           MavenCli->Slf4jConfiguration                 {'import': 1, 'use': 3, 'var_use': 3} chi_code_scan
+  verified           MavenCli->Source                             {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           MavenExecutionPlan->MojoDescriptor           {'import': 1, 'use': 2}               chi_code_scan
+  verified           MavenExecutionPlan->MojoExecution            {'import': 1, 'use': 5, 'var_use': 4} chi_code_scan
+  verified           MavenExecutionRequest->ArtifactRepository    {'import': 1, 'use': 8}               chi_code_scan
+  verified           MavenExecutionRequest->ArtifactRepositoryPolicy{'import': 1, 'use': 2}               chi_code_scan
+  verified           MavenExecutionRequestPopulator->MavenExecutionRequest{'use': 3}                            chi_code_scan
+  verified           MavenExecutionResult->BuildSummary           {'use': 2}                            chi_code_scan
+  verified           MavenRepositorySystem->Artifact              {'import': 1, 'use': 31, 'var_use': 2}chi_code_scan
+  verified           MavenRepositorySystem->ArtifactHandler       {'import': 1, 'use': 1}               chi_code_scan
+  verified           MavenRepositorySystem->ArtifactHandlerManager{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           MavenRepositorySystem->ArtifactRepository    {'import': 1, 'use': 42, 'var_use': 29}chi_code_scan
+  verified           MavenRepositorySystem->ArtifactRepositoryLayout{'import': 1, 'use': 12, 'var_use': 6}chi_code_scan
+  verified           MavenRepositorySystem->ArtifactRepositoryPolicy{'import': 1, 'use': 28, 'var_use': 1}chi_code_scan
+  verified           MavenRepositorySystem->DefaultArtifact       {'import': 1, 'use': 1}               chi_code_scan
+  verified           MavenRepositorySystem->ExclusionArtifactFilter{'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyMavenRepositorySystem->InvalidVersionSpecificationException{'import': 1, 'use': 3}               chi_code_scan
+  verified           MavenRepositorySystem->MavenArtifactRepository{'import': 1, 'use': 1}               chi_code_scan
+  verified           MavenRepositorySystem->MavenExecutionRequest {'import': 1, 'use': 2}               chi_code_scan
+  verified           MavenRepositorySystem->Proxy                 {'import': 1, 'use': 3, 'var_use': 4} chi_code_scan
+  verified           MavenRepositorySystem->RepositorySystem      {'import': 1, 'use': 3}               chi_code_scan
+  verified           MavenRepositorySystem->RepositoryUtils       {'import': 1, 'use': 4}               chi_code_scan
+  verified           MavenRepositorySystem->VersionRange          {'import': 1, 'use': 13}              chi_code_scan
+  verified           MavenScopeDependenciesValidator->PluginValidationManager{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           MavenSession->ArtifactRepository             {'import': 1, 'use': 3}               chi_code_scan
+  verified           MavenSession->DefaultMavenExecutionRequest   {'use': 1}                            chi_code_scan
+  verified           MavenSession->EventDispatcher                {'import': 1, 'use': 3}               chi_code_scan
+  verified           MavenSession->MavenExecutionRequest          {'use': 5, 'var_use': 18}             chi_code_scan
+  verified           MavenSession->MavenExecutionResult           {'use': 5}                            chi_code_scan
+  verified           MavenSession->PluginDescriptor               {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           MavenSession->ProjectDependencyGraph         {'use': 3}                            chi_code_scan
+  verified           MavenSession->ReactorManager                 {'use': 2}                            chi_code_scan
+  verified           MavenSnapshotMetadata->MavenMetadata         {'use': 1}                            chi_code_scan
+  verified           MetadataBridge->ArtifactRepository           {'import': 1, 'use': 2}               chi_code_scan
+  verified           MetadataBridge->RepositoryMetadata           {'use': 4}                            chi_code_scan
+  verified           MetadataGraphEdge->ArtifactScopeEnum         {'import': 1, 'use': 6, 'var_use': 1} chi_code_scan
+  verified           MetadataGraphEdge->MetadataGraphVertex       {'use': 6, 'var_use': 2}              chi_code_scan
+  verified           MetadataGraphNode->MavenArtifactMetadata     {'use': 2, 'var_use': 2}              chi_code_scan
+  verified           MetadataGraphVertex->ArtifactScopeEnum       {'import': 1, 'use': 2}               chi_code_scan
+  verified           MetadataTreeNode->Artifact                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           MetadataTreeNode->ArtifactScopeEnum          {'import': 1, 'use': 3}               chi_code_scan
+  weak_exception_onlyMissingModuleException->MavenExecutionException{'use': 1}                            chi_code_scan
+  verified           MojoDescriptor->Parameter                    {'use': 8, 'var_use': 1}              chi_code_scan
+  verified           MojoDescriptor->PluginDescriptor             {'use': 3}                            chi_code_scan
+  verified           MojoExecution->MojoDescriptor                {'import': 1, 'use': 7, 'var_use': 6} chi_code_scan
+  verified           MojoExecutionEvent->MavenSession             {'use': 4}                            chi_code_scan
+  verified           MojoExecutionEvent->MojoExecution            {'import': 1, 'use': 4}               chi_code_scan
+  weak_exception_onlyMojoExecutionException->AbstractMojoExecutionException{'use': 1}                            chi_code_scan
+  weak_exception_onlyMojoFailureException->AbstractMojoExecutionException{'use': 1}                            chi_code_scan
+  verified           NewestConflictResolver->ArtifactVersion      {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           NewestConflictResolver->ConflictResolver     {'use': 2}                            chi_code_scan
+  weak_exception_onlyNewestConflictResolver->OverConstrainedVersionException{'import': 1, 'use': 1}               chi_code_scan
+  verified           NewestConflictResolver->ResolutionNode       {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           OldestConflictResolver->ArtifactVersion      {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           OldestConflictResolver->ConflictResolver     {'use': 2}                            chi_code_scan
+  weak_exception_onlyOldestConflictResolver->OverConstrainedVersionException{'import': 1, 'use': 1}               chi_code_scan
+  verified           OldestConflictResolver->ResolutionNode       {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           OverConstrainedVersionException->Artifact    {'import': 1, 'use': 2}               chi_code_scan
+  verified           OverConstrainedVersionException->ArtifactRepository{'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyOverConstrainedVersionException->ArtifactResolutionException{'import': 1, 'use': 1}               chi_code_scan
+  verified           Parameter->Requirement                       {'use': 3}                            chi_code_scan
+  verified           PluginDependencyResolutionListener->Artifact {'import': 1, 'use': 19, 'var_use': 3}chi_code_scan
+  verified           PluginDependencyResolutionListener->ArtifactFilter{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           PluginDependencyResolutionListener->ResolutionListener{'import': 1, 'use': 1}               chi_code_scan
+  verified           PluginDependencyResolutionListener->VersionRange{'import': 1, 'use': 1}               chi_code_scan
+  verified           PluginDescriptor->Artifact                   {'import': 1, 'use': 12, 'var_use': 1}chi_code_scan
+  verified           PluginDescriptor->ArtifactUtils              {'import': 1, 'use': 1}               chi_code_scan
+  verified           PluginDescriptor->MojoDescriptor             {'use': 6, 'var_use': 3}              chi_code_scan
+  verified           PluginDescriptorBuilder->MojoDescriptor      {'use': 3, 'var_use': 26}             chi_code_scan
+  verified           PluginDescriptorBuilder->Parameter           {'use': 2, 'var_use': 12}             chi_code_scan
+  verified           PluginDescriptorBuilder->PluginDescriptor    {'use': 4, 'var_use': 12}             chi_code_scan
+  verified           PluginDescriptorCache->PluginDescriptor      {'import': 1, 'use': 5}               chi_code_scan
+  verified           PluginManager->ArtifactRepository            {'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyPluginManager->ArtifactResolutionException   {'import': 1, 'use': 4}               chi_code_scan
+  weak_exception_onlyPluginManager->InvalidVersionSpecificationException{'import': 1, 'use': 3}               chi_code_scan
+  verified           PluginManager->MavenSession                  {'import': 1, 'use': 4}               chi_code_scan
+  verified           PluginManager->MojoExecution                 {'use': 1}                            chi_code_scan
+  weak_exception_onlyPluginManager->MojoExecutionException        {'use': 1}                            chi_code_scan
+  weak_exception_onlyPluginManager->MojoFailureException          {'use': 1}                            chi_code_scan
+  verified           PluginManager->PluginDescriptor              {'import': 1, 'use': 4}               chi_code_scan
+  weak_exception_onlyPluginManager->PluginManagerException        {'use': 6}                            chi_code_scan
+  weak_exception_onlyPluginManagerException->InvalidVersionSpecificationException{'import': 1, 'use': 1}               chi_code_scan
+  verified           PluginManagerException->MojoDescriptor       {'import': 1, 'use': 5, 'var_use': 18}chi_code_scan
+  verified           PluginManagerException->PluginDescriptor     {'import': 1, 'use': 1}               chi_code_scan
+  verified           PluginParameterException->MojoDescriptor     {'import': 1, 'use': 5, 'var_use': 5} chi_code_scan
+  verified           PluginParameterException->Parameter          {'import': 1, 'use': 9, 'var_use': 11}chi_code_scan
+  verified           PluginParameterExpressionEvaluator->MavenSession{'import': 1, 'use': 4, 'var_use': 10}chi_code_scan
+  verified           PluginParameterExpressionEvaluator->MojoDescriptor{'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           PluginParameterExpressionEvaluator->MojoExecution{'use': 3, 'var_use': 1}              chi_code_scan
+  verified           PluginParameterExpressionEvaluator->PluginDescriptor{'import': 1, 'use': 1}               chi_code_scan
+  verified           PluginRealmCache->Artifact                   {'import': 1, 'use': 4}               chi_code_scan
+  verified           PluginValidationManager->MavenSession        {'import': 1, 'use': 2}               chi_code_scan
+  verified           PluginValidationManager->MojoDescriptor      {'import': 1, 'use': 2}               chi_code_scan
+  verified           PluginVersionResolver->PluginVersionRequest  {'use': 1}                            chi_code_scan
+  verified           PluginVersionResolver->PluginVersionResult   {'use': 1}                            chi_code_scan
+  verified           ProfileSelector->ProfileActivationContext    {'use': 1}                            chi_code_scan
+  verified           ProjectExecutionEvent->MavenSession          {'use': 6}                            chi_code_scan
+  verified           ProjectExecutionEvent->MojoExecution         {'import': 1, 'use': 4}               chi_code_scan
+  verified           ProjectExecutionListener->ProjectExecutionEvent{'use': 4}                            chi_code_scan
+  verified           ReactorManager->ArtifactUtils                {'import': 1, 'use': 1}               chi_code_scan
+  verified           ReactorManager->PluginDescriptor             {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           ReactorReader->ArtifactUtils                 {'import': 1, 'use': 5}               chi_code_scan
+  verified           ReactorReader->MavenSession                  {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ReactorReader->MavenWorkspaceReader          {'import': 1, 'use': 1}               chi_code_scan
+  verified           ReactorReader->RepositoryUtils               {'use': 2}                            chi_code_scan
+  verified           RemoteSnapshotMetadata->MavenMetadata        {'use': 1}                            chi_code_scan
+  verified           RemoteSnapshotMetadata->MavenSnapshotMetadata{'use': 1}                            chi_code_scan
+  verified           RemoteSnapshotMetadataGenerator->RemoteSnapshotMetadata{'use': 8, 'var_use': 3}              chi_code_scan
+  verified           RepositoryMetadata->ArtifactRepository       {'import': 1, 'use': 3}               chi_code_scan
+  verified           RepositoryMetadata->ArtifactRepositoryPolicy {'import': 1, 'use': 1}               chi_code_scan
+  verified           RepositoryMetadataManager->ArtifactRepository{'import': 1, 'use': 5}               chi_code_scan
+  verified           RepositoryMetadataManager->RepositoryMetadata{'use': 3}                            chi_code_scan
+  verified           RepositoryMetadataManager->RepositoryRequest {'import': 1, 'use': 1}               chi_code_scan
+  verified           RepositoryRequest->ArtifactRepository        {'use': 4}                            chi_code_scan
+  verified           RepositorySystem->Artifact                   {'import': 1, 'use': 6}               chi_code_scan
+  verified           RepositorySystem->ArtifactRepository         {'import': 1, 'use': 15}              chi_code_scan
+  verified           RepositorySystem->ArtifactRepositoryLayout   {'import': 1, 'use': 1}               chi_code_scan
+  verified           RepositorySystem->ArtifactRepositoryPolicy   {'import': 1, 'use': 2}               chi_code_scan
+  verified           RepositorySystem->ArtifactResolutionRequest  {'import': 1, 'use': 1}               chi_code_scan
+  verified           RepositorySystem->ArtifactResolutionResult   {'import': 1, 'use': 1}               chi_code_scan
+  verified           RepositorySystem->ArtifactTransferListener   {'use': 2}                            chi_code_scan
+  verified           RepositorySystem->Proxy                      {'use': 1}                            chi_code_scan
+  verified           RepositoryUtils->ArtifactHandler             {'import': 1, 'use': 4, 'var_use': 9} chi_code_scan
+  verified           RepositoryUtils->ArtifactHandlerManager      {'import': 1, 'use': 3, 'var_use': 1} chi_code_scan
+  verified           RepositoryUtils->ArtifactRepository          {'import': 1, 'use': 3, 'var_use': 9} chi_code_scan
+  verified           RepositoryUtils->ArtifactRepositoryPolicy    {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ResolutionListener->Artifact                 {'import': 1, 'use': 11}              chi_code_scan
+  verified           ResolutionListener->VersionRange             {'import': 1, 'use': 1}               chi_code_scan
+  verified           ResolutionListenerForDepMgmt->Artifact       {'import': 1, 'use': 3}               chi_code_scan
+  verified           ResolutionNode->Artifact                     {'import': 1, 'use': 14, 'var_use': 7}chi_code_scan
+  verified           ResolutionNode->ArtifactFilter               {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ResolutionNode->ArtifactRepository           {'import': 1, 'use': 5}               chi_code_scan
+  verified           ResolutionNode->ArtifactVersion              {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  weak_exception_onlyResolutionNode->CyclicDependencyException    {'use': 2}                            chi_code_scan
+  weak_exception_onlyResolutionNode->OverConstrainedVersionException{'import': 1, 'use': 5}               chi_code_scan
+  verified           Restriction->ArtifactVersion                 {'use': 7, 'var_use': 6}              chi_code_scan
+  verified           SettingsBuilder->SettingsBuildingRequest     {'use': 1}                            chi_code_scan
+  verified           SettingsBuilder->SettingsBuildingResult      {'use': 1}                            chi_code_scan
+  verified           SettingsBuildingRequest->SettingsSource      {'use': 4}                            chi_code_scan
+  verified           SettingsBuildingResult->SettingsProblem      {'use': 1}                            chi_code_scan
+  verified           SettingsSource->Source                       {'import': 1, 'use': 1}               chi_code_scan
+  verified           SettingsXmlConfigurationProcessor->DefaultSettingsBuildingRequest{'import': 1, 'use': 1}               chi_code_scan
+  verified           SettingsXmlConfigurationProcessor->MavenExecutionRequest{'import': 1, 'use': 2, 'var_use': 17}chi_code_scan
+  verified           SettingsXmlConfigurationProcessor->MavenRepositorySystem{'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           SettingsXmlConfigurationProcessor->SettingsBuilder{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           SettingsXmlConfigurationProcessor->SettingsBuildingRequest{'import': 1, 'use': 1, 'var_use': 6} chi_code_scan
+  verified           SettingsXmlConfigurationProcessor->SettingsBuildingResult{'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           SettingsXmlConfigurationProcessor->SettingsProblem{'import': 1, 'use': 1}               chi_code_scan
+  verified           SettingsXmlConfigurationProcessor->Source    {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           SnapshotArtifactRepositoryMetadata->AbstractRepositoryMetadata{'use': 1}                            chi_code_scan
+  verified           SnapshotArtifactRepositoryMetadata->Artifact {'import': 1, 'use': 3, 'var_use': 7} chi_code_scan
+  verified           SnapshotArtifactRepositoryMetadata->ArtifactRepository{'import': 1, 'use': 2}               chi_code_scan
+  verified           SnapshotMetadataGeneratorFactory->RemoteSnapshotMetadataGenerator{'use': 1}                            chi_code_scan
+  verified           ToolchainFactory->ToolchainPrivate           {'use': 2}                            chi_code_scan
+  verified           ToolchainManager->MavenSession               {'import': 1, 'use': 2}               chi_code_scan
+  verified           ToolchainManager->Toolchain                  {'use': 2}                            chi_code_scan
+  verified           ToolchainManagerPrivate->MavenSession        {'import': 1, 'use': 2}               chi_code_scan
+  verified           ToolchainManagerPrivate->ToolchainPrivate    {'use': 2}                            chi_code_scan
+  verified           ToolchainPrivate->Toolchain                  {'use': 1}                            chi_code_scan
+  verified           TypeArtifactFilter->Artifact                 {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           TypeArtifactFilter->ArtifactFilter           {'use': 1}                            chi_code_scan
+  verified           UpdateCheckManager->Artifact                 {'import': 1, 'use': 3}               chi_code_scan
+  verified           UpdateCheckManager->ArtifactRepository       {'import': 1, 'use': 5}               chi_code_scan
+  verified           UpdateCheckManager->RepositoryMetadata       {'import': 1, 'use': 2}               chi_code_scan
+  verified           UrlNormalizingPostProcessor->UrlNormalizer   {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           UrlSettingsSource->SettingsSource            {'use': 1}                            chi_code_scan
+  verified           UrlSettingsSource->UrlSource                 {'import': 1, 'use': 1}               chi_code_scan
+  verified           UrlSource->Source                            {'use': 1}                            chi_code_scan
+  verified           VersionRange->Artifact                       {'import': 1, 'use': 2}               chi_code_scan
+  verified           VersionRange->ArtifactVersion                {'use': 18, 'var_use': 7}             chi_code_scan
+  weak_exception_onlyVersionRange->InvalidVersionSpecificationException{'use': 7}                            chi_code_scan
+  weak_exception_onlyVersionRange->OverConstrainedVersionException{'use': 5}                            chi_code_scan
+  verified           VersionRange->Restriction                    {'use': 27, 'var_use': 33}            chi_code_scan
+  verified           WarningResolutionListener->Artifact          {'import': 1, 'use': 11}              chi_code_scan
+  verified           WarningResolutionListener->ResolutionListener{'use': 1}                            chi_code_scan
+  verified           WarningResolutionListener->VersionRange      {'import': 1, 'use': 1}               chi_code_scan
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  -- P/R so với GT verified (503 mũi tên):

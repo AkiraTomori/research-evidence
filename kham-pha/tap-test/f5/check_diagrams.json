@@ -1,0 +1,2620 @@
+{
+ "arch-apollo5-r1": {
+  "key": "apollo5",
+  "components": {
+   "AdditionalUserInfoEnrichServiceImpl": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java"
+   },
+   "AdditionalUserInfoEnrichService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichService.java"
+   },
+   "AppNamespaceDeletionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java"
+   },
+   "AppNamespaceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceService.java"
+   },
+   "AppService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java"
+   },
+   "RoleInitializationService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RoleInitializationService.java"
+   },
+   "RolePermissionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java"
+   },
+   "ClusterService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ClusterService.java"
+   },
+   "FavoriteService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java"
+   },
+   "CommitService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/CommitService.java"
+   },
+   "ConfigsExportService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java"
+   },
+   "NamespaceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java"
+   },
+   "ConfigsImportService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java"
+   },
+   "ItemService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ItemService.java"
+   },
+   "NamespaceBranchService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceBranchService.java"
+   },
+   "ReleaseService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseService.java"
+   },
+   "InstanceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/InstanceService.java"
+   },
+   "ReleaseHistoryService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseHistoryService.java"
+   },
+   "SystemRoleManagerService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java"
+   }
+  },
+  "edges": [
+   "AdditionalUserInfoEnrichServiceImpl->AdditionalUserInfoEnrichService",
+   "AppNamespaceDeletionService->AppNamespaceService",
+   "AppNamespaceService->AppService",
+   "AppNamespaceService->RoleInitializationService",
+   "AppNamespaceService->RolePermissionService",
+   "AppService->AppNamespaceService",
+   "AppService->ClusterService",
+   "AppService->FavoriteService",
+   "AppService->RoleInitializationService",
+   "AppService->RolePermissionService",
+   "ClusterService->RoleInitializationService",
+   "ClusterService->RolePermissionService",
+   "CommitService->AdditionalUserInfoEnrichService",
+   "ConfigsExportService->AppNamespaceService",
+   "ConfigsExportService->AppService",
+   "ConfigsExportService->ClusterService",
+   "ConfigsExportService->NamespaceService",
+   "ConfigsImportService->AppNamespaceService",
+   "ConfigsImportService->AppService",
+   "ConfigsImportService->ClusterService",
+   "ConfigsImportService->ItemService",
+   "ConfigsImportService->NamespaceService",
+   "ConfigsImportService->RoleInitializationService",
+   "NamespaceBranchService->ItemService",
+   "NamespaceBranchService->NamespaceService",
+   "NamespaceBranchService->ReleaseService",
+   "NamespaceService->AdditionalUserInfoEnrichService",
+   "NamespaceService->AppNamespaceService",
+   "NamespaceService->ClusterService",
+   "NamespaceService->InstanceService",
+   "NamespaceService->ItemService",
+   "NamespaceService->NamespaceBranchService",
+   "NamespaceService->ReleaseService",
+   "NamespaceService->RolePermissionService",
+   "ReleaseHistoryService->AdditionalUserInfoEnrichService",
+   "ReleaseHistoryService->ReleaseService",
+   "SystemRoleManagerService->RoleInitializationService",
+   "SystemRoleManagerService->RolePermissionService"
+  ]
+ },
+ "arch-apollo5-r2": {
+  "key": "apollo5",
+  "components": {
+   "AdditionalUserInfoEnrichServiceImpl": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java"
+   },
+   "AdditionalUserInfoEnrichService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichService.java"
+   },
+   "AppNamespaceDeletionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java"
+   },
+   "AppNamespaceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceService.java"
+   },
+   "AppService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java"
+   },
+   "RoleInitializationService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RoleInitializationService.java"
+   },
+   "RolePermissionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java"
+   },
+   "ClusterService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ClusterService.java"
+   },
+   "FavoriteService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java"
+   },
+   "CommitService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/CommitService.java"
+   },
+   "ConfigsExportService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java"
+   },
+   "NamespaceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java"
+   },
+   "ConfigsImportService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java"
+   },
+   "ItemService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ItemService.java"
+   },
+   "NamespaceBranchService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceBranchService.java"
+   },
+   "ReleaseService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseService.java"
+   },
+   "InstanceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/InstanceService.java"
+   },
+   "ReleaseHistoryService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseHistoryService.java"
+   },
+   "SystemRoleManagerService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java"
+   }
+  },
+  "edges": [
+   "AdditionalUserInfoEnrichServiceImpl->AdditionalUserInfoEnrichService",
+   "AppNamespaceDeletionService->AppNamespaceService",
+   "AppNamespaceService->AppService",
+   "AppNamespaceService->RoleInitializationService",
+   "AppNamespaceService->RolePermissionService",
+   "AppService->AppNamespaceService",
+   "AppService->ClusterService",
+   "AppService->FavoriteService",
+   "AppService->RoleInitializationService",
+   "AppService->RolePermissionService",
+   "ClusterService->RoleInitializationService",
+   "ClusterService->RolePermissionService",
+   "CommitService->AdditionalUserInfoEnrichService",
+   "ConfigsExportService->AppNamespaceService",
+   "ConfigsExportService->AppService",
+   "ConfigsExportService->ClusterService",
+   "ConfigsExportService->NamespaceService",
+   "ConfigsImportService->AppNamespaceService",
+   "ConfigsImportService->AppService",
+   "ConfigsImportService->ClusterService",
+   "ConfigsImportService->ItemService",
+   "ConfigsImportService->NamespaceService",
+   "ConfigsImportService->RoleInitializationService",
+   "NamespaceBranchService->ItemService",
+   "NamespaceBranchService->NamespaceService",
+   "NamespaceBranchService->ReleaseService",
+   "NamespaceService->AdditionalUserInfoEnrichService",
+   "NamespaceService->AppNamespaceService",
+   "NamespaceService->ClusterService",
+   "NamespaceService->InstanceService",
+   "NamespaceService->ItemService",
+   "NamespaceService->NamespaceBranchService",
+   "NamespaceService->ReleaseService",
+   "NamespaceService->RolePermissionService",
+   "ReleaseHistoryService->AdditionalUserInfoEnrichService",
+   "ReleaseHistoryService->ReleaseService",
+   "SystemRoleManagerService->RoleInitializationService",
+   "SystemRoleManagerService->RolePermissionService"
+  ]
+ },
+ "arch-apollo5-r3": {
+  "key": "apollo5",
+  "components": {
+   "AdditionalUserInfoEnrichServiceImpl": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java"
+   },
+   "AdditionalUserInfoEnrichService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichService.java"
+   },
+   "AppNamespaceDeletionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java"
+   },
+   "AppNamespaceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceService.java"
+   },
+   "AppService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java"
+   },
+   "RoleInitializationService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RoleInitializationService.java"
+   },
+   "RolePermissionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java"
+   },
+   "ClusterService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ClusterService.java"
+   },
+   "FavoriteService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java"
+   },
+   "CommitService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/CommitService.java"
+   },
+   "ConfigsExportService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java"
+   },
+   "NamespaceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java"
+   },
+   "ConfigsImportService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java"
+   },
+   "ItemService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ItemService.java"
+   },
+   "NamespaceBranchService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceBranchService.java"
+   },
+   "ReleaseService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseService.java"
+   },
+   "InstanceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/InstanceService.java"
+   },
+   "ReleaseHistoryService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseHistoryService.java"
+   },
+   "SystemRoleManagerService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java"
+   }
+  },
+  "edges": [
+   "AdditionalUserInfoEnrichServiceImpl->AdditionalUserInfoEnrichService",
+   "AppNamespaceDeletionService->AppNamespaceService",
+   "AppNamespaceService->AppService",
+   "AppNamespaceService->RoleInitializationService",
+   "AppNamespaceService->RolePermissionService",
+   "AppService->AppNamespaceService",
+   "AppService->ClusterService",
+   "AppService->FavoriteService",
+   "AppService->RoleInitializationService",
+   "AppService->RolePermissionService",
+   "ClusterService->RoleInitializationService",
+   "ClusterService->RolePermissionService",
+   "CommitService->AdditionalUserInfoEnrichService",
+   "ConfigsExportService->AppNamespaceService",
+   "ConfigsExportService->AppService",
+   "ConfigsExportService->ClusterService",
+   "ConfigsExportService->NamespaceService",
+   "ConfigsImportService->AppNamespaceService",
+   "ConfigsImportService->AppService",
+   "ConfigsImportService->ClusterService",
+   "ConfigsImportService->ItemService",
+   "ConfigsImportService->NamespaceService",
+   "ConfigsImportService->RoleInitializationService",
+   "NamespaceBranchService->ItemService",
+   "NamespaceBranchService->NamespaceService",
+   "NamespaceBranchService->ReleaseService",
+   "NamespaceService->AdditionalUserInfoEnrichService",
+   "NamespaceService->AppNamespaceService",
+   "NamespaceService->ClusterService",
+   "NamespaceService->InstanceService",
+   "NamespaceService->ItemService",
+   "NamespaceService->NamespaceBranchService",
+   "NamespaceService->ReleaseService",
+   "NamespaceService->RolePermissionService",
+   "ReleaseHistoryService->AdditionalUserInfoEnrichService",
+   "ReleaseHistoryService->ReleaseService",
+   "SystemRoleManagerService->RoleInitializationService",
+   "SystemRoleManagerService->RolePermissionService"
+  ]
+ },
+ "arch-apollo5-r4": {
+  "key": "apollo5",
+  "components": {
+   "AdditionalUserInfoEnrichServiceImpl": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java"
+   },
+   "AdditionalUserInfoEnrichService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichService.java"
+   },
+   "AppNamespaceDeletionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java"
+   },
+   "AppNamespaceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceService.java"
+   },
+   "AppService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java"
+   },
+   "RoleInitializationService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RoleInitializationService.java"
+   },
+   "RolePermissionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java"
+   },
+   "ClusterService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ClusterService.java"
+   },
+   "FavoriteService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java"
+   },
+   "CommitService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/CommitService.java"
+   },
+   "ConfigsExportService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java"
+   },
+   "NamespaceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java"
+   },
+   "ConfigsImportService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java"
+   },
+   "ItemService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ItemService.java"
+   },
+   "NamespaceBranchService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceBranchService.java"
+   },
+   "ReleaseService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseService.java"
+   },
+   "InstanceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/InstanceService.java"
+   },
+   "ReleaseHistoryService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseHistoryService.java"
+   },
+   "SystemRoleManagerService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java"
+   }
+  },
+  "edges": [
+   "AdditionalUserInfoEnrichServiceImpl->AdditionalUserInfoEnrichService",
+   "AppNamespaceDeletionService->AppNamespaceService",
+   "AppNamespaceService->AppService",
+   "AppNamespaceService->RoleInitializationService",
+   "AppNamespaceService->RolePermissionService",
+   "AppService->AppNamespaceService",
+   "AppService->ClusterService",
+   "AppService->FavoriteService",
+   "AppService->RoleInitializationService",
+   "AppService->RolePermissionService",
+   "ClusterService->RoleInitializationService",
+   "ClusterService->RolePermissionService",
+   "CommitService->AdditionalUserInfoEnrichService",
+   "ConfigsExportService->AppNamespaceService",
+   "ConfigsExportService->AppService",
+   "ConfigsExportService->ClusterService",
+   "ConfigsExportService->NamespaceService",
+   "ConfigsImportService->AppNamespaceService",
+   "ConfigsImportService->AppService",
+   "ConfigsImportService->ClusterService",
+   "ConfigsImportService->ItemService",
+   "ConfigsImportService->NamespaceService",
+   "ConfigsImportService->RoleInitializationService",
+   "NamespaceBranchService->ItemService",
+   "NamespaceBranchService->NamespaceService",
+   "NamespaceBranchService->ReleaseService",
+   "NamespaceService->AdditionalUserInfoEnrichService",
+   "NamespaceService->AppNamespaceService",
+   "NamespaceService->ClusterService",
+   "NamespaceService->InstanceService",
+   "NamespaceService->ItemService",
+   "NamespaceService->NamespaceBranchService",
+   "NamespaceService->ReleaseService",
+   "NamespaceService->RolePermissionService",
+   "ReleaseHistoryService->AdditionalUserInfoEnrichService",
+   "ReleaseHistoryService->ReleaseService",
+   "SystemRoleManagerService->RoleInitializationService",
+   "SystemRoleManagerService->RolePermissionService"
+  ]
+ },
+ "arch-apollo5-r5": {
+  "key": "apollo5",
+  "components": {
+   "AdditionalUserInfoEnrichServiceImpl": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichServiceImpl.java"
+   },
+   "AdditionalUserInfoEnrichService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AdditionalUserInfoEnrichService.java"
+   },
+   "AppNamespaceDeletionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceDeletionService.java"
+   },
+   "AppNamespaceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppNamespaceService.java"
+   },
+   "AppService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/AppService.java"
+   },
+   "RoleInitializationService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RoleInitializationService.java"
+   },
+   "RolePermissionService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/RolePermissionService.java"
+   },
+   "ClusterService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ClusterService.java"
+   },
+   "FavoriteService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java"
+   },
+   "CommitService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/CommitService.java"
+   },
+   "ConfigsExportService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java"
+   },
+   "NamespaceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceService.java"
+   },
+   "ConfigsImportService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java"
+   },
+   "ItemService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ItemService.java"
+   },
+   "NamespaceBranchService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/NamespaceBranchService.java"
+   },
+   "ReleaseService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseService.java"
+   },
+   "InstanceService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/InstanceService.java"
+   },
+   "ReleaseHistoryService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ReleaseHistoryService.java"
+   },
+   "SystemRoleManagerService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/SystemRoleManagerService.java"
+   }
+  },
+  "edges": [
+   "AdditionalUserInfoEnrichServiceImpl->AdditionalUserInfoEnrichService",
+   "AppNamespaceDeletionService->AppNamespaceService",
+   "AppNamespaceService->AppService",
+   "AppNamespaceService->RoleInitializationService",
+   "AppNamespaceService->RolePermissionService",
+   "AppService->AppNamespaceService",
+   "AppService->ClusterService",
+   "AppService->FavoriteService",
+   "AppService->RoleInitializationService",
+   "AppService->RolePermissionService",
+   "ClusterService->RoleInitializationService",
+   "ClusterService->RolePermissionService",
+   "CommitService->AdditionalUserInfoEnrichService",
+   "ConfigsExportService->AppNamespaceService",
+   "ConfigsExportService->AppService",
+   "ConfigsExportService->ClusterService",
+   "ConfigsExportService->NamespaceService",
+   "ConfigsImportService->AppNamespaceService",
+   "ConfigsImportService->AppService",
+   "ConfigsImportService->ClusterService",
+   "ConfigsImportService->ItemService",
+   "ConfigsImportService->NamespaceService",
+   "ConfigsImportService->RoleInitializationService",
+   "NamespaceBranchService->ItemService",
+   "NamespaceBranchService->NamespaceService",
+   "NamespaceBranchService->ReleaseService",
+   "NamespaceService->AdditionalUserInfoEnrichService",
+   "NamespaceService->AppNamespaceService",
+   "NamespaceService->ClusterService",
+   "NamespaceService->InstanceService",
+   "NamespaceService->ItemService",
+   "NamespaceService->NamespaceBranchService",
+   "NamespaceService->ReleaseService",
+   "NamespaceService->RolePermissionService",
+   "ReleaseHistoryService->AdditionalUserInfoEnrichService",
+   "ReleaseHistoryService->ReleaseService",
+   "SystemRoleManagerService->RoleInitializationService",
+   "SystemRoleManagerService->RolePermissionService"
+  ]
+ },
+ "arch-jabref5-r1": {
+  "key": "jabref5",
+  "components": {
+   "ASCIICharacterChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ASCIICharacterChecker.java"
+   },
+   "EntryChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EntryChecker.java"
+   },
+   "IntegrityMessage": {
+    "file": "src/main/java/org/jabref/logic/integrity/IntegrityMessage.java"
+   },
+   "CitationKeyChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyChecker.java"
+   },
+   "DatabaseChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DatabaseChecker.java"
+   },
+   "DoiDuplicationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DoiDuplicationChecker.java"
+   },
+   "FieldChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/FieldChecker.java"
+   },
+   "ValueChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ValueChecker.java"
+   },
+   "FieldCheckers": {
+    "file": "src/main/java/org/jabref/logic/integrity/FieldCheckers.java"
+   },
+   "BooktitleChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BooktitleChecker.java"
+   },
+   "BracketChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BracketChecker.java"
+   },
+   "DateChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DateChecker.java"
+   },
+   "DoiValidityChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DoiValidityChecker.java"
+   },
+   "EditionChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EditionChecker.java"
+   },
+   "FileChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/FileChecker.java"
+   },
+   "HowPublishedChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/HowPublishedChecker.java"
+   },
+   "ISBNChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ISBNChecker.java"
+   },
+   "ISSNChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ISSNChecker.java"
+   },
+   "MonthChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/MonthChecker.java"
+   },
+   "NoteChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/NoteChecker.java"
+   },
+   "PagesChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/PagesChecker.java"
+   },
+   "PersonNamesChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/PersonNamesChecker.java"
+   },
+   "TitleChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/TitleChecker.java"
+   },
+   "UrlChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/UrlChecker.java"
+   },
+   "ValidCitationKeyChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ValidCitationKeyChecker.java"
+   },
+   "YearChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/YearChecker.java"
+   },
+   "IntegrityCheck": {
+    "file": "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java"
+   },
+   "AmpersandChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/AmpersandChecker.java"
+   },
+   "BibStringChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BibStringChecker.java"
+   },
+   "BibTeXEntryTypeChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BibTeXEntryTypeChecker.java"
+   },
+   "CitationKeyDeviationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyDeviationChecker.java"
+   },
+   "CitationKeyDuplicationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyDuplicationChecker.java"
+   },
+   "EntryLinkChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EntryLinkChecker.java"
+   },
+   "HTMLCharacterChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/HTMLCharacterChecker.java"
+   },
+   "JournalInAbbreviationListChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/JournalInAbbreviationListChecker.java"
+   },
+   "NoBibtexFieldChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/NoBibtexFieldChecker.java"
+   },
+   "TypeChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/TypeChecker.java"
+   },
+   "UTF8Checker": {
+    "file": "src/main/java/org/jabref/logic/integrity/UTF8Checker.java"
+   }
+  },
+  "edges": [
+   "ASCIICharacterChecker->EntryChecker",
+   "ASCIICharacterChecker->IntegrityMessage",
+   "CitationKeyChecker->EntryChecker",
+   "DatabaseChecker->IntegrityMessage",
+   "DoiDuplicationChecker->DatabaseChecker",
+   "DoiDuplicationChecker->IntegrityMessage",
+   "EntryChecker->IntegrityMessage",
+   "FieldChecker->EntryChecker",
+   "FieldChecker->IntegrityMessage",
+   "FieldChecker->ValueChecker",
+   "FieldCheckers->BooktitleChecker",
+   "FieldCheckers->BracketChecker",
+   "FieldCheckers->DateChecker",
+   "FieldCheckers->DoiValidityChecker",
+   "FieldCheckers->EditionChecker",
+   "FieldCheckers->FieldChecker",
+   "FieldCheckers->FileChecker",
+   "FieldCheckers->HowPublishedChecker",
+   "FieldCheckers->ISBNChecker",
+   "FieldCheckers->ISSNChecker",
+   "FieldCheckers->MonthChecker",
+   "FieldCheckers->NoteChecker",
+   "FieldCheckers->PagesChecker",
+   "FieldCheckers->PersonNamesChecker",
+   "FieldCheckers->TitleChecker",
+   "FieldCheckers->UrlChecker",
+   "FieldCheckers->ValidCitationKeyChecker",
+   "FieldCheckers->ValueChecker",
+   "FieldCheckers->YearChecker",
+   "IntegrityCheck->ASCIICharacterChecker",
+   "IntegrityCheck->AmpersandChecker",
+   "IntegrityCheck->BibStringChecker",
+   "IntegrityCheck->BibTeXEntryTypeChecker",
+   "IntegrityCheck->CitationKeyChecker",
+   "IntegrityCheck->CitationKeyDeviationChecker",
+   "IntegrityCheck->CitationKeyDuplicationChecker",
+   "IntegrityCheck->DatabaseChecker",
+   "IntegrityCheck->DoiDuplicationChecker",
+   "IntegrityCheck->EntryChecker",
+   "IntegrityCheck->EntryLinkChecker",
+   "IntegrityCheck->FieldCheckers",
+   "IntegrityCheck->HTMLCharacterChecker",
+   "IntegrityCheck->IntegrityMessage",
+   "IntegrityCheck->JournalInAbbreviationListChecker",
+   "IntegrityCheck->NoBibtexFieldChecker",
+   "IntegrityCheck->TypeChecker",
+   "IntegrityCheck->UTF8Checker",
+   "TitleChecker->ValueChecker",
+   "TypeChecker->EntryChecker",
+   "UTF8Checker->EntryChecker",
+   "UTF8Checker->IntegrityMessage",
+   "UrlChecker->ValueChecker"
+  ]
+ },
+ "arch-jabref5-r2": {
+  "key": "jabref5",
+  "components": {
+   "AbbreviationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/AbbreviationChecker.java"
+   },
+   "EntryChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EntryChecker.java"
+   },
+   "IntegrityMessage": {
+    "file": "src/main/java/org/jabref/logic/integrity/IntegrityMessage.java"
+   },
+   "DatabaseChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DatabaseChecker.java"
+   },
+   "DoiDuplicationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DoiDuplicationChecker.java"
+   },
+   "FieldChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/FieldChecker.java"
+   },
+   "ValueChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ValueChecker.java"
+   },
+   "FieldCheckers": {
+    "file": "src/main/java/org/jabref/logic/integrity/FieldCheckers.java"
+   },
+   "BooktitleChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BooktitleChecker.java"
+   },
+   "BracketChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BracketChecker.java"
+   },
+   "DateChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DateChecker.java"
+   },
+   "DoiValidityChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DoiValidityChecker.java"
+   },
+   "EditionChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EditionChecker.java"
+   },
+   "FileChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/FileChecker.java"
+   },
+   "HowPublishedChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/HowPublishedChecker.java"
+   },
+   "ISBNChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ISBNChecker.java"
+   },
+   "ISSNChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ISSNChecker.java"
+   },
+   "MonthChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/MonthChecker.java"
+   },
+   "NoteChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/NoteChecker.java"
+   },
+   "PagesChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/PagesChecker.java"
+   },
+   "PersonNamesChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/PersonNamesChecker.java"
+   },
+   "TitleChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/TitleChecker.java"
+   },
+   "UrlChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/UrlChecker.java"
+   },
+   "ValidCitationKeyChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ValidCitationKeyChecker.java"
+   },
+   "YearChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/YearChecker.java"
+   },
+   "IntegrityCheck": {
+    "file": "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java"
+   },
+   "ASCIICharacterChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ASCIICharacterChecker.java"
+   },
+   "AmpersandChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/AmpersandChecker.java"
+   },
+   "BibStringChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BibStringChecker.java"
+   },
+   "BibTeXEntryTypeChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BibTeXEntryTypeChecker.java"
+   },
+   "CitationKeyChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyChecker.java"
+   },
+   "CitationKeyDeviationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyDeviationChecker.java"
+   },
+   "CitationKeyDuplicationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyDuplicationChecker.java"
+   },
+   "EntryLinkChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EntryLinkChecker.java"
+   },
+   "HTMLCharacterChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/HTMLCharacterChecker.java"
+   },
+   "JournalInAbbreviationListChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/JournalInAbbreviationListChecker.java"
+   },
+   "NoBibtexFieldChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/NoBibtexFieldChecker.java"
+   },
+   "TypeChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/TypeChecker.java"
+   },
+   "UTF8Checker": {
+    "file": "src/main/java/org/jabref/logic/integrity/UTF8Checker.java"
+   }
+  },
+  "edges": [
+   "AbbreviationChecker->EntryChecker",
+   "AbbreviationChecker->IntegrityMessage",
+   "DatabaseChecker->IntegrityMessage",
+   "DoiDuplicationChecker->DatabaseChecker",
+   "DoiDuplicationChecker->IntegrityMessage",
+   "EntryChecker->IntegrityMessage",
+   "FieldChecker->EntryChecker",
+   "FieldChecker->IntegrityMessage",
+   "FieldChecker->ValueChecker",
+   "FieldCheckers->BooktitleChecker",
+   "FieldCheckers->BracketChecker",
+   "FieldCheckers->DateChecker",
+   "FieldCheckers->DoiValidityChecker",
+   "FieldCheckers->EditionChecker",
+   "FieldCheckers->FieldChecker",
+   "FieldCheckers->FileChecker",
+   "FieldCheckers->HowPublishedChecker",
+   "FieldCheckers->ISBNChecker",
+   "FieldCheckers->ISSNChecker",
+   "FieldCheckers->MonthChecker",
+   "FieldCheckers->NoteChecker",
+   "FieldCheckers->PagesChecker",
+   "FieldCheckers->PersonNamesChecker",
+   "FieldCheckers->TitleChecker",
+   "FieldCheckers->UrlChecker",
+   "FieldCheckers->ValidCitationKeyChecker",
+   "FieldCheckers->ValueChecker",
+   "FieldCheckers->YearChecker",
+   "IntegrityCheck->ASCIICharacterChecker",
+   "IntegrityCheck->AmpersandChecker",
+   "IntegrityCheck->BibStringChecker",
+   "IntegrityCheck->BibTeXEntryTypeChecker",
+   "IntegrityCheck->CitationKeyChecker",
+   "IntegrityCheck->CitationKeyDeviationChecker",
+   "IntegrityCheck->CitationKeyDuplicationChecker",
+   "IntegrityCheck->DoiDuplicationChecker",
+   "IntegrityCheck->EntryChecker",
+   "IntegrityCheck->EntryLinkChecker",
+   "IntegrityCheck->FieldChecker",
+   "IntegrityCheck->FieldCheckers",
+   "IntegrityCheck->HTMLCharacterChecker",
+   "IntegrityCheck->IntegrityMessage",
+   "IntegrityCheck->JournalInAbbreviationListChecker",
+   "IntegrityCheck->NoBibtexFieldChecker",
+   "IntegrityCheck->TypeChecker",
+   "IntegrityCheck->UTF8Checker"
+  ]
+ },
+ "arch-jabref5-r3": {
+  "key": "jabref5",
+  "components": {
+   "ASCIICharacterChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ASCIICharacterChecker.java"
+   },
+   "EntryChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EntryChecker.java"
+   },
+   "IntegrityMessage": {
+    "file": "src/main/java/org/jabref/logic/integrity/IntegrityMessage.java"
+   },
+   "AbbreviationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/AbbreviationChecker.java"
+   },
+   "AmpersandChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/AmpersandChecker.java"
+   },
+   "BibStringChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BibStringChecker.java"
+   },
+   "BibTeXEntryTypeChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BibTeXEntryTypeChecker.java"
+   },
+   "BooktitleChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BooktitleChecker.java"
+   },
+   "ValueChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ValueChecker.java"
+   },
+   "BracketChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BracketChecker.java"
+   },
+   "CitationKeyChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyChecker.java"
+   },
+   "CitationKeyDeviationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyDeviationChecker.java"
+   },
+   "CitationKeyDuplicationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyDuplicationChecker.java"
+   },
+   "DatabaseChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DatabaseChecker.java"
+   },
+   "DateChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DateChecker.java"
+   },
+   "DoiDuplicationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DoiDuplicationChecker.java"
+   },
+   "DoiValidityChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DoiValidityChecker.java"
+   },
+   "EditionChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EditionChecker.java"
+   },
+   "EntryLinkChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EntryLinkChecker.java"
+   },
+   "FieldChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/FieldChecker.java"
+   },
+   "FieldCheckers": {
+    "file": "src/main/java/org/jabref/logic/integrity/FieldCheckers.java"
+   },
+   "FileChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/FileChecker.java"
+   },
+   "HowPublishedChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/HowPublishedChecker.java"
+   },
+   "ISBNChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ISBNChecker.java"
+   },
+   "ISSNChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ISSNChecker.java"
+   },
+   "MonthChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/MonthChecker.java"
+   },
+   "NoteChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/NoteChecker.java"
+   },
+   "PagesChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/PagesChecker.java"
+   },
+   "PersonNamesChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/PersonNamesChecker.java"
+   },
+   "TitleChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/TitleChecker.java"
+   },
+   "UrlChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/UrlChecker.java"
+   },
+   "ValidCitationKeyChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ValidCitationKeyChecker.java"
+   },
+   "YearChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/YearChecker.java"
+   },
+   "HTMLCharacterChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/HTMLCharacterChecker.java"
+   },
+   "IntegrityCheck": {
+    "file": "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java"
+   },
+   "JournalInAbbreviationListChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/JournalInAbbreviationListChecker.java"
+   },
+   "NoBibtexFieldChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/NoBibtexFieldChecker.java"
+   },
+   "TypeChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/TypeChecker.java"
+   },
+   "UTF8Checker": {
+    "file": "src/main/java/org/jabref/logic/integrity/UTF8Checker.java"
+   }
+  },
+  "edges": [
+   "ASCIICharacterChecker->EntryChecker",
+   "ASCIICharacterChecker->IntegrityMessage",
+   "AbbreviationChecker->EntryChecker",
+   "AbbreviationChecker->IntegrityMessage",
+   "AmpersandChecker->EntryChecker",
+   "AmpersandChecker->IntegrityMessage",
+   "BibStringChecker->EntryChecker",
+   "BibStringChecker->IntegrityMessage",
+   "BibTeXEntryTypeChecker->EntryChecker",
+   "BibTeXEntryTypeChecker->IntegrityMessage",
+   "BooktitleChecker->ValueChecker",
+   "BracketChecker->ValueChecker",
+   "CitationKeyChecker->EntryChecker",
+   "CitationKeyChecker->IntegrityMessage",
+   "CitationKeyDeviationChecker->EntryChecker",
+   "CitationKeyDeviationChecker->IntegrityMessage",
+   "CitationKeyDuplicationChecker->EntryChecker",
+   "CitationKeyDuplicationChecker->IntegrityMessage",
+   "DatabaseChecker->IntegrityMessage",
+   "DateChecker->ValueChecker",
+   "DoiDuplicationChecker->DatabaseChecker",
+   "DoiDuplicationChecker->IntegrityMessage",
+   "DoiValidityChecker->ValueChecker",
+   "EditionChecker->ValueChecker",
+   "EntryChecker->IntegrityMessage",
+   "EntryLinkChecker->EntryChecker",
+   "EntryLinkChecker->IntegrityMessage",
+   "FieldChecker->EntryChecker",
+   "FieldChecker->IntegrityMessage",
+   "FieldChecker->ValueChecker",
+   "FieldCheckers->BooktitleChecker",
+   "FieldCheckers->BracketChecker",
+   "FieldCheckers->DateChecker",
+   "FieldCheckers->DoiValidityChecker",
+   "FieldCheckers->EditionChecker",
+   "FieldCheckers->FieldChecker",
+   "FieldCheckers->FileChecker",
+   "FieldCheckers->HowPublishedChecker",
+   "FieldCheckers->ISBNChecker",
+   "FieldCheckers->ISSNChecker",
+   "FieldCheckers->MonthChecker",
+   "FieldCheckers->NoteChecker",
+   "FieldCheckers->PagesChecker",
+   "FieldCheckers->PersonNamesChecker",
+   "FieldCheckers->TitleChecker",
+   "FieldCheckers->UrlChecker",
+   "FieldCheckers->ValidCitationKeyChecker",
+   "FieldCheckers->ValueChecker",
+   "FieldCheckers->YearChecker",
+   "FileChecker->ValueChecker",
+   "HTMLCharacterChecker->EntryChecker",
+   "HTMLCharacterChecker->IntegrityMessage",
+   "HowPublishedChecker->ValueChecker",
+   "ISBNChecker->ValueChecker",
+   "ISSNChecker->ValueChecker",
+   "IntegrityCheck->ASCIICharacterChecker",
+   "IntegrityCheck->AmpersandChecker",
+   "IntegrityCheck->BibStringChecker",
+   "IntegrityCheck->BibTeXEntryTypeChecker",
+   "IntegrityCheck->CitationKeyChecker",
+   "IntegrityCheck->CitationKeyDeviationChecker",
+   "IntegrityCheck->CitationKeyDuplicationChecker",
+   "IntegrityCheck->DatabaseChecker",
+   "IntegrityCheck->DoiDuplicationChecker",
+   "IntegrityCheck->EntryChecker",
+   "IntegrityCheck->EntryLinkChecker",
+   "IntegrityCheck->FieldChecker",
+   "IntegrityCheck->FieldCheckers",
+   "IntegrityCheck->HTMLCharacterChecker",
+   "IntegrityCheck->IntegrityMessage",
+   "IntegrityCheck->JournalInAbbreviationListChecker",
+   "IntegrityCheck->NoBibtexFieldChecker",
+   "IntegrityCheck->TypeChecker",
+   "IntegrityCheck->UTF8Checker",
+   "JournalInAbbreviationListChecker->EntryChecker",
+   "JournalInAbbreviationListChecker->IntegrityMessage",
+   "MonthChecker->ValueChecker",
+   "NoBibtexFieldChecker->EntryChecker",
+   "NoBibtexFieldChecker->IntegrityMessage",
+   "NoteChecker->ValueChecker",
+   "PagesChecker->ValueChecker",
+   "PersonNamesChecker->ValueChecker",
+   "TitleChecker->ValueChecker",
+   "TypeChecker->EntryChecker",
+   "TypeChecker->IntegrityMessage",
+   "UTF8Checker->EntryChecker",
+   "UTF8Checker->IntegrityMessage",
+   "UrlChecker->ValueChecker",
+   "ValidCitationKeyChecker->ValueChecker",
+   "YearChecker->ValueChecker"
+  ]
+ },
+ "arch-jabref5-r4": {
+  "key": "jabref5",
+  "components": {
+   "DatabaseChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DatabaseChecker.java"
+   },
+   "IntegrityMessage": {
+    "file": "src/main/java/org/jabref/logic/integrity/IntegrityMessage.java"
+   },
+   "DoiDuplicationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DoiDuplicationChecker.java"
+   },
+   "EntryChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EntryChecker.java"
+   },
+   "FieldChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/FieldChecker.java"
+   },
+   "ValueChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ValueChecker.java"
+   },
+   "FieldCheckers": {
+    "file": "src/main/java/org/jabref/logic/integrity/FieldCheckers.java"
+   },
+   "BooktitleChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BooktitleChecker.java"
+   },
+   "BracketChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BracketChecker.java"
+   },
+   "DateChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DateChecker.java"
+   },
+   "DoiValidityChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DoiValidityChecker.java"
+   },
+   "EditionChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EditionChecker.java"
+   },
+   "FileChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/FileChecker.java"
+   },
+   "HowPublishedChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/HowPublishedChecker.java"
+   },
+   "ISBNChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ISBNChecker.java"
+   },
+   "ISSNChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ISSNChecker.java"
+   },
+   "MonthChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/MonthChecker.java"
+   },
+   "NoteChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/NoteChecker.java"
+   },
+   "PagesChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/PagesChecker.java"
+   },
+   "PersonNamesChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/PersonNamesChecker.java"
+   },
+   "TitleChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/TitleChecker.java"
+   },
+   "UrlChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/UrlChecker.java"
+   },
+   "ValidCitationKeyChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ValidCitationKeyChecker.java"
+   },
+   "YearChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/YearChecker.java"
+   },
+   "IntegrityCheck": {
+    "file": "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java"
+   },
+   "ASCIICharacterChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ASCIICharacterChecker.java"
+   },
+   "AmpersandChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/AmpersandChecker.java"
+   },
+   "BibStringChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BibStringChecker.java"
+   },
+   "BibTeXEntryTypeChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BibTeXEntryTypeChecker.java"
+   },
+   "CitationKeyChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyChecker.java"
+   },
+   "CitationKeyDeviationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyDeviationChecker.java"
+   },
+   "CitationKeyDuplicationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyDuplicationChecker.java"
+   },
+   "EntryLinkChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EntryLinkChecker.java"
+   },
+   "HTMLCharacterChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/HTMLCharacterChecker.java"
+   },
+   "JournalInAbbreviationListChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/JournalInAbbreviationListChecker.java"
+   },
+   "NoBibtexFieldChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/NoBibtexFieldChecker.java"
+   },
+   "TypeChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/TypeChecker.java"
+   },
+   "UTF8Checker": {
+    "file": "src/main/java/org/jabref/logic/integrity/UTF8Checker.java"
+   }
+  },
+  "edges": [
+   "DatabaseChecker->IntegrityMessage",
+   "DoiDuplicationChecker->DatabaseChecker",
+   "DoiDuplicationChecker->IntegrityMessage",
+   "EntryChecker->IntegrityMessage",
+   "FieldChecker->EntryChecker",
+   "FieldChecker->IntegrityMessage",
+   "FieldChecker->ValueChecker",
+   "FieldCheckers->BooktitleChecker",
+   "FieldCheckers->BracketChecker",
+   "FieldCheckers->DateChecker",
+   "FieldCheckers->DoiValidityChecker",
+   "FieldCheckers->EditionChecker",
+   "FieldCheckers->FieldChecker",
+   "FieldCheckers->FileChecker",
+   "FieldCheckers->HowPublishedChecker",
+   "FieldCheckers->ISBNChecker",
+   "FieldCheckers->ISSNChecker",
+   "FieldCheckers->MonthChecker",
+   "FieldCheckers->NoteChecker",
+   "FieldCheckers->PagesChecker",
+   "FieldCheckers->PersonNamesChecker",
+   "FieldCheckers->TitleChecker",
+   "FieldCheckers->UrlChecker",
+   "FieldCheckers->ValidCitationKeyChecker",
+   "FieldCheckers->ValueChecker",
+   "FieldCheckers->YearChecker",
+   "IntegrityCheck->ASCIICharacterChecker",
+   "IntegrityCheck->AmpersandChecker",
+   "IntegrityCheck->BibStringChecker",
+   "IntegrityCheck->BibTeXEntryTypeChecker",
+   "IntegrityCheck->CitationKeyChecker",
+   "IntegrityCheck->CitationKeyDeviationChecker",
+   "IntegrityCheck->CitationKeyDuplicationChecker",
+   "IntegrityCheck->DoiDuplicationChecker",
+   "IntegrityCheck->EntryChecker",
+   "IntegrityCheck->EntryLinkChecker",
+   "IntegrityCheck->FieldChecker",
+   "IntegrityCheck->FieldCheckers",
+   "IntegrityCheck->HTMLCharacterChecker",
+   "IntegrityCheck->IntegrityMessage",
+   "IntegrityCheck->JournalInAbbreviationListChecker",
+   "IntegrityCheck->NoBibtexFieldChecker",
+   "IntegrityCheck->TypeChecker",
+   "IntegrityCheck->UTF8Checker"
+  ]
+ },
+ "arch-jabref5-r5": {
+  "key": "jabref5",
+  "components": {
+   "ASCIICharacterChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ASCIICharacterChecker.java"
+   },
+   "EntryChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EntryChecker.java"
+   },
+   "IntegrityMessage": {
+    "file": "src/main/java/org/jabref/logic/integrity/IntegrityMessage.java"
+   },
+   "AbbreviationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/AbbreviationChecker.java"
+   },
+   "AmpersandChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/AmpersandChecker.java"
+   },
+   "BibStringChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BibStringChecker.java"
+   },
+   "BibTeXEntryTypeChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BibTeXEntryTypeChecker.java"
+   },
+   "BooktitleChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BooktitleChecker.java"
+   },
+   "ValueChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ValueChecker.java"
+   },
+   "BracketChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/BracketChecker.java"
+   },
+   "CitationKeyChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyChecker.java"
+   },
+   "CitationKeyDeviationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyDeviationChecker.java"
+   },
+   "CitationKeyDuplicationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/CitationKeyDuplicationChecker.java"
+   },
+   "DatabaseChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DatabaseChecker.java"
+   },
+   "DateChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DateChecker.java"
+   },
+   "DoiDuplicationChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DoiDuplicationChecker.java"
+   },
+   "DoiValidityChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/DoiValidityChecker.java"
+   },
+   "EditionChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EditionChecker.java"
+   },
+   "EntryLinkChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/EntryLinkChecker.java"
+   },
+   "FieldChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/FieldChecker.java"
+   },
+   "FieldCheckers": {
+    "file": "src/main/java/org/jabref/logic/integrity/FieldCheckers.java"
+   },
+   "FileChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/FileChecker.java"
+   },
+   "HowPublishedChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/HowPublishedChecker.java"
+   },
+   "ISBNChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ISBNChecker.java"
+   },
+   "ISSNChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ISSNChecker.java"
+   },
+   "MonthChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/MonthChecker.java"
+   },
+   "NoteChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/NoteChecker.java"
+   },
+   "PagesChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/PagesChecker.java"
+   },
+   "PersonNamesChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/PersonNamesChecker.java"
+   },
+   "TitleChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/TitleChecker.java"
+   },
+   "UrlChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/UrlChecker.java"
+   },
+   "ValidCitationKeyChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/ValidCitationKeyChecker.java"
+   },
+   "YearChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/YearChecker.java"
+   },
+   "HTMLCharacterChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/HTMLCharacterChecker.java"
+   },
+   "IntegrityCheck": {
+    "file": "src/main/java/org/jabref/logic/integrity/IntegrityCheck.java"
+   },
+   "JournalInAbbreviationListChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/JournalInAbbreviationListChecker.java"
+   },
+   "NoBibtexFieldChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/NoBibtexFieldChecker.java"
+   },
+   "TypeChecker": {
+    "file": "src/main/java/org/jabref/logic/integrity/TypeChecker.java"
+   },
+   "UTF8Checker": {
+    "file": "src/main/java/org/jabref/logic/integrity/UTF8Checker.java"
+   }
+  },
+  "edges": [
+   "ASCIICharacterChecker->EntryChecker",
+   "ASCIICharacterChecker->IntegrityMessage",
+   "AbbreviationChecker->EntryChecker",
+   "AbbreviationChecker->IntegrityMessage",
+   "AmpersandChecker->EntryChecker",
+   "AmpersandChecker->IntegrityMessage",
+   "BibStringChecker->EntryChecker",
+   "BibStringChecker->IntegrityMessage",
+   "BibTeXEntryTypeChecker->EntryChecker",
+   "BibTeXEntryTypeChecker->IntegrityMessage",
+   "BooktitleChecker->ValueChecker",
+   "BracketChecker->ValueChecker",
+   "CitationKeyChecker->EntryChecker",
+   "CitationKeyChecker->IntegrityMessage",
+   "CitationKeyDeviationChecker->EntryChecker",
+   "CitationKeyDeviationChecker->IntegrityMessage",
+   "CitationKeyDuplicationChecker->EntryChecker",
+   "CitationKeyDuplicationChecker->IntegrityMessage",
+   "DatabaseChecker->IntegrityMessage",
+   "DateChecker->ValueChecker",
+   "DoiDuplicationChecker->DatabaseChecker",
+   "DoiDuplicationChecker->IntegrityMessage",
+   "DoiValidityChecker->ValueChecker",
+   "EditionChecker->ValueChecker",
+   "EntryChecker->IntegrityMessage",
+   "EntryLinkChecker->EntryChecker",
+   "EntryLinkChecker->IntegrityMessage",
+   "FieldChecker->EntryChecker",
+   "FieldChecker->IntegrityMessage",
+   "FieldChecker->ValueChecker",
+   "FieldCheckers->BooktitleChecker",
+   "FieldCheckers->BracketChecker",
+   "FieldCheckers->DateChecker",
+   "FieldCheckers->DoiValidityChecker",
+   "FieldCheckers->EditionChecker",
+   "FieldCheckers->FieldChecker",
+   "FieldCheckers->FileChecker",
+   "FieldCheckers->HowPublishedChecker",
+   "FieldCheckers->ISBNChecker",
+   "FieldCheckers->ISSNChecker",
+   "FieldCheckers->MonthChecker",
+   "FieldCheckers->NoteChecker",
+   "FieldCheckers->PagesChecker",
+   "FieldCheckers->PersonNamesChecker",
+   "FieldCheckers->TitleChecker",
+   "FieldCheckers->UrlChecker",
+   "FieldCheckers->ValidCitationKeyChecker",
+   "FieldCheckers->ValueChecker",
+   "FieldCheckers->YearChecker",
+   "FileChecker->ValueChecker",
+   "HTMLCharacterChecker->EntryChecker",
+   "HTMLCharacterChecker->IntegrityMessage",
+   "HowPublishedChecker->ValueChecker",
+   "ISBNChecker->ValueChecker",
+   "ISSNChecker->ValueChecker",
+   "IntegrityCheck->ASCIICharacterChecker",
+   "IntegrityCheck->AmpersandChecker",
+   "IntegrityCheck->BibStringChecker",
+   "IntegrityCheck->BibTeXEntryTypeChecker",
+   "IntegrityCheck->CitationKeyChecker",
+   "IntegrityCheck->CitationKeyDeviationChecker",
+   "IntegrityCheck->CitationKeyDuplicationChecker",
+   "IntegrityCheck->DatabaseChecker",
+   "IntegrityCheck->DoiDuplicationChecker",
+   "IntegrityCheck->EntryChecker",
+   "IntegrityCheck->EntryLinkChecker",
+   "IntegrityCheck->FieldCheckers",
+   "IntegrityCheck->HTMLCharacterChecker",
+   "IntegrityCheck->IntegrityMessage",
+   "IntegrityCheck->JournalInAbbreviationListChecker",
+   "IntegrityCheck->NoBibtexFieldChecker",
+   "IntegrityCheck->TypeChecker",
+   "IntegrityCheck->UTF8Checker",
+   "JournalInAbbreviationListChecker->EntryChecker",
+   "JournalInAbbreviationListChecker->IntegrityMessage",
+   "MonthChecker->ValueChecker",
+   "NoBibtexFieldChecker->EntryChecker",
+   "NoBibtexFieldChecker->IntegrityMessage",
+   "NoteChecker->ValueChecker",
+   "PagesChecker->ValueChecker",
+   "PersonNamesChecker->ValueChecker",
+   "TitleChecker->ValueChecker",
+   "TypeChecker->EntryChecker",
+   "TypeChecker->IntegrityMessage",
+   "UTF8Checker->EntryChecker",
+   "UTF8Checker->IntegrityMessage",
+   "UrlChecker->ValueChecker",
+   "ValidCitationKeyChecker->ValueChecker",
+   "YearChecker->ValueChecker"
+  ]
+ },
+ "arch-maven5-r1": {
+  "key": "maven5",
+  "components": {
+   "BuildListCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildListCalculator.java"
+   },
+   "ProjectBuildList": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectBuildList.java"
+   },
+   "ProjectSegment": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectSegment.java"
+   },
+   "TaskSegment": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/TaskSegment.java"
+   },
+   "DefaultExecutionEventCatapult": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEventCatapult.java"
+   },
+   "DefaultExecutionEvent": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEvent.java"
+   },
+   "ExecutionEventCatapult": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ExecutionEventCatapult.java"
+   },
+   "DefaultLifecycleExecutionPlanCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java"
+   },
+   "DefaultLifecycleMappingDelegate": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleMappingDelegate.java"
+   },
+   "DefaultMojoExecutionConfigurator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultMojoExecutionConfigurator.java"
+   },
+   "ExecutionPlanItem": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ExecutionPlanItem.java"
+   },
+   "LifecycleExecutionPlanCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleExecutionPlanCalculator.java"
+   },
+   "LifecyclePluginResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecyclePluginResolver.java"
+   },
+   "MojoDescriptorCreator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoDescriptorCreator.java"
+   },
+   "DefaultLifecyclePluginAnalyzer": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecyclePluginAnalyzer.java"
+   },
+   "PhaseRecorder": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/PhaseRecorder.java"
+   },
+   "DefaultLifecycleTaskSegmentCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java"
+   },
+   "GoalTask": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/GoalTask.java"
+   },
+   "LifecycleTask": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleTask.java"
+   },
+   "LifecycleTaskSegmentCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleTaskSegmentCalculator.java"
+   },
+   "DefaultProjectArtifactFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultProjectArtifactFactory.java"
+   },
+   "ProjectArtifactFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectArtifactFactory.java"
+   },
+   "LifecycleDependencyResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleDependencyResolver.java"
+   },
+   "LifecycleModuleBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleModuleBuilder.java"
+   },
+   "CompoundProjectExecutionListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/CompoundProjectExecutionListener.java"
+   },
+   "MojoExecutor": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java"
+   },
+   "ProjectIndex": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectIndex.java"
+   },
+   "ReactorContext": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorContext.java"
+   },
+   "LifecycleStarter": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleStarter.java"
+   },
+   "BuildThreadFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildThreadFactory.java"
+   },
+   "LifecycleDebugLogger": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleDebugLogger.java"
+   },
+   "ReactorBuildStatus": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorBuildStatus.java"
+   },
+   "DependencyContext": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DependencyContext.java"
+   }
+  },
+  "edges": [
+   "BuildListCalculator->ProjectBuildList",
+   "BuildListCalculator->ProjectSegment",
+   "BuildListCalculator->TaskSegment",
+   "DefaultExecutionEventCatapult->DefaultExecutionEvent",
+   "DefaultExecutionEventCatapult->ExecutionEventCatapult",
+   "DefaultLifecycleExecutionPlanCalculator->DefaultLifecycleMappingDelegate",
+   "DefaultLifecycleExecutionPlanCalculator->DefaultMojoExecutionConfigurator",
+   "DefaultLifecycleExecutionPlanCalculator->ExecutionPlanItem",
+   "DefaultLifecycleExecutionPlanCalculator->LifecycleExecutionPlanCalculator",
+   "DefaultLifecycleExecutionPlanCalculator->LifecyclePluginResolver",
+   "DefaultLifecycleExecutionPlanCalculator->MojoDescriptorCreator",
+   "DefaultLifecycleMappingDelegate->DefaultLifecyclePluginAnalyzer",
+   "DefaultLifecycleMappingDelegate->ExecutionPlanItem",
+   "DefaultLifecycleMappingDelegate->PhaseRecorder",
+   "DefaultLifecycleTaskSegmentCalculator->GoalTask",
+   "DefaultLifecycleTaskSegmentCalculator->LifecyclePluginResolver",
+   "DefaultLifecycleTaskSegmentCalculator->LifecycleTask",
+   "DefaultLifecycleTaskSegmentCalculator->LifecycleTaskSegmentCalculator",
+   "DefaultLifecycleTaskSegmentCalculator->MojoDescriptorCreator",
+   "DefaultLifecycleTaskSegmentCalculator->TaskSegment",
+   "DefaultProjectArtifactFactory->ProjectArtifactFactory",
+   "LifecycleDependencyResolver->ProjectArtifactFactory",
+   "LifecycleModuleBuilder->CompoundProjectExecutionListener",
+   "LifecycleModuleBuilder->ExecutionEventCatapult",
+   "LifecycleModuleBuilder->LifecycleExecutionPlanCalculator",
+   "LifecycleModuleBuilder->MojoExecutor",
+   "LifecycleModuleBuilder->ProjectIndex",
+   "LifecycleModuleBuilder->ReactorContext",
+   "LifecycleModuleBuilder->TaskSegment",
+   "LifecycleStarter->BuildListCalculator",
+   "LifecycleStarter->BuildThreadFactory",
+   "LifecycleStarter->CompoundProjectExecutionListener",
+   "LifecycleStarter->ExecutionEventCatapult",
+   "LifecycleStarter->LifecycleDebugLogger",
+   "LifecycleStarter->LifecycleModuleBuilder",
+   "LifecycleStarter->LifecycleTaskSegmentCalculator",
+   "LifecycleStarter->ProjectBuildList",
+   "LifecycleStarter->ReactorBuildStatus",
+   "LifecycleStarter->ReactorContext",
+   "LifecycleStarter->TaskSegment",
+   "MojoExecutor->DependencyContext",
+   "MojoExecutor->ExecutionEventCatapult",
+   "MojoExecutor->ExecutionPlanItem",
+   "MojoExecutor->LifecycleDependencyResolver",
+   "MojoExecutor->LifecycleExecutionPlanCalculator",
+   "MojoExecutor->PhaseRecorder",
+   "MojoExecutor->ProjectIndex",
+   "ProjectBuildList->ProjectSegment",
+   "ProjectSegment->TaskSegment",
+   "ReactorContext->ProjectIndex",
+   "ReactorContext->ReactorBuildStatus",
+   "TaskSegment->GoalTask",
+   "TaskSegment->LifecycleTask"
+  ]
+ },
+ "arch-maven5-r2": {
+  "key": "maven5",
+  "components": {
+   "BuildListCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildListCalculator.java"
+   },
+   "ProjectBuildList": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectBuildList.java"
+   },
+   "ProjectSegment": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectSegment.java"
+   },
+   "TaskSegment": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/TaskSegment.java"
+   },
+   "CompoundProjectExecutionListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/CompoundProjectExecutionListener.java"
+   },
+   "DefaultExecutionEvent": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEvent.java"
+   },
+   "DefaultExecutionEventCatapult": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEventCatapult.java"
+   },
+   "ExecutionEventCatapult": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ExecutionEventCatapult.java"
+   },
+   "DefaultLifecycleExecutionPlanCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java"
+   },
+   "DefaultLifecycleMappingDelegate": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleMappingDelegate.java"
+   },
+   "DefaultMojoExecutionConfigurator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultMojoExecutionConfigurator.java"
+   },
+   "ExecutionPlanItem": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ExecutionPlanItem.java"
+   },
+   "LifecycleExecutionPlanCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleExecutionPlanCalculator.java"
+   },
+   "LifecyclePluginResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecyclePluginResolver.java"
+   },
+   "MojoDescriptorCreator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoDescriptorCreator.java"
+   },
+   "DefaultLifecycleTaskSegmentCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java"
+   },
+   "GoalTask": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/GoalTask.java"
+   },
+   "LifecycleTask": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleTask.java"
+   },
+   "LifecycleTaskSegmentCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleTaskSegmentCalculator.java"
+   },
+   "DefaultProjectArtifactFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultProjectArtifactFactory.java"
+   },
+   "ProjectArtifactFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectArtifactFactory.java"
+   },
+   "LifecycleDebugLogger": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleDebugLogger.java"
+   },
+   "LifecycleDependencyResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleDependencyResolver.java"
+   },
+   "DependencyContext": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DependencyContext.java"
+   },
+   "LifecycleModuleBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleModuleBuilder.java"
+   },
+   "MojoExecutor": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java"
+   },
+   "ReactorContext": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorContext.java"
+   },
+   "LifecycleStarter": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleStarter.java"
+   },
+   "ProjectIndex": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectIndex.java"
+   },
+   "ReactorBuildStatus": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorBuildStatus.java"
+   },
+   "PhaseRecorder": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/PhaseRecorder.java"
+   }
+  },
+  "edges": [
+   "BuildListCalculator->ProjectBuildList",
+   "BuildListCalculator->ProjectSegment",
+   "BuildListCalculator->TaskSegment",
+   "CompoundProjectExecutionListener->DefaultExecutionEvent",
+   "DefaultExecutionEventCatapult->DefaultExecutionEvent",
+   "DefaultExecutionEventCatapult->ExecutionEventCatapult",
+   "DefaultLifecycleExecutionPlanCalculator->DefaultLifecycleMappingDelegate",
+   "DefaultLifecycleExecutionPlanCalculator->DefaultMojoExecutionConfigurator",
+   "DefaultLifecycleExecutionPlanCalculator->ExecutionPlanItem",
+   "DefaultLifecycleExecutionPlanCalculator->LifecycleExecutionPlanCalculator",
+   "DefaultLifecycleExecutionPlanCalculator->LifecyclePluginResolver",
+   "DefaultLifecycleExecutionPlanCalculator->MojoDescriptorCreator",
+   "DefaultLifecycleTaskSegmentCalculator->GoalTask",
+   "DefaultLifecycleTaskSegmentCalculator->LifecyclePluginResolver",
+   "DefaultLifecycleTaskSegmentCalculator->LifecycleTask",
+   "DefaultLifecycleTaskSegmentCalculator->LifecycleTaskSegmentCalculator",
+   "DefaultLifecycleTaskSegmentCalculator->MojoDescriptorCreator",
+   "DefaultLifecycleTaskSegmentCalculator->TaskSegment",
+   "DefaultProjectArtifactFactory->ProjectArtifactFactory",
+   "GoalTask->TaskSegment",
+   "LifecycleDebugLogger->ExecutionPlanItem",
+   "LifecycleDebugLogger->ProjectSegment",
+   "LifecycleDependencyResolver->DependencyContext",
+   "LifecycleDependencyResolver->ProjectArtifactFactory",
+   "LifecycleModuleBuilder->ExecutionEventCatapult",
+   "LifecycleModuleBuilder->MojoExecutor",
+   "LifecycleModuleBuilder->ProjectSegment",
+   "LifecycleModuleBuilder->ReactorContext",
+   "LifecycleStarter->BuildListCalculator",
+   "LifecycleStarter->ExecutionEventCatapult",
+   "LifecycleStarter->LifecycleDebugLogger",
+   "LifecycleStarter->LifecycleTaskSegmentCalculator",
+   "LifecycleStarter->ProjectBuildList",
+   "LifecycleStarter->ProjectIndex",
+   "LifecycleStarter->ReactorBuildStatus",
+   "LifecycleStarter->ReactorContext",
+   "LifecycleTask->TaskSegment",
+   "MojoDescriptorCreator->LifecyclePluginResolver",
+   "MojoExecutor->DependencyContext",
+   "MojoExecutor->ExecutionEventCatapult",
+   "MojoExecutor->LifecycleDependencyResolver",
+   "MojoExecutor->PhaseRecorder",
+   "MojoExecutor->ProjectIndex",
+   "ProjectBuildList->ProjectSegment",
+   "ProjectSegment->TaskSegment",
+   "ReactorContext->ProjectIndex",
+   "ReactorContext->ReactorBuildStatus"
+  ]
+ },
+ "arch-maven5-r3": {
+  "key": "maven5",
+  "components": {
+   "BuildListCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildListCalculator.java"
+   },
+   "ProjectBuildList": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectBuildList.java"
+   },
+   "ProjectSegment": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectSegment.java"
+   },
+   "TaskSegment": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/TaskSegment.java"
+   },
+   "CompoundProjectExecutionListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/CompoundProjectExecutionListener.java"
+   },
+   "ExecutionEventCatapult": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ExecutionEventCatapult.java"
+   },
+   "DefaultExecutionEventCatapult": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEventCatapult.java"
+   },
+   "DefaultExecutionEvent": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEvent.java"
+   },
+   "DefaultLifecycleExecutionPlanCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java"
+   },
+   "DefaultLifecycleMappingDelegate": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleMappingDelegate.java"
+   },
+   "DefaultMojoExecutionConfigurator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultMojoExecutionConfigurator.java"
+   },
+   "ExecutionPlanItem": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ExecutionPlanItem.java"
+   },
+   "LifecycleExecutionPlanCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleExecutionPlanCalculator.java"
+   },
+   "LifecyclePluginResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecyclePluginResolver.java"
+   },
+   "MojoDescriptorCreator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoDescriptorCreator.java"
+   },
+   "DefaultLifecyclePluginAnalyzer": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecyclePluginAnalyzer.java"
+   },
+   "DefaultLifecycleTaskSegmentCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java"
+   },
+   "GoalTask": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/GoalTask.java"
+   },
+   "LifecycleTask": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleTask.java"
+   },
+   "LifecycleTaskSegmentCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleTaskSegmentCalculator.java"
+   },
+   "DefaultProjectArtifactFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultProjectArtifactFactory.java"
+   },
+   "ProjectArtifactFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectArtifactFactory.java"
+   },
+   "LifecycleDebugLogger": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleDebugLogger.java"
+   },
+   "LifecycleDependencyResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleDependencyResolver.java"
+   },
+   "LifecycleModuleBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleModuleBuilder.java"
+   },
+   "MojoExecutor": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java"
+   },
+   "ReactorContext": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorContext.java"
+   },
+   "LifecycleStarter": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleStarter.java"
+   },
+   "ProjectIndex": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectIndex.java"
+   },
+   "ReactorBuildStatus": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorBuildStatus.java"
+   },
+   "DependencyContext": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DependencyContext.java"
+   },
+   "PhaseRecorder": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/PhaseRecorder.java"
+   }
+  },
+  "edges": [
+   "BuildListCalculator->ProjectBuildList",
+   "BuildListCalculator->ProjectSegment",
+   "BuildListCalculator->TaskSegment",
+   "CompoundProjectExecutionListener->ExecutionEventCatapult",
+   "DefaultExecutionEventCatapult->DefaultExecutionEvent",
+   "DefaultExecutionEventCatapult->ExecutionEventCatapult",
+   "DefaultLifecycleExecutionPlanCalculator->DefaultLifecycleMappingDelegate",
+   "DefaultLifecycleExecutionPlanCalculator->DefaultMojoExecutionConfigurator",
+   "DefaultLifecycleExecutionPlanCalculator->ExecutionPlanItem",
+   "DefaultLifecycleExecutionPlanCalculator->LifecycleExecutionPlanCalculator",
+   "DefaultLifecycleExecutionPlanCalculator->LifecyclePluginResolver",
+   "DefaultLifecycleExecutionPlanCalculator->MojoDescriptorCreator",
+   "DefaultLifecycleMappingDelegate->ExecutionPlanItem",
+   "DefaultLifecyclePluginAnalyzer->DefaultLifecycleMappingDelegate",
+   "DefaultLifecycleTaskSegmentCalculator->GoalTask",
+   "DefaultLifecycleTaskSegmentCalculator->LifecyclePluginResolver",
+   "DefaultLifecycleTaskSegmentCalculator->LifecycleTask",
+   "DefaultLifecycleTaskSegmentCalculator->LifecycleTaskSegmentCalculator",
+   "DefaultLifecycleTaskSegmentCalculator->MojoDescriptorCreator",
+   "DefaultLifecycleTaskSegmentCalculator->TaskSegment",
+   "DefaultProjectArtifactFactory->ProjectArtifactFactory",
+   "GoalTask->TaskSegment",
+   "LifecycleDebugLogger->ProjectSegment",
+   "LifecycleDebugLogger->TaskSegment",
+   "LifecycleDependencyResolver->ProjectArtifactFactory",
+   "LifecycleModuleBuilder->ExecutionEventCatapult",
+   "LifecycleModuleBuilder->MojoExecutor",
+   "LifecycleModuleBuilder->ProjectSegment",
+   "LifecycleModuleBuilder->ReactorContext",
+   "LifecycleStarter->BuildListCalculator",
+   "LifecycleStarter->ExecutionEventCatapult",
+   "LifecycleStarter->LifecycleDebugLogger",
+   "LifecycleStarter->LifecycleTaskSegmentCalculator",
+   "LifecycleStarter->ProjectBuildList",
+   "LifecycleStarter->ProjectIndex",
+   "LifecycleStarter->ReactorBuildStatus",
+   "LifecycleStarter->ReactorContext",
+   "LifecycleTask->TaskSegment",
+   "MojoDescriptorCreator->LifecyclePluginResolver",
+   "MojoExecutor->DependencyContext",
+   "MojoExecutor->ExecutionEventCatapult",
+   "MojoExecutor->ExecutionPlanItem",
+   "MojoExecutor->LifecycleDependencyResolver",
+   "MojoExecutor->PhaseRecorder",
+   "ProjectBuildList->ProjectSegment",
+   "ProjectBuildList->TaskSegment",
+   "ProjectSegment->TaskSegment",
+   "ReactorContext->ProjectIndex",
+   "ReactorContext->ReactorBuildStatus"
+  ]
+ },
+ "arch-maven5-r4": {
+  "key": "maven5",
+  "components": {
+   "BuildListCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildListCalculator.java"
+   },
+   "ProjectBuildList": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectBuildList.java"
+   },
+   "ProjectIndex": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectIndex.java"
+   },
+   "ProjectSegment": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectSegment.java"
+   },
+   "TaskSegment": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/TaskSegment.java"
+   },
+   "CompoundProjectExecutionListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/CompoundProjectExecutionListener.java"
+   },
+   "DefaultExecutionEventCatapult": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEventCatapult.java"
+   },
+   "DefaultExecutionEvent": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEvent.java"
+   },
+   "ExecutionEventCatapult": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ExecutionEventCatapult.java"
+   },
+   "DefaultLifecycleExecutionPlanCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java"
+   },
+   "DefaultLifecycleMappingDelegate": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleMappingDelegate.java"
+   },
+   "DefaultLifecyclePluginAnalyzer": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecyclePluginAnalyzer.java"
+   },
+   "DefaultMojoExecutionConfigurator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultMojoExecutionConfigurator.java"
+   },
+   "ExecutionPlanItem": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ExecutionPlanItem.java"
+   },
+   "LifecycleExecutionPlanCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleExecutionPlanCalculator.java"
+   },
+   "LifecyclePluginResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecyclePluginResolver.java"
+   },
+   "MojoDescriptorCreator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoDescriptorCreator.java"
+   },
+   "DefaultLifecycleTaskSegmentCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java"
+   },
+   "GoalTask": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/GoalTask.java"
+   },
+   "LifecycleTask": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleTask.java"
+   },
+   "LifecycleTaskSegmentCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleTaskSegmentCalculator.java"
+   },
+   "DefaultProjectArtifactFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultProjectArtifactFactory.java"
+   },
+   "ProjectArtifactFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectArtifactFactory.java"
+   },
+   "LifecycleDebugLogger": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleDebugLogger.java"
+   },
+   "LifecycleDependencyResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleDependencyResolver.java"
+   },
+   "DependencyContext": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DependencyContext.java"
+   },
+   "LifecycleModuleBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleModuleBuilder.java"
+   },
+   "MojoExecutor": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java"
+   },
+   "ReactorContext": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorContext.java"
+   },
+   "LifecycleStarter": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleStarter.java"
+   },
+   "BuildThreadFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildThreadFactory.java"
+   },
+   "ReactorBuildStatus": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorBuildStatus.java"
+   },
+   "PhaseRecorder": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/PhaseRecorder.java"
+   }
+  },
+  "edges": [
+   "BuildListCalculator->ProjectBuildList",
+   "BuildListCalculator->ProjectIndex",
+   "BuildListCalculator->ProjectSegment",
+   "BuildListCalculator->TaskSegment",
+   "CompoundProjectExecutionListener->ProjectSegment",
+   "DefaultExecutionEventCatapult->DefaultExecutionEvent",
+   "DefaultExecutionEventCatapult->ExecutionEventCatapult",
+   "DefaultLifecycleExecutionPlanCalculator->DefaultLifecycleMappingDelegate",
+   "DefaultLifecycleExecutionPlanCalculator->DefaultLifecyclePluginAnalyzer",
+   "DefaultLifecycleExecutionPlanCalculator->DefaultMojoExecutionConfigurator",
+   "DefaultLifecycleExecutionPlanCalculator->ExecutionPlanItem",
+   "DefaultLifecycleExecutionPlanCalculator->LifecycleExecutionPlanCalculator",
+   "DefaultLifecycleExecutionPlanCalculator->LifecyclePluginResolver",
+   "DefaultLifecycleExecutionPlanCalculator->MojoDescriptorCreator",
+   "DefaultLifecycleMappingDelegate->ExecutionPlanItem",
+   "DefaultLifecycleTaskSegmentCalculator->GoalTask",
+   "DefaultLifecycleTaskSegmentCalculator->LifecyclePluginResolver",
+   "DefaultLifecycleTaskSegmentCalculator->LifecycleTask",
+   "DefaultLifecycleTaskSegmentCalculator->LifecycleTaskSegmentCalculator",
+   "DefaultLifecycleTaskSegmentCalculator->MojoDescriptorCreator",
+   "DefaultLifecycleTaskSegmentCalculator->TaskSegment",
+   "DefaultProjectArtifactFactory->ProjectArtifactFactory",
+   "GoalTask->LifecycleTask",
+   "LifecycleDebugLogger->ExecutionPlanItem",
+   "LifecycleDebugLogger->TaskSegment",
+   "LifecycleDependencyResolver->DependencyContext",
+   "LifecycleModuleBuilder->ExecutionEventCatapult",
+   "LifecycleModuleBuilder->LifecycleExecutionPlanCalculator",
+   "LifecycleModuleBuilder->MojoExecutor",
+   "LifecycleModuleBuilder->ProjectArtifactFactory",
+   "LifecycleModuleBuilder->ProjectSegment",
+   "LifecycleModuleBuilder->ReactorContext",
+   "LifecycleModuleBuilder->TaskSegment",
+   "LifecyclePluginResolver->DefaultLifecyclePluginAnalyzer",
+   "LifecycleStarter->BuildListCalculator",
+   "LifecycleStarter->BuildThreadFactory",
+   "LifecycleStarter->ExecutionEventCatapult",
+   "LifecycleStarter->LifecycleModuleBuilder",
+   "LifecycleStarter->LifecycleTaskSegmentCalculator",
+   "LifecycleStarter->ProjectBuildList",
+   "LifecycleStarter->ProjectIndex",
+   "LifecycleStarter->ReactorBuildStatus",
+   "LifecycleStarter->ReactorContext",
+   "LifecycleStarter->TaskSegment",
+   "MojoExecutor->DependencyContext",
+   "MojoExecutor->ExecutionEventCatapult",
+   "MojoExecutor->ExecutionPlanItem",
+   "MojoExecutor->LifecycleDependencyResolver",
+   "MojoExecutor->LifecycleExecutionPlanCalculator",
+   "MojoExecutor->PhaseRecorder",
+   "MojoExecutor->ProjectIndex",
+   "MojoExecutor->ReactorContext",
+   "ProjectBuildList->ProjectSegment",
+   "ProjectSegment->TaskSegment",
+   "ReactorContext->ProjectIndex",
+   "ReactorContext->ReactorBuildStatus",
+   "TaskSegment->GoalTask",
+   "TaskSegment->LifecycleTask"
+  ]
+ },
+ "arch-maven5-r5": {
+  "key": "maven5",
+  "components": {
+   "BuildListCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/BuildListCalculator.java"
+   },
+   "ProjectBuildList": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectBuildList.java"
+   },
+   "ProjectSegment": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectSegment.java"
+   },
+   "TaskSegment": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/TaskSegment.java"
+   },
+   "DefaultExecutionEventCatapult": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEventCatapult.java"
+   },
+   "DefaultExecutionEvent": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultExecutionEvent.java"
+   },
+   "ExecutionEventCatapult": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ExecutionEventCatapult.java"
+   },
+   "DefaultLifecycleExecutionPlanCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleExecutionPlanCalculator.java"
+   },
+   "DefaultLifecycleMappingDelegate": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleMappingDelegate.java"
+   },
+   "DefaultMojoExecutionConfigurator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultMojoExecutionConfigurator.java"
+   },
+   "ExecutionPlanItem": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ExecutionPlanItem.java"
+   },
+   "LifecycleExecutionPlanCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleExecutionPlanCalculator.java"
+   },
+   "LifecyclePluginResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecyclePluginResolver.java"
+   },
+   "MojoDescriptorCreator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoDescriptorCreator.java"
+   },
+   "PhaseRecorder": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/PhaseRecorder.java"
+   },
+   "DefaultLifecycleTaskSegmentCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultLifecycleTaskSegmentCalculator.java"
+   },
+   "GoalTask": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/GoalTask.java"
+   },
+   "LifecycleTask": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleTask.java"
+   },
+   "LifecycleTaskSegmentCalculator": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleTaskSegmentCalculator.java"
+   },
+   "DefaultProjectArtifactFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DefaultProjectArtifactFactory.java"
+   },
+   "ProjectArtifactFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectArtifactFactory.java"
+   },
+   "LifecycleDebugLogger": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleDebugLogger.java"
+   },
+   "LifecycleDependencyResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleDependencyResolver.java"
+   },
+   "LifecycleModuleBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleModuleBuilder.java"
+   },
+   "CompoundProjectExecutionListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/CompoundProjectExecutionListener.java"
+   },
+   "MojoExecutor": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/MojoExecutor.java"
+   },
+   "ReactorContext": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorContext.java"
+   },
+   "LifecycleStarter": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/LifecycleStarter.java"
+   },
+   "ProjectIndex": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ProjectIndex.java"
+   },
+   "ReactorBuildStatus": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/ReactorBuildStatus.java"
+   },
+   "DependencyContext": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/internal/DependencyContext.java"
+   }
+  },
+  "edges": [
+   "BuildListCalculator->ProjectBuildList",
+   "BuildListCalculator->ProjectSegment",
+   "BuildListCalculator->TaskSegment",
+   "DefaultExecutionEventCatapult->DefaultExecutionEvent",
+   "DefaultExecutionEventCatapult->ExecutionEventCatapult",
+   "DefaultLifecycleExecutionPlanCalculator->DefaultLifecycleMappingDelegate",
+   "DefaultLifecycleExecutionPlanCalculator->DefaultMojoExecutionConfigurator",
+   "DefaultLifecycleExecutionPlanCalculator->ExecutionPlanItem",
+   "DefaultLifecycleExecutionPlanCalculator->LifecycleExecutionPlanCalculator",
+   "DefaultLifecycleExecutionPlanCalculator->LifecyclePluginResolver",
+   "DefaultLifecycleExecutionPlanCalculator->MojoDescriptorCreator",
+   "DefaultLifecycleMappingDelegate->ExecutionPlanItem",
+   "DefaultLifecycleMappingDelegate->PhaseRecorder",
+   "DefaultLifecycleTaskSegmentCalculator->GoalTask",
+   "DefaultLifecycleTaskSegmentCalculator->LifecyclePluginResolver",
+   "DefaultLifecycleTaskSegmentCalculator->LifecycleTask",
+   "DefaultLifecycleTaskSegmentCalculator->LifecycleTaskSegmentCalculator",
+   "DefaultLifecycleTaskSegmentCalculator->MojoDescriptorCreator",
+   "DefaultLifecycleTaskSegmentCalculator->TaskSegment",
+   "DefaultProjectArtifactFactory->ProjectArtifactFactory",
+   "LifecycleDebugLogger->ExecutionPlanItem",
+   "LifecycleDebugLogger->ProjectSegment",
+   "LifecycleDebugLogger->TaskSegment",
+   "LifecycleDependencyResolver->ProjectArtifactFactory",
+   "LifecycleExecutionPlanCalculator->ExecutionPlanItem",
+   "LifecycleModuleBuilder->CompoundProjectExecutionListener",
+   "LifecycleModuleBuilder->ExecutionEventCatapult",
+   "LifecycleModuleBuilder->MojoExecutor",
+   "LifecycleModuleBuilder->ProjectSegment",
+   "LifecycleModuleBuilder->ReactorContext",
+   "LifecycleStarter->BuildListCalculator",
+   "LifecycleStarter->ExecutionEventCatapult",
+   "LifecycleStarter->LifecycleDebugLogger",
+   "LifecycleStarter->LifecycleTaskSegmentCalculator",
+   "LifecycleStarter->ProjectBuildList",
+   "LifecycleStarter->ProjectIndex",
+   "LifecycleStarter->ReactorBuildStatus",
+   "LifecycleStarter->ReactorContext",
+   "LifecycleStarter->TaskSegment",
+   "MojoDescriptorCreator->LifecyclePluginResolver",
+   "MojoExecutor->DependencyContext",
+   "MojoExecutor->ExecutionEventCatapult",
+   "MojoExecutor->ExecutionPlanItem",
+   "MojoExecutor->LifecycleDependencyResolver",
+   "MojoExecutor->PhaseRecorder",
+   "ProjectBuildList->ProjectSegment",
+   "ProjectSegment->TaskSegment",
+   "ReactorBuildStatus->ReactorContext",
+   "ReactorContext->ProjectIndex",
+   "ReactorContext->ReactorBuildStatus",
+   "TaskSegment->GoalTask",
+   "TaskSegment->LifecycleTask"
+  ]
+ },
+ "arch-sba5-r1": {
+  "key": "sba5",
+  "components": {
+   "AbstractEventNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractEventNotifier.java"
+   },
+   "Notifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/Notifier.java"
+   },
+   "AbstractStatusChangeNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractStatusChangeNotifier.java"
+   },
+   "CompositeNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java"
+   },
+   "DingTalkNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/DingTalkNotifier.java"
+   },
+   "DiscordNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/DiscordNotifier.java"
+   },
+   "FeiShuNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/FeiShuNotifier.java"
+   },
+   "HazelcastNotificationTrigger": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/HazelcastNotificationTrigger.java"
+   },
+   "NotificationTrigger": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotificationTrigger.java"
+   },
+   "HipchatNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/HipchatNotifier.java"
+   },
+   "LetsChatNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/LetsChatNotifier.java"
+   },
+   "LoggingNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/LoggingNotifier.java"
+   },
+   "MailNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MailNotifier.java"
+   },
+   "MattermostNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MattermostNotifier.java"
+   },
+   "MicrosoftTeamsNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MicrosoftTeamsNotifier.java"
+   },
+   "OpsGenieNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/OpsGenieNotifier.java"
+   },
+   "PagerdutyNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/PagerdutyNotifier.java"
+   },
+   "RemindingNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java"
+   },
+   "RocketChatNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RocketChatNotifier.java"
+   },
+   "SlackNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/SlackNotifier.java"
+   },
+   "TelegramNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/TelegramNotifier.java"
+   },
+   "WebexNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/WebexNotifier.java"
+   }
+  },
+  "edges": [
+   "AbstractEventNotifier->Notifier",
+   "AbstractStatusChangeNotifier->AbstractEventNotifier",
+   "CompositeNotifier->Notifier",
+   "DingTalkNotifier->AbstractStatusChangeNotifier",
+   "DiscordNotifier->AbstractStatusChangeNotifier",
+   "FeiShuNotifier->AbstractStatusChangeNotifier",
+   "HazelcastNotificationTrigger->NotificationTrigger",
+   "HazelcastNotificationTrigger->Notifier",
+   "HipchatNotifier->AbstractStatusChangeNotifier",
+   "LetsChatNotifier->AbstractStatusChangeNotifier",
+   "LoggingNotifier->AbstractStatusChangeNotifier",
+   "MailNotifier->AbstractStatusChangeNotifier",
+   "MattermostNotifier->AbstractStatusChangeNotifier",
+   "MicrosoftTeamsNotifier->AbstractStatusChangeNotifier",
+   "NotificationTrigger->Notifier",
+   "OpsGenieNotifier->AbstractStatusChangeNotifier",
+   "PagerdutyNotifier->AbstractStatusChangeNotifier",
+   "RemindingNotifier->AbstractEventNotifier",
+   "RemindingNotifier->Notifier",
+   "RocketChatNotifier->AbstractStatusChangeNotifier",
+   "SlackNotifier->AbstractStatusChangeNotifier",
+   "TelegramNotifier->AbstractStatusChangeNotifier",
+   "WebexNotifier->AbstractStatusChangeNotifier"
+  ]
+ },
+ "arch-sba5-r2": {
+  "key": "sba5",
+  "components": {
+   "AbstractEventNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractEventNotifier.java"
+   },
+   "Notifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/Notifier.java"
+   },
+   "AbstractStatusChangeNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractStatusChangeNotifier.java"
+   },
+   "CompositeNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java"
+   },
+   "HazelcastNotificationTrigger": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/HazelcastNotificationTrigger.java"
+   },
+   "NotificationTrigger": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotificationTrigger.java"
+   },
+   "LoggingNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/LoggingNotifier.java"
+   },
+   "MailNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MailNotifier.java"
+   },
+   "MicrosoftTeamsNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MicrosoftTeamsNotifier.java"
+   },
+   "OpsGenieNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/OpsGenieNotifier.java"
+   },
+   "PagerdutyNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/PagerdutyNotifier.java"
+   },
+   "RemindingNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java"
+   }
+  },
+  "edges": [
+   "AbstractEventNotifier->Notifier",
+   "AbstractStatusChangeNotifier->AbstractEventNotifier",
+   "CompositeNotifier->Notifier",
+   "HazelcastNotificationTrigger->NotificationTrigger",
+   "LoggingNotifier->AbstractStatusChangeNotifier",
+   "MailNotifier->AbstractStatusChangeNotifier",
+   "MicrosoftTeamsNotifier->AbstractStatusChangeNotifier",
+   "NotificationTrigger->Notifier",
+   "OpsGenieNotifier->AbstractStatusChangeNotifier",
+   "PagerdutyNotifier->AbstractStatusChangeNotifier",
+   "RemindingNotifier->AbstractEventNotifier",
+   "RemindingNotifier->Notifier"
+  ]
+ },
+ "arch-sba5-r3": {
+  "key": "sba5",
+  "components": {
+   "AbstractEventNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractEventNotifier.java"
+   },
+   "Notifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/Notifier.java"
+   },
+   "AbstractStatusChangeNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractStatusChangeNotifier.java"
+   },
+   "CompositeNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java"
+   },
+   "DingTalkNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/DingTalkNotifier.java"
+   },
+   "DiscordNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/DiscordNotifier.java"
+   },
+   "FeiShuNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/FeiShuNotifier.java"
+   },
+   "HazelcastNotificationTrigger": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/HazelcastNotificationTrigger.java"
+   },
+   "NotificationTrigger": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotificationTrigger.java"
+   },
+   "HipchatNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/HipchatNotifier.java"
+   },
+   "LetsChatNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/LetsChatNotifier.java"
+   },
+   "LoggingNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/LoggingNotifier.java"
+   },
+   "MailNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MailNotifier.java"
+   },
+   "MattermostNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MattermostNotifier.java"
+   },
+   "MicrosoftTeamsNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MicrosoftTeamsNotifier.java"
+   },
+   "OpsGenieNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/OpsGenieNotifier.java"
+   },
+   "PagerdutyNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/PagerdutyNotifier.java"
+   },
+   "RemindingNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java"
+   },
+   "RocketChatNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RocketChatNotifier.java"
+   },
+   "SlackNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/SlackNotifier.java"
+   },
+   "TelegramNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/TelegramNotifier.java"
+   },
+   "WebexNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/WebexNotifier.java"
+   }
+  },
+  "edges": [
+   "AbstractEventNotifier->Notifier",
+   "AbstractStatusChangeNotifier->AbstractEventNotifier",
+   "CompositeNotifier->Notifier",
+   "DingTalkNotifier->AbstractStatusChangeNotifier",
+   "DiscordNotifier->AbstractStatusChangeNotifier",
+   "FeiShuNotifier->AbstractStatusChangeNotifier",
+   "HazelcastNotificationTrigger->NotificationTrigger",
+   "HazelcastNotificationTrigger->Notifier",
+   "HipchatNotifier->AbstractStatusChangeNotifier",
+   "LetsChatNotifier->AbstractStatusChangeNotifier",
+   "LoggingNotifier->AbstractStatusChangeNotifier",
+   "MailNotifier->AbstractStatusChangeNotifier",
+   "MattermostNotifier->AbstractStatusChangeNotifier",
+   "MicrosoftTeamsNotifier->AbstractStatusChangeNotifier",
+   "NotificationTrigger->Notifier",
+   "OpsGenieNotifier->AbstractStatusChangeNotifier",
+   "PagerdutyNotifier->AbstractStatusChangeNotifier",
+   "RemindingNotifier->AbstractEventNotifier",
+   "RemindingNotifier->Notifier",
+   "RocketChatNotifier->AbstractStatusChangeNotifier",
+   "SlackNotifier->AbstractStatusChangeNotifier",
+   "TelegramNotifier->AbstractStatusChangeNotifier",
+   "WebexNotifier->AbstractStatusChangeNotifier"
+  ]
+ },
+ "arch-sba5-r4": {
+  "key": "sba5",
+  "components": {
+   "AbstractEventNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractEventNotifier.java"
+   },
+   "Notifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/Notifier.java"
+   },
+   "AbstractStatusChangeNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractStatusChangeNotifier.java"
+   },
+   "CompositeNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java"
+   },
+   "DingTalkNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/DingTalkNotifier.java"
+   },
+   "DiscordNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/DiscordNotifier.java"
+   },
+   "FeiShuNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/FeiShuNotifier.java"
+   },
+   "HazelcastNotificationTrigger": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/HazelcastNotificationTrigger.java"
+   },
+   "NotificationTrigger": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotificationTrigger.java"
+   },
+   "HipchatNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/HipchatNotifier.java"
+   },
+   "LetsChatNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/LetsChatNotifier.java"
+   },
+   "LoggingNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/LoggingNotifier.java"
+   },
+   "MailNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MailNotifier.java"
+   },
+   "MattermostNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MattermostNotifier.java"
+   },
+   "MicrosoftTeamsNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MicrosoftTeamsNotifier.java"
+   },
+   "OpsGenieNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/OpsGenieNotifier.java"
+   },
+   "PagerdutyNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/PagerdutyNotifier.java"
+   },
+   "RemindingNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java"
+   },
+   "RocketChatNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RocketChatNotifier.java"
+   },
+   "SlackNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/SlackNotifier.java"
+   },
+   "TelegramNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/TelegramNotifier.java"
+   },
+   "WebexNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/WebexNotifier.java"
+   }
+  },
+  "edges": [
+   "AbstractEventNotifier->Notifier",
+   "AbstractStatusChangeNotifier->AbstractEventNotifier",
+   "CompositeNotifier->Notifier",
+   "DingTalkNotifier->AbstractStatusChangeNotifier",
+   "DiscordNotifier->AbstractStatusChangeNotifier",
+   "FeiShuNotifier->AbstractStatusChangeNotifier",
+   "HazelcastNotificationTrigger->NotificationTrigger",
+   "HazelcastNotificationTrigger->Notifier",
+   "HipchatNotifier->AbstractStatusChangeNotifier",
+   "LetsChatNotifier->AbstractStatusChangeNotifier",
+   "LoggingNotifier->AbstractStatusChangeNotifier",
+   "MailNotifier->AbstractStatusChangeNotifier",
+   "MattermostNotifier->AbstractStatusChangeNotifier",
+   "MicrosoftTeamsNotifier->AbstractStatusChangeNotifier",
+   "NotificationTrigger->Notifier",
+   "OpsGenieNotifier->AbstractStatusChangeNotifier",
+   "PagerdutyNotifier->AbstractStatusChangeNotifier",
+   "RemindingNotifier->AbstractEventNotifier",
+   "RemindingNotifier->Notifier",
+   "RocketChatNotifier->AbstractStatusChangeNotifier",
+   "SlackNotifier->AbstractStatusChangeNotifier",
+   "TelegramNotifier->AbstractStatusChangeNotifier",
+   "WebexNotifier->AbstractStatusChangeNotifier"
+  ]
+ },
+ "arch-sba5-r5": {
+  "key": "sba5",
+  "components": {
+   "AbstractEventNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractEventNotifier.java"
+   },
+   "Notifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/Notifier.java"
+   },
+   "AbstractStatusChangeNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractStatusChangeNotifier.java"
+   },
+   "CompositeNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java"
+   },
+   "HazelcastNotificationTrigger": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/HazelcastNotificationTrigger.java"
+   },
+   "NotificationTrigger": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotificationTrigger.java"
+   },
+   "LoggingNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/LoggingNotifier.java"
+   },
+   "MailNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MailNotifier.java"
+   },
+   "MicrosoftTeamsNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/MicrosoftTeamsNotifier.java"
+   },
+   "OpsGenieNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/OpsGenieNotifier.java"
+   },
+   "PagerdutyNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/PagerdutyNotifier.java"
+   },
+   "RemindingNotifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java"
+   }
+  },
+  "edges": [
+   "AbstractEventNotifier->Notifier",
+   "AbstractStatusChangeNotifier->AbstractEventNotifier",
+   "CompositeNotifier->Notifier",
+   "HazelcastNotificationTrigger->NotificationTrigger",
+   "HazelcastNotificationTrigger->Notifier",
+   "LoggingNotifier->AbstractStatusChangeNotifier",
+   "MailNotifier->AbstractStatusChangeNotifier",
+   "MicrosoftTeamsNotifier->AbstractStatusChangeNotifier",
+   "NotificationTrigger->Notifier",
+   "OpsGenieNotifier->AbstractStatusChangeNotifier",
+   "PagerdutyNotifier->AbstractStatusChangeNotifier",
+   "RemindingNotifier->AbstractEventNotifier",
+   "RemindingNotifier->Notifier"
+  ]
+ }
+}

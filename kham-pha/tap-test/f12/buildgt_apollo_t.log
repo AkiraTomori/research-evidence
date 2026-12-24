@@ -1,0 +1,337 @@
+== apollo_t: 797 file java, 334 ứng viên | {'verified': 316, 'weak_exception_only': 18} | hit trong file không thuộc component nào: {'Item': 229, 'Namespace': 369, 'Release': 415, 'AppNamespace': 522, 'AccessKey': 103, 'App': 380, 'Instance': 73, 'InstanceConfig': 71, 'InstanceConfigRepository': 18, 'InstanceRepository': 8, 'BizConfig': 216, 'ReleaseMessage': 126, 'ReleaseMessageRepository': 30, 'DatabaseMessageSender': 5, 'ReleaseMessageScanner': 6, 'ReleaseMessageListener': 3, 'ConfigChangeContentBuilder': 49, 'ReleaseMessageKeyGenerator': 19, 'ApolloServiceDiscoveryAutoConfiguration': 9, 'ApolloServiceRegistryAutoConfiguration': 7, 'DatabaseServiceRegistry': 14, 'DatabaseDiscoveryClient': 57, 'ServiceInstance': 43, 'ApolloServiceDiscoveryProperties': 6, 'DatabaseDiscoveryClientImpl': 3, 'ServiceRegistry': 48, 'ApolloServiceRegistryProperties': 5, 'DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl': 3, 'ApolloServiceRegistryDeregisterApplicationListener': 2, 'ApolloServiceRegistryHeartbeatApplicationRunner': 2, 'ServiceRegistryRepository': 15, 'ItemRepository': 39, 'BadRequestException': 510, 'ItemChangeSets': 218, 'ItemDTO': 495, 'GrayReleaseRule': 141, 'ClusterRepository': 21, 'GrayReleaseRuleItemTransformer': 17, 'GrayReleaseRuleItemDTO': 51, 'ServiceException': 113, 'Cluster': 102, 'Commit': 28, 'GrayReleaseRulesHolder': 51, 'OpType': 152, 'NamespaceLock': 13, 'NamespaceLockRepository': 6, 'CommitRepository': 12, 'BeanUtils': 115, 'ConsumerPermissionValidator': 48, 'ConsumerToken': 78, 'ConsumerAuthUtil': 67, 'ApolloAuditHttpInterceptor': 9, 'NamespaceDTO': 272, 'ClusterDTO': 154, 'ConsumerService': 134, 'InstanceDTO': 112, 'ReleaseDTO': 244, 'NamespaceLockDTO': 13, 'ConsumerAuditUtil': 18, 'ApolloAuditLogApi': 23, 'PortalManagementController': 56, 'ConsumerAuthenticationFilter': 14, 'AppNamespaceDTO': 66, 'GlobalDefaultExceptionHandler': 10, 'EnvOpenApiService': 7, 'ConsumerAuditRepository': 6, 'ConsumerRoleRepository': 25, 'ConsumerTokenRepository': 11, 'UserController': 13, 'InstanceConfigDTO': 23, 'OpenApiModelConverters': 54, 'PermissionOpenApiService': 47, 'Consumer': 39, 'AccessKeyDTO': 26, 'ConsumerAudit': 8, 'AppDTO': 162, 'ServerAppOpenApiService': 7, 'ServerAccessKeyOpenApiService': 6, 'ServerNamespaceManagementOpenApiService': 11, 'ServerItemOpenApiService': 22, 'ServerPermissionOpenApiService': 11, 'ConsumerRole': 24, 'ApolloDataSourceScriptDatabaseInitializer': 2, 'ApolloDataSourceScriptDatabaseInitializerFactory': 2, 'ApolloSqlInitializationProperties': 4, 'BaseDTO': 10, 'RequestPrecondition': 53, 'ApolloAuditOperatorSupplier': 7, 'ApolloAuditLogQueryApiPreAuthorizer': 2, 'ReleaseHistoryDTO': 35, 'AbstractApolloHttpException': 3, 'WebUtils': 4, 'DiscoveryService': 13, 'HomePageController': 3, 'KubernetesDiscoveryService': 6, 'SpringCloudInnerDiscoveryService': 12, 'DefaultDiscoveryService': 5, 'ClientAuthenticationFilter': 12, 'AccessKeyUtil': 65, 'ConfigServiceAutoConfiguration': 3, 'AccessKeyServiceWithCache': 24, 'AppNamespaceServiceWithCache': 69, 'WatchKeysUtil': 35, 'NamespaceUtil': 54, 'InstanceConfigAuditUtil': 11, 'CaseInsensitiveMapWrapper': 5, 'DeferredResultWrapper': 8, 'ReleaseMessageServiceWithCache': 20, 'EntityManagerUtil': 4, 'NotificationController': 8, 'NotificationControllerV2': 18, 'ConfigService': 23, 'IncrementalSyncService': 4, 'ConfigController': 29, 'ConfigFileController': 13, 'ConfigServiceWithCache': 68, 'DefaultConfigService': 3, 'DefaultIncrementalSyncService': 18, 'NamespaceAcquireLockAspect': 7, 'NamespaceUnlockAspect': 8, 'InstanceConfigController': 8, 'AdminServiceAuthenticationFilter': 13, 'ApolloAuditLogDataInfluenceEvent': 3, 'ApolloAuditLogDTO': 24, 'ApolloAuditLog': 39, 'ApolloAuditTracer': 38, 'ApolloAuditScopeManager': 16, 'ApolloAuditSpan': 64, 'ApolloAuditScope': 14, 'ApolloAuditTraceContext': 17, 'ApolloAuditSpanContext': 4, 'ApolloAuditLogDataInfluenceService': 4, 'ApolloAuditLogService': 16, 'ApolloAuditLogApiJpaImpl': 15, 'ApolloAuditSpanAspect': 9, 'ApolloAuditController': 2, 'ApolloAuditOperatorDefaultSupplier': 5, 'ApolloAuditAutoConfiguration': 2}
+  verified           AccessKeyDTO->BaseDTO                        {'use': 1}                            chi_code_scan
+  verified           AccessKeyServiceWithCache->AccessKey         {'import': 1, 'use': 16, 'var_use': 2}chi_code_scan
+  verified           AccessKeyServiceWithCache->BizConfig         {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           AccessKeyUtil->AccessKeyServiceWithCache     {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           AdminServiceAuthenticationFilter->BizConfig  {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           AdminServiceAutoConfiguration->AdminServiceAuthenticationFilter{'import': 1, 'use': 3}               chi_code_scan
+  verified           AdminServiceAutoConfiguration->BizConfig     {'import': 1, 'use': 2}               chi_code_scan
+  verified           ApolloAuditAutoConfiguration->ApolloAuditController{'import': 1, 'use': 2}               chi_code_scan
+  verified           ApolloAuditAutoConfiguration->ApolloAuditHttpInterceptor{'import': 1, 'use': 2}               chi_code_scan
+  verified           ApolloAuditAutoConfiguration->ApolloAuditLogApi{'import': 1, 'use': 4}               chi_code_scan
+  verified           ApolloAuditAutoConfiguration->ApolloAuditLogApiJpaImpl{'import': 1, 'use': 1}               chi_code_scan
+  verified           ApolloAuditAutoConfiguration->ApolloAuditLogDataInfluenceEventListener{'import': 1, 'use': 2}               chi_code_scan
+  verified           ApolloAuditAutoConfiguration->ApolloAuditLogDataInfluenceRepository{'import': 1, 'use': 1}               chi_code_scan
+  verified           ApolloAuditAutoConfiguration->ApolloAuditLogDataInfluenceService{'import': 1, 'use': 3}               chi_code_scan
+  verified           ApolloAuditAutoConfiguration->ApolloAuditLogQueryApiDefaultPreAuthorizer{'import': 1, 'use': 1}               chi_code_scan
+  verified           ApolloAuditAutoConfiguration->ApolloAuditLogQueryApiPreAuthorizer{'import': 1, 'use': 2}               chi_code_scan
+  verified           ApolloAuditAutoConfiguration->ApolloAuditLogService{'import': 1, 'use': 3}               chi_code_scan
+  verified           ApolloAuditAutoConfiguration->ApolloAuditOperatorDefaultSupplier{'import': 1, 'use': 1}               chi_code_scan
+  verified           ApolloAuditAutoConfiguration->ApolloAuditOperatorSupplier{'import': 1, 'use': 3}               chi_code_scan
+  verified           ApolloAuditAutoConfiguration->ApolloAuditSpanAspect{'import': 1, 'use': 2}               chi_code_scan
+  verified           ApolloAuditAutoConfiguration->ApolloAuditTraceContext{'import': 1, 'use': 4}               chi_code_scan
+  verified           ApolloAuditController->ApolloAuditLogApi     {'import': 1, 'use': 2, 'var_use': 5} chi_code_scan
+  verified           ApolloAuditController->ApolloAuditLogDTO     {'import': 1, 'use': 3}               chi_code_scan
+  verified           ApolloAuditHttpInterceptor->ApolloAuditTraceContext{'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ApolloAuditLogApi->ApolloAuditLogRecordApi   {'use': 1}                            chi_code_scan
+  verified           ApolloAuditLogApiJpaImpl->ApolloAuditLogApi  {'import': 1, 'use': 1}               chi_code_scan
+  verified           ApolloAuditLogApiJpaImpl->ApolloAuditLogDTO  {'import': 1, 'use': 3}               chi_code_scan
+  verified           ApolloAuditLogApiJpaImpl->ApolloAuditLogDataInfluenceService{'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ApolloAuditLogApiJpaImpl->ApolloAuditLogService{'import': 1, 'use': 2, 'var_use': 6} chi_code_scan
+  verified           ApolloAuditLogApiJpaImpl->ApolloAuditScope   {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ApolloAuditLogApiJpaImpl->ApolloAuditTraceContext{'import': 1, 'use': 2, 'var_use': 5} chi_code_scan
+  verified           ApolloAuditLogApiJpaImpl->ApolloAuditTracer  {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ApolloAuditLogApiJpaImpl->ApolloAuditUtil    {'import': 1, 'use': 9}               chi_code_scan
+  verified           ApolloAuditLogApiJpaImpl->OpType             {'import': 1, 'use': 3}               chi_code_scan
+  verified           ApolloAuditLogDataInfluenceEventListener->ApolloAuditLogApi{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ApolloAuditLogDataInfluenceEventListener->ApolloAuditLogDataInfluenceEvent{'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           ApolloAuditLogDataInfluenceService->ApolloAuditLogDataInfluenceRepository{'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           ApolloAuditLogQueryApiDefaultPreAuthorizer->ApolloAuditLogQueryApiPreAuthorizer{'import': 1, 'use': 1}               chi_code_scan
+  verified           ApolloAuditLogRecordApi->OpType              {'import': 1, 'use': 2}               chi_code_scan
+  verified           ApolloAuditLogService->ApolloAuditLog        {'import': 1, 'use': 7}               chi_code_scan
+  verified           ApolloAuditLogService->ApolloAuditSpan       {'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  verified           ApolloAuditNoOpAutoConfiguration->ApolloAuditController{'import': 1, 'use': 2}               chi_code_scan
+  verified           ApolloAuditNoOpAutoConfiguration->ApolloAuditHttpInterceptor{'import': 1, 'use': 3}               chi_code_scan
+  verified           ApolloAuditNoOpAutoConfiguration->ApolloAuditLogApi{'import': 1, 'use': 3}               chi_code_scan
+  verified           ApolloAuditNoOpAutoConfiguration->ApolloAuditLogQueryApiDefaultPreAuthorizer{'import': 1, 'use': 1}               chi_code_scan
+  verified           ApolloAuditNoOpAutoConfiguration->ApolloAuditLogQueryApiPreAuthorizer{'import': 1, 'use': 2}               chi_code_scan
+  verified           ApolloAuditNoOpAutoConfiguration->ApolloAuditOperatorDefaultSupplier{'import': 1, 'use': 1}               chi_code_scan
+  verified           ApolloAuditNoOpAutoConfiguration->ApolloAuditOperatorSupplier{'import': 1, 'use': 3}               chi_code_scan
+  verified           ApolloAuditNoOpAutoConfiguration->ApolloAuditTraceContext{'import': 1, 'use': 4}               chi_code_scan
+  verified           ApolloAuditOperatorDefaultSupplier->ApolloAuditOperatorSupplier{'import': 1, 'use': 1}               chi_code_scan
+  verified           ApolloAuditOperatorDefaultSupplier->ApolloAuditSpan{'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ApolloAuditOperatorDefaultSupplier->ApolloAuditTracer{'import': 1, 'use': 1}               chi_code_scan
+  verified           ApolloAuditScope->ApolloAuditScopeManager    {'use': 2, 'var_use': 2}              chi_code_scan
+  verified           ApolloAuditScope->ApolloAuditSpan            {'use': 3}                            chi_code_scan
+  verified           ApolloAuditScopeManager->ApolloAuditScope    {'use': 5}                            chi_code_scan
+  verified           ApolloAuditScopeManager->ApolloAuditSpan     {'use': 2}                            chi_code_scan
+  verified           ApolloAuditSpan->ApolloAuditSpanContext      {'use': 4, 'var_use': 5}              chi_code_scan
+  verified           ApolloAuditSpan->OpType                      {'import': 1, 'use': 3}               chi_code_scan
+  verified           ApolloAuditSpanAspect->ApolloAuditLogApi     {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           ApolloAuditTraceContext->ApolloAuditOperatorSupplier{'import': 1, 'use': 2}               chi_code_scan
+  verified           ApolloAuditTraceContext->ApolloAuditScopeManager{'use': 1}                            chi_code_scan
+  verified           ApolloAuditTraceContext->ApolloAuditTracer   {'use': 5}                            chi_code_scan
+  verified           ApolloAuditTracer->ApolloAuditOperatorSupplier{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ApolloAuditTracer->ApolloAuditScope          {'use': 2}                            chi_code_scan
+  verified           ApolloAuditTracer->ApolloAuditScopeManager   {'use': 3, 'var_use': 6}              chi_code_scan
+  verified           ApolloAuditTracer->ApolloAuditSpan           {'use': 13, 'var_use': 9}             chi_code_scan
+  verified           ApolloAuditTracer->ApolloAuditSpanContext    {'use': 5}                            chi_code_scan
+  verified           ApolloAuditTracer->ApolloAuditUtil           {'import': 1, 'use': 2}               chi_code_scan
+  verified           ApolloAuditTracer->OpType                    {'import': 1, 'use': 5}               chi_code_scan
+  verified           ApolloAuditUtil->ApolloAuditLog              {'import': 1, 'use': 2, 'var_use': 10}chi_code_scan
+  verified           ApolloAuditUtil->ApolloAuditLogDTO           {'import': 1, 'use': 4, 'var_use': 18}chi_code_scan
+  verified           ApolloDataSourceScriptDatabaseInitializerFactory->ApolloDataSourceScriptDatabaseInitializer{'use': 3}                            chi_code_scan
+  verified           ApolloDataSourceScriptDatabaseInitializerFactory->ApolloSqlInitializationProperties{'use': 4, 'var_use': 11}             chi_code_scan
+  verified           ApolloServiceDiscoveryAutoConfiguration->ApolloServiceDiscoveryProperties{'import': 1, 'use': 3}               chi_code_scan
+  verified           ApolloServiceDiscoveryAutoConfiguration->DatabaseDiscoveryClient{'import': 1, 'use': 5}               chi_code_scan
+  verified           ApolloServiceDiscoveryAutoConfiguration->DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl{'import': 1, 'use': 1}               chi_code_scan
+  verified           ApolloServiceDiscoveryAutoConfiguration->DatabaseDiscoveryClientImpl{'import': 1, 'use': 1}               chi_code_scan
+  verified           ApolloServiceDiscoveryAutoConfiguration->ServiceInstance{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ApolloServiceRegistryAutoConfiguration->ApolloServiceRegistryDeregisterApplicationListener{'import': 1, 'use': 2}               chi_code_scan
+  verified           ApolloServiceRegistryAutoConfiguration->ApolloServiceRegistryHeartbeatApplicationRunner{'import': 1, 'use': 2}               chi_code_scan
+  verified           ApolloServiceRegistryAutoConfiguration->ApolloServiceRegistryProperties{'import': 1, 'use': 4}               chi_code_scan
+  verified           ApolloServiceRegistryAutoConfiguration->DatabaseServiceRegistry{'import': 1, 'use': 3}               chi_code_scan
+  verified           ApolloServiceRegistryAutoConfiguration->DatabaseServiceRegistryImpl{'import': 1, 'use': 1}               chi_code_scan
+  verified           ApolloServiceRegistryAutoConfiguration->ServiceRegistryRepository{'import': 1, 'use': 1}               chi_code_scan
+  verified           ApolloServiceRegistryDeregisterApplicationListener->ApolloServiceRegistryProperties{'use': 2, 'var_use': 4}              chi_code_scan
+  verified           ApolloServiceRegistryDeregisterApplicationListener->DatabaseServiceRegistry{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ApolloServiceRegistryHeartbeatApplicationRunner->ApolloServiceRegistryProperties{'use': 2, 'var_use': 3}              chi_code_scan
+  verified           ApolloServiceRegistryHeartbeatApplicationRunner->DatabaseServiceRegistry{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ApolloServiceRegistryProperties->ServiceInstance{'import': 1, 'use': 1}               chi_code_scan
+  verified           AppDTO->BaseDTO                              {'use': 1}                            chi_code_scan
+  verified           AppNamespaceController->AppNamespace         {'import': 1, 'use': 5, 'var_use': 8} chi_code_scan
+  verified           AppNamespaceController->AppNamespaceDTO      {'import': 1, 'use': 6}               chi_code_scan
+  weak_exception_onlyAppNamespaceController->BadRequestException  {'import': 1, 'use': 3}               chi_code_scan
+  verified           AppNamespaceController->BeanUtils            {'import': 1, 'use': 5}               chi_code_scan
+  verified           AppNamespaceController->Namespace            {'import': 1, 'use': 1}               chi_code_scan
+  verified           AppNamespaceController->NamespaceDTO         {'import': 1, 'use': 2}               chi_code_scan
+  verified           AppNamespaceDTO->BaseDTO                     {'use': 1}                            chi_code_scan
+  verified           AppNamespaceServiceWithCache->AppNamespace   {'import': 1, 'use': 24, 'var_use': 19}chi_code_scan
+  verified           AppNamespaceServiceWithCache->BizConfig      {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           AppNamespaceServiceWithCache->CaseInsensitiveMapWrapper{'import': 1, 'use': 4, 'var_use': 15}chi_code_scan
+  weak_exception_onlyBadRequestException->AbstractApolloHttpException{'use': 1}                            chi_code_scan
+  verified           ClientAuthenticationFilter->AccessKeyUtil    {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           ClientAuthenticationFilter->BizConfig        {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ClientAuthenticationFilter->WebUtils         {'import': 1, 'use': 1}               chi_code_scan
+  verified           ClusterDTO->BaseDTO                          {'use': 1}                            chi_code_scan
+  verified           ClusterRepository->Cluster                   {'import': 1, 'use': 5}               chi_code_scan
+  verified           CommitRepository->Commit                     {'import': 1, 'use': 5}               chi_code_scan
+  verified           ConfigChangeContentBuilder->Item             {'import': 1, 'use': 14, 'var_use': 6}chi_code_scan
+  verified           ConfigController->AppNamespace               {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ConfigController->AppNamespaceServiceWithCache{'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ConfigController->BizConfig                  {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConfigController->ConfigService              {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           ConfigController->IncrementalSyncService     {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConfigController->InstanceConfigAuditUtil    {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConfigController->NamespaceUtil              {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ConfigController->Release                    {'import': 1, 'use': 12, 'var_use': 4}chi_code_scan
+  verified           ConfigController->WebUtils                   {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigFileController->ConfigController       {'use': 2, 'var_use': 1}              chi_code_scan
+  verified           ConfigFileController->GrayReleaseRulesHolder {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ConfigFileController->NamespaceUtil          {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ConfigFileController->ReleaseMessage         {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           ConfigFileController->ReleaseMessageListener {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigFileController->WatchKeysUtil          {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConfigFileController->WebUtils               {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigService->Release                       {'import': 1, 'use': 2}               chi_code_scan
+  verified           ConfigService->ReleaseMessageListener        {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigServiceAssemblyConfiguration->ApolloDataSourceScriptDatabaseInitializer{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigServiceAssemblyConfiguration->ApolloDataSourceScriptDatabaseInitializerFactory{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigServiceAssemblyConfiguration->ApolloSqlInitializationProperties{'import': 1, 'use': 3}               chi_code_scan
+  verified           ConfigServiceAutoConfiguration->AccessKeyUtil{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigServiceAutoConfiguration->BizConfig    {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConfigServiceAutoConfiguration->ClientAuthenticationFilter{'import': 1, 'use': 3}               chi_code_scan
+  verified           ConfigServiceAutoConfiguration->ConfigFileController{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigServiceAutoConfiguration->ConfigService{'import': 1, 'use': 2}               chi_code_scan
+  verified           ConfigServiceAutoConfiguration->ConfigServiceWithCache{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigServiceAutoConfiguration->DefaultConfigService{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigServiceAutoConfiguration->DefaultIncrementalSyncService{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigServiceAutoConfiguration->GrayReleaseRulesHolder{'import': 1, 'use': 3}               chi_code_scan
+  verified           ConfigServiceAutoConfiguration->IncrementalSyncService{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigServiceAutoConfiguration->NotificationController{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigServiceAutoConfiguration->NotificationControllerV2{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigServiceAutoConfiguration->ReleaseMessageRepository{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigServiceAutoConfiguration->ReleaseMessageScanner{'import': 1, 'use': 3, 'var_use': 6} chi_code_scan
+  verified           ConfigServiceAutoConfiguration->ReleaseMessageServiceWithCache{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigServiceWithCache->BizConfig            {'import': 1, 'use': 2, 'var_use': 8} chi_code_scan
+  verified           ConfigServiceWithCache->GrayReleaseRulesHolder{'import': 1, 'use': 1}               chi_code_scan
+  verified           ConfigServiceWithCache->Release              {'import': 1, 'use': 15, 'var_use': 1}chi_code_scan
+  verified           ConfigServiceWithCache->ReleaseMessage       {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           ConfigServiceWithCache->ReleaseMessageKeyGenerator{'import': 1, 'use': 2}               chi_code_scan
+  verified           ConsumerAuditRepository->ConsumerAudit       {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConsumerAuditUtil->ConsumerAudit             {'import': 1, 'use': 3, 'var_use': 5} chi_code_scan
+  verified           ConsumerAuditUtil->ConsumerService           {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConsumerAuthUtil->ConsumerService            {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ConsumerAuthUtil->ConsumerToken              {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConsumerAuthenticationFilter->ConsumerAuditUtil{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConsumerAuthenticationFilter->ConsumerAuthUtil{'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ConsumerAuthenticationFilter->ConsumerToken  {'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           ConsumerPermissionValidator->AppNamespace    {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConsumerPermissionValidator->ConsumerAuthUtil{'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           ConsumerRoleRepository->ConsumerRole         {'import': 1, 'use': 7}               chi_code_scan
+  weak_exception_onlyConsumerService->BadRequestException         {'import': 1, 'use': 15}              chi_code_scan
+  verified           ConsumerService->Consumer                    {'import': 1, 'use': 17, 'var_use': 18}chi_code_scan
+  verified           ConsumerService->ConsumerAudit               {'import': 1, 'use': 1}               chi_code_scan
+  verified           ConsumerService->ConsumerAuditRepository     {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ConsumerService->ConsumerRole                {'import': 1, 'use': 29, 'var_use': 4}chi_code_scan
+  verified           ConsumerService->ConsumerRoleRepository      {'import': 1, 'use': 2, 'var_use': 15}chi_code_scan
+  verified           ConsumerService->ConsumerToken               {'import': 1, 'use': 13, 'var_use': 16}chi_code_scan
+  verified           ConsumerService->ConsumerTokenRepository     {'import': 1, 'use': 2, 'var_use': 7} chi_code_scan
+  verified           ConsumerTokenRepository->ConsumerToken       {'import': 1, 'use': 4}               chi_code_scan
+  verified           DatabaseDiscoveryClient->ApolloServiceRegistryProperties{'import': 1}                         chi_code_scan
+  verified           DatabaseDiscoveryClient->ServiceInstance     {'use': 1}                            chi_code_scan
+  verified           DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl->DatabaseDiscoveryClient{'use': 3, 'var_use': 2}              chi_code_scan
+  verified           DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl->ServiceInstance{'use': 7, 'var_use': 4}              chi_code_scan
+  verified           DatabaseDiscoveryClientImpl->ApolloServiceDiscoveryProperties{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           DatabaseDiscoveryClientImpl->ApolloServiceRegistryProperties{'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           DatabaseDiscoveryClientImpl->DatabaseDiscoveryClient{'use': 1}                            chi_code_scan
+  verified           DatabaseDiscoveryClientImpl->ServiceInstance {'use': 1}                            chi_code_scan
+  verified           DatabaseDiscoveryClientImpl->ServiceRegistry {'import': 1, 'use': 4, 'var_use': 4} chi_code_scan
+  verified           DatabaseDiscoveryService->DatabaseDiscoveryClient{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           DatabaseDiscoveryService->DiscoveryService   {'use': 1}                            chi_code_scan
+  verified           DatabaseDiscoveryService->ServiceInstance    {'import': 1, 'use': 4, 'var_use': 2} chi_code_scan
+  verified           DatabaseMessageSender->ReleaseMessage        {'import': 1, 'use': 5, 'var_use': 3} chi_code_scan
+  verified           DatabaseMessageSender->ReleaseMessageRepository{'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           DatabaseServiceRegistry->ServiceInstance     {'use': 2}                            chi_code_scan
+  verified           DatabaseServiceRegistryImpl->DatabaseServiceRegistry{'use': 1}                            chi_code_scan
+  verified           DatabaseServiceRegistryImpl->ServiceInstance {'use': 3, 'var_use': 4}              chi_code_scan
+  verified           DatabaseServiceRegistryImpl->ServiceRegistry {'import': 1, 'use': 4, 'var_use': 4} chi_code_scan
+  verified           DefaultConfigService->GrayReleaseRulesHolder {'import': 1, 'use': 2}               chi_code_scan
+  verified           DefaultConfigService->Release                {'import': 1, 'use': 5}               chi_code_scan
+  verified           DefaultConfigService->ReleaseMessage         {'import': 1, 'use': 1}               chi_code_scan
+  verified           DefaultDiscoveryService->DiscoveryService    {'use': 1}                            chi_code_scan
+  verified           DefaultIncrementalSyncService->IncrementalSyncService{'use': 1}                            chi_code_scan
+  weak_exception_onlyGlobalDefaultExceptionHandler->AbstractApolloHttpException{'import': 1, 'use': 2}               chi_code_scan
+  weak_exception_onlyGlobalDefaultExceptionHandler->BadRequestException{'import': 1, 'use': 2}               chi_code_scan
+  verified           GrayReleaseRuleItemTransformer->GrayReleaseRuleItemDTO{'import': 1, 'use': 4}               chi_code_scan
+  verified           GrayReleaseRulesHolder->BizConfig            {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           GrayReleaseRulesHolder->GrayReleaseRule      {'import': 1, 'use': 5, 'var_use': 11}chi_code_scan
+  verified           GrayReleaseRulesHolder->GrayReleaseRuleItemDTO{'import': 1, 'use': 5}               chi_code_scan
+  verified           GrayReleaseRulesHolder->GrayReleaseRuleItemTransformer{'import': 1, 'use': 1}               chi_code_scan
+  verified           GrayReleaseRulesHolder->ReleaseMessage       {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           GrayReleaseRulesHolder->ReleaseMessageKeyGenerator{'import': 1, 'use': 1}               chi_code_scan
+  verified           GrayReleaseRulesHolder->ReleaseMessageListener{'import': 1, 'use': 1}               chi_code_scan
+  verified           HomePageController->DiscoveryService         {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           InstanceConfigAuditUtil->BizConfig           {'import': 1, 'use': 2, 'var_use': 7} chi_code_scan
+  verified           InstanceConfigAuditUtil->Instance            {'import': 1, 'use': 2, 'var_use': 7} chi_code_scan
+  verified           InstanceConfigAuditUtil->InstanceConfig      {'import': 1, 'use': 2, 'var_use': 13}chi_code_scan
+  verified           InstanceConfigController->BeanUtils          {'import': 1, 'use': 4}               chi_code_scan
+  verified           InstanceConfigController->Instance           {'import': 1, 'use': 4}               chi_code_scan
+  verified           InstanceConfigController->InstanceConfig     {'import': 1, 'use': 8}               chi_code_scan
+  verified           InstanceConfigController->InstanceConfigDTO  {'import': 1, 'use': 4, 'var_use': 4} chi_code_scan
+  verified           InstanceConfigController->InstanceDTO        {'import': 1, 'use': 10}              chi_code_scan
+  verified           InstanceConfigController->Release            {'import': 1, 'use': 5, 'var_use': 3} chi_code_scan
+  verified           InstanceConfigController->ReleaseDTO         {'import': 1, 'use': 2}               chi_code_scan
+  verified           InstanceConfigDTO->ReleaseDTO                {'use': 3}                            chi_code_scan
+  verified           InstanceConfigRepository->InstanceConfig     {'import': 1, 'use': 8}               chi_code_scan
+  verified           InstanceDTO->InstanceConfigDTO               {'use': 3}                            chi_code_scan
+  verified           InstanceRepository->Instance                 {'import': 1, 'use': 2}               chi_code_scan
+  verified           ItemChangeSets->BaseDTO                      {'use': 1}                            chi_code_scan
+  verified           ItemChangeSets->ItemDTO                      {'use': 12}                           chi_code_scan
+  verified           ItemDTO->BaseDTO                             {'use': 1}                            chi_code_scan
+  verified           ItemRepository->Item                         {'import': 1, 'use': 13}              chi_code_scan
+  verified           ItemSetController->ItemChangeSets            {'import': 1, 'use': 1}               chi_code_scan
+  verified           KubernetesDiscoveryService->BizConfig        {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           KubernetesDiscoveryService->DiscoveryService {'use': 1}                            chi_code_scan
+  weak_exception_onlyNamespaceAcquireLockAspect->BadRequestException{'import': 1, 'use': 3}               chi_code_scan
+  verified           NamespaceAcquireLockAspect->BizConfig        {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           NamespaceAcquireLockAspect->Item             {'import': 1, 'var_use': 3, 'use': 1} chi_code_scan
+  verified           NamespaceAcquireLockAspect->ItemChangeSets   {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           NamespaceAcquireLockAspect->ItemDTO          {'import': 1, 'use': 2}               chi_code_scan
+  verified           NamespaceAcquireLockAspect->Namespace        {'import': 1, 'use': 4, 'var_use': 3} chi_code_scan
+  verified           NamespaceAcquireLockAspect->NamespaceLock    {'import': 1, 'use': 3, 'var_use': 4} chi_code_scan
+  weak_exception_onlyNamespaceAcquireLockAspect->ServiceException {'import': 1, 'use': 1}               chi_code_scan
+  verified           NamespaceDTO->BaseDTO                        {'use': 1}                            chi_code_scan
+  verified           NamespaceLockDTO->BaseDTO                    {'use': 1}                            chi_code_scan
+  verified           NamespaceLockRepository->NamespaceLock       {'import': 1, 'use': 2}               chi_code_scan
+  weak_exception_onlyNamespaceUnlockAspect->BadRequestException   {'import': 1, 'use': 1}               chi_code_scan
+  verified           NamespaceUnlockAspect->BizConfig             {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           NamespaceUnlockAspect->Item                  {'import': 1, 'use': 7, 'var_use': 4} chi_code_scan
+  verified           NamespaceUnlockAspect->ItemChangeSets        {'import': 1, 'use': 1}               chi_code_scan
+  verified           NamespaceUnlockAspect->ItemDTO               {'import': 1, 'use': 2}               chi_code_scan
+  verified           NamespaceUnlockAspect->Namespace             {'import': 1, 'use': 4, 'var_use': 2} chi_code_scan
+  verified           NamespaceUnlockAspect->Release               {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           NamespaceUtil->AppNamespace                  {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           NamespaceUtil->AppNamespaceServiceWithCache  {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           NotificationController->EntityManagerUtil    {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           NotificationController->NamespaceUtil        {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           NotificationController->ReleaseMessage       {'import': 1, 'use': 2, 'var_use': 4} chi_code_scan
+  verified           NotificationController->ReleaseMessageKeyGenerator{'import': 1, 'use': 1}               chi_code_scan
+  verified           NotificationController->ReleaseMessageListener{'import': 1, 'use': 1}               chi_code_scan
+  verified           NotificationController->ReleaseMessageServiceWithCache{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           NotificationController->WatchKeysUtil        {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  weak_exception_onlyNotificationControllerV2->BadRequestException{'import': 1, 'use': 2}               chi_code_scan
+  verified           NotificationControllerV2->BizConfig          {'import': 1, 'use': 2, 'var_use': 5} chi_code_scan
+  verified           NotificationControllerV2->DeferredResultWrapper{'import': 1, 'use': 5, 'var_use': 4} chi_code_scan
+  verified           NotificationControllerV2->EntityManagerUtil  {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           NotificationControllerV2->NamespaceUtil      {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           NotificationControllerV2->ReleaseMessage     {'import': 1, 'use': 4, 'var_use': 3} chi_code_scan
+  verified           NotificationControllerV2->ReleaseMessageKeyGenerator{'import': 1, 'use': 1}               chi_code_scan
+  verified           NotificationControllerV2->ReleaseMessageListener{'import': 1, 'use': 1}               chi_code_scan
+  verified           NotificationControllerV2->ReleaseMessageServiceWithCache{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           NotificationControllerV2->WatchKeysUtil      {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           OpenApiModelConverters->AccessKeyDTO         {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           OpenApiModelConverters->App                  {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           OpenApiModelConverters->AppNamespace         {'import': 1, 'var_use': 77, 'use': 3}chi_code_scan
+  verified           OpenApiModelConverters->BeanUtils            {'import': 1, 'use': 16}              chi_code_scan
+  verified           OpenApiModelConverters->ClusterDTO           {'import': 1, 'use': 4, 'var_use': 2} chi_code_scan
+  verified           OpenApiModelConverters->GrayReleaseRuleItemDTO{'import': 1, 'use': 3, 'var_use': 5} chi_code_scan
+  verified           OpenApiModelConverters->InstanceConfigDTO    {'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  verified           OpenApiModelConverters->InstanceDTO          {'import': 1, 'use': 3, 'var_use': 3} chi_code_scan
+  verified           OpenApiModelConverters->ItemChangeSets       {'import': 1, 'use': 1, 'var_use': 3} chi_code_scan
+  verified           OpenApiModelConverters->ItemDTO              {'import': 1, 'use': 6, 'var_use': 2} chi_code_scan
+  verified           OpenApiModelConverters->NamespaceDTO         {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           OpenApiModelConverters->NamespaceLockDTO     {'import': 1, 'use': 1, 'var_use': 1} chi_code_scan
+  verified           OpenApiModelConverters->ReleaseDTO           {'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           PortalManagementController->ApolloAuditLogApi{'import': 1, 'use': 2, 'var_use': 5} chi_code_scan
+  verified           PortalManagementController->App              {'import': 1, 'use': 4, 'var_use': 4} chi_code_scan
+  weak_exception_onlyPortalManagementController->BadRequestException{'import': 1, 'use': 19}              chi_code_scan
+  verified           PortalManagementController->Consumer         {'import': 1, 'use': 3, 'var_use': 5} chi_code_scan
+  verified           PortalManagementController->ConsumerRole     {'import': 1, 'use': 2}               chi_code_scan
+  verified           PortalManagementController->ConsumerService  {'import': 1, 'use': 2, 'var_use': 13}chi_code_scan
+  verified           PortalManagementController->ConsumerToken    {'import': 1, 'use': 1, 'var_use': 2} chi_code_scan
+  verified           PortalManagementController->NamespaceDTO     {'import': 1, 'use': 3, 'var_use': 2} chi_code_scan
+  verified           PortalManagementController->OpType           {'import': 1, 'use': 5}               chi_code_scan
+  verified           ReleaseDTO->BaseDTO                          {'use': 1}                            chi_code_scan
+  verified           ReleaseHistoryDTO->BaseDTO                   {'use': 1}                            chi_code_scan
+  verified           ReleaseMessageListener->ReleaseMessage       {'import': 1, 'use': 1}               chi_code_scan
+  verified           ReleaseMessageRepository->ReleaseMessage     {'import': 1, 'use': 6}               chi_code_scan
+  verified           ReleaseMessageScanner->BizConfig             {'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  verified           ReleaseMessageScanner->ReleaseMessage        {'import': 1, 'use': 7, 'var_use': 2} chi_code_scan
+  verified           ReleaseMessageScanner->ReleaseMessageListener{'use': 3, 'var_use': 2}              chi_code_scan
+  verified           ReleaseMessageScanner->ReleaseMessageRepository{'import': 1, 'use': 2, 'var_use': 3} chi_code_scan
+  verified           ReleaseMessageServiceWithCache->BizConfig    {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ReleaseMessageServiceWithCache->ReleaseMessage{'import': 1, 'use': 11, 'var_use': 9}chi_code_scan
+  verified           ReleaseMessageServiceWithCache->ReleaseMessageListener{'import': 1, 'use': 1}               chi_code_scan
+  verified           ReleaseMessageServiceWithCache->ReleaseMessageRepository{'import': 1, 'use': 2, 'var_use': 1} chi_code_scan
+  weak_exception_onlyRequestPrecondition->BadRequestException     {'import': 1, 'use': 1}               chi_code_scan
+  verified           ServerAccessKeyOpenApiService->AccessKeyDTO  {'import': 1, 'use': 1, 'var_use': 4} chi_code_scan
+  weak_exception_onlyServerAccessKeyOpenApiService->BadRequestException{'import': 1, 'use': 1}               chi_code_scan
+  verified           ServerAccessKeyOpenApiService->OpenApiModelConverters{'import': 1, 'use': 2}               chi_code_scan
+  verified           ServerAppOpenApiService->App                 {'import': 1, 'use': 10, 'var_use': 1}chi_code_scan
+  weak_exception_onlyServerAppOpenApiService->BadRequestException {'import': 1, 'use': 2}               chi_code_scan
+  verified           ServerAppOpenApiService->BeanUtils           {'import': 1, 'use': 1}               chi_code_scan
+  verified           ServerAppOpenApiService->ClusterDTO          {'import': 1, 'use': 1}               chi_code_scan
+  verified           ServerAppOpenApiService->OpenApiModelConverters{'import': 1, 'use': 5}               chi_code_scan
+  verified           ServerClusterOpenApiService->ClusterDTO      {'import': 1, 'use': 3}               chi_code_scan
+  verified           ServerClusterOpenApiService->OpenApiModelConverters{'import': 1, 'use': 3}               chi_code_scan
+  verified           ServerEnvOpenApiService->EnvOpenApiService   {'use': 1}                            chi_code_scan
+  weak_exception_onlyServerItemOpenApiService->BadRequestException{'import': 1, 'use': 2}               chi_code_scan
+  verified           ServerItemOpenApiService->ItemChangeSets     {'import': 1, 'use': 3, 'var_use': 6} chi_code_scan
+  verified           ServerItemOpenApiService->ItemDTO            {'import': 1, 'use': 12, 'var_use': 28}chi_code_scan
+  verified           ServerItemOpenApiService->NamespaceDTO       {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           ServerItemOpenApiService->OpenApiModelConverters{'import': 1, 'use': 12}              chi_code_scan
+  verified           ServerNamespaceManagementOpenApiService->AppNamespace{'import': 1, 'use': 6, 'var_use': 7} chi_code_scan
+  verified           ServerNamespaceManagementOpenApiService->AppNamespaceDTO{'import': 1, 'use': 4}               chi_code_scan
+  weak_exception_onlyServerNamespaceManagementOpenApiService->BadRequestException{'import': 1, 'use': 2}               chi_code_scan
+  verified           ServerNamespaceManagementOpenApiService->BeanUtils{'import': 1, 'use': 1}               chi_code_scan
+  verified           ServerNamespaceManagementOpenApiService->NamespaceDTO{'import': 1, 'use': 4, 'var_use': 6} chi_code_scan
+  verified           ServerNamespaceManagementOpenApiService->OpenApiModelConverters{'import': 1, 'use': 10}              chi_code_scan
+  verified           ServerNamespaceManagementOpenApiService->RequestPrecondition{'import': 2, 'use': 1}               chi_code_scan
+  verified           ServerOrganizationOpenApiService->OpenApiModelConverters{'import': 1, 'use': 1}               chi_code_scan
+  weak_exception_onlyServerPermissionOpenApiService->BadRequestException{'import': 1, 'use': 5}               chi_code_scan
+  verified           ServerPermissionOpenApiService->OpenApiModelConverters{'import': 1, 'use': 5}               chi_code_scan
+  verified           ServerPermissionOpenApiService->PermissionOpenApiService{'use': 1}                            chi_code_scan
+  verified           ServerPermissionOpenApiService->RequestPrecondition{'import': 1, 'use': 3}               chi_code_scan
+  weak_exception_onlyServiceException->AbstractApolloHttpException{'use': 1}                            chi_code_scan
+  verified           ServiceRegistry->Cluster                     {'use': 1}                            chi_code_scan
+  verified           ServiceRegistry->ServiceInstance             {'import': 1}                         chi_code_scan
+  verified           ServiceRegistryRepository->ServiceRegistry   {'import': 1, 'use': 4}               chi_code_scan
+  verified           SpringCloudInnerDiscoveryService->DiscoveryService{'use': 1}                            chi_code_scan
+  weak_exception_onlyUserController->BadRequestException          {'import': 1, 'use': 3}               chi_code_scan
+  verified           UserController->OpenApiModelConverters       {'import': 1, 'use': 5}               chi_code_scan
+  verified           WatchKeysUtil->AppNamespace                  {'import': 1, 'use': 4}               chi_code_scan
+  verified           WatchKeysUtil->AppNamespaceServiceWithCache  {'import': 1, 'use': 2, 'var_use': 2} chi_code_scan
+  verified           WatchKeysUtil->ReleaseMessageKeyGenerator    {'import': 1}                         chi_code_scan
+  -- kiểm nội dung evidence LLM (vị trí đúng chưa đủ):
+  -- P/R so với GT verified (316 mũi tên):

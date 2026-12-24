@@ -1,0 +1,3123 @@
+{
+ "apollo_t": {
+  "components": {
+   "AbstractApolloHttpException": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/exception/AbstractApolloHttpException.java"
+   },
+   "AccessKey": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/AccessKey.java"
+   },
+   "AccessKeyDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/AccessKeyDTO.java"
+   },
+   "AccessKeyServiceWithCache": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AccessKeyServiceWithCache.java"
+   },
+   "AccessKeyUtil": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/AccessKeyUtil.java"
+   },
+   "AdminServiceAuthenticationFilter": {
+    "file": "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/filter/AdminServiceAuthenticationFilter.java"
+   },
+   "AdminServiceAutoConfiguration": {
+    "file": "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/AdminServiceAutoConfiguration.java"
+   },
+   "ApolloAuditAutoConfiguration": {
+    "file": "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditAutoConfiguration.java"
+   },
+   "ApolloAuditController": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/controller/ApolloAuditController.java"
+   },
+   "ApolloAuditHttpInterceptor": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditHttpInterceptor.java"
+   },
+   "ApolloAuditLog": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/entity/ApolloAuditLog.java"
+   },
+   "ApolloAuditLogApi": {
+    "file": "apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/api/ApolloAuditLogApi.java"
+   },
+   "ApolloAuditLogApiJpaImpl": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/component/ApolloAuditLogApiJpaImpl.java"
+   },
+   "ApolloAuditLogDTO": {
+    "file": "apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/dto/ApolloAuditLogDTO.java"
+   },
+   "ApolloAuditLogDataInfluenceEvent": {
+    "file": "apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/event/ApolloAuditLogDataInfluenceEvent.java"
+   },
+   "ApolloAuditLogDataInfluenceEventListener": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/listener/ApolloAuditLogDataInfluenceEventListener.java"
+   },
+   "ApolloAuditLogDataInfluenceRepository": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/repository/ApolloAuditLogDataInfluenceRepository.java"
+   },
+   "ApolloAuditLogDataInfluenceService": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/service/ApolloAuditLogDataInfluenceService.java"
+   },
+   "ApolloAuditLogQueryApiDefaultPreAuthorizer": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/defaultimpl/ApolloAuditLogQueryApiDefaultPreAuthorizer.java"
+   },
+   "ApolloAuditLogQueryApiPreAuthorizer": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/ApolloAuditLogQueryApiPreAuthorizer.java"
+   },
+   "ApolloAuditLogRecordApi": {
+    "file": "apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/api/ApolloAuditLogRecordApi.java"
+   },
+   "ApolloAuditLogService": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/service/ApolloAuditLogService.java"
+   },
+   "ApolloAuditNoOpAutoConfiguration": {
+    "file": "apollo-audit/apollo-audit-spring-boot-starter/src/main/java/com/ctrip/framework/apollo/audit/configuration/ApolloAuditNoOpAutoConfiguration.java"
+   },
+   "ApolloAuditOperatorDefaultSupplier": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/defaultimpl/ApolloAuditOperatorDefaultSupplier.java"
+   },
+   "ApolloAuditOperatorSupplier": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/spi/ApolloAuditOperatorSupplier.java"
+   },
+   "ApolloAuditScope": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditScope.java"
+   },
+   "ApolloAuditScopeManager": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditScopeManager.java"
+   },
+   "ApolloAuditSpan": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditSpan.java"
+   },
+   "ApolloAuditSpanAspect": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/aop/ApolloAuditSpanAspect.java"
+   },
+   "ApolloAuditSpanContext": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditSpanContext.java"
+   },
+   "ApolloAuditTraceContext": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTraceContext.java"
+   },
+   "ApolloAuditTracer": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/context/ApolloAuditTracer.java"
+   },
+   "ApolloAuditUtil": {
+    "file": "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/util/ApolloAuditUtil.java"
+   },
+   "ApolloDataSourceScriptDatabaseInitializer": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/datasource/ApolloDataSourceScriptDatabaseInitializer.java"
+   },
+   "ApolloDataSourceScriptDatabaseInitializerFactory": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/datasource/ApolloDataSourceScriptDatabaseInitializerFactory.java"
+   },
+   "ApolloServiceDiscoveryAutoConfiguration": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceDiscoveryAutoConfiguration.java"
+   },
+   "ApolloServiceDiscoveryProperties": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceDiscoveryProperties.java"
+   },
+   "ApolloServiceRegistryAutoConfiguration": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/ApolloServiceRegistryAutoConfiguration.java"
+   },
+   "ApolloServiceRegistryDeregisterApplicationListener": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryDeregisterApplicationListener.java"
+   },
+   "ApolloServiceRegistryHeartbeatApplicationRunner": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryHeartbeatApplicationRunner.java"
+   },
+   "ApolloServiceRegistryProperties": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/configuration/support/ApolloServiceRegistryProperties.java"
+   },
+   "ApolloSqlInitializationProperties": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/datasource/ApolloSqlInitializationProperties.java"
+   },
+   "App": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/entity/App.java"
+   },
+   "AppDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/AppDTO.java"
+   },
+   "AppNamespace": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/entity/AppNamespace.java"
+   },
+   "AppNamespaceController": {
+    "file": "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/AppNamespaceController.java"
+   },
+   "AppNamespaceDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/AppNamespaceDTO.java"
+   },
+   "AppNamespaceServiceWithCache": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/AppNamespaceServiceWithCache.java"
+   },
+   "BadRequestException": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/exception/BadRequestException.java"
+   },
+   "BaseDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/BaseDTO.java"
+   },
+   "BeanUtils": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/utils/BeanUtils.java"
+   },
+   "BizConfig": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/config/BizConfig.java"
+   },
+   "CaseInsensitiveMapWrapper": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/wrapper/CaseInsensitiveMapWrapper.java"
+   },
+   "ClientAuthenticationFilter": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/filter/ClientAuthenticationFilter.java"
+   },
+   "Cluster": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Cluster.java"
+   },
+   "ClusterDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ClusterDTO.java"
+   },
+   "ClusterRepository": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ClusterRepository.java"
+   },
+   "Commit": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Commit.java"
+   },
+   "CommitRepository": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/CommitRepository.java"
+   },
+   "ConfigChangeContentBuilder": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/utils/ConfigChangeContentBuilder.java"
+   },
+   "ConfigController": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java"
+   },
+   "ConfigFileController": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java"
+   },
+   "ConfigService": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigService.java"
+   },
+   "ConfigServiceAssemblyConfiguration": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAssemblyConfiguration.java"
+   },
+   "ConfigServiceAutoConfiguration": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java"
+   },
+   "ConfigServiceWithCache": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java"
+   },
+   "Consumer": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/Consumer.java"
+   },
+   "ConsumerAudit": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/ConsumerAudit.java"
+   },
+   "ConsumerAuditRepository": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/repository/ConsumerAuditRepository.java"
+   },
+   "ConsumerAuditUtil": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuditUtil.java"
+   },
+   "ConsumerAuthUtil": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuthUtil.java"
+   },
+   "ConsumerAuthenticationFilter": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/filter/ConsumerAuthenticationFilter.java"
+   },
+   "ConsumerPermissionValidator": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/auth/ConsumerPermissionValidator.java"
+   },
+   "ConsumerRole": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/ConsumerRole.java"
+   },
+   "ConsumerRoleRepository": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/repository/ConsumerRoleRepository.java"
+   },
+   "ConsumerService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java"
+   },
+   "ConsumerToken": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/ConsumerToken.java"
+   },
+   "ConsumerTokenRepository": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/repository/ConsumerTokenRepository.java"
+   },
+   "DatabaseDiscoveryClient": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClient.java"
+   },
+   "DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl.java"
+   },
+   "DatabaseDiscoveryClientImpl": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseDiscoveryClientImpl.java"
+   },
+   "DatabaseDiscoveryService": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DatabaseDiscoveryService.java"
+   },
+   "DatabaseMessageSender": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/DatabaseMessageSender.java"
+   },
+   "DatabaseServiceRegistry": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseServiceRegistry.java"
+   },
+   "DatabaseServiceRegistryImpl": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/DatabaseServiceRegistryImpl.java"
+   },
+   "DefaultConfigService": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultConfigService.java"
+   },
+   "DefaultDiscoveryService": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DefaultDiscoveryService.java"
+   },
+   "DefaultIncrementalSyncService": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultIncrementalSyncService.java"
+   },
+   "DeferredResultWrapper": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/wrapper/DeferredResultWrapper.java"
+   },
+   "DiscoveryService": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/DiscoveryService.java"
+   },
+   "EntityManagerUtil": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/utils/EntityManagerUtil.java"
+   },
+   "EnvOpenApiService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/EnvOpenApiService.java"
+   },
+   "GlobalDefaultExceptionHandler": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/controller/GlobalDefaultExceptionHandler.java"
+   },
+   "GrayReleaseRule": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/GrayReleaseRule.java"
+   },
+   "GrayReleaseRuleItemDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/GrayReleaseRuleItemDTO.java"
+   },
+   "GrayReleaseRuleItemTransformer": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/utils/GrayReleaseRuleItemTransformer.java"
+   },
+   "GrayReleaseRulesHolder": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/grayReleaseRule/GrayReleaseRulesHolder.java"
+   },
+   "HomePageController": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/controller/HomePageController.java"
+   },
+   "IncrementalSyncService": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/IncrementalSyncService.java"
+   },
+   "Instance": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Instance.java"
+   },
+   "InstanceConfig": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/InstanceConfig.java"
+   },
+   "InstanceConfigAuditUtil": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/InstanceConfigAuditUtil.java"
+   },
+   "InstanceConfigController": {
+    "file": "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/InstanceConfigController.java"
+   },
+   "InstanceConfigDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceConfigDTO.java"
+   },
+   "InstanceConfigRepository": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/InstanceConfigRepository.java"
+   },
+   "InstanceDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/InstanceDTO.java"
+   },
+   "InstanceRepository": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/InstanceRepository.java"
+   },
+   "Item": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Item.java"
+   },
+   "ItemChangeSets": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemChangeSets.java"
+   },
+   "ItemDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemDTO.java"
+   },
+   "ItemRepository": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ItemRepository.java"
+   },
+   "ItemSetController": {
+    "file": "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/controller/ItemSetController.java"
+   },
+   "KubernetesDiscoveryService": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/KubernetesDiscoveryService.java"
+   },
+   "Namespace": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Namespace.java"
+   },
+   "NamespaceAcquireLockAspect": {
+    "file": "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceAcquireLockAspect.java"
+   },
+   "NamespaceDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/NamespaceDTO.java"
+   },
+   "NamespaceLock": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/NamespaceLock.java"
+   },
+   "NamespaceLockDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/NamespaceLockDTO.java"
+   },
+   "NamespaceLockRepository": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/NamespaceLockRepository.java"
+   },
+   "NamespaceUnlockAspect": {
+    "file": "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/aop/NamespaceUnlockAspect.java"
+   },
+   "NamespaceUtil": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/NamespaceUtil.java"
+   },
+   "NotificationController": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java"
+   },
+   "NotificationControllerV2": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java"
+   },
+   "OpType": {
+    "file": "apollo-audit/apollo-audit-annotation/src/main/java/com/ctrip/framework/apollo/audit/annotation/OpType.java"
+   },
+   "OpenApiModelConverters": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/OpenApiModelConverters.java"
+   },
+   "PermissionOpenApiService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/PermissionOpenApiService.java"
+   },
+   "PortalManagementController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/PortalManagementController.java"
+   },
+   "Release": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Release.java"
+   },
+   "ReleaseDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ReleaseDTO.java"
+   },
+   "ReleaseHistoryDTO": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ReleaseHistoryDTO.java"
+   },
+   "ReleaseMessage": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/ReleaseMessage.java"
+   },
+   "ReleaseMessageKeyGenerator": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/utils/ReleaseMessageKeyGenerator.java"
+   },
+   "ReleaseMessageListener": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageListener.java"
+   },
+   "ReleaseMessageRepository": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ReleaseMessageRepository.java"
+   },
+   "ReleaseMessageScanner": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java"
+   },
+   "ReleaseMessageServiceWithCache": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java"
+   },
+   "RequestPrecondition": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/utils/RequestPrecondition.java"
+   },
+   "ServerAccessKeyOpenApiService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAccessKeyOpenApiService.java"
+   },
+   "ServerAppOpenApiService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerAppOpenApiService.java"
+   },
+   "ServerClusterOpenApiService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerClusterOpenApiService.java"
+   },
+   "ServerEnvOpenApiService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerEnvOpenApiService.java"
+   },
+   "ServerItemOpenApiService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerItemOpenApiService.java"
+   },
+   "ServerNamespaceManagementOpenApiService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerNamespaceManagementOpenApiService.java"
+   },
+   "ServerOrganizationOpenApiService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerOrganizationOpenApiService.java"
+   },
+   "ServerPermissionOpenApiService": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/server/service/ServerPermissionOpenApiService.java"
+   },
+   "ServiceException": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/exception/ServiceException.java"
+   },
+   "ServiceInstance": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/registry/ServiceInstance.java"
+   },
+   "ServiceRegistry": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/ServiceRegistry.java"
+   },
+   "ServiceRegistryRepository": {
+    "file": "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/repository/ServiceRegistryRepository.java"
+   },
+   "SpringCloudInnerDiscoveryService": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/metaservice/service/SpringCloudInnerDiscoveryService.java"
+   },
+   "UserController": {
+    "file": "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/UserController.java"
+   },
+   "WatchKeysUtil": {
+    "file": "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/WatchKeysUtil.java"
+   },
+   "WebUtils": {
+    "file": "apollo-common/src/main/java/com/ctrip/framework/apollo/common/utils/WebUtils.java"
+   }
+  },
+  "edges": [
+   "AbstractApolloHttpException->BadRequestException",
+   "AccessKey->AccessKeyServiceWithCache",
+   "AccessKeyDTO->BaseDTO",
+   "AccessKeyDTO->ConsumerAuthUtil",
+   "AccessKeyServiceWithCache->AccessKey",
+   "AccessKeyServiceWithCache->BizConfig",
+   "AccessKeyServiceWithCache->GlobalDefaultExceptionHandler",
+   "AccessKeyUtil->AccessKeyServiceWithCache",
+   "AccessKeyUtil->ApolloAuditLogDataInfluenceEvent",
+   "AdminServiceAuthenticationFilter->BizConfig",
+   "AdminServiceAutoConfiguration->AdminServiceAuthenticationFilter",
+   "AdminServiceAutoConfiguration->BizConfig",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogDataInfluenceEventListener",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogQueryApiDefaultPreAuthorizer",
+   "ApolloAuditAutoConfiguration->ApolloAuditLogService",
+   "ApolloAuditAutoConfiguration->ApolloAuditOperatorDefaultSupplier",
+   "ApolloAuditHttpInterceptor->ApolloAuditTraceContext",
+   "ApolloAuditLog->ApolloAuditSpanAspect",
+   "ApolloAuditLogApi->ApolloAuditLogApiJpaImpl",
+   "ApolloAuditLogApiJpaImpl->ApolloAuditLogDataInfluenceService",
+   "ApolloAuditLogApiJpaImpl->ApolloAuditScope",
+   "ApolloAuditLogApiJpaImpl->ApolloAuditSpan",
+   "ApolloAuditLogApiJpaImpl->Consumer",
+   "ApolloAuditLogApiJpaImpl->GrayReleaseRulesHolder",
+   "ApolloAuditLogDataInfluenceEventListener->ApolloAuditAutoConfiguration",
+   "ApolloAuditLogDataInfluenceEventListener->ApolloAuditLogDataInfluenceEvent",
+   "ApolloAuditLogDataInfluenceEventListener->ApolloAuditLogRecordApi",
+   "ApolloAuditLogDataInfluenceEventListener->ConfigServiceAutoConfiguration",
+   "ApolloAuditLogDataInfluenceRepository->AppNamespaceServiceWithCache",
+   "ApolloAuditLogDataInfluenceService->ApolloAuditAutoConfiguration",
+   "ApolloAuditLogDataInfluenceService->ApolloAuditLogDataInfluenceRepository",
+   "ApolloAuditLogDataInfluenceService->ConfigController",
+   "ApolloAuditLogDataInfluenceService->ConfigService",
+   "ApolloAuditLogQueryApiDefaultPreAuthorizer->AdminServiceAutoConfiguration",
+   "ApolloAuditLogRecordApi->OpType",
+   "ApolloAuditLogService->ApolloAuditLog",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditController",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditLogApi",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditLogQueryApiDefaultPreAuthorizer",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditLogQueryApiPreAuthorizer",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditOperatorSupplier",
+   "ApolloAuditNoOpAutoConfiguration->ApolloAuditTraceContext",
+   "ApolloAuditOperatorDefaultSupplier->ApolloAuditTracer",
+   "ApolloAuditOperatorSupplier->ApolloAuditOperatorDefaultSupplier",
+   "ApolloAuditScope->ApolloAuditScopeManager",
+   "ApolloAuditScope->ApolloAuditSpan",
+   "ApolloAuditScopeManager->ApolloAuditLogDataInfluenceEvent",
+   "ApolloAuditScopeManager->ApolloAuditTraceContext",
+   "ApolloAuditScopeManager->InstanceConfigDTO",
+   "ApolloAuditSpan->ApolloAuditTracer",
+   "ApolloAuditSpan->OpType",
+   "ApolloAuditSpanAspect->ApolloAuditLog",
+   "ApolloAuditSpanContext->GrayReleaseRulesHolder",
+   "ApolloAuditTraceContext->ApolloAuditOperatorSupplier",
+   "ApolloAuditTraceContext->ApolloAuditScopeManager",
+   "ApolloAuditTraceContext->ApolloAuditTracer",
+   "ApolloAuditTracer->ApolloAuditSpanContext",
+   "ApolloAuditTracer->ApolloAuditTraceContext",
+   "ApolloAuditUtil->ApolloAuditLogDTO",
+   "ApolloAuditUtil->Consumer",
+   "ApolloAuditUtil->DefaultConfigService",
+   "ApolloDataSourceScriptDatabaseInitializerFactory->ApolloDataSourceScriptDatabaseInitializer",
+   "ApolloDataSourceScriptDatabaseInitializerFactory->ApolloSqlInitializationProperties",
+   "ApolloServiceDiscoveryAutoConfiguration->ApolloServiceRegistryAutoConfiguration",
+   "ApolloServiceDiscoveryAutoConfiguration->ServiceInstance",
+   "ApolloServiceDiscoveryProperties->ApolloServiceDiscoveryAutoConfiguration",
+   "ApolloServiceDiscoveryProperties->DatabaseDiscoveryClientImpl",
+   "ApolloServiceRegistryAutoConfiguration->ApolloServiceRegistryDeregisterApplicationListener",
+   "ApolloServiceRegistryAutoConfiguration->ApolloServiceRegistryProperties",
+   "ApolloServiceRegistryAutoConfiguration->ServiceRegistryRepository",
+   "ApolloServiceRegistryHeartbeatApplicationRunner->ApolloAuditLog",
+   "ApolloServiceRegistryHeartbeatApplicationRunner->ApolloServiceRegistryAutoConfiguration",
+   "ApolloServiceRegistryHeartbeatApplicationRunner->ApolloServiceRegistryProperties",
+   "ApolloServiceRegistryHeartbeatApplicationRunner->DatabaseServiceRegistry",
+   "ApolloServiceRegistryHeartbeatApplicationRunner->EntityManagerUtil",
+   "ApolloServiceRegistryHeartbeatApplicationRunner->InstanceConfigController",
+   "ApolloServiceRegistryProperties->ApolloAuditOperatorSupplier",
+   "ApolloServiceRegistryProperties->ServiceInstance",
+   "ApolloSqlInitializationProperties->DeferredResultWrapper",
+   "App->ServerAppOpenApiService",
+   "AppDTO->BaseDTO",
+   "AppDTO->PermissionOpenApiService",
+   "AppNamespaceController->AppNamespace",
+   "AppNamespaceController->BeanUtils",
+   "AppNamespaceDTO->AppNamespaceController",
+   "AppNamespaceDTO->BaseDTO",
+   "BaseDTO->AppNamespaceDTO",
+   "BaseDTO->GrayReleaseRuleItemTransformer",
+   "BaseDTO->ItemChangeSets",
+   "BaseDTO->ItemDTO",
+   "BizConfig->AdminServiceAuthenticationFilter",
+   "BizConfig->KubernetesDiscoveryService",
+   "CaseInsensitiveMapWrapper->AppNamespaceServiceWithCache",
+   "ClientAuthenticationFilter->AccessKeyUtil",
+   "Cluster->ApolloAuditSpan",
+   "ClusterDTO->Item",
+   "ClusterRepository->Cluster",
+   "CommitRepository->Commit",
+   "CommitRepository->DefaultIncrementalSyncService",
+   "ConfigChangeContentBuilder->AccessKeyDTO",
+   "ConfigChangeContentBuilder->Item",
+   "ConfigController->AppNamespace",
+   "ConfigController->ConfigService",
+   "ConfigController->IncrementalSyncService",
+   "ConfigController->InstanceConfigAuditUtil",
+   "ConfigController->Release",
+   "ConfigFileController->ConfigController",
+   "ConfigFileController->ConfigServiceWithCache",
+   "ConfigFileController->GrayReleaseRulesHolder",
+   "ConfigFileController->NamespaceUtil",
+   "ConfigFileController->ReleaseMessage",
+   "ConfigFileController->WebUtils",
+   "ConfigService->ConfigController",
+   "ConfigService->ReleaseMessageListener",
+   "ConfigServiceAssemblyConfiguration->ApolloDataSourceScriptDatabaseInitializer",
+   "ConfigServiceAutoConfiguration->BizConfig",
+   "ConfigServiceAutoConfiguration->ClientAuthenticationFilter",
+   "ConfigServiceWithCache->Release",
+   "ConfigServiceWithCache->ReleaseMessage",
+   "ConfigServiceWithCache->ReleaseMessageKeyGenerator",
+   "Consumer->ConfigServiceWithCache",
+   "ConsumerAudit->GrayReleaseRulesHolder",
+   "ConsumerAuditRepository->NamespaceLock",
+   "ConsumerAuditUtil->ConsumerAudit",
+   "ConsumerAuditUtil->ConsumerService",
+   "ConsumerAuditUtil->ServiceRegistry",
+   "ConsumerAuthUtil->ConsumerPermissionValidator",
+   "ConsumerAuthenticationFilter->ConsumerAuthUtil",
+   "ConsumerAuthenticationFilter->ConsumerToken",
+   "ConsumerPermissionValidator->AppNamespace",
+   "ConsumerRole->ConsumerRoleRepository",
+   "ConsumerRole->ServerItemOpenApiService",
+   "ConsumerRoleRepository->ConsumerService",
+   "ConsumerService->Consumer",
+   "ConsumerService->ConsumerAuditRepository",
+   "ConsumerService->ConsumerRole",
+   "ConsumerService->PortalManagementController",
+   "ConsumerTokenRepository->ConsumerToken",
+   "DatabaseDiscoveryClientImpl->ApolloServiceDiscoveryProperties",
+   "DatabaseDiscoveryService->DatabaseDiscoveryClient",
+   "DatabaseDiscoveryService->DiscoveryService",
+   "DatabaseMessageSender->ReleaseMessageRepository",
+   "DatabaseMessageSender->ReleaseMessageScanner",
+   "DatabaseServiceRegistry->ApolloAuditSpanContext",
+   "DatabaseServiceRegistry->ApolloAuditUtil",
+   "DatabaseServiceRegistry->AppDTO",
+   "DatabaseServiceRegistry->ServiceInstance",
+   "DatabaseServiceRegistryImpl->ServiceInstance",
+   "DefaultConfigService->ReleaseMessage",
+   "DefaultDiscoveryService->DiscoveryService",
+   "DefaultIncrementalSyncService->IncrementalSyncService",
+   "GlobalDefaultExceptionHandler->AbstractApolloHttpException",
+   "GlobalDefaultExceptionHandler->ConsumerToken",
+   "GrayReleaseRule->GrayReleaseRulesHolder",
+   "GrayReleaseRuleItemDTO->ConsumerRole",
+   "GrayReleaseRuleItemTransformer->GrayReleaseRulesHolder",
+   "GrayReleaseRulesHolder->GrayReleaseRuleItemTransformer",
+   "GrayReleaseRulesHolder->ReleaseMessageKeyGenerator",
+   "GrayReleaseRulesHolder->ReleaseMessageListener",
+   "HomePageController->ApolloAuditLogQueryApiDefaultPreAuthorizer",
+   "HomePageController->ApolloAuditScope",
+   "HomePageController->DiscoveryService",
+   "InstanceConfigAuditUtil->BizConfig",
+   "InstanceConfigController->BeanUtils",
+   "InstanceConfigController->Instance",
+   "InstanceConfigController->InstanceConfig",
+   "InstanceConfigController->InstanceDTO",
+   "InstanceConfigController->Release",
+   "InstanceConfigDTO->AdminServiceAutoConfiguration",
+   "InstanceConfigDTO->ReleaseDTO",
+   "InstanceConfigRepository->InstanceConfig",
+   "InstanceRepository->Instance",
+   "ItemChangeSets->BaseDTO",
+   "ItemChangeSets->ConsumerToken",
+   "ItemChangeSets->NamespaceUnlockAspect",
+   "ItemRepository->Item",
+   "ItemSetController->ItemChangeSets",
+   "KubernetesDiscoveryService->DiscoveryService",
+   "Namespace->NamespaceAcquireLockAspect",
+   "NamespaceAcquireLockAspect->BizConfig",
+   "NamespaceAcquireLockAspect->NamespaceLock",
+   "NamespaceDTO->AccessKeyUtil",
+   "NamespaceDTO->BaseDTO",
+   "NamespaceDTO->BizConfig",
+   "NamespaceLock->NamespaceAcquireLockAspect",
+   "NamespaceLockDTO->EntityManagerUtil",
+   "NamespaceLockRepository->NamespaceLock",
+   "NamespaceUnlockAspect->Item",
+   "NamespaceUtil->AppNamespace",
+   "NamespaceUtil->AppNamespaceServiceWithCache",
+   "NamespaceUtil->NotificationControllerV2",
+   "NotificationController->WatchKeysUtil",
+   "NotificationControllerV2->DeferredResultWrapper",
+   "NotificationControllerV2->EntityManagerUtil",
+   "NotificationControllerV2->ReleaseMessage",
+   "OpType->ApolloAuditLogRecordApi",
+   "OpenApiModelConverters->GrayReleaseRuleItemDTO",
+   "OpenApiModelConverters->InstanceConfigDTO",
+   "OpenApiModelConverters->InstanceDTO",
+   "OpenApiModelConverters->ItemChangeSets",
+   "OpenApiModelConverters->NamespaceLockDTO",
+   "PermissionOpenApiService->ConsumerPermissionValidator",
+   "PermissionOpenApiService->ServerClusterOpenApiService",
+   "PortalManagementController->App",
+   "PortalManagementController->ConsumerToken",
+   "PortalManagementController->NamespaceDTO",
+   "ReleaseDTO->BaseDTO",
+   "ReleaseDTO->ConfigServiceAutoConfiguration",
+   "ReleaseHistoryDTO->BaseDTO",
+   "ReleaseMessage->ConfigFileController",
+   "ReleaseMessage->ConfigServiceAssemblyConfiguration",
+   "ReleaseMessage->DefaultConfigService",
+   "ReleaseMessage->ReleaseMessageListener",
+   "ReleaseMessageListener->ConsumerTokenRepository",
+   "ReleaseMessageListener->NotificationControllerV2",
+   "ReleaseMessageScanner->ReleaseMessageListener",
+   "ReleaseMessageServiceWithCache->AppNamespaceDTO",
+   "ReleaseMessageServiceWithCache->ReleaseMessageListener",
+   "ReleaseMessageServiceWithCache->ReleaseMessageRepository",
+   "ServerAccessKeyOpenApiService->AccessKeyDTO",
+   "ServerAccessKeyOpenApiService->BaseDTO",
+   "ServerAppOpenApiService->App",
+   "ServerAppOpenApiService->RequestPrecondition",
+   "ServerAppOpenApiService->ServerOrganizationOpenApiService",
+   "ServerClusterOpenApiService->ApolloAuditLog",
+   "ServerClusterOpenApiService->ClusterDTO",
+   "ServerClusterOpenApiService->EnvOpenApiService",
+   "ServerEnvOpenApiService->EnvOpenApiService",
+   "ServerItemOpenApiService->InstanceDTO",
+   "ServerItemOpenApiService->OpenApiModelConverters",
+   "ServerNamespaceManagementOpenApiService->ApolloServiceRegistryDeregisterApplicationListener",
+   "ServerNamespaceManagementOpenApiService->AppNamespaceDTO",
+   "ServerNamespaceManagementOpenApiService->BaseDTO",
+   "ServerNamespaceManagementOpenApiService->OpenApiModelConverters",
+   "ServerNamespaceManagementOpenApiService->RequestPrecondition",
+   "ServerOrganizationOpenApiService->OpenApiModelConverters",
+   "ServerPermissionOpenApiService->NamespaceAcquireLockAspect",
+   "ServerPermissionOpenApiService->OpenApiModelConverters",
+   "ServerPermissionOpenApiService->PermissionOpenApiService",
+   "ServerPermissionOpenApiService->ServerAccessKeyOpenApiService",
+   "ServiceException->AbstractApolloHttpException",
+   "ServiceInstance->DatabaseDiscoveryClientAlwaysAddSelfInstanceDecoratorImpl",
+   "ServiceInstance->SpringCloudInnerDiscoveryService",
+   "ServiceRegistryRepository->ConfigFileController",
+   "ServiceRegistryRepository->ReleaseMessage",
+   "ServiceRegistryRepository->ServiceRegistry",
+   "UserController->OpenApiModelConverters",
+   "WatchKeysUtil->AppNamespace",
+   "WatchKeysUtil->AppNamespaceServiceWithCache",
+   "WebUtils->AppNamespaceServiceWithCache"
+  ]
+ },
+ "jabref_t": {
+  "components": {
+   "AbbreviationType": {
+    "file": "src/main/java/org/jabref/gui/journals/AbbreviationType.java"
+   },
+   "AboutDialogViewModel": {
+    "file": "src/main/java/org/jabref/gui/help/AboutDialogViewModel.java"
+   },
+   "AbstractAutomaticFieldEditorTabViewModel": {
+    "file": "src/main/java/org/jabref/gui/edit/automaticfiededitor/AbstractAutomaticFieldEditorTabViewModel.java"
+   },
+   "AbstractPreferenceTabView": {
+    "file": "src/main/java/org/jabref/gui/preferences/AbstractPreferenceTabView.java"
+   },
+   "AbstractPushToApplication": {
+    "file": "src/main/java/org/jabref/gui/push/AbstractPushToApplication.java"
+   },
+   "AbstractViewModel": {
+    "file": "src/main/java/org/jabref/gui/AbstractViewModel.java"
+   },
+   "Action": {
+    "file": "src/main/java/org/jabref/gui/actions/Action.java"
+   },
+   "ActionFactory": {
+    "file": "src/main/java/org/jabref/gui/actions/ActionFactory.java"
+   },
+   "ActionHelper": {
+    "file": "src/main/java/org/jabref/gui/actions/ActionHelper.java"
+   },
+   "ApplicationInsightsLogEvent": {
+    "file": "src/main/java/org/jabref/gui/logging/ApplicationInsightsLogEvent.java"
+   },
+   "ApplicationInsightsWriter": {
+    "file": "src/main/java/org/jabref/gui/logging/ApplicationInsightsWriter.java"
+   },
+   "AttachFileFromURLAction": {
+    "file": "src/main/java/org/jabref/gui/linkedfile/AttachFileFromURLAction.java"
+   },
+   "AutomaticFieldEditorAction": {
+    "file": "src/main/java/org/jabref/gui/edit/automaticfiededitor/AutomaticFieldEditorAction.java"
+   },
+   "AutomaticFieldEditorTab": {
+    "file": "src/main/java/org/jabref/gui/edit/automaticfiededitor/AutomaticFieldEditorTab.java"
+   },
+   "AutomaticFieldEditorViewModel": {
+    "file": "src/main/java/org/jabref/gui/edit/automaticfiededitor/AutomaticFieldEditorViewModel.java"
+   },
+   "BackgroundTask": {
+    "file": "src/main/java/org/jabref/gui/util/BackgroundTask.java"
+   },
+   "BackupUIManager": {
+    "file": "src/main/java/org/jabref/gui/dialogs/BackupUIManager.java"
+   },
+   "BaseDialog": {
+    "file": "src/main/java/org/jabref/gui/util/BaseDialog.java"
+   },
+   "BibEntryTableViewModel": {
+    "file": "src/main/java/org/jabref/gui/maintable/BibEntryTableViewModel.java"
+   },
+   "BibTexStringAdd": {
+    "file": "src/main/java/org/jabref/gui/collab/stringadd/BibTexStringAdd.java"
+   },
+   "BibTexStringAddDetailsView": {
+    "file": "src/main/java/org/jabref/gui/collab/stringadd/BibTexStringAddDetailsView.java"
+   },
+   "BibTexStringDelete": {
+    "file": "src/main/java/org/jabref/gui/collab/stringdelete/BibTexStringDelete.java"
+   },
+   "BibTexStringRename": {
+    "file": "src/main/java/org/jabref/gui/collab/stringrename/BibTexStringRename.java"
+   },
+   "BibTexStringRenameDetailsView": {
+    "file": "src/main/java/org/jabref/gui/collab/stringrename/BibTexStringRenameDetailsView.java"
+   },
+   "BindingsHelper": {
+    "file": "src/main/java/org/jabref/gui/util/BindingsHelper.java"
+   },
+   "CheckForNewEntryTypesAction": {
+    "file": "src/main/java/org/jabref/gui/importer/actions/CheckForNewEntryTypesAction.java"
+   },
+   "CitationKeyPatternPanel": {
+    "file": "src/main/java/org/jabref/gui/commonfxcontrols/CitationKeyPatternPanel.java"
+   },
+   "CitationKeyPatternPanelViewModel": {
+    "file": "src/main/java/org/jabref/gui/commonfxcontrols/CitationKeyPatternPanelViewModel.java"
+   },
+   "CleanupAction": {
+    "file": "src/main/java/org/jabref/gui/cleanup/CleanupAction.java"
+   },
+   "CleanupSingleAction": {
+    "file": "src/main/java/org/jabref/gui/cleanup/CleanupSingleAction.java"
+   },
+   "ClipBoardManager": {
+    "file": "src/main/java/org/jabref/gui/ClipBoardManager.java"
+   },
+   "ConstantsPropertiesView": {
+    "file": "src/main/java/org/jabref/gui/libraryproperties/constants/ConstantsPropertiesView.java"
+   },
+   "ConstantsPropertiesViewModel": {
+    "file": "src/main/java/org/jabref/gui/libraryproperties/constants/ConstantsPropertiesViewModel.java"
+   },
+   "ContentSelectorViewModel": {
+    "file": "src/main/java/org/jabref/gui/libraryproperties/contentselectors/ContentSelectorViewModel.java"
+   },
+   "ControlHelper": {
+    "file": "src/main/java/org/jabref/gui/util/ControlHelper.java"
+   },
+   "CopyCitationAction": {
+    "file": "src/main/java/org/jabref/gui/preview/CopyCitationAction.java"
+   },
+   "CopyDoiUrlAction": {
+    "file": "src/main/java/org/jabref/gui/edit/CopyDoiUrlAction.java"
+   },
+   "CopyOrMoveFieldContentTabView": {
+    "file": "src/main/java/org/jabref/gui/edit/automaticfiededitor/copyormovecontent/CopyOrMoveFieldContentTabView.java"
+   },
+   "CopyOrMoveFieldContentTabViewModel": {
+    "file": "src/main/java/org/jabref/gui/edit/automaticfiededitor/copyormovecontent/CopyOrMoveFieldContentTabViewModel.java"
+   },
+   "CreateModifyExporterDialogViewModel": {
+    "file": "src/main/java/org/jabref/gui/exporter/CreateModifyExporterDialogViewModel.java"
+   },
+   "CustomEntryTypesTab": {
+    "file": "src/main/java/org/jabref/gui/preferences/customentrytypes/CustomEntryTypesTab.java"
+   },
+   "DatabaseChange": {
+    "file": "src/main/java/org/jabref/gui/collab/DatabaseChange.java"
+   },
+   "DatabaseChangeDetailsView": {
+    "file": "src/main/java/org/jabref/gui/collab/DatabaseChangeDetailsView.java"
+   },
+   "DatabaseChangeDetailsViewFactory": {
+    "file": "src/main/java/org/jabref/gui/collab/DatabaseChangeDetailsViewFactory.java"
+   },
+   "DatabaseChangeResolver": {
+    "file": "src/main/java/org/jabref/gui/collab/DatabaseChangeResolver.java"
+   },
+   "DatabaseChangesResolverDialog": {
+    "file": "src/main/java/org/jabref/gui/collab/DatabaseChangesResolverDialog.java"
+   },
+   "DefaultDesktop": {
+    "file": "src/main/java/org/jabref/gui/desktop/os/DefaultDesktop.java"
+   },
+   "DefaultTaskExecutor": {
+    "file": "src/main/java/org/jabref/gui/util/DefaultTaskExecutor.java"
+   },
+   "DeprecatedFieldsTab": {
+    "file": "src/main/java/org/jabref/gui/entryeditor/DeprecatedFieldsTab.java"
+   },
+   "DetectOpenOfficeInstallation": {
+    "file": "src/main/java/org/jabref/gui/openoffice/DetectOpenOfficeInstallation.java"
+   },
+   "Dialog": {
+    "file": "src/main/java/org/jabref/gui/Dialog.java"
+   },
+   "DialogService": {
+    "file": "src/main/java/org/jabref/gui/DialogService.java"
+   },
+   "DirectoryDialogConfiguration": {
+    "file": "src/main/java/org/jabref/gui/util/DirectoryDialogConfiguration.java"
+   },
+   "DocumentViewerView": {
+    "file": "src/main/java/org/jabref/gui/documentviewer/DocumentViewerView.java"
+   },
+   "DocumentViewerViewModel": {
+    "file": "src/main/java/org/jabref/gui/documentviewer/DocumentViewerViewModel.java"
+   },
+   "DownloadFullTextAction": {
+    "file": "src/main/java/org/jabref/gui/externalfiles/DownloadFullTextAction.java"
+   },
+   "DroppingMouseLocation": {
+    "file": "src/main/java/org/jabref/gui/util/DroppingMouseLocation.java"
+   },
+   "EditExistingStudyAction": {
+    "file": "src/main/java/org/jabref/gui/slr/EditExistingStudyAction.java"
+   },
+   "EditExternalFileTypeEntryDialog": {
+    "file": "src/main/java/org/jabref/gui/preferences/externalfiletypes/EditExternalFileTypeEntryDialog.java"
+   },
+   "EditExternalFileTypeViewModel": {
+    "file": "src/main/java/org/jabref/gui/preferences/externalfiletypes/EditExternalFileTypeViewModel.java"
+   },
+   "EditFieldContentViewModel": {
+    "file": "src/main/java/org/jabref/gui/edit/automaticfiededitor/editfieldcontent/EditFieldContentViewModel.java"
+   },
+   "EntryAdd": {
+    "file": "src/main/java/org/jabref/gui/collab/entryadd/EntryAdd.java"
+   },
+   "EntryEditor": {
+    "file": "src/main/java/org/jabref/gui/entryeditor/EntryEditor.java"
+   },
+   "EntryEditorTabViewModel": {
+    "file": "src/main/java/org/jabref/gui/preferences/entryeditor/EntryEditorTabViewModel.java"
+   },
+   "EntryTab": {
+    "file": "src/main/java/org/jabref/gui/preferences/entry/EntryTab.java"
+   },
+   "ExistingStudySearchAction": {
+    "file": "src/main/java/org/jabref/gui/slr/ExistingStudySearchAction.java"
+   },
+   "ExportCommand": {
+    "file": "src/main/java/org/jabref/gui/exporter/ExportCommand.java"
+   },
+   "ExporterViewModel": {
+    "file": "src/main/java/org/jabref/gui/exporter/ExporterViewModel.java"
+   },
+   "ExternalFileSorter": {
+    "file": "src/main/java/org/jabref/gui/externalfiles/ExternalFileSorter.java"
+   },
+   "ExternalFileType": {
+    "file": "src/main/java/org/jabref/gui/externalfiletype/ExternalFileType.java"
+   },
+   "ExternalFileTypeItemViewModel": {
+    "file": "src/main/java/org/jabref/gui/preferences/externalfiletypes/ExternalFileTypeItemViewModel.java"
+   },
+   "ExternalFileTypes": {
+    "file": "src/main/java/org/jabref/gui/externalfiletype/ExternalFileTypes.java"
+   },
+   "ExternalFileTypesTab": {
+    "file": "src/main/java/org/jabref/gui/preferences/externalfiletypes/ExternalFileTypesTab.java"
+   },
+   "ExternalTab": {
+    "file": "src/main/java/org/jabref/gui/preferences/external/ExternalTab.java"
+   },
+   "FXDialog": {
+    "file": "src/main/java/org/jabref/gui/FXDialog.java"
+   },
+   "FieldColumn": {
+    "file": "src/main/java/org/jabref/gui/maintable/columns/FieldColumn.java"
+   },
+   "FieldMergerFactory": {
+    "file": "src/main/java/org/jabref/gui/mergeentries/newmergedialog/fieldsmerger/FieldMergerFactory.java"
+   },
+   "FieldNameCell": {
+    "file": "src/main/java/org/jabref/gui/mergeentries/newmergedialog/cell/FieldNameCell.java"
+   },
+   "FieldRowView": {
+    "file": "src/main/java/org/jabref/gui/mergeentries/newmergedialog/FieldRowView.java"
+   },
+   "FieldRowViewModel": {
+    "file": "src/main/java/org/jabref/gui/mergeentries/newmergedialog/FieldRowViewModel.java"
+   },
+   "FileAnnotationTabViewModel": {
+    "file": "src/main/java/org/jabref/gui/entryeditor/fileannotationtab/FileAnnotationTabViewModel.java"
+   },
+   "FileDialogConfiguration": {
+    "file": "src/main/java/org/jabref/gui/util/FileDialogConfiguration.java"
+   },
+   "FileExtensionViewModel": {
+    "file": "src/main/java/org/jabref/gui/externalfiles/FileExtensionViewModel.java"
+   },
+   "FileFilterUtils": {
+    "file": "src/main/java/org/jabref/gui/externalfiles/FileFilterUtils.java"
+   },
+   "FileHistoryMenu": {
+    "file": "src/main/java/org/jabref/gui/menus/FileHistoryMenu.java"
+   },
+   "FileNodeViewModel": {
+    "file": "src/main/java/org/jabref/gui/util/FileNodeViewModel.java"
+   },
+   "FileTab": {
+    "file": "src/main/java/org/jabref/gui/preferences/file/FileTab.java"
+   },
+   "GeneralPropertiesView": {
+    "file": "src/main/java/org/jabref/gui/libraryproperties/general/GeneralPropertiesView.java"
+   },
+   "GeneralTab": {
+    "file": "src/main/java/org/jabref/gui/preferences/general/GeneralTab.java"
+   },
+   "GeneralTabViewModel": {
+    "file": "src/main/java/org/jabref/gui/preferences/general/GeneralTabViewModel.java"
+   },
+   "GenerateCitationKeyAction": {
+    "file": "src/main/java/org/jabref/gui/citationkeypattern/GenerateCitationKeyAction.java"
+   },
+   "GenerateEntryFromIdDialog": {
+    "file": "src/main/java/org/jabref/gui/importer/GenerateEntryFromIdDialog.java"
+   },
+   "GlobalSearchBar": {
+    "file": "src/main/java/org/jabref/gui/search/GlobalSearchBar.java"
+   },
+   "GlobalSearchResultDialog": {
+    "file": "src/main/java/org/jabref/gui/search/GlobalSearchResultDialog.java"
+   },
+   "Globals": {
+    "file": "src/main/java/org/jabref/gui/Globals.java"
+   },
+   "GrammarBasedSearchRuleDescriber": {
+    "file": "src/main/java/org/jabref/gui/search/rules/describer/GrammarBasedSearchRuleDescriber.java"
+   },
+   "GrobidOptInDialogHelper": {
+    "file": "src/main/java/org/jabref/gui/importer/GrobidOptInDialogHelper.java"
+   },
+   "GroupModeViewModel": {
+    "file": "src/main/java/org/jabref/gui/groups/GroupModeViewModel.java"
+   },
+   "GroupNodeViewModel": {
+    "file": "src/main/java/org/jabref/gui/groups/GroupNodeViewModel.java"
+   },
+   "GroupTreeView": {
+    "file": "src/main/java/org/jabref/gui/groups/GroupTreeView.java"
+   },
+   "GroupTreeViewModel": {
+    "file": "src/main/java/org/jabref/gui/groups/GroupTreeViewModel.java"
+   },
+   "GroupViewMode": {
+    "file": "src/main/java/org/jabref/gui/groups/GroupViewMode.java"
+   },
+   "GroupsTab": {
+    "file": "src/main/java/org/jabref/gui/preferences/groups/GroupsTab.java"
+   },
+   "HelpAction": {
+    "file": "src/main/java/org/jabref/gui/help/HelpAction.java"
+   },
+   "IconTheme": {
+    "file": "src/main/java/org/jabref/gui/icon/IconTheme.java"
+   },
+   "ImportAction": {
+    "file": "src/main/java/org/jabref/gui/importer/ImportAction.java"
+   },
+   "ImportCommand": {
+    "file": "src/main/java/org/jabref/gui/importer/ImportCommand.java"
+   },
+   "ImportExportTab": {
+    "file": "src/main/java/org/jabref/gui/preferences/importexport/ImportExportTab.java"
+   },
+   "ImportHandler": {
+    "file": "src/main/java/org/jabref/gui/externalfiles/ImportHandler.java"
+   },
+   "JabRefAction": {
+    "file": "src/main/java/org/jabref/gui/actions/JabRefAction.java"
+   },
+   "JabRefDesktop": {
+    "file": "src/main/java/org/jabref/gui/desktop/JabRefDesktop.java"
+   },
+   "JabRefDialogService": {
+    "file": "src/main/java/org/jabref/gui/JabRefDialogService.java"
+   },
+   "JabRefFrame": {
+    "file": "src/main/java/org/jabref/gui/JabRefFrame.java"
+   },
+   "JabRefGUI": {
+    "file": "src/main/java/org/jabref/gui/JabRefGUI.java"
+   },
+   "JabRefIcon": {
+    "file": "src/main/java/org/jabref/gui/icon/JabRefIcon.java"
+   },
+   "KeyBinding": {
+    "file": "src/main/java/org/jabref/gui/keyboard/KeyBinding.java"
+   },
+   "KeyBindingCategory": {
+    "file": "src/main/java/org/jabref/gui/keyboard/KeyBindingCategory.java"
+   },
+   "KeyBindingRepository": {
+    "file": "src/main/java/org/jabref/gui/keyboard/KeyBindingRepository.java"
+   },
+   "KeyBindingViewModel": {
+    "file": "src/main/java/org/jabref/gui/preferences/keybindings/KeyBindingViewModel.java"
+   },
+   "LastAutomaticFieldEditorEdit": {
+    "file": "src/main/java/org/jabref/gui/edit/automaticfiededitor/LastAutomaticFieldEditorEdit.java"
+   },
+   "LatexCitationsTabViewModel": {
+    "file": "src/main/java/org/jabref/gui/entryeditor/LatexCitationsTabViewModel.java"
+   },
+   "LibraryTab": {
+    "file": "src/main/java/org/jabref/gui/LibraryTab.java"
+   },
+   "LinkedFilesEditDialogViewModel": {
+    "file": "src/main/java/org/jabref/gui/linkedfile/LinkedFilesEditDialogViewModel.java"
+   },
+   "LinkedFilesTab": {
+    "file": "src/main/java/org/jabref/gui/preferences/linkedfiles/LinkedFilesTab.java"
+   },
+   "LinkedIdentifierColumn": {
+    "file": "src/main/java/org/jabref/gui/maintable/columns/LinkedIdentifierColumn.java"
+   },
+   "Linux": {
+    "file": "src/main/java/org/jabref/gui/desktop/os/Linux.java"
+   },
+   "LookupIdentifierAction": {
+    "file": "src/main/java/org/jabref/gui/importer/fetcher/LookupIdentifierAction.java"
+   },
+   "MainApplication": {
+    "file": "src/main/java/org/jabref/gui/MainApplication.java"
+   },
+   "MainTable": {
+    "file": "src/main/java/org/jabref/gui/maintable/MainTable.java"
+   },
+   "MainTableColumn": {
+    "file": "src/main/java/org/jabref/gui/maintable/columns/MainTableColumn.java"
+   },
+   "MainTableColumnFactory": {
+    "file": "src/main/java/org/jabref/gui/maintable/MainTableColumnFactory.java"
+   },
+   "MainTableColumnModel": {
+    "file": "src/main/java/org/jabref/gui/maintable/MainTableColumnModel.java"
+   },
+   "MainTableHeaderContextMenu": {
+    "file": "src/main/java/org/jabref/gui/maintable/MainTableHeaderContextMenu.java"
+   },
+   "ManageKeywordsAction": {
+    "file": "src/main/java/org/jabref/gui/edit/ManageKeywordsAction.java"
+   },
+   "ManageStudyDefinitionView": {
+    "file": "src/main/java/org/jabref/gui/slr/ManageStudyDefinitionView.java"
+   },
+   "MergeEntriesAction": {
+    "file": "src/main/java/org/jabref/gui/mergeentries/MergeEntriesAction.java"
+   },
+   "MergeTwoEntriesAction": {
+    "file": "src/main/java/org/jabref/gui/mergeentries/MergeTwoEntriesAction.java"
+   },
+   "MergeWithFetchedEntryAction": {
+    "file": "src/main/java/org/jabref/gui/mergeentries/MergeWithFetchedEntryAction.java"
+   },
+   "MetadataChange": {
+    "file": "src/main/java/org/jabref/gui/collab/metedatachange/MetadataChange.java"
+   },
+   "NameDisplayPreferences": {
+    "file": "src/main/java/org/jabref/gui/maintable/NameDisplayPreferences.java"
+   },
+   "NamedCompound": {
+    "file": "src/main/java/org/jabref/gui/undo/NamedCompound.java"
+   },
+   "NativeDesktop": {
+    "file": "src/main/java/org/jabref/gui/desktop/os/NativeDesktop.java"
+   },
+   "NewSubLibraryAction": {
+    "file": "src/main/java/org/jabref/gui/auximport/NewSubLibraryAction.java"
+   },
+   "OSX": {
+    "file": "src/main/java/org/jabref/gui/desktop/os/OSX.java"
+   },
+   "OpenEntryEditorAction": {
+    "file": "src/main/java/org/jabref/gui/entryeditor/OpenEntryEditorAction.java"
+   },
+   "OpenExternalFileAction": {
+    "file": "src/main/java/org/jabref/gui/maintable/OpenExternalFileAction.java"
+   },
+   "OpenFolderAction": {
+    "file": "src/main/java/org/jabref/gui/maintable/OpenFolderAction.java"
+   },
+   "OpenOfficePanel": {
+    "file": "src/main/java/org/jabref/gui/openoffice/OpenOfficePanel.java"
+   },
+   "OpenUrlAction": {
+    "file": "src/main/java/org/jabref/gui/maintable/OpenUrlAction.java"
+   },
+   "OptionalFieldsTab": {
+    "file": "src/main/java/org/jabref/gui/entryeditor/OptionalFieldsTab.java"
+   },
+   "OptionalFieldsTabBase": {
+    "file": "src/main/java/org/jabref/gui/entryeditor/OptionalFieldsTabBase.java"
+   },
+   "OtherFieldsTab": {
+    "file": "src/main/java/org/jabref/gui/entryeditor/OtherFieldsTab.java"
+   },
+   "ParseLatexDialogView": {
+    "file": "src/main/java/org/jabref/gui/texparser/ParseLatexDialogView.java"
+   },
+   "ParseLatexResultView": {
+    "file": "src/main/java/org/jabref/gui/texparser/ParseLatexResultView.java"
+   },
+   "PersistenceVisualStateTable": {
+    "file": "src/main/java/org/jabref/gui/maintable/PersistenceVisualStateTable.java"
+   },
+   "PersonsNameFieldRowView": {
+    "file": "src/main/java/org/jabref/gui/mergeentries/newmergedialog/PersonsNameFieldRowView.java"
+   },
+   "PreambleChangeDetailsView": {
+    "file": "src/main/java/org/jabref/gui/collab/preamblechange/PreambleChangeDetailsView.java"
+   },
+   "PreferenceTabViewModel": {
+    "file": "src/main/java/org/jabref/gui/preferences/PreferenceTabViewModel.java"
+   },
+   "PreferencesDialogView": {
+    "file": "src/main/java/org/jabref/gui/preferences/PreferencesDialogView.java"
+   },
+   "PreferencesDialogViewModel": {
+    "file": "src/main/java/org/jabref/gui/preferences/PreferencesDialogViewModel.java"
+   },
+   "PreferencesTab": {
+    "file": "src/main/java/org/jabref/gui/preferences/PreferencesTab.java"
+   },
+   "PreviewTabViewModel": {
+    "file": "src/main/java/org/jabref/gui/preferences/preview/PreviewTabViewModel.java"
+   },
+   "PreviewViewer": {
+    "file": "src/main/java/org/jabref/gui/preview/PreviewViewer.java"
+   },
+   "PropertiesTab": {
+    "file": "src/main/java/org/jabref/gui/libraryproperties/PropertiesTab.java"
+   },
+   "PropertiesTabViewModel": {
+    "file": "src/main/java/org/jabref/gui/libraryproperties/PropertiesTabViewModel.java"
+   },
+   "ProtectedTermsTabViewModel": {
+    "file": "src/main/java/org/jabref/gui/preferences/protectedterms/ProtectedTermsTabViewModel.java"
+   },
+   "PushToApplicationCommand": {
+    "file": "src/main/java/org/jabref/gui/push/PushToApplicationCommand.java"
+   },
+   "PushToApplicationSettings": {
+    "file": "src/main/java/org/jabref/gui/push/PushToApplicationSettings.java"
+   },
+   "PushToEmacs": {
+    "file": "src/main/java/org/jabref/gui/push/PushToEmacs.java"
+   },
+   "PushToLyx": {
+    "file": "src/main/java/org/jabref/gui/push/PushToLyx.java"
+   },
+   "PushToTexmaker": {
+    "file": "src/main/java/org/jabref/gui/push/PushToTexmaker.java"
+   },
+   "PushToWinEdt": {
+    "file": "src/main/java/org/jabref/gui/push/PushToWinEdt.java"
+   },
+   "RenameFieldTabView": {
+    "file": "src/main/java/org/jabref/gui/edit/automaticfiededitor/renamefield/RenameFieldTabView.java"
+   },
+   "RenameFieldViewModel": {
+    "file": "src/main/java/org/jabref/gui/edit/automaticfiededitor/renamefield/RenameFieldViewModel.java"
+   },
+   "ReplaceStringAction": {
+    "file": "src/main/java/org/jabref/gui/edit/ReplaceStringAction.java"
+   },
+   "ReplaceStringViewModel": {
+    "file": "src/main/java/org/jabref/gui/edit/ReplaceStringViewModel.java"
+   },
+   "RightClickMenu": {
+    "file": "src/main/java/org/jabref/gui/maintable/RightClickMenu.java"
+   },
+   "SaveAction": {
+    "file": "src/main/java/org/jabref/gui/exporter/SaveAction.java"
+   },
+   "SaveDatabaseAction": {
+    "file": "src/main/java/org/jabref/gui/exporter/SaveDatabaseAction.java"
+   },
+   "SavingPropertiesView": {
+    "file": "src/main/java/org/jabref/gui/libraryproperties/saving/SavingPropertiesView.java"
+   },
+   "SavingPropertiesViewModel": {
+    "file": "src/main/java/org/jabref/gui/libraryproperties/saving/SavingPropertiesViewModel.java"
+   },
+   "SearchDescribers": {
+    "file": "src/main/java/org/jabref/gui/search/rules/describer/SearchDescribers.java"
+   },
+   "SearchResultsTable": {
+    "file": "src/main/java/org/jabref/gui/search/SearchResultsTable.java"
+   },
+   "SearchResultsTableDataModel": {
+    "file": "src/main/java/org/jabref/gui/search/SearchResultsTableDataModel.java"
+   },
+   "SendAsEMailAction": {
+    "file": "src/main/java/org/jabref/gui/SendAsEMailAction.java"
+   },
+   "SharedDatabaseLoginDialogView": {
+    "file": "src/main/java/org/jabref/gui/shared/SharedDatabaseLoginDialogView.java"
+   },
+   "ShowPreferencesAction": {
+    "file": "src/main/java/org/jabref/gui/preferences/ShowPreferencesAction.java"
+   },
+   "SidePaneContentFactory": {
+    "file": "src/main/java/org/jabref/gui/sidepane/SidePaneContentFactory.java"
+   },
+   "SidePaneType": {
+    "file": "src/main/java/org/jabref/gui/sidepane/SidePaneType.java"
+   },
+   "SidePaneViewModel": {
+    "file": "src/main/java/org/jabref/gui/sidepane/SidePaneViewModel.java"
+   },
+   "SimpleCommand": {
+    "file": "src/main/java/org/jabref/gui/actions/SimpleCommand.java"
+   },
+   "SlrStudyAndDirectory": {
+    "file": "src/main/java/org/jabref/gui/slr/SlrStudyAndDirectory.java"
+   },
+   "SourceTab": {
+    "file": "src/main/java/org/jabref/gui/entryeditor/SourceTab.java"
+   },
+   "Sources": {
+    "file": "src/main/java/org/jabref/gui/actions/Sources.java"
+   },
+   "SpecialFieldAction": {
+    "file": "src/main/java/org/jabref/gui/specialfields/SpecialFieldAction.java"
+   },
+   "SpecialFieldColumn": {
+    "file": "src/main/java/org/jabref/gui/maintable/columns/SpecialFieldColumn.java"
+   },
+   "SpecialFieldViewModel": {
+    "file": "src/main/java/org/jabref/gui/specialfields/SpecialFieldViewModel.java"
+   },
+   "StandardActions": {
+    "file": "src/main/java/org/jabref/gui/actions/StandardActions.java"
+   },
+   "StandardExternalFileType": {
+    "file": "src/main/java/org/jabref/gui/externalfiletype/StandardExternalFileType.java"
+   },
+   "StartNewStudyAction": {
+    "file": "src/main/java/org/jabref/gui/slr/StartNewStudyAction.java"
+   },
+   "StateManager": {
+    "file": "src/main/java/org/jabref/gui/StateManager.java"
+   },
+   "StudyDatabaseItem": {
+    "file": "src/main/java/org/jabref/gui/slr/StudyDatabaseItem.java"
+   },
+   "StyleSelectDialogView": {
+    "file": "src/main/java/org/jabref/gui/openoffice/StyleSelectDialogView.java"
+   },
+   "StyleSheet": {
+    "file": "src/main/java/org/jabref/gui/theme/StyleSheet.java"
+   },
+   "StyleSheetDataUrl": {
+    "file": "src/main/java/org/jabref/gui/theme/StyleSheetDataUrl.java"
+   },
+   "SuggestionProviders": {
+    "file": "src/main/java/org/jabref/gui/autocompleter/SuggestionProviders.java"
+   },
+   "TableTab": {
+    "file": "src/main/java/org/jabref/gui/preferences/table/TableTab.java"
+   },
+   "TaskExecutor": {
+    "file": "src/main/java/org/jabref/gui/util/TaskExecutor.java"
+   },
+   "Theme": {
+    "file": "src/main/java/org/jabref/gui/theme/Theme.java"
+   },
+   "ThemeManager": {
+    "file": "src/main/java/org/jabref/gui/theme/ThemeManager.java"
+   },
+   "ThreeWayMergeCell": {
+    "file": "src/main/java/org/jabref/gui/mergeentries/newmergedialog/cell/ThreeWayMergeCell.java"
+   },
+   "ThreeWayMergeToolbar": {
+    "file": "src/main/java/org/jabref/gui/mergeentries/newmergedialog/toolbar/ThreeWayMergeToolbar.java"
+   },
+   "ThreeWayMergeView": {
+    "file": "src/main/java/org/jabref/gui/mergeentries/newmergedialog/ThreeWayMergeView.java"
+   },
+   "ThreeWayMergeViewModel": {
+    "file": "src/main/java/org/jabref/gui/mergeentries/newmergedialog/ThreeWayMergeViewModel.java"
+   },
+   "ToggleMergeUnmergeButton": {
+    "file": "src/main/java/org/jabref/gui/mergeentries/newmergedialog/cell/sidebuttons/ToggleMergeUnmergeButton.java"
+   },
+   "TogglePaneAction": {
+    "file": "src/main/java/org/jabref/gui/sidepane/TogglePaneAction.java"
+   },
+   "UndoableAbbreviator": {
+    "file": "src/main/java/org/jabref/gui/journals/UndoableAbbreviator.java"
+   },
+   "UndoableFieldChange": {
+    "file": "src/main/java/org/jabref/gui/undo/UndoableFieldChange.java"
+   },
+   "UndoableInsertEntries": {
+    "file": "src/main/java/org/jabref/gui/undo/UndoableInsertEntries.java"
+   },
+   "UnknownExternalFileType": {
+    "file": "src/main/java/org/jabref/gui/externalfiletype/UnknownExternalFileType.java"
+   },
+   "UnlinkedFilesCrawler": {
+    "file": "src/main/java/org/jabref/gui/externalfiles/UnlinkedFilesCrawler.java"
+   },
+   "UnlinkedFilesDialogViewModel": {
+    "file": "src/main/java/org/jabref/gui/externalfiles/UnlinkedFilesDialogViewModel.java"
+   },
+   "UserDefinedFieldsTab": {
+    "file": "src/main/java/org/jabref/gui/entryeditor/UserDefinedFieldsTab.java"
+   },
+   "ViewModelTreeCellFactory": {
+    "file": "src/main/java/org/jabref/gui/util/ViewModelTreeCellFactory.java"
+   },
+   "Windows": {
+    "file": "src/main/java/org/jabref/gui/desktop/os/Windows.java"
+   },
+   "WriteMetadataToPdfAction": {
+    "file": "src/main/java/org/jabref/gui/exporter/WriteMetadataToPdfAction.java"
+   },
+   "XmpPrivacyTab": {
+    "file": "src/main/java/org/jabref/gui/preferences/xmp/XmpPrivacyTab.java"
+   },
+   "XmpPrivacyTabViewModel": {
+    "file": "src/main/java/org/jabref/gui/preferences/xmp/XmpPrivacyTabViewModel.java"
+   }
+  },
+  "edges": [
+   "AbstractPushToApplication->DialogService",
+   "AbstractPushToApplication->PushToWinEdt",
+   "AbstractViewModel->HelpAction",
+   "AbstractViewModel->Windows",
+   "ActionFactory->JabRefAction",
+   "ActionFactory->ToggleMergeUnmergeButton",
+   "ActionHelper->PreferencesDialogViewModel",
+   "ActionHelper->SpecialFieldAction",
+   "ApplicationInsightsWriter->ApplicationInsightsLogEvent",
+   "ApplicationInsightsWriter->EditExternalFileTypeEntryDialog",
+   "AutomaticFieldEditorTab->RenameFieldTabView",
+   "AutomaticFieldEditorViewModel->CopyOrMoveFieldContentTabView",
+   "BackgroundTask->CitationKeyPatternPanelViewModel",
+   "BackupUIManager->DefaultTaskExecutor",
+   "BibTexStringAdd->NamedCompound",
+   "BibTexStringAdd->ShowPreferencesAction",
+   "BibTexStringRename->DatabaseChange",
+   "BibTexStringRenameDetailsView->BibTexStringRename",
+   "BindingsHelper->GlobalSearchBar",
+   "BindingsHelper->MainTableColumn",
+   "CheckForNewEntryTypesAction->LibraryTab",
+   "CitationKeyPatternPanel->CitationKeyPatternPanelViewModel",
+   "CitationKeyPatternPanel->FileHistoryMenu",
+   "CleanupAction->JabRefFrame",
+   "CleanupAction->LibraryTab",
+   "CleanupAction->SimpleCommand",
+   "CleanupSingleAction->AbstractAutomaticFieldEditorTabViewModel",
+   "CleanupSingleAction->NamedCompound",
+   "ConstantsPropertiesView->PropertiesTab",
+   "ContentSelectorViewModel->PropertiesTabViewModel",
+   "CopyCitationAction->JabRefFrame",
+   "CopyDoiUrlAction->StandardActions",
+   "CopyOrMoveFieldContentTabView->AbstractAutomaticFieldEditorTabViewModel",
+   "CopyOrMoveFieldContentTabView->FileFilterUtils",
+   "CopyOrMoveFieldContentTabViewModel->LastAutomaticFieldEditorEdit",
+   "CreateModifyExporterDialogViewModel->AbstractViewModel",
+   "CreateModifyExporterDialogViewModel->ExporterViewModel",
+   "CustomEntryTypesTab->PreferencesTab",
+   "DatabaseChange->BibTexStringDelete",
+   "DatabaseChange->DatabaseChangeResolver",
+   "DatabaseChangeDetailsViewFactory->BibTexStringAdd",
+   "DatabaseChangeDetailsViewFactory->BibTexStringAddDetailsView",
+   "DatabaseChangeDetailsViewFactory->DatabaseChangeDetailsView",
+   "DatabaseChangeDetailsViewFactory->MetadataChange",
+   "DatabaseChangeDetailsViewFactory->PreambleChangeDetailsView",
+   "DatabaseChangeResolver->UnknownExternalFileType",
+   "DatabaseChangesResolverDialog->ThemeManager",
+   "DefaultDesktop->NativeDesktop",
+   "DefaultDesktop->UndoableAbbreviator",
+   "DefaultTaskExecutor->FieldNameCell",
+   "DefaultTaskExecutor->FileAnnotationTabViewModel",
+   "DeprecatedFieldsTab->ThemeManager",
+   "Dialog->ThreeWayMergeCell",
+   "DialogService->Dialog",
+   "DialogService->GrobidOptInDialogHelper",
+   "DialogService->SendAsEMailAction",
+   "DialogService->SpecialFieldViewModel",
+   "DocumentViewerView->StateManager",
+   "DocumentViewerViewModel->AbstractViewModel",
+   "DownloadFullTextAction->SimpleCommand",
+   "EditExternalFileTypeEntryDialog->BaseDialog",
+   "EditExternalFileTypeViewModel->ExternalFileTypeItemViewModel",
+   "EditFieldContentViewModel->StateManager",
+   "EntryAdd->UndoableInsertEntries",
+   "EntryEditor->ThemeManager",
+   "EntryEditorTabViewModel->PreferenceTabViewModel",
+   "EntryTab->HelpAction",
+   "ExistingStudySearchAction->BackgroundTask",
+   "ExportCommand->SimpleCommand",
+   "ExternalFileTypes->StandardExternalFileType",
+   "ExternalFileTypes->UnknownExternalFileType",
+   "ExternalFileTypesTab->AbstractPreferenceTabView",
+   "ExternalFileTypesTab->OpenFolderAction",
+   "ExternalFileTypesTab->StandardActions",
+   "ExternalTab->DialogService",
+   "FieldColumn->MainTableColumn",
+   "FieldMergerFactory->FieldRowViewModel",
+   "FieldMergerFactory->ThreeWayMergeView",
+   "FieldNameCell->CheckForNewEntryTypesAction",
+   "FieldNameCell->ThreeWayMergeCell",
+   "FieldRowView->ThreeWayMergeViewModel",
+   "FileAnnotationTabViewModel->ClipBoardManager",
+   "FileDialogConfiguration->LinkedFilesEditDialogViewModel",
+   "FileFilterUtils->ExternalFileSorter",
+   "FileFilterUtils->UnlinkedFilesCrawler",
+   "FileHistoryMenu->GenerateEntryFromIdDialog",
+   "FileNodeViewModel->ParseLatexDialogView",
+   "FileTab->DialogService",
+   "GeneralPropertiesView->DialogService",
+   "GeneralTab->GeneralTabViewModel",
+   "GeneralTab->UndoableAbbreviator",
+   "GeneralTabViewModel->StyleSheet",
+   "GenerateCitationKeyAction->BackgroundTask",
+   "GenerateEntryFromIdDialog->TaskExecutor",
+   "GlobalSearchBar->DialogService",
+   "GlobalSearchResultDialog->DatabaseChangeResolver",
+   "GlobalSearchResultDialog->ExportCommand",
+   "GlobalSearchResultDialog->StateManager",
+   "Globals->ImportAction",
+   "GroupModeViewModel->GroupViewMode",
+   "GroupModeViewModel->PropertiesTabViewModel",
+   "GroupNodeViewModel->DroppingMouseLocation",
+   "GroupNodeViewModel->IconTheme",
+   "GroupTreeView->GrammarBasedSearchRuleDescriber",
+   "GroupTreeView->OtherFieldsTab",
+   "GroupTreeView->StateManager",
+   "GroupTreeView->TaskExecutor",
+   "GroupTreeViewModel->DialogService",
+   "GroupViewMode->PreferencesTab",
+   "GroupsTab->AbstractPreferenceTabView",
+   "HelpAction->ConstantsPropertiesViewModel",
+   "ImportAction->GeneralTab",
+   "ImportAction->LibraryTab",
+   "ImportCommand->ActionHelper",
+   "ImportExportTab->DialogService",
+   "JabRefAction->FileExtensionViewModel",
+   "JabRefAction->Sources",
+   "JabRefDesktop->AboutDialogViewModel",
+   "JabRefDesktop->ExternalFileType",
+   "JabRefDialogService->FXDialog",
+   "JabRefDialogService->ReplaceStringViewModel",
+   "JabRefFrame->AutomaticFieldEditorAction",
+   "JabRefFrame->EditExistingStudyAction",
+   "JabRefFrame->GenerateCitationKeyAction",
+   "JabRefFrame->MergeEntriesAction",
+   "JabRefFrame->OpenEntryEditorAction",
+   "JabRefFrame->SaveAction",
+   "JabRefGUI->MainApplication",
+   "JabRefIcon->PushToLyx",
+   "JabRefIcon->PushToTexmaker",
+   "KeyBinding->GeneralTab",
+   "KeyBinding->KeyBindingCategory",
+   "KeyBindingViewModel->KeyBinding",
+   "LatexCitationsTabViewModel->DirectoryDialogConfiguration",
+   "LatexCitationsTabViewModel->ExporterViewModel",
+   "LibraryTab->PreferencesTab",
+   "LibraryTab->WriteMetadataToPdfAction",
+   "LinkedFilesTab->StandardActions",
+   "LinkedIdentifierColumn->MainTableColumnFactory",
+   "Linux->ExternalFileType",
+   "LookupIdentifierAction->BackgroundTask",
+   "LookupIdentifierAction->UndoableFieldChange",
+   "MainTable->ClipBoardManager",
+   "MainTable->ImportHandler",
+   "MainTable->KeyBindingRepository",
+   "MainTableColumnFactory->MainTableHeaderContextMenu",
+   "MainTableColumnModel->LinkedIdentifierColumn",
+   "MainTableHeaderContextMenu->MainTableColumnModel",
+   "ManageKeywordsAction->JabRefFrame",
+   "ManageStudyDefinitionView->DirectoryDialogConfiguration",
+   "ManageStudyDefinitionView->StudyDatabaseItem",
+   "MergeEntriesAction->BibTexStringRenameDetailsView",
+   "MergeTwoEntriesAction->StateManager",
+   "MergeWithFetchedEntryAction->AbbreviationType",
+   "MergeWithFetchedEntryAction->DatabaseChange",
+   "MergeWithFetchedEntryAction->DialogService",
+   "MergeWithFetchedEntryAction->SimpleCommand",
+   "NameDisplayPreferences->SearchResultsTableDataModel",
+   "OSX->ExternalFileType",
+   "OpenEntryEditorAction->ControlHelper",
+   "OpenEntryEditorAction->StateManager",
+   "OpenOfficePanel->DetectOpenOfficeInstallation",
+   "OpenUrlAction->StateManager",
+   "OptionalFieldsTab->SuggestionProviders",
+   "OtherFieldsTab->StateManager",
+   "ParseLatexResultView->ControlHelper",
+   "PersistenceVisualStateTable->GroupTreeView",
+   "PreferencesDialogView->ControlHelper",
+   "PreferencesDialogViewModel->EntryTab",
+   "PreferencesDialogViewModel->FileDialogConfiguration",
+   "PreferencesTab->LinkedFilesTab",
+   "PreviewTabViewModel->TaskExecutor",
+   "PreviewViewer->SidePaneType",
+   "PreviewViewer->StateManager",
+   "ProtectedTermsTabViewModel->DialogService",
+   "ProtectedTermsTabViewModel->ManageStudyDefinitionView",
+   "PushToApplicationCommand->DialogService",
+   "PushToApplicationSettings->DialogService",
+   "PushToEmacs->JabRefIcon",
+   "PushToEmacs->PushToApplicationSettings",
+   "PushToWinEdt->JabRefIcon",
+   "ReplaceStringAction->ActionHelper",
+   "ReplaceStringViewModel->KeyBindingRepository",
+   "ReplaceStringViewModel->LibraryTab",
+   "RightClickMenu->CopyCitationAction",
+   "RightClickMenu->OpenFolderAction",
+   "SaveAction->SimpleCommand",
+   "SaveDatabaseAction->FileHistoryMenu",
+   "SaveDatabaseAction->PreviewTabViewModel",
+   "SavingPropertiesViewModel->SavingPropertiesView",
+   "SearchDescribers->GrammarBasedSearchRuleDescriber",
+   "SearchResultsTable->LatexCitationsTabViewModel",
+   "SearchResultsTable->PersistenceVisualStateTable",
+   "SearchResultsTableDataModel->BibEntryTableViewModel",
+   "SharedDatabaseLoginDialogView->GenerateCitationKeyAction",
+   "SharedDatabaseLoginDialogView->JabRefFrame",
+   "ShowPreferencesAction->JabRefFrame",
+   "SidePaneType->JabRefIcon",
+   "SidePaneType->StyleSheet",
+   "SidePaneViewModel->SidePaneContentFactory",
+   "SimpleCommand->EntryTab",
+   "SimpleCommand->NewSubLibraryAction",
+   "SourceTab->SpecialFieldColumn",
+   "SourceTab->UndoableFieldChange",
+   "SpecialFieldAction->MainTable",
+   "SpecialFieldAction->MainTableColumnFactory",
+   "SpecialFieldAction->SimpleCommand",
+   "SpecialFieldColumn->MainTableColumn",
+   "SpecialFieldViewModel->Action",
+   "SpecialFieldViewModel->SpecialFieldAction",
+   "StandardActions->CopyDoiUrlAction",
+   "StandardExternalFileType->ExternalFileType",
+   "StandardExternalFileType->JabRefDialogService",
+   "StartNewStudyAction->JabRefFrame",
+   "StartNewStudyAction->SlrStudyAndDirectory",
+   "StateManager->BibEntryTableViewModel",
+   "StateManager->BibTexStringAdd",
+   "StateManager->OpenExternalFileAction",
+   "StateManager->RenameFieldViewModel",
+   "StateManager->SearchResultsTableDataModel",
+   "StateManager->SidePaneType",
+   "StateManager->StartNewStudyAction",
+   "StateManager->UserDefinedFieldsTab",
+   "StyleSelectDialogView->PreviewViewer",
+   "StyleSheet->StyleSheetDataUrl",
+   "StyleSheetDataUrl->ExternalFileTypeItemViewModel",
+   "TableTab->MainTableColumnModel",
+   "TaskExecutor->AttachFileFromURLAction",
+   "TaskExecutor->GroupTreeViewModel",
+   "ThemeManager->OptionalFieldsTabBase",
+   "ThemeManager->Theme",
+   "ThreeWayMergeToolbar->ThreeWayMergeView",
+   "ThreeWayMergeView->ExternalFileType",
+   "ThreeWayMergeView->FieldRowView",
+   "ThreeWayMergeView->PersonsNameFieldRowView",
+   "ThreeWayMergeViewModel->AbstractViewModel",
+   "TogglePaneAction->DatabaseChange",
+   "TogglePaneAction->SidePaneType",
+   "TogglePaneAction->StateManager",
+   "UndoableAbbreviator->AbbreviationType",
+   "UndoableFieldChange->CreateModifyExporterDialogViewModel",
+   "UnknownExternalFileType->SharedDatabaseLoginDialogView",
+   "UnlinkedFilesDialogViewModel->FileExtensionViewModel",
+   "ViewModelTreeCellFactory->AutomaticFieldEditorViewModel",
+   "ViewModelTreeCellFactory->JabRefIcon",
+   "Windows->ExternalFileType",
+   "WriteMetadataToPdfAction->OtherFieldsTab",
+   "WriteMetadataToPdfAction->TaskExecutor",
+   "XmpPrivacyTab->OpenOfficePanel",
+   "XmpPrivacyTab->XmpPrivacyTabViewModel"
+  ]
+ },
+ "maven_t": {
+  "components": {
+   "AbstractArtifactResolutionException": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/resolver/AbstractArtifactResolutionException.java"
+   },
+   "AbstractMavenPluginDescriptorSourcedParametersValidator": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/internal/AbstractMavenPluginDescriptorSourcedParametersValidator.java"
+   },
+   "AbstractMavenPluginParametersValidator": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/internal/AbstractMavenPluginParametersValidator.java"
+   },
+   "AbstractMojoExecutionException": {
+    "file": "maven-plugin-api/src/main/java/org/apache/maven/plugin/AbstractMojoExecutionException.java"
+   },
+   "AbstractRepositoryMetadata": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/repository/metadata/AbstractRepositoryMetadata.java"
+   },
+   "AbstractScopeArtifactFilter": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/resolver/filter/AbstractScopeArtifactFilter.java"
+   },
+   "Artifact": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/Artifact.java"
+   },
+   "ArtifactFilter": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/resolver/filter/ArtifactFilter.java"
+   },
+   "ArtifactHandler": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/handler/ArtifactHandler.java"
+   },
+   "ArtifactHandlerManager": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/handler/manager/ArtifactHandlerManager.java"
+   },
+   "ArtifactInstaller": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/installer/ArtifactInstaller.java"
+   },
+   "ArtifactRepository": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/repository/ArtifactRepository.java"
+   },
+   "ArtifactRepositoryLayout": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/repository/layout/ArtifactRepositoryLayout.java"
+   },
+   "ArtifactRepositoryMetadata": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/repository/metadata/ArtifactRepositoryMetadata.java"
+   },
+   "ArtifactRepositoryPolicy": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/repository/ArtifactRepositoryPolicy.java"
+   },
+   "ArtifactResolutionException": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/resolver/ArtifactResolutionException.java"
+   },
+   "ArtifactResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/resolver/ArtifactResolutionRequest.java"
+   },
+   "ArtifactResolutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/resolver/ArtifactResolutionResult.java"
+   },
+   "ArtifactResolver": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/resolver/ArtifactResolver.java"
+   },
+   "ArtifactScopeEnum": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/ArtifactScopeEnum.java"
+   },
+   "ArtifactTransferListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/repository/ArtifactTransferListener.java"
+   },
+   "ArtifactTransferResource": {
+    "file": "maven-core/src/main/java/org/apache/maven/repository/ArtifactTransferResource.java"
+   },
+   "ArtifactUtils": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/ArtifactUtils.java"
+   },
+   "ArtifactVersion": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/versioning/ArtifactVersion.java"
+   },
+   "BaseSlf4jConfiguration": {
+    "file": "maven-embedder/src/main/java/org/apache/maven/cli/logging/BaseSlf4jConfiguration.java"
+   },
+   "BeanConfigurationPathTranslator": {
+    "file": "maven-core/src/main/java/org/apache/maven/configuration/BeanConfigurationPathTranslator.java"
+   },
+   "BeanConfigurationRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/configuration/BeanConfigurationRequest.java"
+   },
+   "BuildSummary": {
+    "file": "maven-core/src/main/java/org/apache/maven/execution/BuildSummary.java"
+   },
+   "CacheUtils": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/CacheUtils.java"
+   },
+   "ClassRealmRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/classrealm/ClassRealmRequest.java"
+   },
+   "ClasspathTransformation": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/metadata/ClasspathTransformation.java"
+   },
+   "CompoundMojoExecutionListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/CompoundMojoExecutionListener.java"
+   },
+   "ConflictResolver": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/legacy/resolver/conflict/ConflictResolver.java"
+   },
+   "ConflictResolverFactory": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/legacy/resolver/conflict/ConflictResolverFactory.java"
+   },
+   "ConsoleMavenTransferListener": {
+    "file": "maven-embedder/src/main/java/org/apache/maven/cli/transfer/ConsoleMavenTransferListener.java"
+   },
+   "ContextEnabled": {
+    "file": "maven-plugin-api/src/main/java/org/apache/maven/plugin/ContextEnabled.java"
+   },
+   "CoreExports": {
+    "file": "maven-core/src/main/java/org/apache/maven/extension/internal/CoreExports.java"
+   },
+   "CyclicDependencyException": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/resolver/CyclicDependencyException.java"
+   },
+   "DebugResolutionListener": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/resolver/DebugResolutionListener.java"
+   },
+   "DefaultArtifact": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/DefaultArtifact.java"
+   },
+   "DefaultArtifactCollector": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/resolver/DefaultArtifactCollector.java"
+   },
+   "DefaultArtifactDescriptorReader": {
+    "file": "maven-resolver-provider/src/main/java/org/apache/maven/repository/internal/DefaultArtifactDescriptorReader.java"
+   },
+   "DefaultArtifactFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/factory/DefaultArtifactFactory.java"
+   },
+   "DefaultArtifactFilterManager": {
+    "file": "maven-core/src/main/java/org/apache/maven/DefaultArtifactFilterManager.java"
+   },
+   "DefaultArtifactInstaller": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/installer/DefaultArtifactInstaller.java"
+   },
+   "DefaultArtifactResolver": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/resolver/DefaultArtifactResolver.java"
+   },
+   "DefaultBeanConfigurationRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/configuration/DefaultBeanConfigurationRequest.java"
+   },
+   "DefaultBuildPluginManager": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/DefaultBuildPluginManager.java"
+   },
+   "DefaultClassRealmRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/classrealm/DefaultClassRealmRequest.java"
+   },
+   "DefaultClasspathTransformation": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultClasspathTransformation.java"
+   },
+   "DefaultConflictResolverFactory": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/legacy/resolver/conflict/DefaultConflictResolverFactory.java"
+   },
+   "DefaultExceptionHandler": {
+    "file": "maven-core/src/main/java/org/apache/maven/exception/DefaultExceptionHandler.java"
+   },
+   "DefaultGraphBuilder": {
+    "file": "maven-core/src/main/java/org/apache/maven/graph/DefaultGraphBuilder.java"
+   },
+   "DefaultGraphConflictResolutionPolicy": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/metadata/DefaultGraphConflictResolutionPolicy.java"
+   },
+   "DefaultJavaToolChain": {
+    "file": "maven-core/src/main/java/org/apache/maven/toolchain/java/DefaultJavaToolChain.java"
+   },
+   "DefaultLegacyArtifactCollector": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/legacy/resolver/DefaultLegacyArtifactCollector.java"
+   },
+   "DefaultLifecycleExecutor": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/DefaultLifecycleExecutor.java"
+   },
+   "DefaultMaven": {
+    "file": "maven-core/src/main/java/org/apache/maven/DefaultMaven.java"
+   },
+   "DefaultMavenExecutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/execution/DefaultMavenExecutionRequest.java"
+   },
+   "DefaultMavenExecutionRequestPopulator": {
+    "file": "maven-core/src/main/java/org/apache/maven/execution/DefaultMavenExecutionRequestPopulator.java"
+   },
+   "DefaultMavenPluginManager": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/internal/DefaultMavenPluginManager.java"
+   },
+   "DefaultMetadataResolutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/repository/legacy/metadata/DefaultMetadataResolutionRequest.java"
+   },
+   "DefaultModelResolver": {
+    "file": "maven-resolver-provider/src/main/java/org/apache/maven/repository/internal/DefaultModelResolver.java"
+   },
+   "DefaultModelUrlNormalizer": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/path/DefaultModelUrlNormalizer.java"
+   },
+   "DefaultModelVersionProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/interpolation/DefaultModelVersionProcessor.java"
+   },
+   "DefaultPluginConfigurationExpander": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/plugin/DefaultPluginConfigurationExpander.java"
+   },
+   "DefaultPluginDependenciesResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/internal/DefaultPluginDependenciesResolver.java"
+   },
+   "DefaultPluginDescriptorCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/DefaultPluginDescriptorCache.java"
+   },
+   "DefaultPluginManager": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/internal/DefaultPluginManager.java"
+   },
+   "DefaultPluginPrefixResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/prefix/internal/DefaultPluginPrefixResult.java"
+   },
+   "DefaultPluginRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/DefaultPluginRealmCache.java"
+   },
+   "DefaultPluginVersionResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/version/internal/DefaultPluginVersionResolver.java"
+   },
+   "DefaultProjectDependencyGraph": {
+    "file": "maven-core/src/main/java/org/apache/maven/graph/DefaultProjectDependencyGraph.java"
+   },
+   "DefaultReportingConverter": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/plugin/DefaultReportingConverter.java"
+   },
+   "DefaultRepositoryMetadataManager": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/repository/metadata/DefaultRepositoryMetadataManager.java"
+   },
+   "DefaultRepositorySystemSessionFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/internal/aether/DefaultRepositorySystemSessionFactory.java"
+   },
+   "DefaultSettingsBuildingRequest": {
+    "file": "maven-settings-builder/src/main/java/org/apache/maven/settings/building/DefaultSettingsBuildingRequest.java"
+   },
+   "DefaultSettingsDecrypter": {
+    "file": "maven-settings-builder/src/main/java/org/apache/maven/settings/crypto/DefaultSettingsDecrypter.java"
+   },
+   "DefaultSettingsDecryptionResult": {
+    "file": "maven-settings-builder/src/main/java/org/apache/maven/settings/crypto/DefaultSettingsDecryptionResult.java"
+   },
+   "DefaultSettingsProblemCollector": {
+    "file": "maven-settings-builder/src/main/java/org/apache/maven/settings/building/DefaultSettingsProblemCollector.java"
+   },
+   "DefaultSettingsValidator": {
+    "file": "maven-settings-builder/src/main/java/org/apache/maven/settings/validation/DefaultSettingsValidator.java"
+   },
+   "DefaultToolchain": {
+    "file": "maven-core/src/main/java/org/apache/maven/toolchain/DefaultToolchain.java"
+   },
+   "DefaultToolchainManager": {
+    "file": "maven-core/src/main/java/org/apache/maven/toolchain/DefaultToolchainManager.java"
+   },
+   "DefaultUpdateCheckManager": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/legacy/DefaultUpdateCheckManager.java"
+   },
+   "DefaultVersionRangeResolver": {
+    "file": "maven-resolver-provider/src/main/java/org/apache/maven/repository/internal/DefaultVersionRangeResolver.java"
+   },
+   "DependencyResolutionRequiredException": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/DependencyResolutionRequiredException.java"
+   },
+   "DeprecatedCoreExpressionValidator": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/internal/DeprecatedCoreExpressionValidator.java"
+   },
+   "EventDispatcher": {
+    "file": "maven-core/src/main/java/org/apache/maven/monitor/event/EventDispatcher.java"
+   },
+   "EventMonitor": {
+    "file": "maven-core/src/main/java/org/apache/maven/monitor/event/EventMonitor.java"
+   },
+   "ExceptionHandler": {
+    "file": "maven-core/src/main/java/org/apache/maven/exception/ExceptionHandler.java"
+   },
+   "ExcludesArtifactFilter": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/resolver/filter/ExcludesArtifactFilter.java"
+   },
+   "ExclusionArtifactFilter": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/resolver/filter/ExclusionArtifactFilter.java"
+   },
+   "ExecutionEvent": {
+    "file": "maven-core/src/main/java/org/apache/maven/execution/ExecutionEvent.java"
+   },
+   "ExecutionEventLogger": {
+    "file": "maven-embedder/src/main/java/org/apache/maven/cli/event/ExecutionEventLogger.java"
+   },
+   "FilteredProjectDependencyGraph": {
+    "file": "maven-core/src/main/java/org/apache/maven/graph/FilteredProjectDependencyGraph.java"
+   },
+   "FlatRepositoryLayout": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/repository/layout/FlatRepositoryLayout.java"
+   },
+   "GraphConflictResolutionException": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/metadata/GraphConflictResolutionException.java"
+   },
+   "GraphConflictResolutionPolicy": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/metadata/GraphConflictResolutionPolicy.java"
+   },
+   "GraphConflictResolver": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/metadata/GraphConflictResolver.java"
+   },
+   "GroupRepositoryMetadata": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/repository/metadata/GroupRepositoryMetadata.java"
+   },
+   "IncludesArtifactFilter": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/resolver/filter/IncludesArtifactFilter.java"
+   },
+   "InternalErrorException": {
+    "file": "maven-core/src/main/java/org/apache/maven/InternalErrorException.java"
+   },
+   "InvalidVersionSpecificationException": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/versioning/InvalidVersionSpecificationException.java"
+   },
+   "InversionArtifactFilter": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/resolver/filter/InversionArtifactFilter.java"
+   },
+   "JavaToolchain": {
+    "file": "maven-core/src/main/java/org/apache/maven/toolchain/java/JavaToolchain.java"
+   },
+   "JavaToolchainFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/toolchain/java/JavaToolchainFactory.java"
+   },
+   "JavaToolchainImpl": {
+    "file": "maven-core/src/main/java/org/apache/maven/toolchain/java/JavaToolchainImpl.java"
+   },
+   "JdkPrefixProfileActivator": {
+    "file": "maven-compat/src/main/java/org/apache/maven/profiles/activation/JdkPrefixProfileActivator.java"
+   },
+   "LegacyArtifactCollector": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/legacy/resolver/LegacyArtifactCollector.java"
+   },
+   "LegacyLocalRepositoryManager": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/repository/LegacyLocalRepositoryManager.java"
+   },
+   "LegacyRepositorySystem": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/legacy/LegacyRepositorySystem.java"
+   },
+   "LifecycleExecutor": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/LifecycleExecutor.java"
+   },
+   "LocalArtifactRepository": {
+    "file": "maven-core/src/main/java/org/apache/maven/repository/LocalArtifactRepository.java"
+   },
+   "LocalRepositoryNotAccessibleException": {
+    "file": "maven-core/src/main/java/org/apache/maven/repository/LocalRepositoryNotAccessibleException.java"
+   },
+   "LocalSnapshotMetadata": {
+    "file": "maven-resolver-provider/src/main/java/org/apache/maven/repository/internal/LocalSnapshotMetadata.java"
+   },
+   "MavenArtifact": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/legacy/MavenArtifact.java"
+   },
+   "MavenArtifactMetadata": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/MavenArtifactMetadata.java"
+   },
+   "MavenArtifactRepository": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/repository/MavenArtifactRepository.java"
+   },
+   "MavenChainedWorkspaceReader": {
+    "file": "maven-core/src/main/java/org/apache/maven/internal/aether/MavenChainedWorkspaceReader.java"
+   },
+   "MavenCli": {
+    "file": "maven-embedder/src/main/java/org/apache/maven/cli/MavenCli.java"
+   },
+   "MavenExecutionException": {
+    "file": "maven-core/src/main/java/org/apache/maven/MavenExecutionException.java"
+   },
+   "MavenExecutionPlan": {
+    "file": "maven-core/src/main/java/org/apache/maven/lifecycle/MavenExecutionPlan.java"
+   },
+   "MavenExecutionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/execution/MavenExecutionRequest.java"
+   },
+   "MavenExecutionRequestPopulator": {
+    "file": "maven-core/src/main/java/org/apache/maven/execution/MavenExecutionRequestPopulator.java"
+   },
+   "MavenExecutionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/execution/MavenExecutionResult.java"
+   },
+   "MavenMetadata": {
+    "file": "maven-resolver-provider/src/main/java/org/apache/maven/repository/internal/MavenMetadata.java"
+   },
+   "MavenRepositorySystem": {
+    "file": "maven-core/src/main/java/org/apache/maven/bridge/MavenRepositorySystem.java"
+   },
+   "MavenScopeDependenciesValidator": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/internal/MavenScopeDependenciesValidator.java"
+   },
+   "MavenSession": {
+    "file": "maven-core/src/main/java/org/apache/maven/execution/MavenSession.java"
+   },
+   "MavenSnapshotMetadata": {
+    "file": "maven-resolver-provider/src/main/java/org/apache/maven/repository/internal/MavenSnapshotMetadata.java"
+   },
+   "MavenWorkspaceReader": {
+    "file": "maven-resolver-provider/src/main/java/org/apache/maven/repository/internal/MavenWorkspaceReader.java"
+   },
+   "MetadataBridge": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/repository/metadata/MetadataBridge.java"
+   },
+   "MetadataGraphEdge": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraphEdge.java"
+   },
+   "MetadataGraphNode": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/MetadataGraphNode.java"
+   },
+   "MetadataGraphVertex": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataGraphVertex.java"
+   },
+   "MetadataTreeNode": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/metadata/MetadataTreeNode.java"
+   },
+   "MissingModuleException": {
+    "file": "maven-core/src/main/java/org/apache/maven/MissingModuleException.java"
+   },
+   "ModelVersionProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/interpolation/ModelVersionProcessor.java"
+   },
+   "MojoDescriptor": {
+    "file": "maven-plugin-api/src/main/java/org/apache/maven/plugin/descriptor/MojoDescriptor.java"
+   },
+   "MojoExecution": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/MojoExecution.java"
+   },
+   "MojoExecutionEvent": {
+    "file": "maven-core/src/main/java/org/apache/maven/execution/MojoExecutionEvent.java"
+   },
+   "MojoExecutionException": {
+    "file": "maven-plugin-api/src/main/java/org/apache/maven/plugin/MojoExecutionException.java"
+   },
+   "MojoFailureException": {
+    "file": "maven-plugin-api/src/main/java/org/apache/maven/plugin/MojoFailureException.java"
+   },
+   "NewestConflictResolver": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/legacy/resolver/conflict/NewestConflictResolver.java"
+   },
+   "OldestConflictResolver": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/legacy/resolver/conflict/OldestConflictResolver.java"
+   },
+   "OverConstrainedVersionException": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/versioning/OverConstrainedVersionException.java"
+   },
+   "Parameter": {
+    "file": "maven-plugin-api/src/main/java/org/apache/maven/plugin/descriptor/Parameter.java"
+   },
+   "PluginConfigurationExpander": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/plugin/PluginConfigurationExpander.java"
+   },
+   "PluginDependencyResolutionListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/internal/PluginDependencyResolutionListener.java"
+   },
+   "PluginDescriptor": {
+    "file": "maven-plugin-api/src/main/java/org/apache/maven/plugin/descriptor/PluginDescriptor.java"
+   },
+   "PluginDescriptorBuilder": {
+    "file": "maven-plugin-api/src/main/java/org/apache/maven/plugin/descriptor/PluginDescriptorBuilder.java"
+   },
+   "PluginDescriptorCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/PluginDescriptorCache.java"
+   },
+   "PluginManager": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/PluginManager.java"
+   },
+   "PluginManagerException": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/PluginManagerException.java"
+   },
+   "PluginParameterException": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/PluginParameterException.java"
+   },
+   "PluginParameterExpressionEvaluator": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/PluginParameterExpressionEvaluator.java"
+   },
+   "PluginPrefixResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/prefix/PluginPrefixResult.java"
+   },
+   "PluginRealmCache": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/PluginRealmCache.java"
+   },
+   "PluginValidationManager": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/PluginValidationManager.java"
+   },
+   "PluginVersionRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/version/PluginVersionRequest.java"
+   },
+   "PluginVersionResolver": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/version/PluginVersionResolver.java"
+   },
+   "PluginVersionResult": {
+    "file": "maven-core/src/main/java/org/apache/maven/plugin/version/PluginVersionResult.java"
+   },
+   "ProfileActivationContext": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/profile/ProfileActivationContext.java"
+   },
+   "ProfileSelector": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/profile/ProfileSelector.java"
+   },
+   "ProjectDependencyGraph": {
+    "file": "maven-core/src/main/java/org/apache/maven/execution/ProjectDependencyGraph.java"
+   },
+   "ProjectExecutionEvent": {
+    "file": "maven-core/src/main/java/org/apache/maven/execution/ProjectExecutionEvent.java"
+   },
+   "ProjectExecutionListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/execution/ProjectExecutionListener.java"
+   },
+   "Proxy": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/repository/Proxy.java"
+   },
+   "ReactorManager": {
+    "file": "maven-core/src/main/java/org/apache/maven/execution/ReactorManager.java"
+   },
+   "ReactorReader": {
+    "file": "maven-core/src/main/java/org/apache/maven/ReactorReader.java"
+   },
+   "RemoteSnapshotMetadata": {
+    "file": "maven-resolver-provider/src/main/java/org/apache/maven/repository/internal/RemoteSnapshotMetadata.java"
+   },
+   "RemoteSnapshotMetadataGenerator": {
+    "file": "maven-resolver-provider/src/main/java/org/apache/maven/repository/internal/RemoteSnapshotMetadataGenerator.java"
+   },
+   "ReportingConverter": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/plugin/ReportingConverter.java"
+   },
+   "RepositoryMetadata": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/repository/metadata/RepositoryMetadata.java"
+   },
+   "RepositoryMetadataManager": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/repository/metadata/RepositoryMetadataManager.java"
+   },
+   "RepositoryRequest": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/repository/RepositoryRequest.java"
+   },
+   "RepositorySystem": {
+    "file": "maven-core/src/main/java/org/apache/maven/repository/RepositorySystem.java"
+   },
+   "RepositoryUtils": {
+    "file": "maven-core/src/main/java/org/apache/maven/RepositoryUtils.java"
+   },
+   "Requirement": {
+    "file": "maven-plugin-api/src/main/java/org/apache/maven/plugin/descriptor/Requirement.java"
+   },
+   "ResolutionListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/resolver/ResolutionListener.java"
+   },
+   "ResolutionListenerForDepMgmt": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/resolver/ResolutionListenerForDepMgmt.java"
+   },
+   "ResolutionNode": {
+    "file": "maven-core/src/main/java/org/apache/maven/artifact/resolver/ResolutionNode.java"
+   },
+   "Restriction": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/versioning/Restriction.java"
+   },
+   "ReverseTreeRepositoryListener": {
+    "file": "maven-core/src/main/java/org/apache/maven/internal/aether/ReverseTreeRepositoryListener.java"
+   },
+   "SettingsBuilder": {
+    "file": "maven-settings-builder/src/main/java/org/apache/maven/settings/building/SettingsBuilder.java"
+   },
+   "SettingsBuildingRequest": {
+    "file": "maven-settings-builder/src/main/java/org/apache/maven/settings/building/SettingsBuildingRequest.java"
+   },
+   "SettingsBuildingResult": {
+    "file": "maven-settings-builder/src/main/java/org/apache/maven/settings/building/SettingsBuildingResult.java"
+   },
+   "SettingsProblem": {
+    "file": "maven-settings-builder/src/main/java/org/apache/maven/settings/building/SettingsProblem.java"
+   },
+   "SettingsSource": {
+    "file": "maven-settings-builder/src/main/java/org/apache/maven/settings/building/SettingsSource.java"
+   },
+   "SettingsXmlConfigurationProcessor": {
+    "file": "maven-embedder/src/main/java/org/apache/maven/cli/configuration/SettingsXmlConfigurationProcessor.java"
+   },
+   "Slf4jConfiguration": {
+    "file": "maven-embedder/src/main/java/org/apache/maven/cli/logging/Slf4jConfiguration.java"
+   },
+   "SnapshotArtifactRepositoryMetadata": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/repository/metadata/SnapshotArtifactRepositoryMetadata.java"
+   },
+   "SnapshotMetadataGeneratorFactory": {
+    "file": "maven-resolver-provider/src/main/java/org/apache/maven/repository/internal/SnapshotMetadataGeneratorFactory.java"
+   },
+   "Source": {
+    "file": "maven-builder-support/src/main/java/org/apache/maven/building/Source.java"
+   },
+   "Toolchain": {
+    "file": "maven-core/src/main/java/org/apache/maven/toolchain/Toolchain.java"
+   },
+   "ToolchainFactory": {
+    "file": "maven-core/src/main/java/org/apache/maven/toolchain/ToolchainFactory.java"
+   },
+   "ToolchainManager": {
+    "file": "maven-core/src/main/java/org/apache/maven/toolchain/ToolchainManager.java"
+   },
+   "ToolchainManagerPrivate": {
+    "file": "maven-core/src/main/java/org/apache/maven/toolchain/ToolchainManagerPrivate.java"
+   },
+   "ToolchainPrivate": {
+    "file": "maven-core/src/main/java/org/apache/maven/toolchain/ToolchainPrivate.java"
+   },
+   "TransferResourceIdentifier": {
+    "file": "maven-embedder/src/main/java/org/apache/maven/cli/transfer/TransferResourceIdentifier.java"
+   },
+   "TypeArtifactFilter": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/resolver/filter/TypeArtifactFilter.java"
+   },
+   "UpdateCheckManager": {
+    "file": "maven-compat/src/main/java/org/apache/maven/repository/legacy/UpdateCheckManager.java"
+   },
+   "UrlNormalizer": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/path/UrlNormalizer.java"
+   },
+   "UrlNormalizingPostProcessor": {
+    "file": "maven-model-builder/src/main/java/org/apache/maven/model/interpolation/UrlNormalizingPostProcessor.java"
+   },
+   "UrlSettingsSource": {
+    "file": "maven-settings-builder/src/main/java/org/apache/maven/settings/building/UrlSettingsSource.java"
+   },
+   "UrlSource": {
+    "file": "maven-builder-support/src/main/java/org/apache/maven/building/UrlSource.java"
+   },
+   "VersionRange": {
+    "file": "maven-artifact/src/main/java/org/apache/maven/artifact/versioning/VersionRange.java"
+   },
+   "WarningResolutionListener": {
+    "file": "maven-compat/src/main/java/org/apache/maven/artifact/resolver/WarningResolutionListener.java"
+   }
+  },
+  "edges": [
+   "AbstractMavenPluginDescriptorSourcedParametersValidator->AbstractMavenPluginParametersValidator",
+   "AbstractMojoExecutionException->MojoFailureException",
+   "AbstractRepositoryMetadata->RepositoryMetadata",
+   "AbstractScopeArtifactFilter->ArtifactFilter",
+   "AbstractScopeArtifactFilter->DefaultPluginRealmCache",
+   "Artifact->ArtifactFilter",
+   "Artifact->ArtifactHandler",
+   "Artifact->ArtifactRepositoryMetadata",
+   "Artifact->DependencyResolutionRequiredException",
+   "Artifact->MavenChainedWorkspaceReader",
+   "Artifact->MavenRepositorySystem",
+   "Artifact->TypeArtifactFilter",
+   "ArtifactHandler->MojoDescriptor",
+   "ArtifactHandlerManager->DefaultRepositorySystemSessionFactory",
+   "ArtifactInstaller->Artifact",
+   "ArtifactInstaller->ArtifactRepository",
+   "ArtifactRepository->AbstractArtifactResolutionException",
+   "ArtifactRepository->Artifact",
+   "ArtifactRepository->PluginRealmCache",
+   "ArtifactRepositoryLayout->ArtifactRepository",
+   "ArtifactResolutionRequest->ArtifactRepository",
+   "ArtifactResolutionRequest->DefaultMetadataResolutionRequest",
+   "ArtifactResolutionRequest->ResolutionListener",
+   "ArtifactResolutionResult->Artifact",
+   "ArtifactResolutionResult->CyclicDependencyException",
+   "ArtifactResolver->ArtifactRepository",
+   "ArtifactResolver->ArtifactResolutionResult",
+   "ArtifactScopeEnum->MetadataGraphVertex",
+   "ArtifactTransferResource->MavenArtifact",
+   "BaseSlf4jConfiguration->Slf4jConfiguration",
+   "BeanConfigurationPathTranslator->ContextEnabled",
+   "BeanConfigurationPathTranslator->MavenExecutionRequest",
+   "BuildSummary->MavenExecutionResult",
+   "ClasspathTransformation->ArtifactScopeEnum",
+   "ClasspathTransformation->VersionRange",
+   "CompoundMojoExecutionListener->MojoExecutionEvent",
+   "ConflictResolver->DefaultLegacyArtifactCollector",
+   "ConflictResolver->DefaultSettingsBuildingRequest",
+   "ConflictResolverFactory->ConflictResolver",
+   "ConsoleMavenTransferListener->MavenCli",
+   "ContextEnabled->ArtifactUtils",
+   "DebugResolutionListener->ResolutionListenerForDepMgmt",
+   "DefaultArtifact->ArtifactFilter",
+   "DefaultArtifact->RepositoryUtils",
+   "DefaultArtifactCollector->DefaultLegacyArtifactCollector",
+   "DefaultArtifactFactory->ProfileActivationContext",
+   "DefaultArtifactFactory->VersionRange",
+   "DefaultArtifactFilterManager->ArtifactResolutionResult",
+   "DefaultArtifactFilterManager->CoreExports",
+   "DefaultArtifactFilterManager->DefaultConflictResolverFactory",
+   "DefaultArtifactInstaller->Artifact",
+   "DefaultArtifactInstaller->ArtifactRepository",
+   "DefaultArtifactResolver->ArtifactResolutionException",
+   "DefaultArtifactResolver->ArtifactResolutionRequest",
+   "DefaultArtifactResolver->ArtifactResolutionResult",
+   "DefaultArtifactResolver->ArtifactResolver",
+   "DefaultArtifactResolver->DebugResolutionListener",
+   "DefaultArtifactResolver->LegacyArtifactCollector",
+   "DefaultArtifactResolver->SnapshotArtifactRepositoryMetadata",
+   "DefaultBeanConfigurationRequest->BeanConfigurationPathTranslator",
+   "DefaultBeanConfigurationRequest->BeanConfigurationRequest",
+   "DefaultClassRealmRequest->ClassRealmRequest",
+   "DefaultClassRealmRequest->PluginVersionResolver",
+   "DefaultClasspathTransformation->GraphConflictResolutionException",
+   "DefaultClasspathTransformation->GraphConflictResolver",
+   "DefaultConflictResolverFactory->ConflictResolverFactory",
+   "DefaultExceptionHandler->ExceptionHandler",
+   "DefaultGraphBuilder->DefaultProjectDependencyGraph",
+   "DefaultGraphBuilder->MavenSession",
+   "DefaultGraphConflictResolutionPolicy->GraphConflictResolutionPolicy",
+   "DefaultGraphConflictResolutionPolicy->MetadataGraphEdge",
+   "DefaultJavaToolChain->JavaToolchainImpl",
+   "DefaultLegacyArtifactCollector->ArtifactResolutionRequest",
+   "DefaultLegacyArtifactCollector->ArtifactVersion",
+   "DefaultLegacyArtifactCollector->DefaultMetadataResolutionRequest",
+   "DefaultLifecycleExecutor->MavenExecutionPlan",
+   "DefaultLifecycleExecutor->MojoExecution",
+   "DefaultMaven->DefaultRepositorySystemSessionFactory",
+   "DefaultMaven->InternalErrorException",
+   "DefaultMaven->MavenChainedWorkspaceReader",
+   "DefaultMaven->ProjectDependencyGraph",
+   "DefaultMavenExecutionRequest->ArtifactRepository",
+   "DefaultMavenExecutionRequestPopulator->MavenExecutionRequest",
+   "DefaultMavenExecutionRequestPopulator->MavenExecutionRequestPopulator",
+   "DefaultMavenExecutionRequestPopulator->MavenRepositorySystem",
+   "DefaultMavenPluginManager->ContextEnabled",
+   "DefaultMavenPluginManager->PluginManagerException",
+   "DefaultMavenPluginManager->PluginRealmCache",
+   "DefaultMetadataResolutionRequest->ArtifactRepository",
+   "DefaultModelResolver->DefaultArtifactDescriptorReader",
+   "DefaultModelUrlNormalizer->UrlNormalizer",
+   "DefaultModelVersionProcessor->ModelVersionProcessor",
+   "DefaultPluginDependenciesResolver->Artifact",
+   "DefaultPluginDescriptorCache->PluginDescriptorCache",
+   "DefaultPluginManager->PluginPrefixResult",
+   "DefaultPluginPrefixResult->ArtifactRepository",
+   "DefaultPluginRealmCache->ArtifactResolutionException",
+   "DefaultPluginRealmCache->CacheUtils",
+   "DefaultProjectDependencyGraph->InvalidVersionSpecificationException",
+   "DefaultReportingConverter->ReportingConverter",
+   "DefaultRepositorySystemSessionFactory->DefaultArtifact",
+   "DefaultRepositorySystemSessionFactory->DefaultPluginManager",
+   "DefaultSettingsBuildingRequest->ProjectExecutionEvent",
+   "DefaultSettingsBuildingRequest->SettingsSource",
+   "DefaultSettingsDecrypter->DefaultSettingsDecryptionResult",
+   "DefaultSettingsDecrypter->MavenWorkspaceReader",
+   "DefaultSettingsDecryptionResult->DefaultRepositorySystemSessionFactory",
+   "DefaultSettingsProblemCollector->SettingsProblem",
+   "DefaultSettingsValidator->Proxy",
+   "DefaultToolchain->Toolchain",
+   "DefaultToolchain->ToolchainPrivate",
+   "DefaultToolchainManager->PluginDescriptor",
+   "DefaultToolchainManager->ReactorManager",
+   "DefaultToolchainManager->ToolchainFactory",
+   "DefaultVersionRangeResolver->DebugResolutionListener",
+   "DefaultVersionRangeResolver->InvalidVersionSpecificationException",
+   "DefaultVersionRangeResolver->Toolchain",
+   "DeprecatedCoreExpressionValidator->PluginValidationManager",
+   "EventDispatcher->EventMonitor",
+   "ExcludesArtifactFilter->IncludesArtifactFilter",
+   "ExcludesArtifactFilter->MetadataGraphNode",
+   "ExclusionArtifactFilter->ArtifactFilter",
+   "ExecutionEvent->DefaultSettingsBuildingRequest",
+   "ExecutionEvent->MavenSession",
+   "ExecutionEventLogger->MavenExecutionResult",
+   "ExecutionEventLogger->MavenSession",
+   "FilteredProjectDependencyGraph->ArtifactInstaller",
+   "FilteredProjectDependencyGraph->MavenExecutionResult",
+   "FilteredProjectDependencyGraph->ProjectDependencyGraph",
+   "FlatRepositoryLayout->ArtifactRepository",
+   "GroupRepositoryMetadata->ArtifactRepository",
+   "IncludesArtifactFilter->ProfileActivationContext",
+   "IncludesArtifactFilter->ResolutionListenerForDepMgmt",
+   "InversionArtifactFilter->Artifact",
+   "InversionArtifactFilter->ExecutionEventLogger",
+   "InversionArtifactFilter->Source",
+   "JavaToolchain->DefaultSettingsBuildingRequest",
+   "JavaToolchain->Toolchain",
+   "JavaToolchainFactory->DefaultArtifactCollector",
+   "JavaToolchainFactory->DefaultJavaToolChain",
+   "JavaToolchainFactory->DefaultToolchain",
+   "JdkPrefixProfileActivator->InvalidVersionSpecificationException",
+   "LegacyLocalRepositoryManager->ArtifactRepositoryLayout",
+   "LegacyLocalRepositoryManager->DefaultArtifactResolver",
+   "LegacyRepositorySystem->ArtifactRepositoryLayout",
+   "LegacyRepositorySystem->ArtifactResolutionResult",
+   "LegacyRepositorySystem->ArtifactTransferListener",
+   "LifecycleExecutor->MavenExecutionPlan",
+   "LocalArtifactRepository->LegacyRepositorySystem",
+   "LocalRepositoryNotAccessibleException->DefaultMaven",
+   "LocalSnapshotMetadata->MavenMetadata",
+   "MavenArtifactRepository->ArtifactRepositoryLayout",
+   "MavenArtifactRepository->DefaultSettingsValidator",
+   "MavenChainedWorkspaceReader->PluginValidationManager",
+   "MavenCli->CoreExports",
+   "MavenCli->DefaultExceptionHandler",
+   "MavenCli->DefaultSettingsValidator",
+   "MavenCli->ExecutionEventLogger",
+   "MavenCli->MavenArtifactMetadata",
+   "MavenExecutionRequest->ReactorManager",
+   "MavenExecutionResult->BuildSummary",
+   "MavenRepositorySystem->InvalidVersionSpecificationException",
+   "MavenRepositorySystem->VersionRange",
+   "MavenScopeDependenciesValidator->Artifact",
+   "MavenSession->MavenExecutionRequest",
+   "MavenSession->ToolchainManagerPrivate",
+   "MavenSnapshotMetadata->CompoundMojoExecutionListener",
+   "MavenWorkspaceReader->LegacyArtifactCollector",
+   "MetadataBridge->DefaultArtifactInstaller",
+   "MetadataGraphEdge->ArtifactScopeEnum",
+   "MetadataGraphEdge->DefaultProjectDependencyGraph",
+   "MetadataGraphNode->MavenArtifactMetadata",
+   "MetadataTreeNode->Artifact",
+   "MetadataTreeNode->ContextEnabled",
+   "MissingModuleException->MavenExecutionException",
+   "MojoDescriptor->DefaultBuildPluginManager",
+   "MojoDescriptor->PluginManagerException",
+   "MojoDescriptor->RepositorySystem",
+   "MojoExecution->MojoDescriptor",
+   "MojoExecution->PluginDescriptor",
+   "MojoExecutionException->AbstractMojoExecutionException",
+   "MojoExecutionException->ExcludesArtifactFilter",
+   "NewestConflictResolver->ConflictResolver",
+   "NewestConflictResolver->DefaultSettingsDecrypter",
+   "OverConstrainedVersionException->ArtifactResolutionResult",
+   "OverConstrainedVersionException->OldestConflictResolver",
+   "Parameter->Requirement",
+   "PluginConfigurationExpander->DefaultPluginConfigurationExpander",
+   "PluginDependencyResolutionListener->ArtifactFilter",
+   "PluginDescriptor->DefaultPluginManager",
+   "PluginDescriptor->MavenExecutionPlan",
+   "PluginDescriptorBuilder->DefaultMavenPluginManager",
+   "PluginDescriptorCache->MavenExecutionRequestPopulator",
+   "PluginManager->MojoExecution",
+   "PluginManagerException->InvalidVersionSpecificationException",
+   "PluginManagerException->PluginDescriptor",
+   "PluginParameterException->Parameter",
+   "PluginParameterExpressionEvaluator->ArtifactHandler",
+   "PluginParameterExpressionEvaluator->PluginDescriptor",
+   "PluginParameterExpressionEvaluator->PluginValidationManager",
+   "PluginPrefixResult->DefaultPluginPrefixResult",
+   "PluginVersionResolver->NewestConflictResolver",
+   "PluginVersionResolver->PluginVersionRequest",
+   "PluginVersionResult->ArtifactRepository",
+   "ProfileSelector->ProfileActivationContext",
+   "ProjectExecutionEvent->MavenSession",
+   "ProjectExecutionListener->MetadataGraphEdge",
+   "ProjectExecutionListener->ProjectExecutionEvent",
+   "ReactorManager->DefaultPluginManager",
+   "ReactorManager->InversionArtifactFilter",
+   "ReactorManager->PluginDescriptor",
+   "ReactorReader->ArtifactUtils",
+   "ReactorReader->MavenWorkspaceReader",
+   "RemoteSnapshotMetadata->MavenMetadata",
+   "RemoteSnapshotMetadata->RepositoryMetadataManager",
+   "RemoteSnapshotMetadataGenerator->MavenSnapshotMetadata",
+   "RepositoryMetadata->AbstractRepositoryMetadata",
+   "RepositoryMetadata->ArtifactRepositoryPolicy",
+   "RepositoryMetadataManager->ArtifactRepository",
+   "RepositoryMetadataManager->RepositoryMetadata",
+   "RepositoryRequest->DefaultArtifactResolver",
+   "RepositoryRequest->DefaultRepositoryMetadataManager",
+   "RepositorySystem->ArtifactRepository",
+   "RepositorySystem->ArtifactRepositoryLayout",
+   "RepositorySystem->ArtifactResolutionResult",
+   "RepositorySystem->DefaultArtifactResolver",
+   "RepositorySystem->DefaultPluginVersionResolver",
+   "RepositorySystem->MavenChainedWorkspaceReader",
+   "RepositorySystem->ProfileSelector",
+   "ResolutionListener->PluginDependencyResolutionListener",
+   "ResolutionNode->ArtifactVersion",
+   "Restriction->ArtifactVersion",
+   "ReverseTreeRepositoryListener->Artifact",
+   "SettingsBuildingRequest->SettingsXmlConfigurationProcessor",
+   "SettingsBuildingResult->SettingsBuilder",
+   "Slf4jConfiguration->DefaultArtifactFilterManager",
+   "SnapshotMetadataGeneratorFactory->RemoteSnapshotMetadataGenerator",
+   "ToolchainManager->MavenSession",
+   "ToolchainManager->Toolchain",
+   "TransferResourceIdentifier->ConsoleMavenTransferListener",
+   "UpdateCheckManager->DefaultUpdateCheckManager",
+   "UrlNormalizer->DefaultPluginPrefixResult",
+   "UrlNormalizer->JdkPrefixProfileActivator",
+   "UrlNormalizer->LocalSnapshotMetadata",
+   "UrlNormalizingPostProcessor->UrlNormalizer",
+   "UrlSettingsSource->MavenSession",
+   "UrlSettingsSource->UrlSource",
+   "UrlSource->Source",
+   "VersionRange->DefaultArtifact",
+   "WarningResolutionListener->Artifact"
+  ]
+ },
+ "sba_t": {
+  "components": {
+   "AbstractEventHandler": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/AbstractEventHandler.java"
+   },
+   "ActuatorClient": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/ActuatorClient.java"
+   },
+   "AdminServerAutoConfiguration": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerAutoConfiguration.java"
+   },
+   "AdminServerCloudFoundryAutoConfiguration": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerCloudFoundryAutoConfiguration.java"
+   },
+   "AdminServerDiscoveryAutoConfiguration": {
+    "file": "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/config/AdminServerDiscoveryAutoConfiguration.java"
+   },
+   "AdminServerHazelcastAutoConfiguration": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerHazelcastAutoConfiguration.java"
+   },
+   "AdminServerInstanceWebClientConfiguration": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerInstanceWebClientConfiguration.java"
+   },
+   "AdminServerModule": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/AdminServerModule.java"
+   },
+   "AdminServerProperties": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerProperties.java"
+   },
+   "AdminServerUiAutoConfiguration": {
+    "file": "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/config/AdminServerUiAutoConfiguration.java"
+   },
+   "AdminServerUiProperties": {
+    "file": "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/config/AdminServerUiProperties.java"
+   },
+   "AdminServerWebConfiguration": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerWebConfiguration.java"
+   },
+   "ApiMediaTypeHandler": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/ApiMediaTypeHandler.java"
+   },
+   "ApplicationRegistry": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/ApplicationRegistry.java"
+   },
+   "ApplicationTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/ApplicationTools.java"
+   },
+   "ApplicationsController": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/ApplicationsController.java"
+   },
+   "BasicAuthHttpHeaderProvider": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/BasicAuthHttpHeaderProvider.java"
+   },
+   "BuildVersion": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/BuildVersion.java"
+   },
+   "BuildVersionMixin": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/BuildVersionMixin.java"
+   },
+   "CachesTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/CachesTools.java"
+   },
+   "ChainingStrategy": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/endpoints/ChainingStrategy.java"
+   },
+   "CloudFoundryInstanceIdGenerator": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/CloudFoundryInstanceIdGenerator.java"
+   },
+   "CompositeHttpHeadersProvider": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/CompositeHttpHeadersProvider.java"
+   },
+   "CompositeReactiveHttpHeadersProvider": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/reactive/CompositeReactiveHttpHeadersProvider.java"
+   },
+   "ConcurrentMapEventStore": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/eventstore/ConcurrentMapEventStore.java"
+   },
+   "CookieStoreCleanupTrigger": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/cookies/CookieStoreCleanupTrigger.java"
+   },
+   "CssColorUtils": {
+    "file": "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/config/CssColorUtils.java"
+   },
+   "DefaultServiceInstanceConverter": {
+    "file": "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/discovery/DefaultServiceInstanceConverter.java"
+   },
+   "Endpoint": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/Endpoint.java"
+   },
+   "EndpointDetectionStrategy": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/endpoints/EndpointDetectionStrategy.java"
+   },
+   "EndpointDetectionTrigger": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java"
+   },
+   "EndpointDetector": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetector.java"
+   },
+   "EndpointMixin": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/EndpointMixin.java"
+   },
+   "Endpoints": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/Endpoints.java"
+   },
+   "EndpointsMixin": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/EndpointsMixin.java"
+   },
+   "EventsourcingInstanceRepository": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/EventsourcingInstanceRepository.java"
+   },
+   "HashingInstanceUrlIdGenerator": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/HashingInstanceUrlIdGenerator.java"
+   },
+   "HealthGroupsCache": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/HealthGroupsCache.java"
+   },
+   "HealthGroupsCacheCleanupListener": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/HealthGroupsCacheCleanupListener.java"
+   },
+   "HealthTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/HealthTools.java"
+   },
+   "HttpExchangesTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/HttpExchangesTools.java"
+   },
+   "HttpHeadersProvider": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/HttpHeadersProvider.java"
+   },
+   "InMemoryEventStore": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/eventstore/InMemoryEventStore.java"
+   },
+   "InMemoryHealthGroupsCache": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InMemoryHealthGroupsCache.java"
+   },
+   "Info": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/Info.java"
+   },
+   "InfoTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/InfoTools.java"
+   },
+   "InfoUpdateTrigger": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java"
+   },
+   "InfoUpdater": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdater.java"
+   },
+   "Instance": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/Instance.java"
+   },
+   "InstanceDeregisteredEvent": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceDeregisteredEvent.java"
+   },
+   "InstanceDeregisteredEventMixin": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/InstanceDeregisteredEventMixin.java"
+   },
+   "InstanceDiscoveryListener": {
+    "file": "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/discovery/InstanceDiscoveryListener.java"
+   },
+   "InstanceEndpointsDetectedEventMixin": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/InstanceEndpointsDetectedEventMixin.java"
+   },
+   "InstanceEvent": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceEvent.java"
+   },
+   "InstanceEventPublisher": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/eventstore/InstanceEventPublisher.java"
+   },
+   "InstanceEventStore": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/eventstore/InstanceEventStore.java"
+   },
+   "InstanceExchangeFilterFunction": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/InstanceExchangeFilterFunction.java"
+   },
+   "InstanceExchangeFilterFunctions": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/InstanceExchangeFilterFunctions.java"
+   },
+   "InstanceId": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/InstanceId.java"
+   },
+   "InstanceIdGenerator": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceIdGenerator.java"
+   },
+   "InstanceIdMixin": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/InstanceIdMixin.java"
+   },
+   "InstanceInfoChangedEvent": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceInfoChangedEvent.java"
+   },
+   "InstanceRegisteredEvent": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceRegisteredEvent.java"
+   },
+   "InstanceRegisteredEventMixin": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/InstanceRegisteredEventMixin.java"
+   },
+   "InstanceRegistrationUpdatedEvent": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceRegistrationUpdatedEvent.java"
+   },
+   "InstanceRegistrationUpdatedEventMixin": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/InstanceRegistrationUpdatedEventMixin.java"
+   },
+   "InstanceRegistry": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java"
+   },
+   "InstanceRepository": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/InstanceRepository.java"
+   },
+   "InstanceStatusChangedEvent": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/events/InstanceStatusChangedEvent.java"
+   },
+   "InstanceStatusChangedEventMixin": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/InstanceStatusChangedEventMixin.java"
+   },
+   "InstanceWebClient": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/InstanceWebClient.java"
+   },
+   "InstanceWebClientCustomizer": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/InstanceWebClientCustomizer.java"
+   },
+   "InstanceWebClientException": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/exception/InstanceWebClientException.java"
+   },
+   "InstanceWebProxy": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/InstanceWebProxy.java"
+   },
+   "InstancesController": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/InstancesController.java"
+   },
+   "IntervalCheck": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/IntervalCheck.java"
+   },
+   "KubernetesServiceInstanceConverter": {
+    "file": "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/discovery/KubernetesServiceInstanceConverter.java"
+   },
+   "LegacyEndpointConverter": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/LegacyEndpointConverter.java"
+   },
+   "LegacyEndpointConverters": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/LegacyEndpointConverters.java"
+   },
+   "LoggersTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/LoggersTools.java"
+   },
+   "LogsTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/LogsTools.java"
+   },
+   "McpAutoConfiguration": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/config/McpAutoConfiguration.java"
+   },
+   "MetricsTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/MetricsTools.java"
+   },
+   "OptimisticLockingException": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/eventstore/OptimisticLockingException.java"
+   },
+   "PathUtils": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/PathUtils.java"
+   },
+   "ProbeEndpointsStrategy": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/endpoints/ProbeEndpointsStrategy.java"
+   },
+   "QueryIndexEndpointStrategy": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/endpoints/QueryIndexEndpointStrategy.java"
+   },
+   "ReactiveHttpHeadersProvider": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/reactive/ReactiveHttpHeadersProvider.java"
+   },
+   "RefreshTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/RefreshTools.java"
+   },
+   "Registration": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/Registration.java"
+   },
+   "RegistrationBeanSerializerModifier": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/RegistrationBeanSerializerModifier.java"
+   },
+   "RegistrationDeserializer": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/RegistrationDeserializer.java"
+   },
+   "ResolveEndpointException": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/exception/ResolveEndpointException.java"
+   },
+   "RestartTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/RestartTools.java"
+   },
+   "SanitizingMapSerializer": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/SanitizingMapSerializer.java"
+   },
+   "ScheduledTasksTools": {
+    "file": "spring-boot-admin-server-mcp/src/main/java/de/codecentric/boot/admin/server/mcp/tools/ScheduledTasksTools.java"
+   },
+   "ServiceInstanceConverter": {
+    "file": "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/discovery/ServiceInstanceConverter.java"
+   },
+   "SnapshottingInstanceRepository": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/SnapshottingInstanceRepository.java"
+   },
+   "SpringBootAdminServerEnabledCondition": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/SpringBootAdminServerEnabledCondition.java"
+   },
+   "SsrfUrlValidator": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/SsrfUrlValidator.java"
+   },
+   "StatusInfo": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/StatusInfo.java"
+   },
+   "StatusInfoMixin": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/StatusInfoMixin.java"
+   },
+   "StatusUpdateTrigger": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java"
+   },
+   "StatusUpdater": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java"
+   },
+   "Tags": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/values/Tags.java"
+   },
+   "TagsMixin": {
+    "file": "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/utils/jackson/TagsMixin.java"
+   },
+   "UiController": {
+    "file": "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/web/UiController.java"
+   },
+   "UiExtension": {
+    "file": "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/extensions/UiExtension.java"
+   },
+   "UiExtensions": {
+    "file": "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/extensions/UiExtensions.java"
+   },
+   "UiExtensionsScanner": {
+    "file": "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/extensions/UiExtensionsScanner.java"
+   }
+  },
+  "edges": [
+   "AbstractEventHandler->CookieStoreCleanupTrigger",
+   "ActuatorClient->CachesTools",
+   "ActuatorClient->InstanceRepository",
+   "ActuatorClient->InstanceWebClient",
+   "ActuatorClient->InstancesController",
+   "ActuatorClient->LogsTools",
+   "AdminServerAutoConfiguration->AdminServerProperties",
+   "AdminServerAutoConfiguration->ApiMediaTypeHandler",
+   "AdminServerAutoConfiguration->ChainingStrategy",
+   "AdminServerAutoConfiguration->EndpointDetector",
+   "AdminServerAutoConfiguration->HashingInstanceUrlIdGenerator",
+   "AdminServerAutoConfiguration->HealthGroupsCache",
+   "AdminServerAutoConfiguration->HealthGroupsCacheCleanupListener",
+   "AdminServerAutoConfiguration->InMemoryEventStore",
+   "AdminServerAutoConfiguration->InfoUpdateTrigger",
+   "AdminServerAutoConfiguration->InfoUpdater",
+   "AdminServerAutoConfiguration->InstanceEventPublisher",
+   "AdminServerAutoConfiguration->InstanceEventStore",
+   "AdminServerAutoConfiguration->InstanceRepository",
+   "AdminServerAutoConfiguration->ProbeEndpointsStrategy",
+   "AdminServerAutoConfiguration->SnapshottingInstanceRepository",
+   "AdminServerAutoConfiguration->StatusUpdater",
+   "AdminServerCloudFoundryAutoConfiguration->HashingInstanceUrlIdGenerator",
+   "AdminServerCloudFoundryAutoConfiguration->RegistrationDeserializer",
+   "AdminServerDiscoveryAutoConfiguration->DefaultServiceInstanceConverter",
+   "AdminServerDiscoveryAutoConfiguration->InstanceDiscoveryListener",
+   "AdminServerDiscoveryAutoConfiguration->InstanceRepository",
+   "AdminServerHazelcastAutoConfiguration->AdminServerProperties",
+   "AdminServerHazelcastAutoConfiguration->InMemoryEventStore",
+   "AdminServerInstanceWebClientConfiguration->CompositeHttpHeadersProvider",
+   "AdminServerInstanceWebClientConfiguration->InstanceWebClient",
+   "AdminServerInstanceWebClientConfiguration->InstanceWebClientCustomizer",
+   "AdminServerModule->SanitizingMapSerializer",
+   "AdminServerProperties->PathUtils",
+   "AdminServerUiAutoConfiguration->AdminServerUiProperties",
+   "AdminServerUiAutoConfiguration->InstanceWebClientCustomizer",
+   "AdminServerUiAutoConfiguration->UiExtensions",
+   "AdminServerUiAutoConfiguration->UiExtensionsScanner",
+   "AdminServerWebConfiguration->AdminServerProperties",
+   "AdminServerWebConfiguration->ApplicationRegistry",
+   "AdminServerWebConfiguration->EndpointMixin",
+   "AdminServerWebConfiguration->HealthGroupsCache",
+   "AdminServerWebConfiguration->InstanceEvent",
+   "AdminServerWebConfiguration->InstanceEventStore",
+   "AdminServerWebConfiguration->InstanceRegistrationUpdatedEvent",
+   "AdminServerWebConfiguration->InstancesController",
+   "ApplicationRegistry->BuildVersion",
+   "ApplicationRegistry->Instance",
+   "ApplicationRegistry->InstanceEventPublisher",
+   "ApplicationRegistry->InstanceId",
+   "ApplicationRegistry->InstanceRegistry",
+   "ApplicationRegistry->UiExtensionsScanner",
+   "ApplicationTools->InstanceRepository",
+   "ApplicationsController->ApplicationRegistry",
+   "ApplicationsController->InstanceInfoChangedEvent",
+   "BasicAuthHttpHeaderProvider->Endpoint",
+   "BasicAuthHttpHeaderProvider->EndpointDetectionTrigger",
+   "BasicAuthHttpHeaderProvider->InstanceRegistrationUpdatedEventMixin",
+   "BasicAuthHttpHeaderProvider->Registration",
+   "BuildVersion->AbstractEventHandler",
+   "BuildVersion->BuildVersionMixin",
+   "BuildVersionMixin->BuildVersion",
+   "CachesTools->ActuatorClient",
+   "CachesTools->ApiMediaTypeHandler",
+   "ChainingStrategy->AdminServerAutoConfiguration",
+   "CloudFoundryInstanceIdGenerator->DefaultServiceInstanceConverter",
+   "CloudFoundryInstanceIdGenerator->Registration",
+   "CompositeHttpHeadersProvider->HttpHeadersProvider",
+   "CompositeHttpHeadersProvider->InstanceDeregisteredEvent",
+   "CompositeReactiveHttpHeadersProvider->AdminServerModule",
+   "CompositeReactiveHttpHeadersProvider->Instance",
+   "CompositeReactiveHttpHeadersProvider->SsrfUrlValidator",
+   "ConcurrentMapEventStore->InstanceEventPublisher",
+   "ConcurrentMapEventStore->OptimisticLockingException",
+   "CookieStoreCleanupTrigger->InstanceEvent",
+   "CssColorUtils->LogsTools",
+   "DefaultServiceInstanceConverter->InstanceRegisteredEventMixin",
+   "Endpoint->InstanceEvent",
+   "EndpointDetectionStrategy->Endpoints",
+   "EndpointDetectionStrategy->Instance",
+   "EndpointDetectionTrigger->EndpointDetector",
+   "EndpointDetector->Endpoints",
+   "EndpointDetector->Instance",
+   "EndpointDetector->InstanceRepository",
+   "EndpointMixin->Endpoint",
+   "Endpoints->ChainingStrategy",
+   "Endpoints->Instance",
+   "EndpointsMixin->Endpoints",
+   "EventsourcingInstanceRepository->Info",
+   "EventsourcingInstanceRepository->Instance",
+   "EventsourcingInstanceRepository->InstanceEvent",
+   "EventsourcingInstanceRepository->InstanceEventStore",
+   "EventsourcingInstanceRepository->InstanceId",
+   "HashingInstanceUrlIdGenerator->InstanceId",
+   "HashingInstanceUrlIdGenerator->Registration",
+   "HealthGroupsCache->LegacyEndpointConverters",
+   "HealthGroupsCache->StatusUpdater",
+   "HealthGroupsCacheCleanupListener->HealthGroupsCache",
+   "HttpHeadersProvider->BasicAuthHttpHeaderProvider",
+   "HttpHeadersProvider->CompositeHttpHeadersProvider",
+   "InMemoryEventStore->ActuatorClient",
+   "InMemoryEventStore->ConcurrentMapEventStore",
+   "InMemoryEventStore->InstanceId",
+   "InMemoryEventStore->IntervalCheck",
+   "Info->InfoUpdater",
+   "InfoTools->ActuatorClient",
+   "InfoTools->DefaultServiceInstanceConverter",
+   "InfoTools->LoggersTools",
+   "InfoUpdateTrigger->AbstractEventHandler",
+   "InfoUpdateTrigger->InstanceId",
+   "InfoUpdateTrigger->SsrfUrlValidator",
+   "InfoUpdater->AdminServerAutoConfiguration",
+   "InfoUpdater->Info",
+   "InfoUpdater->Instance",
+   "InfoUpdater->InstanceId",
+   "Instance->ApplicationRegistry",
+   "Instance->Endpoints",
+   "Instance->HealthTools",
+   "Instance->HttpHeadersProvider",
+   "Instance->Info",
+   "Instance->InstanceDeregisteredEvent",
+   "Instance->InstanceRegisteredEvent",
+   "Instance->InstanceRegistrationUpdatedEvent",
+   "Instance->InstanceRegistry",
+   "Instance->InstanceRepository",
+   "InstanceDeregisteredEvent->Instance",
+   "InstanceDeregisteredEvent->InstanceEvent",
+   "InstanceDeregisteredEvent->InstanceId",
+   "InstanceDeregisteredEventMixin->InstanceId",
+   "InstanceDiscoveryListener->InstanceRegisteredEvent",
+   "InstanceDiscoveryListener->InstanceRepository",
+   "InstanceDiscoveryListener->Registration",
+   "InstanceEndpointsDetectedEventMixin->InstanceId",
+   "InstanceEvent->CompositeReactiveHttpHeadersProvider",
+   "InstanceEvent->CookieStoreCleanupTrigger",
+   "InstanceEvent->Endpoint",
+   "InstanceEvent->InstanceEventStore",
+   "InstanceEvent->InstanceId",
+   "InstanceEventStore->InstanceRegisteredEventMixin",
+   "InstanceExchangeFilterFunctions->EndpointMixin",
+   "InstanceExchangeFilterFunctions->InstanceExchangeFilterFunction",
+   "InstanceExchangeFilterFunctions->ReactiveHttpHeadersProvider",
+   "InstanceId->ConcurrentMapEventStore",
+   "InstanceId->EndpointDetector",
+   "InstanceId->InMemoryHealthGroupsCache",
+   "InstanceId->InstanceIdMixin",
+   "InstanceId->InstanceRepository",
+   "InstanceId->InstancesController",
+   "InstanceIdMixin->InstanceId",
+   "InstanceInfoChangedEvent->InstanceEvent",
+   "InstanceRegisteredEvent->Endpoints",
+   "InstanceRegisteredEventMixin->AdminServerCloudFoundryAutoConfiguration",
+   "InstanceRegisteredEventMixin->InstanceId",
+   "InstanceRegisteredEventMixin->Registration",
+   "InstanceRegistrationUpdatedEvent->InstanceEvent",
+   "InstanceRegistrationUpdatedEvent->InstanceId",
+   "InstanceRegistrationUpdatedEventMixin->InstanceId",
+   "InstanceRegistrationUpdatedEventMixin->Registration",
+   "InstanceRegistry->Instance",
+   "InstanceRegistry->InstanceId",
+   "InstanceRegistry->InstanceIdGenerator",
+   "InstanceRegistry->InstancesController",
+   "InstanceRegistry->Registration",
+   "InstanceRegistry->SsrfUrlValidator",
+   "InstanceRepository->InfoUpdater",
+   "InstanceRepository->InstanceId",
+   "InstanceRepository->StatusUpdater",
+   "InstanceStatusChangedEvent->InstanceEvent",
+   "InstanceStatusChangedEvent->LoggersTools",
+   "InstanceStatusChangedEvent->StatusInfo",
+   "InstanceStatusChangedEventMixin->InstanceId",
+   "InstanceWebClient->AdminServerInstanceWebClientConfiguration",
+   "InstanceWebClient->HttpExchangesTools",
+   "InstanceWebClient->Instance",
+   "InstanceWebClient->InstanceRegisteredEventMixin",
+   "InstanceWebClient->LegacyEndpointConverter",
+   "InstanceWebClient->ProbeEndpointsStrategy",
+   "InstanceWebClientException->StatusUpdater",
+   "InstanceWebProxy->AdminServerWebConfiguration",
+   "InstanceWebProxy->EndpointDetector",
+   "InstanceWebProxy->InstanceWebClient",
+   "InstanceWebProxy->LoggersTools",
+   "InstancesController->InstanceEventStore",
+   "InstancesController->InstanceId",
+   "InstancesController->Registration",
+   "IntervalCheck->ApplicationTools",
+   "IntervalCheck->InstanceId",
+   "KubernetesServiceInstanceConverter->DefaultServiceInstanceConverter",
+   "KubernetesServiceInstanceConverter->QueryIndexEndpointStrategy",
+   "KubernetesServiceInstanceConverter->Tags",
+   "KubernetesServiceInstanceConverter->UiExtensions",
+   "LegacyEndpointConverters->LegacyEndpointConverter",
+   "LegacyEndpointConverters->MetricsTools",
+   "LogsTools->ActuatorClient",
+   "McpAutoConfiguration->ActuatorClient",
+   "McpAutoConfiguration->ApplicationTools",
+   "McpAutoConfiguration->CachesTools",
+   "McpAutoConfiguration->HttpExchangesTools",
+   "McpAutoConfiguration->InfoTools",
+   "McpAutoConfiguration->LoggersTools",
+   "McpAutoConfiguration->MetricsTools",
+   "McpAutoConfiguration->RefreshTools",
+   "MetricsTools->ActuatorClient",
+   "OptimisticLockingException->RegistrationDeserializer",
+   "PathUtils->AdminServerUiAutoConfiguration",
+   "PathUtils->InstanceRegistrationUpdatedEventMixin",
+   "ProbeEndpointsStrategy->Endpoint",
+   "ProbeEndpointsStrategy->Endpoints",
+   "ProbeEndpointsStrategy->InstanceWebClient",
+   "QueryIndexEndpointStrategy->AdminServerAutoConfiguration",
+   "QueryIndexEndpointStrategy->ApiMediaTypeHandler",
+   "QueryIndexEndpointStrategy->EndpointDetectionStrategy",
+   "QueryIndexEndpointStrategy->InstanceWebClient",
+   "ReactiveHttpHeadersProvider->InstanceExchangeFilterFunctions",
+   "RefreshTools->Instance",
+   "Registration->CompositeHttpHeadersProvider",
+   "RegistrationBeanSerializerModifier->RefreshTools",
+   "RegistrationBeanSerializerModifier->SanitizingMapSerializer",
+   "RegistrationDeserializer->Registration",
+   "ResolveEndpointException->ChainingStrategy",
+   "ResolveEndpointException->InstanceWebClientException",
+   "RestartTools->Instance",
+   "SanitizingMapSerializer->AdminServerModule",
+   "SanitizingMapSerializer->Info",
+   "ScheduledTasksTools->ActuatorClient",
+   "ScheduledTasksTools->ApplicationRegistry",
+   "ScheduledTasksTools->McpAutoConfiguration",
+   "ServiceInstanceConverter->Registration",
+   "SnapshottingInstanceRepository->Instance",
+   "SnapshottingInstanceRepository->InstanceEvent",
+   "SpringBootAdminServerEnabledCondition->AdminServerProperties",
+   "SpringBootAdminServerEnabledCondition->StatusUpdateTrigger",
+   "SsrfUrlValidator->AdminServerModule",
+   "StatusInfo->InstanceStatusChangedEvent",
+   "StatusInfoMixin->StatusInfo",
+   "StatusUpdateTrigger->AdminServerAutoConfiguration",
+   "StatusUpdateTrigger->CachesTools",
+   "StatusUpdateTrigger->StatusUpdater",
+   "StatusUpdater->ApiMediaTypeHandler",
+   "StatusUpdater->HealthGroupsCache",
+   "StatusUpdater->InstanceRepository",
+   "StatusUpdater->StatusInfo",
+   "Tags->ActuatorClient",
+   "TagsMixin->Tags",
+   "UiController->CssColorUtils",
+   "UiExtension->UiExtensionsScanner",
+   "UiExtensions->CompositeReactiveHttpHeadersProvider",
+   "UiExtensions->InstanceExchangeFilterFunction",
+   "UiExtensionsScanner->AdminServerUiAutoConfiguration",
+   "UiExtensionsScanner->UiExtensions"
+  ]
+ }
+}

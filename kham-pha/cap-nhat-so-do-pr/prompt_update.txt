@@ -1,0 +1,10 @@
+You are keeping a class-level dependency diagram of one Java package up to date. The source code in the current working directory is the repository AFTER a commit. The file CHANGE.diff in the current directory is that commit's diff. Below is the diagram as it was BEFORE the commit. Use your tools to read the diff and the code before answering.
+
+Convention (same as the old diagram): an edge A->B means the source code of class A directly refers to class B (field, parameter, return or local variable type, generic type argument, object creation, static call, extends/implements, throws/catch, annotation). Only classes of this package count. No self-edges, no indirect dependencies.
+
+Update the diagram for the code after the commit. Keep every old edge that is still true. Change only what the commit changes. Classes may have been added or removed.
+
+Answer with ONLY this JSON, no other text:
+{"classes":["..."],"added":[{"edge":"A->B","evidence":"path:line"}],"removed":[{"edge":"A->B","reason":"..."}]}
+
+Old diagram (package, classes, edges):

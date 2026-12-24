@@ -1,0 +1,144 @@
+# Tổng hợp domain sơ đồ kiến trúc: đã tìm ra gì (cập nhật 2026-12-24)
+
+[← Trang chính](../RESEARCH_CONTEXT.md)
+
+Trang này gom mọi kết quả của domain sơ đồ kiến trúc, từ lúc khảo sát tới các thí nghiệm mới nhất. Mỗi phát hiện ghi một lần, kèm link tới kết quả gốc. Bằng chứng gốc trước ngày 2026-12-24 nằm ở [luu-tru/architecture-recovery/](../luu-tru/architecture-recovery/00-tom-tat.md) (không sửa). Các thí nghiệm từ 2026-12-24 nằm trong `kham-pha/`.
+
+Mức chắc chắn: **kiểm tay** = đã mở code xem từng trường hợp; **tự động** = đo bằng script, chưa có người thứ hai kiểm; **n = 1** = mỗi cấu hình chạy một lần.
+
+Thuật ngữ: quan hệ A → B nghĩa là A gọi, dùng hoặc đọc/ghi B. **Kiểm** một quan hệ là tìm dòng code chứng minh nó. **V0** là Claude Code (sonnet, chỉ Read/Grep/Glob) tự đọc code để kiểm sơ đồ. **build_gt** là bộ kiểm deterministic của nhóm, không dùng LLM.
+
+## 1. Đề tài và câu hỏi
+
+- Đề tài đã đăng ký (2026-11-05): *Hệ thống đa tác tử có kiểm chứng bằng bằng chứng để sinh và đánh giá sơ đồ kiến trúc phần mềm từ mã nguồn và đặc tả ngôn ngữ tự nhiên.*
+- Câu hỏi xuyên suốt, theo lời giảng viên ngày 30/10 ("tìm ra case nó fail, để từ đó tạo giải pháp"): sơ đồ kiến trúc do LLM sinh sai ở đâu, công cụ hiện có gãy ở đâu, và agent mạnh nhất hiện nay còn hỏng ở đâu.
+
+## 2. Hành trình
+
+| Ngày | Giai đoạn | Kết quả chính |
+|---|---|---|
+| 2026-12-11 | Khảo sát Repository Understanding | Khép lại; nhánh "Architecture & Evolution" được chọn để đào sâu ([lưu trữ](../luu-tru/repository-understanding/00-tom-tat.md)) |
+| 2026-12-23 | WP01–WP03: tài liệu, audit công cụ, dữ liệu | Ma trận 34 công trình; chạy lại 12 artifact; làm sạch microSecEnD; dựng đáp án có bằng chứng; Gate 1, 2 GO; WP03 Conditional |
+| 2026-12-23 | Baseline và tìm chỗ gãy | B1, B2, CIAO, Code2DFD trên repo nhỏ và lớn; chấm lại 540 sơ đồ của luận văn Dokovic; bộ kiểm Spring Cloud; prototype agent + bộ kiểm |
+| 2026-12-23 → 24 | V0: agent kiểm sơ đồ | Đúng 97–99% ở mức service, class, sơ đồ lớn, 6 repo |
+| 2026-12-24 | Quay lại domain: 3 ngách | Sinh sơ đồ class, bằng chứng ngoài repo, cập nhật theo commit: đều gần trần |
+| 2026-12-24 | Đi sâu F3, F4, F5 (mỗi cấu hình 5 lần) và đo cơ chế chặn | Cả ba lặp lại có hệ thống; chặn được F3, F5; cơ chế cho F4 không cải thiện ([di-sau-f3-f5](di-sau-f3-f5/README.md), [chan-f3-f5](chan-f3-f5/README.md)) |
+| 2026-12-24 | Đi sâu failure case F1, F2 (20 lần chạy) và đo cơ chế chặn | F1: 2/20 lần đi tắt; F2: lặp lại có hệ thống ở apollo; cơ chế chặn: 94.39% → 97.61%, +9.5% chi phí, tập dev ([di-sau-f1-f2](di-sau-f1-f2/README.md)) |
+
+## 3. Đã tìm ra gì
+
+### 3.1. Công cụ và LLM hiện có sai ở đâu
+
+| Công cụ / cách làm | Sai ở đâu | Mức chắc chắn |
+|---|---|---|
+| **LLM sinh sơ đồ chỉ từ code** (540 sơ đồ C3 của luận văn Dokovic, 3 model) | Precision 0.705, recall 0.205; 314/388 quan hệ không có bằng chứng cũng không có đường gián tiếp (vẽ thêm). Có kết quả phân tích code (Spoon) thì lên 0.929 / 0.703 | Tự động, kiểm tay 4 mẫu ([nguồn](../luu-tru/architecture-recovery/pilot/ngoai-dokovic-c3/README.md)) |
+| **Kiểm chỉ qua import** (kiểu Arrowproof, archproof) | 14/28 quan hệ trên sơ đồ chủ repo apollo, mall | n = 1 ([nguồn](../luu-tru/architecture-recovery/pilot/kiem-so-do/README.md)) |
+| **CIAO nguyên bản** | Trả tài liệu rỗng, không báo lỗi, ở 2/2 repo lớn (apollo 1.59M token, mall 561K, vượt ngưỡng 400K); $7–9 mỗi lượt | Kiểm tay ([apollo](../luu-tru/architecture-recovery/pilot/runs-dev-large/apollo/README.md), [mall](../luu-tru/architecture-recovery/pilot/runs-dev-large/mall/README.md)) |
+| **Code2DFD** (không dùng LLM) | P/R 0.97 / 0.78 trên microSecEnD; sót 102 quan hệ: 33 ở repo config riêng, 35 trong repo qua URL ghép chuỗi, annotation, messaging | Tự động; tái lập đúng Table 4 của paper ([nguồn](../luu-tru/architecture-recovery/wp03/03-code2dfd-fn-va-tai-lap.md)) |
+| **Agent đơn đời trước (B2)** | Khám phá nông, dừng sau 4–10 lượt; bỏ cả cụm ELK ở callista (recall 0.52) | n = 1 ([pilot](../luu-tru/architecture-recovery/pilot/00-ket-qua-pilot.md)) |
+| **Bằng chứng LLM dẫn ra** (B1/B2, 328 trích dẫn) | 100% đúng file và dòng, nhưng 6.7% nói về sai thành phần, 2.7% không có dấu hiệu phụ thuộc | Tự động ([nguồn](../luu-tru/architecture-recovery/pilot/04-gt-kiem-chung.md)) |
+| **ArchView, Code of Theseus** | Bước tóm tắt làm mất wiring trong `ejbconfig.xml` của MediaStore; LLM tự điền cấu hình sai | Kiểm tay ([nguồn](../luu-tru/architecture-recovery/pilot/06-artifact-subscription.md)) |
+| **build_gt** | Precision cao, recall thấp với quan hệ không qua import; mall sót 25/150 | Tự động ([nguồn](../luu-tru/architecture-recovery/pilot/kiem-so-do/so-do-lon/README.md)) |
+| **Bộ kiểm Spring Cloud** | Kết luận "có" đúng 15/15 mẫu; kết luận "không có" sót 5/10 mẫu; đọc `<exclusion>` thành dependency; gán nhầm node `user` | Kiểm mẫu ([nguồn](../luu-tru/architecture-recovery/spring-verifier/README.md)) |
+
+### 3.2. Đáp án công bố và sơ đồ người vẽ cũng lệch code
+
+| Nguồn | Lệch thế nào |
+|---|---|
+| Mô hình PCM của ArDoCo | Lệch code ở 4/4 dự án; recall 0.14–0.73 so với đáp án có bằng chứng |
+| microSecEnD | 42% cặp phải đảo chiều theo quy ước "A gọi B"; 57/397 trace trỏ file không tồn tại |
+| Audit của Code2UML | Ít nhất 63% quan hệ gắn "not_found" thật ra có trong code |
+| R2ABench | Đổi LLM chấm điểm thì Edge F1 cùng sơ đồ đổi từ 0.12 lên 0.38 |
+| Tài liệu kiến trúc JabRef | Code vi phạm 6/9 quy tắc; LLM bắt được 5/6 (kiểm mù, n = 1) |
+| Sơ đồ chủ repo apollo, mall | apollo vẽ năm 2018, chỉ có Eureka; mall vẽ Logstash dù tính năng mặc định tắt |
+
+Nguồn: [TOM-TAT-NHANH, mục 4.5](../luu-tru/architecture-recovery/TOM-TAT-NHANH.md).
+
+### 3.3. Agent mạnh (V0) làm được gì
+
+| Phép thử | Kết quả | Nguồn |
+|---|---|---|
+| Kiểm sơ đồ mức service (apollo, mall, 28 quan hệ) | 27/28 | [kiem-so-do](../luu-tru/architecture-recovery/pilot/kiem-so-do/README.md) |
+| Kiểm sơ đồ mức class (4 sơ đồ Dokovic, 125 quan hệ) | 118/125, bằng build_gt; 7 chỗ lệch đều do quy ước; 183/185 trích dẫn là thật | [class](../luu-tru/architecture-recovery/pilot/kiem-so-do/class/README.md) |
+| Ổn định qua 3 lần chạy | 0/153 quan hệ đổi kết luận. Ngoại lệ thấy sau đó: quan hệ có điều kiện theo profile ở apollo đổi qua lại 3/2 qua 5 lần (F4) | [bon-cho-ho](../luu-tru/architecture-recovery/pilot/kiem-so-do/bon-cho-ho/README.md) |
+| Quy ước ghi vào prompt | Theo đúng 125/125 | như trên |
+| Sơ đồ cài lỗi 250 quan hệ (apollo, mall, JabRef) | 97–99%; nhận nhầm 0/300 quan hệ cài sai (kể cả 120 đảo chiều) | [so-do-lon](../luu-tru/architecture-recovery/pilot/kiem-so-do/so-do-lon/README.md) |
+| 4 sơ đồ lớn, 1013 quan hệ | V0 96.4% (97.4% với lần maven tốt); quét trước + agent 97.5% với 56% chi phí; chia nhỏ 97.6% với chi phí gấp 3 | như trên |
+| **Sinh** sơ đồ class (4 package) | Liệt kê đủ: F1 0.934 (27/27 chỗ lệch nhãn có tên class đích trong code); sơ đồ cho tài liệu: precision 0.869 | [sinh-so-do-class](sinh-so-do-class/README.md) |
+| Bằng chứng ở repo config riêng (5 app, 13 quan hệ) | Có repo config: tự tìm và trích dòng ở 4/5 app, bác đúng 20/20 cạnh giả | [bang-chung-ngoai-repo](bang-chung-ngoai-repo/README.md) |
+| Cập nhật sơ đồ theo commit (apollo, 13 commit) | 37/37 thay đổi đúng, 0 thay đổi thừa, khoảng $0.15 mỗi commit | [cap-nhat-so-do-pr](cap-nhat-so-do-pr/README.md) |
+
+### 3.4. Failure case của agent mạnh
+
+Đây là những chỗ V0 hỏng thật, có ví dụ cụ thể. F1, F2 đã chạy lại 20 lần ([di-sau-f1-f2](di-sau-f1-f2/README.md)); F3–F5 mỗi cấu hình 5 lần ([di-sau-f3-f5](di-sau-f3-f5/README.md)).
+
+| # | Failure case | Bằng chứng hiện có | Trạng thái |
+|---|---|---|---|
+| F1 | Đi tắt ở sơ đồ lớn, hai kiểu: (a) kết luận theo import mà không đọc, ghi "not verified" nhưng vẫn kết luận "not_supported"; (b) bỏ dở, chỉ trả lời một phần sơ đồ mà không báo | 2/20 lần chạy trên 4 sơ đồ lớn: apollo r4 sót 16 quan hệ có tham chiếu trực tiếp; mall r5 chỉ trả lời 10/250. Cả hai lần đều rẻ bất thường ($0.63, $0.16). Trước đó: maven 1/3 lần sót 9 | Tái lập được, hiếm (10%). Cơ chế chặn (quét trước + chạy lại có chọn lọc) đưa cả hai lần về mức bình thường, +9.5% chi phí (tập dev). **Tập test** (4 sơ đồ mới × 5 lần): hỏng 10/20 lần; cơ chế đóng băng đưa 83.58% → 97.20% (+15.7% chi phí), cứu 9/10 lần hỏng; lần còn lại thiếu 3 quan hệ vì lần chạy lại cũng đi tắt ([tap-test](tap-test/README.md)) |
+| F2 | Sót quan hệ cùng package vì kết luận "No import" | apollo: sót cùng package 19/135 (14.1%) so với khác package 14/615 (2.3%); cùng quan hệ bị sót lặp lại (`SystemRoleManagerService->RoleInitializationService` 4/5 lần); cả 19 đều là quan hệ build_gt xác nhận được. JabRef, maven: không khác biệt | Có hệ thống, phụ thuộc repo. Quét trước chặn hết (tập dev). Tập test: không lặp lại rõ ngoài các lần hỏng của F1; sau quét trước còn 0–15 quan hệ cùng package bị sót ([tap-test](tap-test/README.md)) |
+| F3 | Suy luận từ hành vi mặc định của framework thay cho bằng chứng, khi bằng chứng ở ngoài repo | 5 lần × 5 app: không có repo config thì nhận sai 4/75 cạnh giả, cả 4 là cùng `api_gateway->comments_webservice`; có repo config thì 0/75. 59/65 cạnh cần config được nói "có" mà không trích được bằng chứng trực tiếp ([di-sau-f3-f5](di-sau-f3-f5/README.md)) | Có hệ thống, cùng cạnh 4/5 lần. Cơ chế chặn (tập dev): tải repo config → 0/75 cạnh giả; kết luận `unknown` → 0/75 nhưng 10% cạnh khác thành unknown ([chan-f3-f5](chan-f3-f5/README.md)) |
+| F4 | Quan hệ có điều kiện theo profile/chế độ build không được ghi "conditional" | apollo `AdminService->ConfigService`: 0/10 lần "conditional"; prompt gốc đổi qua lại (3 "có", 2 "không"). Kiểu bật bằng cờ cấu hình (mall Logstash): đúng 30/30 | Có hệ thống, nhưng mới 1 quan hệ kiểu profile. Cơ chế gợi ý điều kiện **không cải thiện**: bộ quét sót `-Dapollo_profile=` trong script build, và "mặc định" (trong code hay theo script build) chưa được định nghĩa |
+| F5 | Thêm quan hệ "theo khái niệm" khi vẽ sơ đồ cho tài liệu | 5 lần × 4 package: 74/1205 (6.1%) quan hệ không có tham chiếu trực tiếp; cùng quan hệ lặp lại ≥ 3/5 lần; kiểm tay 6 quan hệ: file nguồn không nhắc class đích lần nào | Có hệ thống, phụ thuộc repo (apollo 0%, maven `project` khoảng 12%). Cơ chế chặn (tập dev): V0 kiểm lại sau khi sinh → còn 1/74, không gỡ nhầm; đồ thị tĩnh → 0/74 nhưng gỡ nhầm 72. **Tập test** (4 package mới × 5 lần): 85/864 (9.8%) không tham chiếu; G2 còn 4/85, gỡ nhầm 2/779; đạt luật đã chốt ([tap-test](tap-test/README.md)) |
+
+### 3.5. Multi-agent
+
+Không có bằng chứng multi-agent tốt hơn một agent:
+- Code2UML: precision quan hệ 0.35 so với 0.671, đắt hơn khoảng 18 lần.
+- Bài C4 agents (arXiv 2510.22787): single-agent tốt hơn, multi-agent tốn khoảng 12 lần token.
+- Bài Anthropic giảng viên gửi ngày 31/10.
+- Chia nhỏ sơ đồ cho nhiều lượt agent: ngang quét trước + agent, đắt gấp 3.
+
+### 3.6. Nhu cầu và đối thủ
+
+- Nhu cầu: người dùng GitDiagram, DeepWiki phàn nàn sơ đồ sai; khảo sát ICSA 2024 (n = 63): 64% coi tài liệu lỗi thời là vấn đề lớn.
+- Đối thủ: Arrowproof, archproof, arch-drift (10–11/2026) kiểm sơ đồ qua import graph, chưa đánh giá có hệ thống.
+- Bài gần nhất: El Outmani et al. (ICSA-C 2026, A27), registered report, chưa có kết quả, chưa đọc được toàn văn.
+- Nguồn: [ma trận tài liệu](../luu-tru/architecture-recovery/wp01/01-ma-tran-tai-lieu.md).
+
+### 3.7. Quan sát phụ
+
+- Chỉ 10/~90 commit có sửa package `biz.service` của apollo làm đổi quan hệ nội bộ package.
+- Prototype agent đề xuất + bộ kiểm duyệt (trước V0) sửa được 5/5 quan hệ có bằng chứng sai, nhưng không tìm được quan hệ bị thiếu (TeaStore đứng ở recall 0.76; [proto-huong3](../luu-tru/architecture-recovery/proto-huong3/README.md)).
+- Phần lớn chỗ khác nhau giữa các cách kiểm là **quy ước** (exception có tính không, quan hệ gián tiếp qua interface có tính không), không phải đọc sai code.
+
+## 4. Đang có trong tay
+
+| Thứ | Ở đâu |
+|---|---|
+| Bộ kiểm `build_gt.py` (Java, Scala, Groovy, JS; dưới 1 giây) | [pilot/gt](../luu-tru/architecture-recovery/pilot/gt/build_gt.py) |
+| Bộ kiểm Spring Cloud | [spring-verifier](../luu-tru/architecture-recovery/spring-verifier/README.md) |
+| Prompt V0, cách quét trước + agent | [kiem-so-do](../luu-tru/architecture-recovery/pilot/kiem-so-do/README.md), [so-do-lon](../luu-tru/architecture-recovery/pilot/kiem-so-do/so-do-lon/README.md) |
+| Spoon extractor của nhóm Dokovic (chạy riêng module, dưới 1 giây) | Dùng trong [cap-nhat-so-do-pr](cap-nhat-so-do-pr/find_commits.py) |
+| Đáp án: 5 dự án ArDoCo, microSecEnD đã làm sạch (385 cặp), G-R2A, apollo, mall, nhãn Spoon cho maven, apollo, mall, JabRef; sơ đồ cài lỗi có kiểm soát | [WP03](../luu-tru/architecture-recovery/wp03/00-data-cards.md), [so-do-lon](../luu-tru/architecture-recovery/pilot/kiem-so-do/so-do-lon/README.md) |
+| Quy ước chấm hai điểm (chặt R1–R2, theo quy ước R1–R8); tập dev/test đã chốt | [pilot/04](../luu-tru/architecture-recovery/pilot/04-gt-kiem-chung.md) |
+| Cách đóng băng (SHA-256 trước khi chạy) và script chấm cho từng thí nghiệm | Thư mục của từng thí nghiệm |
+
+## 5. Phạm vi rút ra được (ứng viên, chưa chốt)
+
+Người dùng, nhóm và giảng viên quyết định. Dưới đây là phạm vi mà số liệu ở mục 3 ủng hộ.
+
+**Claim ứng viên:** agent mạnh kiểm sơ đồ đúng 97–99%. Hệ thống của nhóm đưa mức đó vào một công cụ mà mọi quan hệ đều có bằng chứng đã kiểm, rẻ hơn agent đơn, chặn được các failure case F1–F5, và được đánh giá có hệ thống so với LLM trực tiếp, kiểm qua import và agent đơn. Kết quả thí nghiệm chỉ được thêm vào claim này, không xóa nó: agent hỏng ở đâu thì thêm một chương phương pháp; agent tốt ở đâu thì thêm một dòng vào bảng đánh giá.
+
+| Giữ trong phạm vi | Lý do (số liệu) |
+|---|---|
+| Kiểm từng quan hệ bằng bằng chứng (quét trước + agent) | 97.5% với 56% chi phí; chịu được lần đi tắt |
+| Failure case F1–F5 và cơ chế chặn | Có ví dụ thật, tái lập được |
+| Trạng thái quan hệ: có / có điều kiện / không / không kiểm được | F3, F4 |
+| So với LLM trực tiếp, kiểm qua import, agent đơn | 0.705/0.205; 14/28; 96.4% |
+| Java | Mọi đáp án và công cụ hiện có đều là Java |
+
+| Đưa ra khỏi phạm vi chính | Lý do (số liệu) |
+|---|---|
+| Sinh sơ đồ tốt hơn làm đóng góp | Baseline mức service gần đúng hết; agent sinh sơ đồ class F1 0.934 |
+| Multi-agent làm đóng góp | Mục 3.5; giữ làm ablation, báo trung thực |
+| Chất lượng trừu tượng, ý đồ thiết kế | Cần chuyên gia (D9) |
+| Đặc tả ↔ code | Chỉ làm thí nghiệm phụ: dữ liệu ít (JabRef 5/6, n = 1) |
+| Nhiều ngôn ngữ | Chưa có đáp án ngoài Java |
+
+## 6. Chưa có, chưa chốt
+
+- Cơ chế chặn F1–F5 mới đo trên tập dev (cơ chế viết sau khi thấy failure case); F4 chưa có cơ chế hiệu quả. Chi tiết F1, F2 (cơ chế viết sau khi thấy output): 94.39% → 97.61%, +9.5% chi phí.
+- Tập test 2026-12-24 ([tap-test](tap-test/README.md)), theo luật đã chốt: **thu hẹp claim**. F5 đạt; F1/F2 cứu 9/10 lần hỏng (83.58% → 97.20%). Claim phải nói "cứu 9/10 lần hỏng", không nói "mọi lần". Lần chạy lại cũng có thể đi tắt; cách sửa (gắn cờ lại lần chạy lại) chưa đo. F3 chưa có tập test.
+- Người kiểm thứ hai cho đáp án và các phát hiện; chuyên gia (D9).
+- Toàn văn bài El Outmani (ICSA-C 2026).
+- MVP nối các thành phần thành một hệ thống chưa có.

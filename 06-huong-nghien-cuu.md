@@ -2,9 +2,9 @@
 
 [← Về trang chính](RESEARCH_CONTEXT.md)
 
-Domain sơ đồ kiến trúc đã khép lại ngày 2026-12-24: agent (Claude Code) kiểm sơ đồ đúng 97–99% ở mọi chỗ đã thử, nên không còn đủ chỗ cho đóng góp. Toàn bộ bằng chứng nằm ở [luu-tru/architecture-recovery/](luu-tru/architecture-recovery/00-tom-tat.md); trang tóm tắt cũ là [TOM-TAT-NHANH](luu-tru/architecture-recovery/TOM-TAT-NHANH.md). Repository Understanding khép trước đó: [luu-tru/repository-understanding/](luu-tru/repository-understanding/00-tom-tat.md).
+File này ghi các hướng **ngoài** domain sơ đồ kiến trúc mà nhóm đã xét ngày 2026-12-24. Domain sơ đồ được khép sáng 2026-12-24 (agent kiểm sơ đồ đúng 97–99%), rồi người dùng quay lại khảo sát cùng ngày; toàn bộ kết quả và phạm vi ứng viên của domain đó nằm ở [tổng hợp domain sơ đồ](kham-pha/00-tong-hop-so-do-kien-truc.md). Repository Understanding khép trước đó: [luu-tru/repository-understanding/](luu-tru/repository-understanding/00-tom-tat.md).
 
-**Chưa chọn hướng mới.** Người dùng và giảng viên quyết định. Đề tài đã đăng ký tạm gác lại (người dùng, 2026-12-24), không dùng làm điều kiện lọc hướng.
+**Chưa chọn hướng.** Người dùng, nhóm và giảng viên quyết định giữa domain sơ đồ (đề tài đã đăng ký) và các hướng dưới đây. Cả H1, H2, H3 đều có điểm "có mới" là 1.
 
 ## Bài học dùng để lọc hướng mới
 
@@ -48,7 +48,7 @@ Theo mẫu MAP của [training](tham-khao/03-quy-trinh-chon-de-tai.md): thang 1�
 | H1b. Kiểm chất lượng test của benchmark web | 3 | 2 | 4 | 4 | 2 | OpenAI (02/2026) đã làm cho SWE-bench: 59.4% task model hay hỏng có test lỗi. Chưa thấy ai làm cho benchmark web. Ở Web-Bench mới thấy 2 dấu hiệu (threejs task-14, lời giải mẫu `draw` hỏng test cảm ứng). Đang chờ kết quả 5 project |
 | H2. Agent dựng môi trường cho repo | 4 | **1** | 3 | 4 | 2 | HerAgent (11/2026): 90.7% SetupBench, 94.0% Repo2Run; benchmark mới khó hơn (DeployBench 7.8–51.0%, FDE-Bench 52.9–75.0%). Ít nhất 6 bài riêng năm 2026 (EvoConfig, RAT, DeployBench, EnvPilot, FDE-Bench, HerAgent), cộng nhiều bài 2025; mỗi benchmark khó hơn ra đời vài tháng đã có bài nhắm vào. Hạ "có mới" từ 2 xuống 1 (người dùng, 2026-12-24): **điểm suy từ đọc tài liệu, chưa tự chạy** (khác H1 và sơ đồ là đã đo). Cần Docker, tải nhiều |
 | H3. Agent sửa lỗi khi nâng cấp thư viện Java | 4 | 2 | 3 | 4 | 1 | BigBag (06/2026) sửa được 78.6% lỗi biên dịch trên BUMP; phần lỗi ẩn (DepBench, 11/2026) Claude Code + Opus 4.8 đạt 41.4%, tốt nhất 49.3%. Java/Maven, image Docker nặng. Mới đọc abstract và bảng, chưa chạy |
-| *Đã khép:* Sơ đồ kiến trúc (sinh và kiểm sơ đồ từ code) | 4 | **1** | 5 | 4 | 5 | Nhu cầu có thật (khảo sát ICSA 2024: 64% coi tài liệu lỗi thời là vấn đề lớn; sơ đồ chủ repo apollo, mall đều cũ). Agent Claude Code kiểm sơ đồ đúng 97–99% trên 6 repo, tới 1013 quan hệ; baseline sinh sơ đồ mức service gần trần; multi-agent không tốt hơn một agent. Dữ liệu có (ArDoCo, microSecEnD) nhưng tham chiếu lệch code, nhóm phải tự dựng đáp án. Làm nhiều tuần, đủ công cụ. [Lưu trữ](luu-tru/architecture-recovery/00-tom-tat.md) |
+| Sơ đồ kiến trúc (sinh và kiểm sơ đồ từ code), điểm chấm lúc khép domain | 4 | **1** | 5 | 4 | 5 | Nhu cầu có thật (khảo sát ICSA 2024: 64% coi tài liệu lỗi thời là vấn đề lớn; sơ đồ chủ repo apollo, mall đều cũ). Agent Claude Code kiểm sơ đồ đúng 97–99% trên 6 repo, tới 1013 quan hệ; baseline sinh sơ đồ mức service gần trần; multi-agent không tốt hơn một agent. Dữ liệu có (ArDoCo, microSecEnD) nhưng tham chiếu lệch code, nhóm phải tự dựng đáp án. Làm nhiều tuần, đủ công cụ. [Lưu trữ](luu-tru/architecture-recovery/00-tom-tat.md) |
 
 Đọc nhanh: cả bốn hướng H1, H2, H3 và domain sơ đồ đều có điểm "có mới" là 1. H1 và sơ đồ là đã đo (nhóm tự chạy agent, agent làm gần hết). H2 và H3 suy từ đọc: benchmark cũ gần trần, mỗi benchmark khó hơn ra đời vài tháng đã có nhiều bài nhắm vào, và H3 đã có sản phẩm của GitHub, GitLab. Chỉ còn H1b ở mức 2, chưa đo: cần đọc code 3 ca agent hỏng hẳn trên Web-Bench (threejs task-14, angular task-8, nosql task-15) để biết lỗi do agent hay do test.
 

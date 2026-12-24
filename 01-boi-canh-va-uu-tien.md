@@ -39,4 +39,4 @@ Chỉ dùng bối cảnh này để đánh giá tính khả thi khi cần. Đây
 | Giảng viên hướng dẫn | Thầy Trần Duy Quang. Các lời dặn của thầy và mức nhóm đã đáp ứng: [TOM-TAT-NHANH, mục 2](luu-tru/architecture-recovery/TOM-TAT-NHANH.md) |
 | Chuyên gia đánh giá | Nhóm **không có** (D9). Giảng viên lưu ý ngày 2026-10-30 rằng đánh giá phải dùng chuyên gia, không nhờ người thường. Mâu thuẫn này chưa giải quyết |
 | Internship và Thesis có dùng chung đề tài không | `TBD`, cần hỏi giảng viên hoặc giáo vụ |
-| Domain | Đang tìm hướng mới ([06](06-huong-nghien-cuu.md)). Đã khép: Repository Understanding (2026-12-11), sơ đồ kiến trúc (2026-12-24), cả hai nằm ở `luu-tru/` |
+| Domain | Sơ đồ kiến trúc: khép sáng 2026-12-24 rồi quay lại khảo sát cùng ngày, chưa quyết định ([tổng hợp](kham-pha/00-tong-hop-so-do-kien-truc.md)). Đã khép: Repository Understanding (2026-12-11). Hướng khác đã xét: [06](06-huong-nghien-cuu.md) |
