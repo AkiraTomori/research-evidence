@@ -1,0 +1,1626 @@
+{
+ "sentinel": {
+  "repo": "/Users/thaiminhhuy/docs/Research/artifacts/bench_candidates/alibaba_Sentinel",
+  "module_dirs": {
+   "sentinel-transport": "sentinel-transport",
+   "sentinel-transport-simple-http": "sentinel-transport/sentinel-transport-simple-http",
+   "sentinel-transport-common": "sentinel-transport/sentinel-transport-common",
+   "sentinel-transport-spring-mvc": "sentinel-transport/sentinel-transport-spring-mvc",
+   "sentinel-transport-netty-http": "sentinel-transport/sentinel-transport-netty-http",
+   "sentinel-extension": "sentinel-extension",
+   "sentinel-prometheus-metric-exporter": "sentinel-extension/sentinel-prometheus-metric-exporter",
+   "sentinel-datasource-extension": "sentinel-extension/sentinel-datasource-extension",
+   "sentinel-datasource-nacos": "sentinel-extension/sentinel-datasource-nacos",
+   "sentinel-datasource-redis": "sentinel-extension/sentinel-datasource-redis",
+   "sentinel-datasource-spring-cloud-config": "sentinel-extension/sentinel-datasource-spring-cloud-config",
+   "sentinel-datasource-etcd": "sentinel-extension/sentinel-datasource-etcd",
+   "sentinel-datasource-zookeeper": "sentinel-extension/sentinel-datasource-zookeeper",
+   "sentinel-datasource-eureka": "sentinel-extension/sentinel-datasource-eureka",
+   "sentinel-annotation-aspectj": "sentinel-extension/sentinel-annotation-aspectj",
+   "sentinel-parameter-flow-control": "sentinel-extension/sentinel-parameter-flow-control",
+   "sentinel-metric-exporter": "sentinel-extension/sentinel-metric-exporter",
+   "sentinel-datasource-apollo": "sentinel-extension/sentinel-datasource-apollo",
+   "sentinel-annotation-cdi-interceptor": "sentinel-extension/sentinel-annotation-cdi-interceptor",
+   "sentinel-datasource-consul": "sentinel-extension/sentinel-datasource-consul",
+   "sentinel-benchmark": "sentinel-benchmark",
+   "sentinel-adapter": "sentinel-adapter",
+   "sentinel-zuul-adapter": "sentinel-adapter/sentinel-zuul-adapter",
+   "sentinel-dubbo-adapter": "sentinel-adapter/sentinel-dubbo-adapter",
+   "sentinel-apache-httpclient-adapter": "sentinel-adapter/sentinel-apache-httpclient-adapter",
+   "sentinel-apache-dubbo3-adapter": "sentinel-adapter/sentinel-apache-dubbo3-adapter",
+   "sentinel-spring-webmvc-v6x-adapter": "sentinel-adapter/sentinel-spring-webmvc-v6x-adapter",
+   "sentinel-apache-dubbo-adapter": "sentinel-adapter/sentinel-apache-dubbo-adapter",
+   "sentinel-spring-cloud-gateway-adapter": "sentinel-adapter/sentinel-spring-cloud-gateway-adapter",
+   "sentinel-zuul2-adapter": "sentinel-adapter/sentinel-zuul2-adapter",
+   "sentinel-jax-rs-adapter": "sentinel-adapter/sentinel-jax-rs-adapter",
+   "sentinel-spring-restclient-adapter": "sentinel-adapter/sentinel-spring-restclient-adapter",
+   "sentinel-spring-webmvc-adapter": "sentinel-adapter/sentinel-spring-webmvc-adapter",
+   "sentinel-reactor-adapter": "sentinel-adapter/sentinel-reactor-adapter",
+   "sentinel-okhttp-adapter": "sentinel-adapter/sentinel-okhttp-adapter",
+   "sentinel-web-servlet": "sentinel-adapter/sentinel-web-servlet",
+   "sentinel-spring-cloud-gateway-v6x-adapter": "sentinel-adapter/sentinel-spring-cloud-gateway-v6x-adapter",
+   "sentinel-motan-adapter": "sentinel-adapter/sentinel-motan-adapter",
+   "sentinel-apache-httpclient5-adapter": "sentinel-adapter/sentinel-apache-httpclient5-adapter",
+   "sentinel-api-gateway-adapter-common": "sentinel-adapter/sentinel-api-gateway-adapter-common",
+   "sentinel-quarkus-adapter": "sentinel-adapter/sentinel-quarkus-adapter",
+   "sentinel-jax-rs-quarkus-adapter-deployment": "sentinel-adapter/sentinel-quarkus-adapter/sentinel-jax-rs-quarkus-adapter-deployment",
+   "sentinel-annotation-quarkus-adapter-deployment": "sentinel-adapter/sentinel-quarkus-adapter/sentinel-annotation-quarkus-adapter-deployment",
+   "sentinel-annotation-quarkus-adapter-runtime": "sentinel-adapter/sentinel-quarkus-adapter/sentinel-annotation-quarkus-adapter-runtime",
+   "sentinel-native-image-quarkus-adapter-deployment": "sentinel-adapter/sentinel-quarkus-adapter/sentinel-native-image-quarkus-adapter-deployment",
+   "sentinel-jax-rs-quarkus-adapter-runtime": "sentinel-adapter/sentinel-quarkus-adapter/sentinel-jax-rs-quarkus-adapter-runtime",
+   "sentinel-native-image-quarkus-adapter-runtime": "sentinel-adapter/sentinel-quarkus-adapter/sentinel-native-image-quarkus-adapter-runtime",
+   "sentinel-spring-webflux-adapter": "sentinel-adapter/sentinel-spring-webflux-adapter",
+   "sentinel-grpc-adapter": "sentinel-adapter/sentinel-grpc-adapter",
+   "sentinel-sofa-rpc-adapter": "sentinel-adapter/sentinel-sofa-rpc-adapter",
+   "sentinel-web-adapter-common": "sentinel-adapter/sentinel-web-adapter-common",
+   "sentinel-core": "sentinel-core",
+   "sentinel-cluster": "sentinel-cluster",
+   "sentinel-cluster-common-default": "sentinel-cluster/sentinel-cluster-common-default",
+   "sentinel-cluster-client-default": "sentinel-cluster/sentinel-cluster-client-default",
+   "sentinel-cluster-server-default": "sentinel-cluster/sentinel-cluster-server-default",
+   "sentinel-cluster-server-envoy-rls": "sentinel-cluster/sentinel-cluster-server-envoy-rls",
+   "sentinel-demo": "sentinel-demo",
+   "sentinel-demo-annotation-cdi-interceptor": "sentinel-demo/sentinel-demo-annotation-cdi-interceptor",
+   "sentinel-demo-motan": "sentinel-demo/sentinel-demo-motan",
+   "sentinel-demo-slot-spi": "sentinel-demo/sentinel-demo-slot-spi",
+   "sentinel-demo-annotation-spring-aop": "sentinel-demo/sentinel-demo-annotation-spring-aop",
+   "sentinel-demo-etcd-datasource": "sentinel-demo/sentinel-demo-etcd-datasource",
+   "sentinel-demo-parameter-flow-control": "sentinel-demo/sentinel-demo-parameter-flow-control",
+   "sentinel-demo-dynamic-file-rule": "sentinel-demo/sentinel-demo-dynamic-file-rule",
+   "sentinel-demo-dubbo": "sentinel-demo/sentinel-demo-dubbo",
+   "sentinel-demo-jax-rs": "sentinel-demo/sentinel-demo-jax-rs",
+   "sentinel-demo-zuul2-gateway": "sentinel-demo/sentinel-demo-zuul2-gateway",
+   "sentinel-demo-spring-webflux": "sentinel-demo/sentinel-demo-spring-webflux",
+   "sentinel-demo-slotchain-spi": "sentinel-demo/sentinel-demo-slotchain-spi",
+   "sentinel-demo-spring-cloud-gateway": "sentinel-demo/sentinel-demo-spring-cloud-gateway",
+   "sentinel-demo-command-handler": "sentinel-demo/sentinel-demo-command-handler",
+   "sentinel-demo-transport-spring-mvc": "sentinel-demo/sentinel-demo-transport-spring-mvc",
+   "sentinel-demo-log-logback": "sentinel-demo/sentinel-demo-log-logback",
+   "sentinel-demo-rocketmq": "sentinel-demo/sentinel-demo-rocketmq",
+   "sentinel-demo-servlet": "sentinel-demo/sentinel-demo-servlet",
+   "sentinel-demo-cluster": "sentinel-demo/sentinel-demo-cluster",
+   "sentinel-demo-cluster-server-alone": "sentinel-demo/sentinel-demo-cluster/sentinel-demo-cluster-server-alone",
+   "sentinel-demo-cluster-embedded": "sentinel-demo/sentinel-demo-cluster/sentinel-demo-cluster-embedded",
+   "sentinel-demo-apache-dubbo": "sentinel-demo/sentinel-demo-apache-dubbo",
+   "sentinel-demo-quarkus": "sentinel-demo/sentinel-demo-quarkus",
+   "sentinel-demo-zookeeper-datasource": "sentinel-demo/sentinel-demo-zookeeper-datasource",
+   "sentinel-demo-basic": "sentinel-demo/sentinel-demo-basic",
+   "sentinel-demo-sofa-rpc": "sentinel-demo/sentinel-demo-sofa-rpc",
+   "sentinel-demo-okhttp": "sentinel-demo/sentinel-demo-okhttp",
+   "sentinel-demo-zuul-gateway": "sentinel-demo/sentinel-demo-zuul-gateway",
+   "sentinel-demo-apollo-datasource": "sentinel-demo/sentinel-demo-apollo-datasource",
+   "sentinel-demo-nacos-datasource": "sentinel-demo/sentinel-demo-nacos-datasource",
+   "sentinel-demo-spring-webmvc": "sentinel-demo/sentinel-demo-spring-webmvc",
+   "sentinel-demo-apache-httpclient": "sentinel-demo/sentinel-demo-apache-httpclient",
+   "sentinel-dashboard": "sentinel-dashboard",
+   "sentinel-logging": "sentinel-logging",
+   "sentinel-logging-slf4j": "sentinel-logging/sentinel-logging-slf4j"
+  },
+  "edges": [
+   {
+    "canh": "sentinel-adapter->sentinel-apache-dubbo-adapter",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-adapter->sentinel-apache-dubbo3-adapter",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-adapter->sentinel-apache-httpclient-adapter",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-adapter->sentinel-api-gateway-adapter-common",
+    "code": false,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-adapter->sentinel-dubbo-adapter",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-adapter->sentinel-grpc-adapter",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-adapter->sentinel-okhttp-adapter",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-adapter->sentinel-reactor-adapter",
+    "code": false,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-adapter->sentinel-sofa-rpc-adapter",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-adapter->sentinel-spring-cloud-gateway-adapter",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-adapter->sentinel-spring-webflux-adapter",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-adapter->sentinel-spring-webmvc-adapter",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-adapter->sentinel-web-adapter-common",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-adapter->sentinel-web-servlet",
+    "code": false,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-adapter->sentinel-zuul-adapter",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-annotation-aspectj->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-apache-dubbo-adapter->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-apache-httpclient-adapter->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-api-gateway-adapter-common->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-benchmark->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-cluster->sentinel-cluster-client-default",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-cluster->sentinel-cluster-common-default",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-cluster->sentinel-cluster-server-default",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-cluster->sentinel-cluster-server-envoy-rls",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-cluster-client-default->sentinel-cluster-common-default",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-cluster-client-default->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-cluster-client-default->sentinel-transport-common",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-cluster-common-default->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-cluster-server-default->sentinel-cluster-common-default",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-cluster-server-default->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-cluster-server-default->sentinel-parameter-flow-control",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-cluster-server-default->sentinel-transport-common",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-cluster-server-envoy-rls->sentinel-cluster-common-default",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "sentinel-cluster-server-envoy-rls->sentinel-cluster-server-default",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-dashboard->sentinel-api-gateway-adapter-common",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-dashboard->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-dashboard->sentinel-parameter-flow-control",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-dashboard->sentinel-transport-simple-http",
+    "code": false,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-dashboard->sentinel-web-servlet",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-datasource-apollo->sentinel-datasource-extension",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-datasource-extension->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-datasource-nacos->sentinel-core",
+    "code": true,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-datasource-nacos->sentinel-datasource-extension",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-datasource-redis->sentinel-datasource-extension",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-datasource-zookeeper->sentinel-datasource-extension",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-demo->sentinel-demo-apollo-datasource",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-demo->sentinel-demo-basic",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-demo->sentinel-demo-dubbo",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-demo->sentinel-demo-dynamic-file-rule",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-demo->sentinel-demo-nacos-datasource",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-demo->sentinel-demo-rocketmq",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-demo->sentinel-demo-zookeeper-datasource",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-demo-cluster-embedded->sentinel-cluster-client-default",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-demo-cluster-embedded->sentinel-cluster-server-default",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-demo-cluster-embedded->sentinel-transport-simple-http",
+    "code": false,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-demo-cluster-server-alone->sentinel-cluster-server-default",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-demo-cluster-server-alone->sentinel-transport-simple-http",
+    "code": false,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-dubbo-adapter->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-extension->sentinel-annotation-aspectj",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-extension->sentinel-annotation-cdi-interceptor",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-extension->sentinel-datasource-apollo",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-extension->sentinel-datasource-consul",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-extension->sentinel-datasource-etcd",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-extension->sentinel-datasource-eureka",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-extension->sentinel-datasource-extension",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-extension->sentinel-datasource-nacos",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-extension->sentinel-datasource-redis",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-extension->sentinel-datasource-spring-cloud-config",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-extension->sentinel-datasource-zookeeper",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-extension->sentinel-metric-exporter",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-extension->sentinel-parameter-flow-control",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-extension->sentinel-prometheus-metric-exporter",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-grpc-adapter->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-parameter-flow-control->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-reactor-adapter->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-spring-cloud-gateway-adapter->sentinel-api-gateway-adapter-common",
+    "code": false,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-spring-cloud-gateway-adapter->sentinel-reactor-adapter",
+    "code": false,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-spring-webflux-adapter->sentinel-reactor-adapter",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-spring-webmvc-adapter->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-spring-webmvc-adapter->sentinel-web-adapter-common",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "sentinel-transport->sentinel-dashboard",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-transport->sentinel-transport-common",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-transport->sentinel-transport-netty-http",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-transport->sentinel-transport-simple-http",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-transport->sentinel-transport-spring-mvc",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "sentinel-transport-common->sentinel-core",
+    "code": true,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-transport-common->sentinel-datasource-extension",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-transport-netty-http->sentinel-transport-common",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-transport-simple-http->sentinel-transport-common",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-transport-spring-mvc->sentinel-dashboard",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "sentinel-transport-spring-mvc->sentinel-transport-common",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-web-servlet->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-web-servlet->sentinel-web-adapter-common",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "sentinel-zuul-adapter->sentinel-api-gateway-adapter-common",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-zuul-adapter->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-zuul2-adapter->sentinel-api-gateway-adapter-common",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "sentinel-zuul2-adapter->sentinel-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   }
+  ]
+ },
+ "jeecg": {
+  "repo": "/Users/thaiminhhuy/docs/Research/artifacts/bench_candidates/jeecgboot_JeecgBoot",
+  "module_dirs": {
+   "jeecg-boot": "jeecg-boot",
+   "jeecg-boot-base-core": "jeecg-boot/jeecg-boot-base-core",
+   "jeecg-server-cloud": "jeecg-boot/jeecg-server-cloud",
+   "jeecg-demo-cloud-start": "jeecg-boot/jeecg-server-cloud/jeecg-demo-cloud-start",
+   "jeecg-visual": "jeecg-boot/jeecg-server-cloud/jeecg-visual",
+   "jeecg-cloud-xxljob": "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-xxljob",
+   "jeecg-cloud-monitor": "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-monitor",
+   "jeecg-cloud-sentinel": "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-sentinel",
+   "jeecg-cloud-test": "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-test",
+   "jeecg-cloud-test-rabbitmq": "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-test/jeecg-cloud-test-rabbitmq",
+   "jeecg-cloud-test-more": "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-test/jeecg-cloud-test-more",
+   "jeecg-cloud-test-rocketmq": "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-test/jeecg-cloud-test-rocketmq",
+   "jeecg-cloud-test-seata": "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-test/jeecg-cloud-test-seata",
+   "jeecg-cloud-test-seata-account": "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-test/jeecg-cloud-test-seata/jeecg-cloud-test-seata-account",
+   "jeecg-cloud-test-seata-order": "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-test/jeecg-cloud-test-seata/jeecg-cloud-test-seata-order",
+   "jeecg-cloud-test-seata-product": "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-test/jeecg-cloud-test-seata/jeecg-cloud-test-seata-product",
+   "jeecg-cloud-test-shardingsphere": "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-test/jeecg-cloud-test-shardingsphere",
+   "jeecg-cloud-gateway": "jeecg-boot/jeecg-server-cloud/jeecg-cloud-gateway",
+   "jeecg-system-cloud-start": "jeecg-boot/jeecg-server-cloud/jeecg-system-cloud-start",
+   "jeecg-cloud-nacos": "jeecg-boot/jeecg-server-cloud/jeecg-cloud-nacos",
+   "jeecg-boot-module": "jeecg-boot/jeecg-boot-module",
+   "jeecg-boot-module-airag": "jeecg-boot/jeecg-boot-module/jeecg-boot-module-airag",
+   "jeecg-module-demo": "jeecg-boot/jeecg-boot-module/jeecg-module-demo",
+   "jeecg-module-system": "jeecg-boot/jeecg-module-system",
+   "jeecg-system-api": "jeecg-boot/jeecg-module-system/jeecg-system-api",
+   "jeecg-system-local-api": "jeecg-boot/jeecg-module-system/jeecg-system-api/jeecg-system-local-api",
+   "jeecg-system-cloud-api": "jeecg-boot/jeecg-module-system/jeecg-system-api/jeecg-system-cloud-api",
+   "jeecg-system-start": "jeecg-boot/jeecg-module-system/jeecg-system-start",
+   "jeecg-system-biz": "jeecg-boot/jeecg-module-system/jeecg-system-biz"
+  },
+  "edges": [
+   {
+    "canh": "jeecg-boot->jeecg-boot-base-core",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-boot->jeecg-boot-module",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-boot->jeecg-boot-module-airag",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-boot->jeecg-module-system",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-boot->jeecg-server-cloud",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-boot->jeecg-system-biz",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-boot-module->jeecg-boot-module-airag",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-boot-module->jeecg-module-demo",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-boot-module-airag->jeecg-boot-base-core",
+    "code": true,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "jeecg-cloud-gateway->jeecg-boot-module-airag",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "jeecg-cloud-gateway->jeecg-cloud-nacos",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "jeecg-cloud-gateway->jeecg-demo-cloud-start",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "jeecg-cloud-gateway->jeecg-system-cloud-start",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "jeecg-cloud-monitor->jeecg-cloud-nacos",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "jeecg-cloud-sentinel->jeecg-cloud-nacos",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "jeecg-demo-cloud-start->jeecg-cloud-nacos",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "jeecg-module-system->jeecg-system-api",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-module-system->jeecg-system-biz",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-module-system->jeecg-system-start",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-server-cloud->jeecg-cloud-gateway",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-server-cloud->jeecg-demo-cloud-start",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-server-cloud->jeecg-system-cloud-start",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-server-cloud->jeecg-visual",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-system-api->jeecg-system-cloud-api",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-system-api->jeecg-system-local-api",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "jeecg-system-biz->jeecg-boot-base-core",
+    "code": true,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": true,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "jeecg-system-biz->jeecg-boot-module-airag",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "jeecg-system-biz->jeecg-system-local-api",
+    "code": false,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "jeecg-system-biz->jeecg-system-start",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": true,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "jeecg-system-cloud-api->jeecg-cloud-nacos",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "jeecg-system-cloud-api->jeecg-system-biz",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": true,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "jeecg-system-cloud-start->jeecg-cloud-nacos",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "jeecg-system-cloud-start->jeecg-system-biz",
+    "code": false,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "jeecg-system-cloud-start->jeecg-system-cloud-api",
+    "code": false,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "jeecg-system-local-api->jeecg-system-biz",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": true,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "jeecg-system-start->jeecg-boot-module-airag",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "jeecg-system-start->jeecg-system-biz",
+    "code": false,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "jeecg-system-start->jeecg-system-local-api",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   }
+  ]
+ },
+ "mallswarm": {
+  "repo": "/Users/thaiminhhuy/docs/Research/artifacts/bench_candidates/macrozheng_mall-swarm",
+  "module_dirs": {
+   "mall-admin": "mall-admin",
+   "mall-mbg": "mall-mbg",
+   "mall-portal": "mall-portal",
+   "mall-auth": "mall-auth",
+   "mall-monitor": "mall-monitor",
+   "mall-demo": "mall-demo",
+   "mall-gateway": "mall-gateway",
+   "mall-search": "mall-search",
+   "mall-common": "mall-common"
+  },
+  "edges": [
+   {
+    "canh": "mall-admin->mall-auth",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "mall-admin->mall-mbg",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "mall-auth->mall-admin",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "mall-auth->mall-gateway",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "mall-auth->mall-portal",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "mall-gateway->mall-admin",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "mall-gateway->mall-auth",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "mall-gateway->mall-portal",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "mall-gateway->mall-search",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "mall-portal->mall-auth",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   },
+   {
+    "canh": "mall-portal->mall-mbg",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "mall-search->mall-auth",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": true
+   }
+  ]
+ },
+ "xxljob": {
+  "repo": "/Users/thaiminhhuy/docs/Research/artifacts/bench_candidates/xuxueli_xxl-job",
+  "module_dirs": {
+   "xxl-job-executor-samples": "xxl-job-executor-samples",
+   "xxl-job-executor-sample-springboot": "xxl-job-executor-samples/xxl-job-executor-sample-springboot",
+   "xxl-job-executor-sample-frameless": "xxl-job-executor-samples/xxl-job-executor-sample-frameless",
+   "xxl-job-executor-sample-springboot-ai": "xxl-job-executor-samples/xxl-job-executor-sample-springboot-ai",
+   "xxl-job-core": "xxl-job-core",
+   "xxl-job-admin": "xxl-job-admin"
+  },
+  "edges": [
+   {
+    "canh": "xxl-job-admin->xxl-job-core",
+    "code": true,
+    "pom": true,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": true
+   },
+   {
+    "canh": "xxl-job-executor-samples->xxl-job-core",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": false,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "xxl-job-executor-samples->xxl-job-executor-sample-frameless",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "xxl-job-executor-samples->xxl-job-executor-sample-springboot",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   },
+   {
+    "canh": "xxl-job-executor-samples->xxl-job-executor-sample-springboot-ai",
+    "code": false,
+    "pom": false,
+    "qua_con": false,
+    "nguoc": false,
+    "chua": true,
+    "may_dung": false,
+    "A_co_code": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,345 @@
+{
+ "key": "jeecg",
+ "cfg": "moi",
+ "round": 2,
+ "edges": [
+  {
+   "edge": "jeecg-boot->jeecg-boot-base-core",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-boot->jeecg-boot-module",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-boot->jeecg-boot-module-airag",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-boot->jeecg-module-system",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-boot->jeecg-server-cloud",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-boot->jeecg-system-biz",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-boot-module->jeecg-boot-module-airag",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-boot-module->jeecg-module-demo",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-boot-module-airag->jeecg-boot-base-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-cloud-gateway->jeecg-boot-module-airag",
+   "status": "not_supported",
+   "type": "none",
+   "evidence": [
+    "jeecg-boot/jeecg-server-cloud/jeecg-cloud-gateway/src/main/java/org/jeecg/filter/InnerApiBlockFilter.java:36"
+   ],
+   "reason": "The gateway only blocks external access to /airag/api/ paths. It has no route, dependency or call to the airag module.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-cloud-gateway->jeecg-cloud-nacos",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "jeecg-boot/jeecg-server-cloud/jeecg-cloud-gateway/src/main/resources/application.yml:15",
+    "jeecg-boot/jeecg-server-cloud/jeecg-cloud-gateway/src/main/resources/application.yml:25"
+   ],
+   "reason": "The gateway loads its config and discovers services from the Nacos server through the configured server-addr. That server is the jeecg-cloud-nacos module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-cloud-gateway->jeecg-demo-cloud-start",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "jeecg-boot/jeecg-server-cloud/jeecg-cloud-nacos/docs/DEFAULT_GROUP/jeecg-gateway-router.json:31",
+    "jeecg-boot/jeecg-server-cloud/jeecg-cloud-gateway/src/main/java/org/jeecg/loader/DynamicRouteLoader.java:208"
+   ],
+   "reason": "The gateway routes /mock, /test and /bigscreen paths to lb://jeecg-demo, and a websocket route goes to lb:ws://jeecg-demo. I did not open the demo module's own service-name config, so the mapping to jeecg-demo-cloud-start is inferred.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-cloud-gateway->jeecg-system-cloud-start",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "jeecg-boot/jeecg-server-cloud/jeecg-cloud-nacos/docs/DEFAULT_GROUP/jeecg-gateway-router.json:17",
+    "jeecg-boot/jeecg-server-cloud/jeecg-cloud-gateway/src/main/java/org/jeecg/loader/DynamicRouteLoader.java:208"
+   ],
+   "reason": "The gateway routes /sys, /online, /drag and other paths to lb://jeecg-system, and websocket paths to lb:ws://jeecg-system. I did not open the system module's own service-name config, so the mapping to jeecg-system-cloud-start is inferred.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-cloud-monitor->jeecg-cloud-nacos",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-monitor/pom.xml:26",
+    "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-monitor/src/main/resources/application.yml:20"
+   ],
+   "reason": "The monitor uses nacos-discovery and has a nacos section in its application.yml, so it registers with the Nacos server at runtime.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-cloud-sentinel->jeecg-cloud-nacos",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-sentinel/src/main/java/com/alibaba/csp/sentinel/dashboard/rule/nacos/SentinelConfig.java:153",
+    "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-sentinel/pom.xml:85"
+   ],
+   "reason": "The Sentinel dashboard creates a Nacos ConfigService with the configured server-addr (jeecg-boot-nacos:8848) to read and write rules.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-demo-cloud-start->jeecg-cloud-nacos",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "jeecg-boot/jeecg-server-cloud/jeecg-demo-cloud-start/src/main/resources/application.yml:19",
+    "jeecg-boot/jeecg-server-cloud/jeecg-demo-cloud-start/src/main/resources/application.yml:26"
+   ],
+   "reason": "The demo service takes its config (jeecg.yaml) from Nacos and registers there, using the server-addr setting.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-module-system->jeecg-system-api",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-module-system->jeecg-system-biz",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-module-system->jeecg-system-start",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-server-cloud->jeecg-cloud-gateway",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-server-cloud->jeecg-demo-cloud-start",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-server-cloud->jeecg-system-cloud-start",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-server-cloud->jeecg-visual",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-system-api->jeecg-system-cloud-api",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-system-api->jeecg-system-local-api",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-system-biz->jeecg-boot-base-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-system-biz->jeecg-boot-module-airag",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-system-biz->jeecg-system-local-api",
+   "status": "supported",
+   "by": "máy",
+   "type": "pom",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-system-biz->jeecg-system-start",
+   "status": "not_supported",
+   "type": "reverse",
+   "evidence": [
+    "jeecg-boot/jeecg-module-system/jeecg-system-start/pom.xml:18"
+   ],
+   "reason": "jeecg-system-start depends on jeecg-system-biz. The biz module does not depend on start.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-system-cloud-api->jeecg-cloud-nacos",
+   "status": "not_supported",
+   "type": "none",
+   "evidence": [
+    "jeecg-boot/jeecg-module-system/jeecg-system-api/jeecg-system-cloud-api/pom.xml:18"
+   ],
+   "reason": "The cloud-api module only declares openfeign. It has no link to the Nacos server module.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-system-cloud-api->jeecg-system-biz",
+   "status": "not_supported",
+   "type": "none",
+   "evidence": [
+    "jeecg-boot/jeecg-module-system/jeecg-system-api/jeecg-system-cloud-api/pom.xml:18"
+   ],
+   "reason": "The cloud-api module does not depend on biz. A grep of all poms for cloud-api found no dependency from biz on it. The two modules share only a parent.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-system-cloud-start->jeecg-cloud-nacos",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "jeecg-boot/jeecg-server-cloud/jeecg-system-cloud-start/src/main/resources/application.yml:11",
+    "jeecg-boot/jeecg-server-cloud/jeecg-system-cloud-start/pom.xml:71"
+   ],
+   "reason": "The system cloud service has a nacos section in its application.yml and uses the shardingsphere-nacos starter. It gets config from and registers with the Nacos server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-system-cloud-start->jeecg-system-biz",
+   "status": "supported",
+   "by": "máy",
+   "type": "pom",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-system-cloud-start->jeecg-system-cloud-api",
+   "status": "supported",
+   "by": "máy",
+   "type": "pom",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-system-local-api->jeecg-system-biz",
+   "status": "not_supported",
+   "type": "reverse",
+   "evidence": [
+    "jeecg-boot/jeecg-module-system/jeecg-system-biz/pom.xml:16"
+   ],
+   "reason": "jeecg-system-biz depends on jeecg-system-local-api. The local-api module does not depend on biz.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "jeecg-system-start->jeecg-boot-module-airag",
+   "status": "supported",
+   "type": "code_or_build",
+   "evidence": [
+    "jeecg-boot/jeecg-module-system/jeecg-system-start/pom.xml:18",
+    "jeecg-boot/jeecg-module-system/jeecg-system-biz/pom.xml:62"
+   ],
+   "reason": "The start module reaches airag only through a transitive dependency. Start depends on biz, and biz depends on jeecg-boot-module-airag.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-system-start->jeecg-system-biz",
+   "status": "supported",
+   "by": "máy",
+   "type": "pom",
+   "keep": true
+  },
+  {
+   "edge": "jeecg-system-start->jeecg-system-local-api",
+   "status": "supported",
+   "type": "code_or_build",
+   "evidence": [
+    "jeecg-boot/jeecg-module-system/jeecg-system-start/pom.xml:18",
+    "jeecg-boot/jeecg-module-system/jeecg-system-biz/pom.xml:16"
+   ],
+   "reason": "The start module reaches local-api only through a transitive dependency. Start depends on biz, and biz depends on jeecg-system-local-api.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.1336872,
+   34
+  ]
+ ]
+}

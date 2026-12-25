@@ -1,0 +1,147 @@
+{
+ "key": "mallswarm",
+ "cfg": "cu",
+ "round": 5,
+ "edges": [
+  {
+   "edge": "mall-admin->mall-auth",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/MallAdminApplication.java:12",
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:104"
+   ],
+   "reason": "mall-admin has @EnableFeignClients but no @FeignClient to mall-auth. Login calls StpUtil.login locally.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-admin->mall-mbg",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-admin/pom.xml:22"
+   ],
+   "reason": "mall-admin has a compile dependency on the mall-mbg module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-auth->mall-admin",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-auth/src/main/java/com/macro/mall/auth/service/UmsAdminService.java:16"
+   ],
+   "reason": "@FeignClient(\"mall-admin\") in mall-auth.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-auth->mall-gateway",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-auth/pom.xml:24"
+   ],
+   "reason": "mall-auth only depends on mall-common. I found no Feign client or reference to mall-gateway in its code.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-auth->mall-portal",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-auth/src/main/java/com/macro/mall/auth/service/UmsMemberService.java:14"
+   ],
+   "reason": "@FeignClient(\"mall-portal\") in mall-auth.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-admin",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:26-29"
+   ],
+   "reason": "The gateway route uses uri lb://mall-admin with Path=/mall-admin/**.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-auth",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:20-23"
+   ],
+   "reason": "The gateway route uses uri lb://mall-auth with Path=/mall-auth/**.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-portal",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:32-35"
+   ],
+   "reason": "The gateway route uses uri lb://mall-portal with Path=/mall-portal/**.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-search",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:38-41"
+   ],
+   "reason": "The gateway route uses uri lb://mall-search with Path=/mall-search/**.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-portal->mall-auth",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/MallPortalApplication.java:8"
+   ],
+   "reason": "mall-portal has @EnableFeignClients but no @FeignClient to mall-auth.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-portal->mall-mbg",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-portal/pom.xml:23"
+   ],
+   "reason": "mall-portal has a compile dependency on the mall-mbg module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-search->mall-auth",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-search/pom.xml:23"
+   ],
+   "reason": "I found no reference to mall-auth in the mall-search code or configuration.",
+   "by": "agent lần 1",
+   "keep": false
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.08036549999999999,
+   16
+  ]
+ ]
+}

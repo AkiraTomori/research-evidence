@@ -12,7 +12,7 @@ Tài liệu liên quan: [PROPOSAL.md](PROPOSAL.md) (bài toán, giải pháp, k�
 
 Đọc báo cáo này thế nào:
 
-- TN00–TN12 là thí nghiệm tìm lỗi và đo cơ chế, chạy bằng script riêng cho từng câu hỏi. TN13, TN14 đo trên MVP `archcheck.py` (TN14 dùng sơ đồ DeepWiki); TN15 chấm lại output của TN14 bằng nhãn tay; TN16 là pilot phần đặc tả; TN17 đổi bước kiểm của MVP sang "agent phân loại bằng chứng, luật quyết định" và chạy lại trên dữ liệu của TN14–TN15; TN18 kiểm TN17 trên 3 repo mới với nhãn gán mù (tập test); TN19 đưa cùng cách làm lên mức service (không đạt); TN20 thăm dò mức component (module Maven) bằng script, không có luật chốt trước. Ví dụ con số "83.58% → 97.20%" ở TN07 là của script thí nghiệm (quét trước dùng `build_gt`) trên sơ đồ cài lỗi 250 quan hệ; MVP chưa chạy trên các sơ đồ này.
+- TN00–TN12 là thí nghiệm tìm lỗi và đo cơ chế, chạy bằng script riêng cho từng câu hỏi. TN13, TN14 đo trên MVP `archcheck.py` (TN14 dùng sơ đồ DeepWiki); TN15 chấm lại output của TN14 bằng nhãn tay; TN16 là pilot phần đặc tả; TN17 đổi bước kiểm của MVP sang "agent phân loại bằng chứng, luật quyết định" và chạy lại trên dữ liệu của TN14–TN15; TN18 kiểm TN17 trên 3 repo mới với nhãn gán mù (tập test); TN19 đưa cùng cách làm lên mức service (không đạt); TN20 thăm dò mức component (module Maven) bằng script, không có luật chốt trước; TN21 kiểm mức component theo cách TN18 trên 4 repo mới (đạt). Ví dụ con số "83.58% → 97.20%" ở TN07 là của script thí nghiệm (quét trước dùng `build_gt`) trên sơ đồ cài lỗi 250 quan hệ; MVP chưa chạy trên các sơ đồ này.
 - "Lần chạy sót âm thầm" (F1) nghĩa là một lần agent kiểm sơ đồ mà sót từ 3 quan hệ có thật trở lên, trong khi output vẫn trông bình thường và không báo lỗi. Ngưỡng 3 do nhóm tự đặt. Hai dạng: bỏ dở, và trả lời mà không đọc code (TN04).
 - F1 được tìm ra trong bài toán do nhóm dựng (kiểm sơ đồ cài lỗi 250 mũi tên), chưa nối với nhu cầu người dùng đã ghi nhận. F5 (quan hệ bịa khi vẽ cho tài liệu) sát với phàn nàn của người dùng GitDiagram, DeepWiki hơn. Bảng đối chiếu nhu cầu và số liệu ở PROPOSAL Mục 1.5.
 - Toàn bộ thí nghiệm làm trong hai ngày (2026-12-23 và 2026-12-24), mỗi cấu hình 1–10 lần, chỉ một model. Nhiều kết quả là một repo, vài quan hệ (ví dụ F3 có 6 cạnh ngầm định, F4 ngoài Java có 1 quan hệ).
@@ -44,6 +44,7 @@ Tài liệu liên quan: [PROPOSAL.md](PROPOSAL.md) (bài toán, giải pháp, k�
    - TN18. TN17 trên 3 repo mới (tập test mức class)
    - TN19. Chuỗi kiểm chứng ở mức service
    - TN20. Thăm dò mức component
+   - TN21. Mức component theo cách TN18 (4 repo mới)
 4. Chi phí
 5. Giới hạn chung
 6. Dữ liệu thô
@@ -108,6 +109,7 @@ Ký hiệu trong báo cáo: ✅ kết quả ủng hộ kết luận; ❌ không 
 | 18 | TN17 có giữ trên dữ liệu chưa dùng và hơn cách cũ không? | 3 repo mới, 54 quan hệ gán mù: giữ đúng 73% → 97%, giữ sai 3/130 → 0/130, đổi kết luận 14/28 → 1/28, bỏ nhầm 0/705: đạt | Tập test, luật chốt trước, 5 lần; nhãn nháp gán mù | $7.06 |
 | 19 | Cách TN17 có dùng được ở mức service không? | Không đạt. Test: giữ đúng 79.0% → 77.0%, giữ sai 10/130 → 18/130, đổi kết luận 23/189 → 2/189. Lỗi chủ yếu do quy ước quan hệ: GT microSecEnD là luồng dữ liệu (chiều ngược với phụ thuộc), broker là node riêng | Dev + test, luật chốt trước, 5 lần; đáp án do tác giả dataset gán | $21.13 |
 | 20 | Quan hệ module trong sơ đồ DeepWiki có kiểm được bằng cách gom quan hệ class lên module không? | 89 quan hệ, 5 repo: code 27 (30%), pom 16, chứa 7, ngược chiều 24 (27%), không thấy 15. Gom bằng máy có bằng chứng cho 56%; chỉ theo code thì 70% bị coi là không căn cứ, phần lớn sai | Thăm dò, không luật chốt trước; đáp án bằng máy (Spoon + pom) | $0 |
+| 21 | Ở mức component, máy + agent phân loại + luật có kiểm quan hệ module đúng và ổn định, hơn chỉ-theo-code và agent một mình không? | Đạt. 4 repo mới, 152 quan hệ: độ đúng 97.6% (chỉ theo code 80.3%, agent một mình 56.3%), giữ sai 1.4%, đổi kết luận 2/152. Khoảng cách với agent một mình phần lớn do quy ước (quan hệ chứa); trên 28 quan hệ gán mù: 87.1% so với 74.3% | Tập test, quy ước + luật chốt trước, 5 lần; 28 nhãn gán mù | $5.07 |
 
 ## 3. Chi tiết từng thí nghiệm
 
@@ -916,6 +918,41 @@ Kết luận (thăm dò):
 - Dữ liệu và script: `kham-pha/benchmark/component/`.
 - Chi phí: $0.
 
+### TN21. Mức component theo cách TN18 (4 repo mới, 2026-12-25)
+
+Câu hỏi: ở mức component (module Maven), cách "bằng chứng máy + agent phân loại phần còn lại + luật quyết định" có kiểm quan hệ trong sơ đồ DeepWiki đúng và ổn định không, và có hơn chỉ kiểm theo code và agent một mình không?
+
+Dữ liệu:
+- 4 repo chưa dùng ở thí nghiệm nào: Sentinel `a3f40ba`, JeecgBoot `909c804`, mall-swarm `04c442f`, xxl-job `693d276`. Sơ đồ DeepWiki qua MCP (nacos, seata bị DeepWiki giới hạn tần suất, không lấy được). 152 quan hệ module → module.
+- **Quy ước chốt trước khi xem dữ liệu** (sơ đồ phụ thuộc cho lập trình viên): A → B đúng khi A dùng B qua code (Spoon), dependency trong pom, qua module con của B, hoặc gọi lúc chạy có nêu B; quan hệ chứa (cha → con), chiều ngược, không thấy là sai.
+- Đáp án: máy thấy A dùng B → đúng (61); module A không có code và máy không thấy đường nào → sai (63, trong đó 61 là quan hệ chứa); 28 quan hệ còn lại (A có code, máy không thấy) **gán mù** bởi 3 agent mới không có ngữ cảnh: 16 R, 2 C (đúng); 5 N, 4 P, 1 W (sai).
+
+Cách làm: agent một mình dùng prompt V0 trên mọi quan hệ; cách mới dùng bằng chứng máy, còn phần A có code mà máy không thấy thì agent trả loại (`runtime_call`, `code_or_build`, `reverse`, `containment`, `none`), luật giữ hai loại đầu. Mỗi cấu hình 4 repo × 5 lượt, sonnet. Quy ước, nhãn, PREREG, script chấm chốt trước bằng SHA-256; kiểm lại sau khi chạy: khớp.
+
+| | Chỉ theo code | Gom bằng máy | Agent một mình (V0) | Mới |
+|---|---|---|---|---|
+| Giữ đúng (79 quan hệ đúng) | 62.0% | 77.2% | 91.9% | 96.7% |
+| Giữ sai (73 quan hệ sai) | 0% | 0% | 82.2% | 1.4% |
+| Độ đúng | 80.3% | 88.2% | 56.3% | 97.6% |
+| Đổi kết luận giữa 5 lượt | — | — | 9/152 | 2/152 |
+
+| Luật | Kết quả | Ngưỡng |
+|---|---|---|
+| Giữ sai | 1.4% | ≤ 5% ✅ |
+| Giữ đúng | 96.7% | ≥ 85% ✅ |
+| Đổi kết luận | 2/152 | ≤ 10% ✅ |
+| Độ đúng hơn agent một mình và chỉ theo code | +41.3 và +17.3 điểm | ≥ 5 điểm ✅ |
+
+Riêng 28 quan hệ gán mù: agent một mình giữ đúng 64.4%, giữ sai 4/50, độ đúng 74.3%, đổi kết luận 8/28; cách mới giữ đúng 85.6%, giữ sai 5/50, độ đúng 87.1%, đổi kết luận 2/28.
+
+Kết luận theo luật: **đạt**.
+- ✅ Mức component đạt trên tập test: đúng, ít giữ sai, ổn định; agent thêm 9.4 điểm so với gom bằng máy nhờ tìm quan hệ gọi lúc chạy (gateway route `lb://`, Feign, heartbeat HTTP tới dashboard).
+- 📝 Khoảng cách lớn với agent một mình phần lớn do quy ước: 296/300 lượt giữ sai của nó là quan hệ chứa (agent coi `<modules>` của pom cha là phụ thuộc). Phép so công bằng là 28 quan hệ gán mù: cách mới đúng hơn 12.8 điểm và ổn định hơn, nhưng giữ sai nhỉnh hơn (5 so với 4 lượt; 10% nếu chỉ tính phần này).
+- 📝 Phần máy đúng theo định nghĩa của quy ước, nên cách mới đúng ở phần này theo cách dựng.
+- Giới hạn: nhãn gán mù do Claude (cùng họ model với agent), cần người kiểm; 4 repo, 152 quan hệ, một model; quy ước "phụ thuộc" là lựa chọn theo mục đích, DeepWiki có thể vẽ theo nghĩa cấu trúc module.
+- Dữ liệu và script: `kham-pha/benchmark/component-test/`.
+- Chi phí: $5.07.
+
 ## 4. Chi phí
 
 Theo giá API, chạy bằng subscription Claude.
@@ -942,7 +979,8 @@ Theo giá API, chạy bằng subscription Claude.
 | TN18 TN17 trên 3 repo mới | $7.06 |
 | TN19 Mức service | $21.13 |
 | TN20 Thăm dò mức component | $0 |
-| Tổng | khoảng $139.3 |
+| TN21 Mức component | $5.07 |
+| Tổng | khoảng $144.4 |
 
 Chi phí đơn vị cho sản phẩm: một lượt MVP trên một package tốn $0.03–0.16 và chạy dưới 1 phút; kiểm một sơ đồ lớn 250 quan hệ bằng agent tốn khoảng $0.68–1.13 (tập dev) đến $0.8–1.3 (tập test) ở lần bình thường.
 

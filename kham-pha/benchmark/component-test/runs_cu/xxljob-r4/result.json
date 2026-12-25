@@ -1,0 +1,73 @@
+{
+ "key": "xxljob",
+ "cfg": "cu",
+ "round": 4,
+ "edges": [
+  {
+   "edge": "xxl-job-admin->xxl-job-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-admin/pom.xml:60"
+   ],
+   "reason": "The admin pom declares a dependency on xxl-job-core.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "xxl-job-executor-samples->xxl-job-core",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-executor-samples/pom.xml:9",
+    "xxl-job-executor-samples/pom.xml:13"
+   ],
+   "reason": "The aggregator pom has no dependencies section and no xxl-job-core dependency. Only its child modules depend on core.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "xxl-job-executor-samples->xxl-job-executor-sample-frameless",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-executor-samples/pom.xml:13",
+    "xxl-job-executor-samples/xxl-job-executor-sample-frameless/pom.xml:8"
+   ],
+   "reason": "The samples pom lists the frameless sample as a module, and the child pom names the samples pom as its parent. This is a build-time aggregation relationship, not a runtime call.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "xxl-job-executor-samples->xxl-job-executor-sample-springboot",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-executor-samples/pom.xml:14",
+    "xxl-job-executor-samples/xxl-job-executor-sample-springboot/pom.xml:8"
+   ],
+   "reason": "The samples pom lists the springboot sample as a module, and the child pom names the samples pom as its parent. This is a build-time aggregation relationship, not a runtime call.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "xxl-job-executor-samples->xxl-job-executor-sample-springboot-ai",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-executor-samples/pom.xml:15",
+    "xxl-job-executor-samples/xxl-job-executor-sample-springboot-ai/pom.xml:8"
+   ],
+   "reason": "The samples pom lists the springboot-ai sample as a module, and the child pom names the samples pom as its parent. This is a build-time aggregation relationship, not a runtime call.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.0394948,
+   12
+  ]
+ ]
+}

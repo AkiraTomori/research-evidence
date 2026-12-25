@@ -1,0 +1,152 @@
+{
+ "key": "mallswarm",
+ "cfg": "cu",
+ "round": 2,
+ "edges": [
+  {
+   "edge": "mall-admin->mall-auth",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:104",
+    "mall-admin/src/main/java/com/macro/mall/MallAdminApplication.java:12"
+   ],
+   "reason": "mall-admin logs in with Sa-Token (StpUtil) in its own code. It has @EnableFeignClients but no Feign client or reference to mall-auth.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-admin->mall-mbg",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-admin/pom.xml:22"
+   ],
+   "reason": "The pom has a compile dependency on the mall-mbg artifact.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-auth->mall-admin",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-auth/src/main/java/com/macro/mall/auth/service/UmsAdminService.java:16"
+   ],
+   "reason": "@FeignClient(\"mall-admin\") is used in the default build, and MallAuthApplication enables Feign clients.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-auth->mall-gateway",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-auth/pom.xml:24"
+   ],
+   "reason": "Nothing in mall-auth references mall-gateway. I found no Feign client or dependency for it.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-auth->mall-portal",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-auth/src/main/java/com/macro/mall/auth/service/UmsMemberService.java:14"
+   ],
+   "reason": "@FeignClient(\"mall-portal\") is used in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-admin",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:26",
+    "mall-gateway/src/main/resources/application.yml:27"
+   ],
+   "reason": "A default gateway route sends /mall-admin/** to lb://mall-admin.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-auth",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:20",
+    "mall-gateway/src/main/resources/application.yml:21"
+   ],
+   "reason": "A default gateway route sends /mall-auth/** to lb://mall-auth.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-portal",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:32",
+    "mall-gateway/src/main/resources/application.yml:33"
+   ],
+   "reason": "A default gateway route sends /mall-portal/** to lb://mall-portal.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-search",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:38",
+    "mall-gateway/src/main/resources/application.yml:39"
+   ],
+   "reason": "A default gateway route sends /mall-search/** to lb://mall-search.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-portal->mall-auth",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:163",
+    "mall-portal/src/main/java/com/macro/mall/portal/MallPortalApplication.java:8"
+   ],
+   "reason": "mall-portal logs members in locally with StpMemberUtil. It has no client or reference to mall-auth.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-portal->mall-mbg",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-portal/pom.xml:23"
+   ],
+   "reason": "The pom has a compile dependency on the mall-mbg artifact.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-search->mall-auth",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-search/src/main/resources/application.yml:5"
+   ],
+   "reason": "I found no mall-auth reference in mall-search code or config.",
+   "by": "agent lần 1",
+   "keep": false
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.0859338,
+   20
+  ]
+ ]
+}

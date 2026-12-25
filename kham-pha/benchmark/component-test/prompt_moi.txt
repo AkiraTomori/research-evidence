@@ -1,0 +1,15 @@
+You are checking relationships between modules (Maven modules) of a software system against the source code, build files and configuration in the current working directory. Use your tools to read the code before answering.
+
+For EACH relationship A->B below, do NOT decide whether it is right or wrong. Instead, find how (if at all) module A uses module B, and report the connection TYPE. Pick the first type in this list that applies:
+- "runtime_call": A calls B at runtime (HTTP, RPC, Feign, message through a named topic/queue, websocket) and A's code or configuration names B (service name, URL, topic, bean name).
+- "code_or_build": A uses B through code or build that is easy to miss (dependency declared in a parent pom, class loaded by name, SPI entry in META-INF/services, reflection).
+- "reverse": B uses A, but A does not use B.
+- "containment": A and B only belong together (A is a parent/aggregator of B, both are children of the same parent, or A is a sample/documentation for B) but A does not use B.
+- "none": no relationship between A and B.
+
+Give evidence as file:line locations that you actually opened, and one short reason.
+
+Answer with ONLY this JSON, no other text:
+{"edges":[{"edge":"A->B","type":"runtime_call|code_or_build|reverse|containment|none","evidence":["path:line"],"reason":"..."}]}
+
+Modules (directory relative to the working directory), then relationships:

@@ -1,0 +1,150 @@
+{
+ "key": "mallswarm",
+ "cfg": "cu",
+ "round": 4,
+ "edges": [
+  {
+   "edge": "mall-admin->mall-auth",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-admin/src/main/resources/application.yml:5"
+   ],
+   "reason": "A search of mall-admin for mall-auth, token or auth URLs found no call to mall-auth. Login in mall-admin is not routed through a call to it.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-admin->mall-mbg",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-admin/pom.xml:22"
+   ],
+   "reason": "mall-admin declares a Maven dependency on mall-mbg, which holds the models and mappers.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-auth->mall-admin",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-auth/src/main/java/com/macro/mall/auth/service/UmsAdminService.java:16"
+   ],
+   "reason": "@FeignClient(\"mall-admin\") in mall-auth calls mall-admin.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-auth->mall-gateway",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-auth/src/main/resources/application.yml:5"
+   ],
+   "reason": "mall-auth has no reference to the gateway in its Java, yml or pom files. It is the gateway that routes to mall-auth.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-auth->mall-portal",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-auth/src/main/java/com/macro/mall/auth/service/UmsMemberService.java:14"
+   ],
+   "reason": "@FeignClient(\"mall-portal\") in mall-auth calls mall-portal.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-admin",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:26",
+    "mall-gateway/src/main/resources/application.yml:27"
+   ],
+   "reason": "The gateway has a route with uri lb://mall-admin.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-auth",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:20",
+    "mall-gateway/src/main/resources/application.yml:21"
+   ],
+   "reason": "The gateway has a route with uri lb://mall-auth.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-portal",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:32",
+    "mall-gateway/src/main/resources/application.yml:33"
+   ],
+   "reason": "The gateway has a route with uri lb://mall-portal.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-search",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:38",
+    "mall-gateway/src/main/resources/application.yml:39"
+   ],
+   "reason": "The gateway has a route with uri lb://mall-search.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-portal->mall-auth",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-portal/src/main/resources/application.yml:5"
+   ],
+   "reason": "A search of mall-portal for mall-auth and token URLs found no call to mall-auth. The dependency runs the other way, from mall-auth to mall-portal.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-portal->mall-mbg",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-portal/pom.xml:23"
+   ],
+   "reason": "mall-portal declares a Maven dependency on mall-mbg.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-search->mall-auth",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-search/src/main/resources/application.yml:5"
+   ],
+   "reason": "A search of mall-search found no reference to mall-auth. The gateway only lets /mall-auth/** and /mall-search/** through without login.",
+   "by": "agent lần 1",
+   "keep": false
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.0629641,
+   14
+  ]
+ ]
+}

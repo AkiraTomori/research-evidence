@@ -1,0 +1,150 @@
+{
+ "key": "mallswarm",
+ "cfg": "cu",
+ "round": 3,
+ "edges": [
+  {
+   "edge": "mall-admin->mall-auth",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-admin/src/main/java/com/macro/mall/service/impl/UmsAdminServiceImpl.java:108"
+   ],
+   "reason": "mall-admin handles login itself with Sa-Token (StpUtil). I found no Feign client, URL or dependency pointing to mall-auth. The AuthConstant import is only a shared constant from mall-common.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-admin->mall-mbg",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-admin/pom.xml:22"
+   ],
+   "reason": "mall-admin declares mall-mbg as a Maven dependency, which provides the MyBatis generator models and mappers.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-auth->mall-admin",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-auth/src/main/java/com/macro/mall/auth/service/UmsAdminService.java:16"
+   ],
+   "reason": "@FeignClient(\"mall-admin\") in mall-auth, and openfeign is a dependency in mall-auth/pom.xml.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-auth->mall-gateway",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-auth/pom.xml:24"
+   ],
+   "reason": "I found no reference to mall-gateway in mall-auth code or config. It only has Feign clients for mall-admin and mall-portal.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-auth->mall-portal",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-auth/src/main/java/com/macro/mall/auth/service/UmsMemberService.java:14"
+   ],
+   "reason": "@FeignClient(\"mall-portal\") in mall-auth.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-admin",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:26",
+    "mall-gateway/src/main/resources/application.yml:27"
+   ],
+   "reason": "The gateway has a route with uri lb://mall-admin for Path=/mall-admin/**.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-auth",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:20",
+    "mall-gateway/src/main/resources/application.yml:21"
+   ],
+   "reason": "The gateway has a route with uri lb://mall-auth.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-portal",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:32",
+    "mall-gateway/src/main/resources/application.yml:33"
+   ],
+   "reason": "The gateway has a route with uri lb://mall-portal.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-search",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:38",
+    "mall-gateway/src/main/resources/application.yml:39"
+   ],
+   "reason": "The gateway has a route with uri lb://mall-search.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-portal->mall-auth",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java:167"
+   ],
+   "reason": "mall-portal handles login itself with Sa-Token (StpMemberUtil). I found no call to mall-auth.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-portal->mall-mbg",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "mall-portal/pom.xml:23"
+   ],
+   "reason": "mall-portal declares mall-mbg as a Maven dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-search->mall-auth",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "mall-search/pom.xml:23"
+   ],
+   "reason": "I found no reference to mall-auth in mall-search code or config. Its only module dependency is mall-mbg.",
+   "by": "agent lần 1",
+   "keep": false
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.0755941,
+   17
+  ]
+ ]
+}

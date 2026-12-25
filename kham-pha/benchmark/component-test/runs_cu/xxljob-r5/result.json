@@ -1,0 +1,69 @@
+{
+ "key": "xxljob",
+ "cfg": "cu",
+ "round": 5,
+ "edges": [
+  {
+   "edge": "xxl-job-admin->xxl-job-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-admin/pom.xml:60"
+   ],
+   "reason": "The admin pom declares a dependency on the xxl-job-core artifact.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "xxl-job-executor-samples->xxl-job-core",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-executor-samples/pom.xml:9"
+   ],
+   "reason": "The samples aggregator pom has no xxl-job-core dependency or dependencyManagement entry. Only its child modules depend on core.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "xxl-job-executor-samples->xxl-job-executor-sample-frameless",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-executor-samples/pom.xml:13"
+   ],
+   "reason": "The aggregator pom lists this module as a child module. This is a build aggregation relationship, not a runtime call.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "xxl-job-executor-samples->xxl-job-executor-sample-springboot",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-executor-samples/pom.xml:14"
+   ],
+   "reason": "The aggregator pom lists this module as a child module. This is a build aggregation relationship, not a runtime call.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "xxl-job-executor-samples->xxl-job-executor-sample-springboot-ai",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-executor-samples/pom.xml:15"
+   ],
+   "reason": "The aggregator pom lists this module as a child module. This is a build aggregation relationship, not a runtime call.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.033601599999999995,
+   10
+  ]
+ ]
+}

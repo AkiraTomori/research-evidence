@@ -1,0 +1,70 @@
+{
+ "key": "xxljob",
+ "cfg": "cu",
+ "round": 2,
+ "edges": [
+  {
+   "edge": "xxl-job-admin->xxl-job-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-admin/pom.xml:57",
+    "xxl-job-admin/pom.xml:60"
+   ],
+   "reason": "The admin pom declares a dependency on the xxl-job-core artifact.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "xxl-job-executor-samples->xxl-job-core",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-executor-samples/pom.xml:9"
+   ],
+   "reason": "The samples pom is only an aggregator with a parent and modules. It has no xxl-job-core dependency. Only the child sample modules depend on core.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "xxl-job-executor-samples->xxl-job-executor-sample-frameless",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-executor-samples/pom.xml:13"
+   ],
+   "reason": "The aggregator lists frameless as a <module>. This is a build-time aggregation, and the child's parent is the samples pom.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "xxl-job-executor-samples->xxl-job-executor-sample-springboot",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-executor-samples/pom.xml:14"
+   ],
+   "reason": "The aggregator lists springboot as a <module>. This is a build-time aggregation.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "xxl-job-executor-samples->xxl-job-executor-sample-springboot-ai",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "xxl-job-executor-samples/pom.xml:15"
+   ],
+   "reason": "The aggregator lists springboot-ai as a <module>. This is a build-time aggregation.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.0371523,
+   10
+  ]
+ ]
+}

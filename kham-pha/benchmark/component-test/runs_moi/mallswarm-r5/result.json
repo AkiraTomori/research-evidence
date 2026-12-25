@@ -1,0 +1,146 @@
+{
+ "key": "mallswarm",
+ "cfg": "moi",
+ "round": 5,
+ "edges": [
+  {
+   "edge": "mall-admin->mall-auth",
+   "status": "not_supported",
+   "type": "containment",
+   "evidence": [
+    "pom.xml:16",
+    "pom.xml:21"
+   ],
+   "reason": "Both are sibling modules in the root pom. A search of mall-admin found no reference to mall-auth.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-admin->mall-mbg",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "mall-auth->mall-admin",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "mall-auth/src/main/java/com/macro/mall/auth/service/UmsAdminService.java:16"
+   ],
+   "reason": "The @FeignClient(\"mall-admin\") annotation names mall-admin as the service to call.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-auth->mall-gateway",
+   "status": "not_supported",
+   "type": "containment",
+   "evidence": [
+    "pom.xml:20",
+    "pom.xml:21"
+   ],
+   "reason": "Both are sibling modules in the root pom. mall-auth has no reference to mall-gateway.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-auth->mall-portal",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "mall-auth/src/main/java/com/macro/mall/auth/service/UmsMemberService.java:14"
+   ],
+   "reason": "The @FeignClient(\"mall-portal\") annotation names mall-portal as the service to call.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-admin",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:26",
+    "mall-gateway/src/main/resources/application.yml:27"
+   ],
+   "reason": "The gateway route uses uri lb://mall-admin with Path=/mall-admin/**.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-auth",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:20",
+    "mall-gateway/src/main/resources/application.yml:21"
+   ],
+   "reason": "The gateway route uses uri lb://mall-auth with Path=/mall-auth/**.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-portal",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:32",
+    "mall-gateway/src/main/resources/application.yml:33"
+   ],
+   "reason": "The gateway route uses uri lb://mall-portal with Path=/mall-portal/**.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-search",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:38",
+    "mall-gateway/src/main/resources/application.yml:39"
+   ],
+   "reason": "The gateway route uses uri lb://mall-search with Path=/mall-search/**.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-portal->mall-auth",
+   "status": "not_supported",
+   "type": "containment",
+   "evidence": [
+    "pom.xml:18",
+    "pom.xml:21"
+   ],
+   "reason": "Both are sibling modules in the root pom. mall-portal has no reference to mall-auth, and the call goes the other way (mall-auth calls mall-portal).",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-portal->mall-mbg",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "mall-search->mall-auth",
+   "status": "not_supported",
+   "type": "containment",
+   "evidence": [
+    "pom.xml:17",
+    "pom.xml:21"
+   ],
+   "reason": "Both are sibling modules in the root pom. mall-search has no reference to mall-auth.",
+   "by": "agent lần 1",
+   "keep": false
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.0504069,
+   10
+  ]
+ ]
+}

@@ -1,0 +1,712 @@
+{
+ "key": "sentinel",
+ "cfg": "moi",
+ "round": 5,
+ "edges": [
+  {
+   "edge": "sentinel-adapter->sentinel-apache-dubbo-adapter",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-apache-dubbo3-adapter",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-apache-httpclient-adapter",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-api-gateway-adapter-common",
+   "status": "supported",
+   "by": "máy",
+   "type": "pom",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-dubbo-adapter",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-grpc-adapter",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-okhttp-adapter",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-reactor-adapter",
+   "status": "supported",
+   "by": "máy",
+   "type": "pom",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-sofa-rpc-adapter",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-spring-cloud-gateway-adapter",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-spring-webflux-adapter",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-spring-webmvc-adapter",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-web-adapter-common",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-web-servlet",
+   "status": "supported",
+   "by": "máy",
+   "type": "pom",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-zuul-adapter",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-annotation-aspectj->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-apache-dubbo-adapter->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-apache-httpclient-adapter->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-api-gateway-adapter-common->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-benchmark->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster->sentinel-cluster-client-default",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-cluster->sentinel-cluster-common-default",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-cluster->sentinel-cluster-server-default",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-cluster->sentinel-cluster-server-envoy-rls",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-cluster-client-default->sentinel-cluster-common-default",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-client-default->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-client-default->sentinel-transport-common",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-common-default->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-server-default->sentinel-cluster-common-default",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-server-default->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-server-default->sentinel-parameter-flow-control",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-server-default->sentinel-transport-common",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-server-envoy-rls->sentinel-cluster-common-default",
+   "status": "supported",
+   "type": "code_or_build",
+   "evidence": [
+    "sentinel-cluster/sentinel-cluster-server-envoy-rls/pom.xml:30",
+    "sentinel-cluster/sentinel-cluster-server-default/pom.xml:30"
+   ],
+   "reason": "envoy-rls depends on sentinel-cluster-server-default. That module declares sentinel-cluster-common-default, so envoy-rls gets it transitively. envoy-rls has no direct dependency on it.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-server-envoy-rls->sentinel-cluster-server-default",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-dashboard->sentinel-api-gateway-adapter-common",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-dashboard->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-dashboard->sentinel-parameter-flow-control",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-dashboard->sentinel-transport-simple-http",
+   "status": "supported",
+   "by": "máy",
+   "type": "pom",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-dashboard->sentinel-web-servlet",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-datasource-apollo->sentinel-datasource-extension",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-datasource-extension->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-datasource-nacos->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-datasource-nacos->sentinel-datasource-extension",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-datasource-redis->sentinel-datasource-extension",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-datasource-zookeeper->sentinel-datasource-extension",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo->sentinel-demo-apollo-datasource",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-demo->sentinel-demo-basic",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-demo->sentinel-demo-dubbo",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-demo->sentinel-demo-dynamic-file-rule",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-demo->sentinel-demo-nacos-datasource",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-demo->sentinel-demo-rocketmq",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-demo->sentinel-demo-zookeeper-datasource",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-demo-cluster-embedded->sentinel-cluster-client-default",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo-cluster-embedded->sentinel-cluster-server-default",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo-cluster-embedded->sentinel-transport-simple-http",
+   "status": "supported",
+   "by": "máy",
+   "type": "pom",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo-cluster-server-alone->sentinel-cluster-server-default",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo-cluster-server-alone->sentinel-transport-simple-http",
+   "status": "supported",
+   "by": "máy",
+   "type": "pom",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-dubbo-adapter->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-annotation-aspectj",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-extension->sentinel-annotation-cdi-interceptor",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-apollo",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-consul",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-etcd",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-eureka",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-extension",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-nacos",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-redis",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-spring-cloud-config",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-zookeeper",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-extension->sentinel-metric-exporter",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-extension->sentinel-parameter-flow-control",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-extension->sentinel-prometheus-metric-exporter",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-grpc-adapter->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-parameter-flow-control->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-reactor-adapter->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-spring-cloud-gateway-adapter->sentinel-api-gateway-adapter-common",
+   "status": "supported",
+   "by": "máy",
+   "type": "pom",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-spring-cloud-gateway-adapter->sentinel-reactor-adapter",
+   "status": "supported",
+   "by": "máy",
+   "type": "pom",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-spring-webflux-adapter->sentinel-reactor-adapter",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-spring-webmvc-adapter->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-spring-webmvc-adapter->sentinel-web-adapter-common",
+   "status": "not_supported",
+   "type": "containment",
+   "evidence": [
+    "sentinel-adapter/sentinel-spring-webmvc-adapter/pom.xml:27",
+    "sentinel-adapter/pom.xml:33"
+   ],
+   "reason": "Both modules are children of sentinel-adapter. The webmvc adapter's pom lists no dependency on web-adapter-common, and its code has no imports from it.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-transport->sentinel-dashboard",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-transport->sentinel-transport-common",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-transport->sentinel-transport-netty-http",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-transport->sentinel-transport-simple-http",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-transport->sentinel-transport-spring-mvc",
+   "status": "not_supported",
+   "by": "máy",
+   "type": "A_khong_co_code",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-transport-common->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-transport-common->sentinel-datasource-extension",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-transport-netty-http->sentinel-transport-common",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-transport-simple-http->sentinel-transport-common",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-transport-spring-mvc->sentinel-dashboard",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "sentinel-transport/sentinel-transport-spring-mvc/src/main/java/com/alibaba/csp/sentinel/transport/heartbeat/SpringMvcHttpHeartbeatSender.java:63"
+   ],
+   "reason": "The heartbeat sender reads the configured console (dashboard) server list and sends HTTP heartbeats to it. There is no Maven dependency. I did not open the dashboard's receiving endpoint, and the config names an address rather than the module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-transport-spring-mvc->sentinel-transport-common",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-web-servlet->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-web-servlet->sentinel-web-adapter-common",
+   "status": "not_supported",
+   "type": "containment",
+   "evidence": [
+    "sentinel-adapter/sentinel-web-servlet/pom.xml:26",
+    "sentinel-adapter/pom.xml:33"
+   ],
+   "reason": "Both modules are children of sentinel-adapter. The web-servlet pom lists no dependency on web-adapter-common, and its code has no imports from it.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-zuul-adapter->sentinel-api-gateway-adapter-common",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-zuul-adapter->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-zuul2-adapter->sentinel-api-gateway-adapter-common",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-zuul2-adapter->sentinel-core",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.048743499999999995,
+   14
+  ]
+ ]
+}

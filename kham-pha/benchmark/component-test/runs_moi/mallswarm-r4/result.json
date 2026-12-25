@@ -1,0 +1,139 @@
+{
+ "key": "mallswarm",
+ "cfg": "moi",
+ "round": 4,
+ "edges": [
+  {
+   "edge": "mall-admin->mall-auth",
+   "status": "not_supported",
+   "type": "reverse",
+   "evidence": [
+    "mall-auth/src/main/java/com/macro/mall/auth/service/UmsAdminService.java:16"
+   ],
+   "reason": "mall-auth calls mall-admin through Feign. I found no call from mall-admin to mall-auth.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-admin->mall-mbg",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "mall-auth->mall-admin",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "mall-auth/src/main/java/com/macro/mall/auth/service/UmsAdminService.java:16"
+   ],
+   "reason": "@FeignClient(\"mall-admin\") names the target service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-auth->mall-gateway",
+   "status": "not_supported",
+   "type": "reverse",
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:21"
+   ],
+   "reason": "mall-gateway routes to mall-auth with lb://mall-auth. I found no call from mall-auth to mall-gateway.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-auth->mall-portal",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "mall-auth/src/main/java/com/macro/mall/auth/service/UmsMemberService.java:14"
+   ],
+   "reason": "@FeignClient(\"mall-portal\") names the target service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-admin",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:27"
+   ],
+   "reason": "The gateway route uses uri lb://mall-admin.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-auth",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:21"
+   ],
+   "reason": "The gateway route uses uri lb://mall-auth.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-portal",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:33"
+   ],
+   "reason": "The gateway route uses uri lb://mall-portal.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-gateway->mall-search",
+   "status": "supported",
+   "type": "runtime_call",
+   "evidence": [
+    "mall-gateway/src/main/resources/application.yml:39"
+   ],
+   "reason": "The gateway route uses uri lb://mall-search.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mall-portal->mall-auth",
+   "status": "not_supported",
+   "type": "reverse",
+   "evidence": [
+    "mall-auth/src/main/java/com/macro/mall/auth/service/UmsMemberService.java:14"
+   ],
+   "reason": "mall-auth calls mall-portal through Feign. I found no call from mall-portal to mall-auth.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mall-portal->mall-mbg",
+   "status": "supported",
+   "by": "máy",
+   "type": "code",
+   "keep": true
+  },
+  {
+   "edge": "mall-search->mall-auth",
+   "status": "not_supported",
+   "type": "containment",
+   "evidence": [
+    "pom.xml:17",
+    "pom.xml:21"
+   ],
+   "reason": "Both are modules of the same parent pom. I found no reference from mall-search to mall-auth.",
+   "by": "agent lần 1",
+   "keep": false
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.0670093,
+   9
+  ]
+ ]
+}

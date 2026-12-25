@@ -1,0 +1,1087 @@
+{
+ "key": "sentinel",
+ "cfg": "cu",
+ "round": 1,
+ "edges": [
+  {
+   "edge": "sentinel-adapter->sentinel-apache-dubbo-adapter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:21"
+   ],
+   "reason": "Listed as a module of the sentinel-adapter aggregator, which the root pom builds by default.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-apache-dubbo3-adapter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:22"
+   ],
+   "reason": "Listed as a module in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-apache-httpclient-adapter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:23"
+   ],
+   "reason": "Listed as a module in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-api-gateway-adapter-common",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:30"
+   ],
+   "reason": "Listed as a module in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-dubbo-adapter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:20"
+   ],
+   "reason": "Listed as a module in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-grpc-adapter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:26"
+   ],
+   "reason": "Listed as a module in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-okhttp-adapter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:37"
+   ],
+   "reason": "Listed as a module in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-reactor-adapter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:28"
+   ],
+   "reason": "Listed as a module in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-sofa-rpc-adapter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:25"
+   ],
+   "reason": "Listed as a module in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-spring-cloud-gateway-adapter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:31"
+   ],
+   "reason": "Listed as a module in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-spring-webflux-adapter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:29"
+   ],
+   "reason": "Listed as a module in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-spring-webmvc-adapter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:34"
+   ],
+   "reason": "Listed as a module in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-web-adapter-common",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:33"
+   ],
+   "reason": "Listed as a module in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-web-servlet",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:19"
+   ],
+   "reason": "Listed as a module in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-adapter->sentinel-zuul-adapter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/pom.xml:27"
+   ],
+   "reason": "Listed as a module in the default build.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-annotation-aspectj->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/sentinel-annotation-aspectj/pom.xml:27"
+   ],
+   "reason": "Compile dependency on sentinel-core.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-apache-dubbo-adapter->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-apache-dubbo-adapter/pom.xml:27"
+   ],
+   "reason": "Compile dependency on sentinel-core.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-apache-httpclient-adapter->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-apache-httpclient-adapter/pom.xml:27"
+   ],
+   "reason": "Compile dependency on sentinel-core.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-api-gateway-adapter-common->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-api-gateway-adapter-common/pom.xml:21"
+   ],
+   "reason": "Compile dependency on sentinel-core.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-benchmark->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-benchmark/pom.xml:25",
+    "pom.xml:82"
+   ],
+   "reason": "Benchmark module depends on sentinel-core and is built by default.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster->sentinel-cluster-client-default",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-cluster/pom.xml:23"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster->sentinel-cluster-common-default",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-cluster/pom.xml:25"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster->sentinel-cluster-server-default",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-cluster/pom.xml:24"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster->sentinel-cluster-server-envoy-rls",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-cluster/pom.xml:26"
+   ],
+   "reason": "Listed as a module. The envoy-rls pom has a profile at line 130, but the module itself is built by default.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-client-default->sentinel-cluster-common-default",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-cluster/sentinel-cluster-client-default/pom.xml:30"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-client-default->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-cluster/sentinel-cluster-client-default/pom.xml:21"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-client-default->sentinel-transport-common",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-cluster/sentinel-cluster-client-default/pom.xml:25"
+   ],
+   "reason": "Dependency with provided scope. The module needs it at compile time and the application supplies it at runtime.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-common-default->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-cluster/sentinel-cluster-common-default/pom.xml:21"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-server-default->sentinel-cluster-common-default",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-cluster/sentinel-cluster-server-default/pom.xml:30"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-server-default->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-cluster/sentinel-cluster-server-default/pom.xml:21"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-server-default->sentinel-parameter-flow-control",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-cluster/sentinel-cluster-server-default/pom.xml:34"
+   ],
+   "reason": "Dependency with no scope or optional flag.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-server-default->sentinel-transport-common",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-cluster/sentinel-cluster-server-default/pom.xml:25"
+   ],
+   "reason": "Dependency with provided scope. The module needs it at compile time and the application supplies it at runtime.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-cluster-server-envoy-rls->sentinel-cluster-common-default",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "sentinel-cluster/sentinel-cluster-server-envoy-rls/pom.xml:30",
+    "sentinel-cluster/sentinel-cluster-server-envoy-rls/src/main/java/com/alibaba/csp/sentinel/cluster/server/envoy/rls/flow/SimpleClusterFlowChecker.java:18"
+   ],
+   "reason": "The pom does not declare it. The envoy-rls source imports only core and server-default classes, such as TokenResult and ClusterServerConfigManager. Any dependency would be transitive through server-default.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-cluster-server-envoy-rls->sentinel-cluster-server-default",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-cluster/sentinel-cluster-server-envoy-rls/pom.xml:30",
+    "sentinel-cluster/sentinel-cluster-server-envoy-rls/src/main/java/com/alibaba/csp/sentinel/cluster/server/envoy/rls/flow/SimpleClusterFlowChecker.java:23"
+   ],
+   "reason": "Compile dependency, and the code imports ClusterServerConfigManager from server-default.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-dashboard->sentinel-api-gateway-adapter-common",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-dashboard/pom.xml:45"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-dashboard->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-dashboard/pom.xml:27"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-dashboard->sentinel-parameter-flow-control",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-dashboard/pom.xml:40"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-dashboard->sentinel-transport-simple-http",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-dashboard/pom.xml:36"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-dashboard->sentinel-web-servlet",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-dashboard/pom.xml:31"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-datasource-apollo->sentinel-datasource-extension",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/sentinel-datasource-apollo/pom.xml:24"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-datasource-extension->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/sentinel-datasource-extension/pom.xml:21"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-datasource-nacos->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/sentinel-datasource-nacos/src/main/java/com/alibaba/csp/sentinel/datasource/nacos/NacosDataSource.java:28",
+    "sentinel-extension/sentinel-datasource-nacos/src/main/java/com/alibaba/csp/sentinel/datasource/nacos/NacosDataSource.java:29"
+   ],
+   "reason": "The code imports core classes RecordLog and AssertUtil. The pom brings core in transitively through datasource-extension (pom.xml:25).",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-datasource-nacos->sentinel-datasource-extension",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/sentinel-datasource-nacos/pom.xml:25"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-datasource-redis->sentinel-datasource-extension",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/sentinel-datasource-redis/pom.xml:28"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-datasource-zookeeper->sentinel-datasource-extension",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/sentinel-datasource-zookeeper/pom.xml:25"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo->sentinel-demo-apollo-datasource",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-demo/pom.xml:23"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo->sentinel-demo-basic",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-demo/pom.xml:17"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo->sentinel-demo-dubbo",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-demo/pom.xml:20"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo->sentinel-demo-dynamic-file-rule",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-demo/pom.xml:18"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo->sentinel-demo-nacos-datasource",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-demo/pom.xml:21"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo->sentinel-demo-rocketmq",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-demo/pom.xml:19"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo->sentinel-demo-zookeeper-datasource",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-demo/pom.xml:22"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo-cluster-embedded->sentinel-cluster-client-default",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-demo/sentinel-demo-cluster/sentinel-demo-cluster-embedded/pom.xml:37"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo-cluster-embedded->sentinel-cluster-server-default",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-demo/sentinel-demo-cluster/sentinel-demo-cluster-embedded/pom.xml:42"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo-cluster-embedded->sentinel-transport-simple-http",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-demo/sentinel-demo-cluster/sentinel-demo-cluster-embedded/pom.xml:28"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo-cluster-server-alone->sentinel-cluster-server-default",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-demo/sentinel-demo-cluster/sentinel-demo-cluster-server-alone/pom.xml:33"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-demo-cluster-server-alone->sentinel-transport-simple-http",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-demo/sentinel-demo-cluster/sentinel-demo-cluster-server-alone/pom.xml:24"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-dubbo-adapter->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-dubbo-adapter/pom.xml:25"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-annotation-aspectj",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/pom.xml:23"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-annotation-cdi-interceptor",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/pom.xml:29"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-apollo",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/pom.xml:21"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-consul",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/pom.xml:26"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-etcd",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/pom.xml:27"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-eureka",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/pom.xml:28"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-extension",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/pom.xml:18"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-nacos",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/pom.xml:19"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-redis",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/pom.xml:22"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-spring-cloud-config",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/pom.xml:25"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-datasource-zookeeper",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/pom.xml:20"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-metric-exporter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/pom.xml:30"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-parameter-flow-control",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/pom.xml:24"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-extension->sentinel-prometheus-metric-exporter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/pom.xml:31"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-grpc-adapter->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-grpc-adapter/pom.xml:25"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-parameter-flow-control->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-extension/sentinel-parameter-flow-control/pom.xml:21"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-reactor-adapter->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-reactor-adapter/pom.xml:26"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-spring-cloud-gateway-adapter->sentinel-api-gateway-adapter-common",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-spring-cloud-gateway-adapter/pom.xml:29"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-spring-cloud-gateway-adapter->sentinel-reactor-adapter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-spring-cloud-gateway-adapter/pom.xml:33"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-spring-webflux-adapter->sentinel-reactor-adapter",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-spring-webflux-adapter/pom.xml:31"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-spring-webmvc-adapter->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-spring-webmvc-adapter/pom.xml:27"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-spring-webmvc-adapter->sentinel-web-adapter-common",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-spring-webmvc-adapter/pom.xml:27"
+   ],
+   "reason": "The pom declares only sentinel-core, and the main sources do not import adapter.web.common. Only the separate spring-webmvc-v6x-adapter uses web-adapter-common (pom.xml:35).",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-transport->sentinel-dashboard",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "sentinel-transport/pom.xml:18"
+   ],
+   "reason": "The transport aggregator lists only transport modules and has no dashboard dependency.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-transport->sentinel-transport-common",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-transport/pom.xml:18"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-transport->sentinel-transport-netty-http",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-transport/pom.xml:21"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-transport->sentinel-transport-simple-http",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-transport/pom.xml:20"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-transport->sentinel-transport-spring-mvc",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-transport/pom.xml:22"
+   ],
+   "reason": "Listed as a module.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-transport-common->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-transport/sentinel-transport-common/src/main/java/com/alibaba/csp/sentinel/command/CommandCenterProvider.java:18",
+    "sentinel-transport/sentinel-transport-common/src/main/java/com/alibaba/csp/sentinel/command/CommandHandlerProvider.java:23"
+   ],
+   "reason": "The code imports core classes RecordLog and StringUtil. The pom brings core in transitively through datasource-extension.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-transport-common->sentinel-datasource-extension",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-transport/sentinel-transport-common/pom.xml:20"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-transport-netty-http->sentinel-transport-common",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-transport/sentinel-transport-netty-http/pom.xml:24"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-transport-simple-http->sentinel-transport-common",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-transport/sentinel-transport-simple-http/pom.xml:20"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-transport-spring-mvc->sentinel-dashboard",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "sentinel-transport/sentinel-transport-spring-mvc/pom.xml:26"
+   ],
+   "reason": "The pom has no dashboard dependency, and the main sources import nothing from the dashboard.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-transport-spring-mvc->sentinel-transport-common",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-transport/sentinel-transport-spring-mvc/pom.xml:26",
+    "sentinel-transport/sentinel-transport-spring-mvc/src/main/java/com/alibaba/csp/sentinel/transport/command/SentinelApiHandler.java:22"
+   ],
+   "reason": "Compile dependency, and the code imports transport.command classes.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-web-servlet->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-web-servlet/pom.xml:26"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-web-servlet->sentinel-web-adapter-common",
+   "status": "not_supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-web-servlet/pom.xml:26"
+   ],
+   "reason": "The pom declares only sentinel-core, and the main sources do not import adapter.web.common.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "sentinel-zuul-adapter->sentinel-api-gateway-adapter-common",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-zuul-adapter/pom.xml:29"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-zuul-adapter->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-zuul-adapter/pom.xml:25"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-zuul2-adapter->sentinel-api-gateway-adapter-common",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-zuul2-adapter/pom.xml:31"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "sentinel-zuul2-adapter->sentinel-core",
+   "status": "supported",
+   "type": null,
+   "evidence": [
+    "sentinel-adapter/sentinel-zuul2-adapter/pom.xml:27"
+   ],
+   "reason": "Compile dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.4021036,
+   94
+  ]
+ ]
+}
