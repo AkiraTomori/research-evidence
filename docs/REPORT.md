@@ -12,7 +12,7 @@ Tài liệu liên quan: [PROPOSAL.md](PROPOSAL.md) (bài toán, giải pháp, k�
 
 Đọc báo cáo này thế nào:
 
-- TN00–TN12 là thí nghiệm tìm lỗi và đo cơ chế, chạy bằng script riêng cho từng câu hỏi. TN13, TN14 đo trên MVP `archcheck.py` (TN14 dùng sơ đồ DeepWiki); TN15 chấm lại output của TN14 bằng nhãn tay; TN16 là pilot phần đặc tả; TN17 đổi bước kiểm của MVP sang "agent phân loại bằng chứng, luật quyết định" và chạy lại trên dữ liệu của TN14–TN15. Ví dụ con số "83.58% → 97.20%" ở TN07 là của script thí nghiệm (quét trước dùng `build_gt`) trên sơ đồ cài lỗi 250 quan hệ; MVP chưa chạy trên các sơ đồ này.
+- TN00–TN12 là thí nghiệm tìm lỗi và đo cơ chế, chạy bằng script riêng cho từng câu hỏi. TN13, TN14 đo trên MVP `archcheck.py` (TN14 dùng sơ đồ DeepWiki); TN15 chấm lại output của TN14 bằng nhãn tay; TN16 là pilot phần đặc tả; TN17 đổi bước kiểm của MVP sang "agent phân loại bằng chứng, luật quyết định" và chạy lại trên dữ liệu của TN14–TN15; TN18 kiểm TN17 trên 3 repo mới với nhãn gán mù (tập test). Ví dụ con số "83.58% → 97.20%" ở TN07 là của script thí nghiệm (quét trước dùng `build_gt`) trên sơ đồ cài lỗi 250 quan hệ; MVP chưa chạy trên các sơ đồ này.
 - "Lần chạy sót âm thầm" (F1) nghĩa là một lần agent kiểm sơ đồ mà sót từ 3 quan hệ có thật trở lên, trong khi output vẫn trông bình thường và không báo lỗi. Ngưỡng 3 do nhóm tự đặt. Hai dạng: bỏ dở, và trả lời mà không đọc code (TN04).
 - F1 được tìm ra trong bài toán do nhóm dựng (kiểm sơ đồ cài lỗi 250 mũi tên), chưa nối với nhu cầu người dùng đã ghi nhận. F5 (quan hệ bịa khi vẽ cho tài liệu) sát với phàn nàn của người dùng GitDiagram, DeepWiki hơn. Bảng đối chiếu nhu cầu và số liệu ở PROPOSAL Mục 1.5.
 - Toàn bộ thí nghiệm làm trong hai ngày (2026-12-23 và 2026-12-24), mỗi cấu hình 1–10 lần, chỉ một model. Nhiều kết quả là một repo, vài quan hệ (ví dụ F3 có 6 cạnh ngầm định, F4 ngoài Java có 1 quan hệ).
@@ -41,6 +41,7 @@ Tài liệu liên quan: [PROPOSAL.md](PROPOSAL.md) (bài toán, giải pháp, k�
    - TN15. Gán nhãn tay 101 mũi tên DeepWiki
    - TN16. Pilot đặc tả ↔ code trên ArDoCo
    - TN17. Agent phân loại bằng chứng, luật quyết định
+   - TN18. TN17 trên 3 repo mới (tập test mức class)
 4. Chi phí
 5. Giới hạn chung
 6. Dữ liệu thô
@@ -102,6 +103,7 @@ Ký hiệu trong báo cáo: ✅ kết quả ủng hộ kết luận; ❌ không 
 | 15 | Trong 101 mũi tên DeepWiki "không căn cứ", bao nhiêu đúng khi chạy, công cụ xử lý ra sao? | 30 đúng khi chạy, 62 không đúng ở mức class (11 sai hẳn). Công cụ giữ sai 0/310 lượt, giữ đúng 69%; độ đúng 89.8% so với script tìm tên 67.4%, script dò interface 83.7% | Nhãn tay (bản nháp), chưa có người kiểm thứ hai | $0 |
 | 16 | Tài liệu kiến trúc có câu sai so với code không, kiểm và rút câu tự động được không? | Chưa đạt: 1 câu sai, agent khớp 93.3%, LLM rút câu 58.3%; code có 24/32 quan hệ tài liệu không nhắc | Luật chốt trước, 5 + 3 lần | $1.07 |
 | 17 | Agent dao động ở K/M/I2 vì tìm sai hay vì phán sai? Tách "tìm, phân loại" khỏi "quyết định" có ổn định không? | Agent trích đúng dòng bằng chứng 91/120 lượt nhưng vẫn bỏ 40 lượt (phán sai). Agent phân loại + luật quyết định: giữ đúng 69% → 97%, giữ sai 0/310, K+M+I2 đổi kết luận 19/24 → 0/24: đạt | Luật chốt trước, 5 lần; nhãn nháp, dữ liệu dev | $5.56 |
+| 18 | TN17 có giữ trên dữ liệu chưa dùng và hơn cách cũ không? | 3 repo mới, 54 quan hệ gán mù: giữ đúng 73% → 97%, giữ sai 3/130 → 0/130, đổi kết luận 14/28 → 1/28, bỏ nhầm 0/705: đạt | Tập test, luật chốt trước, 5 lần; nhãn nháp gán mù | $7.06 |
 
 ## 3. Chi tiết từng thí nghiệm
 
@@ -813,6 +815,42 @@ Kết luận theo luật: **đạt**.
 - Dữ liệu và script: `kham-pha/loai-bang-chung/`.
 - Chi phí: $5.56.
 
+### TN18. TN17 trên 3 repo mới (tập test mức class, 2026-12-25)
+
+Câu hỏi: kết quả TN17 có giữ trên dữ liệu chưa dùng không, và có hơn cách cũ (agent tự phán giữ/bỏ) không?
+
+Dữ liệu:
+- 3 repo Spring Boot chưa dùng ở thí nghiệm nào: eladmin (`c267ece`), PowerJob (`d92ad66`), novel (`7418b8f`). Sơ đồ DeepWiki lấy qua MCP, tách được 217 quan hệ class → class; Spoon chạy được trên cả ba.
+- 141 quan hệ Spoon có (dùng để đo bỏ nhầm); 54 quan hệ script không thấy, gán nhãn trước khi chạy.
+- **Gán mù:** hướng dẫn nhãn và danh sách quan hệ đóng băng SHA-256 trước; 3 agent Claude mới (mỗi repo một agent) không có ngữ cảnh các thí nghiệm trước, chỉ đọc hướng dẫn, danh sách và code; lúc gán chưa có output công cụ nào trên 3 repo. Kết quả: 26 đúng khi chạy (18 là M), 2 tùy cấu hình, 26 không đúng ở mức class (4 sai hẳn). Người gán tự đánh dấu 8 quan hệ khó.
+
+Cách làm: hai cấu hình, mỗi cấu hình 3 repo × 5 lượt, sonnet. Cũ: bản sao runner TN14 (prompt `prompt_verify.txt`). Mới: bản sao runner TN17 (prompt `prompt_typed.txt`, SHA trùng TN17). Hai bản sao chỉ đổi đường dẫn vào/ra. PREREG, luật, script chấm chốt trước bằng SHA-256; kiểm lại sau khi chạy: khớp.
+
+| | Script tìm tên | Cũ: agent tự phán | Mới: agent phân loại, luật quyết định |
+|---|---|---|---|
+| Giữ đúng (D, I, K, M) | 0% | 95/130 (73%) | 126/130 (97%) |
+| Giữ sai (G, L, N, W) | 0 | 3/130 | 0/130 |
+| Quan hệ D, I, K, M, I2 đổi kết luận giữa 5 lượt | — | 14/28 | 1/28 |
+| Bỏ nhầm quan hệ Spoon có | — | 0/705 | 0/705 |
+
+| Luật | Kết quả | Ngưỡng |
+|---|---|---|
+| Giữ sai | 0% | ≤ 3% ✅ |
+| Giữ đúng | 97% | ≥ 80% ✅ |
+| Đổi kết luận | 1/28 | ≤ 20% ✅ |
+| Bỏ nhầm Spoon | 0/705 | ≤ 2% ✅ |
+| Hơn cách cũ | +24 điểm giữ đúng; bớt 13 quan hệ đổi kết luận | ≥ 10 điểm hoặc ≥ 5 quan hệ ✅ |
+
+Theo nhãn: M (18 quan hệ) cũ giữ 77/90, đổi kết luận 8/18; mới 90/90, 0/18. K (5): cũ 6/25, mới 21/25. I (2): cũ 7/10, mới 10/10. G (5): cũ giữ sai 3/25, mới 0/25.
+
+Kết luận theo luật: **đạt**.
+- ✅ Tách "agent tìm và phân loại bằng chứng" khỏi "luật quyết định" giữ được trên dữ liệu chưa dùng: đúng hơn, không giữ sai, gần như hết dao động giữa các lượt.
+- ✅ Hai cấu hình cũng là một phép ablation: cùng agent, cùng bước quét; chỉ khác ai ra quyết định cuối.
+- 📝 Chỗ cách mới khác nhãn đều rơi vào quan hệ người gán đã đánh dấu khó trước khi chạy: `LogAspect→SysLogService` (nhãn K; agent gọi là qua trung gian, bỏ 4/5 lượt) và hai lớp bọc generic của novel (nhãn I2; agent gọi là không có quan hệ). Lệch nằm ở ranh giới định nghĩa nhãn.
+- Giới hạn: nhãn nháp do Claude (gán mù nhưng cùng họ model với agent), cần thành viên nhóm kiểm, ưu tiên 8 quan hệ khó; 54 quan hệ, 3 repo, một model; chỉ mức class; phần lớn mức tăng đến từ nhóm M.
+- Dữ liệu và script: `kham-pha/benchmark/` (thiết kế, nhãn) và `kham-pha/benchmark/buoc-a/` (chạy, chấm).
+- Chi phí: $7.06 (cũ $3.18, mới $3.88).
+
 ## 4. Chi phí
 
 Theo giá API, chạy bằng subscription Claude.
@@ -836,7 +874,8 @@ Theo giá API, chạy bằng subscription Claude.
 | TN15 Nhãn tay DeepWiki | $0 |
 | TN16 Pilot đặc tả ArDoCo | $1.07 |
 | TN17 Agent phân loại bằng chứng | $5.56 |
-| Tổng | khoảng $111.1 |
+| TN18 TN17 trên 3 repo mới | $7.06 |
+| Tổng | khoảng $118.2 |
 
 Chi phí đơn vị cho sản phẩm: một lượt MVP trên một package tốn $0.03–0.16 và chạy dưới 1 phút; kiểm một sơ đồ lớn 250 quan hệ bằng agent tốn khoảng $0.68–1.13 (tập dev) đến $0.8–1.3 (tập test) ở lần bình thường.
 

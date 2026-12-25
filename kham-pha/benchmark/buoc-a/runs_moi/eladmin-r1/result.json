@@ -1,0 +1,895 @@
+{
+ "key": "eladmin",
+ "round": 1,
+ "edges": [
+  {
+   "edge": "AliPayController->AliPayService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/controller/AliPayController.java:55"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AliPayService->AliPayRepository",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/AliPayService.java:25",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/AliPayServiceImpl.java:47",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/AliPayServiceImpl.java:55"
+   ],
+   "reason": "AliPayService is an interface. AliPayServiceImpl implements it and has a field of type AliPayRepository.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "AliPayServiceImpl->AliPayService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/AliPayServiceImpl.java:47"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AliPayServiceImpl->AlipayConfig",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/AliPayServiceImpl.java:59",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/AliPayServiceImpl.java:60",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/AliPayServiceImpl.java:61"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AliPayServiceImpl->TradeVo",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/AliPayServiceImpl.java:110",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/AliPayServiceImpl.java:122",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/AliPayServiceImpl.java:169"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthController->OnlineUserService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-server/src/main/java/vip/eladmin/controller/AuthController.java:82"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthController->TokenProvider",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-server/src/main/java/vip/eladmin/controller/AuthController.java:83"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthController->UserDetailsServiceImpl",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-server/src/main/java/vip/eladmin/controller/AuthController.java:87"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "Dept->User",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/entity/User.java:69",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/entity/Dept.java:40"
+   ],
+   "reason": "User has a field `private Dept dept`. Dept does not reference User.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "DeptServiceImpl->Dept",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/DeptServiceImpl.java:256",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/DeptServiceImpl.java:258",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/DeptServiceImpl.java:272"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DeptServiceImpl->DeptService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/DeptServiceImpl.java:60"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "Dict->DictDetail",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/entity/Dict.java:49"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DictDetailServiceImpl->DictDetail",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/DictDetailServiceImpl.java:65",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/DictDetailServiceImpl.java:71",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/DictDetailServiceImpl.java:101"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DictDetailServiceImpl->DictDetailService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/DictDetailServiceImpl.java:53"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DictServiceImpl->Dict",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/DictServiceImpl.java:66",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/DictServiceImpl.java:74",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/DictServiceImpl.java:80"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DictServiceImpl->DictService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/DictServiceImpl.java:56"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EmailController->EmailService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/controller/EmailController.java:44"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EmailService->EmailRepository",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/EmailService.java:25",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/EmailServiceImpl.java:49",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/EmailServiceImpl.java:62"
+   ],
+   "reason": "EmailService is an interface. EmailServiceImpl implements it and has a field of type EmailRepository.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "EmailServiceImpl->EmailConfig",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/EmailServiceImpl.java:94",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/EmailServiceImpl.java:124",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/EmailServiceImpl.java:134"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EmailServiceImpl->EmailRepository",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/EmailServiceImpl.java:62"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EmailServiceImpl->EmailService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/EmailServiceImpl.java:49"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EmailServiceImpl->EmailVo",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/EmailServiceImpl.java:144",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/EmailServiceImpl.java:149"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ExecutionJob->QuartzJobService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-quartz/src/main/java/vip/eladmin/quartz/utils/ExecutionJob.java:59"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ExecutionJob->QuartzLogRepository",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-quartz/src/main/java/vip/eladmin/quartz/utils/ExecutionJob.java:58"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "GenConfigController->GenConfigService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-gen/src/main/java/vip/eladmin/gen/controller/GenConfigController.java:40"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "GeneratorController->GenConfigService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-gen/src/main/java/vip/eladmin/gen/controller/GeneratorController.java:56"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "GeneratorController->GeneratorService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-gen/src/main/java/vip/eladmin/gen/controller/GeneratorController.java:55"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "GeneratorService->ColumnInfoRepository",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-gen/src/main/java/vip/eladmin/gen/service/GeneratorService.java:31",
+    "eladmin/eladmin-modules/eladmin-gen/src/main/java/vip/eladmin/gen/service/impl/GeneratorServiceImpl.java:71",
+    "eladmin/eladmin-modules/eladmin-gen/src/main/java/vip/eladmin/gen/service/impl/GeneratorServiceImpl.java:83"
+   ],
+   "reason": "GeneratorService is an interface. GeneratorServiceImpl implements it and has a field of type ColumnInfoRepository.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "GeneratorService->GenUtil",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-gen/src/main/java/vip/eladmin/gen/service/GeneratorService.java:31",
+    "eladmin/eladmin-modules/eladmin-gen/src/main/java/vip/eladmin/gen/service/impl/GeneratorServiceImpl.java:71",
+    "eladmin/eladmin-modules/eladmin-gen/src/main/java/vip/eladmin/gen/service/impl/GeneratorServiceImpl.java:292"
+   ],
+   "reason": "GeneratorService is an interface. GeneratorServiceImpl implements it and calls the static methods GenUtil.generatorCode, GenUtil.preview and GenUtil.download.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "JobServiceImpl->Job",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/JobServiceImpl.java:62",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/JobServiceImpl.java:68",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/JobServiceImpl.java:75"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "JobServiceImpl->JobService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/JobServiceImpl.java:53"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "JwtUserDto->SysLogService",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/resp/JwtUserDto.java:36"
+   ],
+   "reason": "JwtUserDto is a UserDetails wrapper around UserDto. It has no reference to SysLogService.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "LocalStorageController->LocalStorageServiceImpl",
+   "type": "via_abstraction",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/controller/LocalStorageController.java:50",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/LocalStorageServiceImpl.java:63",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/LocalStorageServiceImpl.java:65"
+   ],
+   "reason": "The controller injects the LocalStorageService interface. LocalStorageServiceImpl is the @Service that implements it.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "LocalStorageServiceImpl->FileProperties",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/LocalStorageServiceImpl.java:68"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "LocalStorageServiceImpl->FileUtil",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/LocalStorageServiceImpl.java:95",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/LocalStorageServiceImpl.java:97",
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/LocalStorageServiceImpl.java:98"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "LocalStorageServiceImpl->LocalStorageRepository",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/LocalStorageServiceImpl.java:67"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "LocalStorageServiceImpl->LocalStorageService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/LocalStorageServiceImpl.java:65"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "LogAspect->StringUtils",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-common/src/main/java/vip/eladmin/common/aspect/LogAspect.java:111",
+    "eladmin/eladmin-common/src/main/java/vip/eladmin/common/aspect/LogAspect.java:122",
+    "eladmin/eladmin-common/src/main/java/vip/eladmin/common/aspect/LogAspect.java:123"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "LogAspect->SysLogService",
+   "type": "via_intermediate",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "eladmin/eladmin-common/src/main/java/vip/eladmin/common/aspect/LogAspect.java:115",
+    "eladmin/eladmin-common/src/main/java/vip/eladmin/common/aspect/LogAspect.java:126",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/listener/LogRecordListener.java:22",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/listener/LogRecordListener.java:23",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/listener/LogRecordListener.java:20",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/listener/LogRecordListener.java:38"
+   ],
+   "reason": "LogAspect publishes a LogRecordEvent. LogRecordListener, which is @Async and @EventListener, calls sysLogService.saveRecord. LogAspect never holds SysLogService.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "MenuDto->Menu",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/resp/MenuDto.java:33",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/convert/MenuMapper.java:29"
+   ],
+   "reason": "MenuDto does not reference Menu. Only MenuMapper links them, as BaseMapper<MenuDto, Menu>.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "MenuDto->MenuVo",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/resp/MenuDto.java:33",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/MenuServiceImpl.java:302"
+   ],
+   "reason": "MenuDto does not use MenuVo. MenuServiceImpl.buildMenus converts one to the other.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "MenuServiceImpl->Menu",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/MenuServiceImpl.java:101",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/MenuServiceImpl.java:103",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/MenuServiceImpl.java:118"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "MenuServiceImpl->MenuService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/MenuServiceImpl.java:61"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "MenuServiceImpl->MenuVo",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/MenuServiceImpl.java:302",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/MenuServiceImpl.java:303",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/MenuServiceImpl.java:307"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "MenuVo->MenuDto",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/resp/MenuVo.java:29",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/MenuServiceImpl.java:302"
+   ],
+   "reason": "MenuVo has no reference to MenuDto. Its children field is List<MenuVo>.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "MenuVo->MenuMetaVo",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/resp/MenuVo.java:50"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OnlineUserService->RedisUtils",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/service/OnlineUserService.java:54"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "OnlineUserService->TokenProvider",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/service/OnlineUserService.java:53"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "QuartzJobServiceImpl->QuartzJob",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-quartz/src/main/java/vip/eladmin/quartz/service/impl/QuartzJobServiceImpl.java:62",
+    "eladmin/eladmin-modules/eladmin-quartz/src/main/java/vip/eladmin/quartz/service/impl/QuartzJobServiceImpl.java:72",
+    "eladmin/eladmin-modules/eladmin-quartz/src/main/java/vip/eladmin/quartz/service/impl/QuartzJobServiceImpl.java:82"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "QuartzJobServiceImpl->QuartzJobService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-quartz/src/main/java/vip/eladmin/quartz/service/impl/QuartzJobServiceImpl.java:53"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "QuartzJobServiceImpl->QuartzLog",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-modules/eladmin-quartz/src/main/java/vip/eladmin/quartz/service/impl/QuartzJobServiceImpl.java:67",
+    "eladmin/eladmin-modules/eladmin-quartz/src/main/java/vip/eladmin/quartz/service/impl/QuartzJobServiceImpl.java:77",
+    "eladmin/eladmin-modules/eladmin-quartz/src/main/java/vip/eladmin/quartz/service/impl/QuartzJobServiceImpl.java:193"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "RoleController->RoleService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/controller/RoleController.java:60"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "RoleService->RoleMapper",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/RoleService.java:37",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/RoleServiceImpl.java:70",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/RoleServiceImpl.java:75"
+   ],
+   "reason": "RoleService is an interface. RoleServiceImpl implements it and has a RoleMapper field.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "RoleService->RoleRepository",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/RoleService.java:37",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/RoleServiceImpl.java:70",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/RoleServiceImpl.java:72"
+   ],
+   "reason": "RoleService is an interface. RoleServiceImpl implements it and has a RoleRepository field.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "RoleService->RoleSmallMapper",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/RoleService.java:37",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/RoleServiceImpl.java:70",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/RoleServiceImpl.java:76"
+   ],
+   "reason": "RoleService is an interface. RoleServiceImpl implements it and has a RoleSmallMapper field.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "RoleService->UserCacheManager",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/RoleService.java:37",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/RoleServiceImpl.java:70",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/RoleServiceImpl.java:79"
+   ],
+   "reason": "RoleService is an interface. RoleServiceImpl implements it and has a UserCacheManager field.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "SecurityProperties->OnlineUserService",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/service/OnlineUserService.java:50",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/service/OnlineUserService.java:53"
+   ],
+   "reason": "SecurityProperties is a config class with no reference to OnlineUserService. A grep of SecurityProperties.java for OnlineUserService found no match.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "SecurityProperties->TokenProvider",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/token/TokenProvider.java:55"
+   ],
+   "reason": "The TokenProvider constructor takes SecurityProperties. SecurityProperties does not reference TokenProvider.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "SecurityUtils->LogAspect",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "eladmin/eladmin-common/src/main/java/vip/eladmin/common/aspect/LogAspect.java:33"
+   ],
+   "reason": "LogAspect imports and uses SecurityUtils. SecurityUtils does not reference LogAspect.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "SpringSecurityConfig->TokenConfigurer",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/config/SpringSecurityConfig.java:139",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/config/SpringSecurityConfig.java:140"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "StringUtils->SysLogService",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/SysLogService.java:31"
+   ],
+   "reason": "StringUtils is a common-module utility with no reference to SysLogService.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "TokenConfigurer->TokenFilter",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/token/TokenConfigurer.java:39"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "TokenFilter->OnlineUserService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/token/TokenFilter.java:48",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/token/TokenFilter.java:51"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "TokenFilter->TokenProvider",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/token/TokenFilter.java:47",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/token/TokenFilter.java:51"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "TokenProvider->OnlineUserService",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/service/OnlineUserService.java:24",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/service/OnlineUserService.java:53"
+   ],
+   "reason": "OnlineUserService has a TokenProvider field. TokenProvider does not use OnlineUserService.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "TokenProvider->RedisUtils",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/token/TokenProvider.java:50",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/token/TokenProvider.java:55"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "TokenProvider->SysLogService",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/token/TokenProvider.java:46",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/token/TokenProvider.java:55"
+   ],
+   "reason": "TokenProvider depends only on SecurityProperties and RedisUtils. It has no relation to SysLogService.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "TokenProvider->TokenFilter",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/token/TokenFilter.java:47",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/token/TokenFilter.java:51"
+   ],
+   "reason": "TokenFilter takes and holds a TokenProvider. TokenProvider does not reference TokenFilter.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "User->Role",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/entity/User.java:56"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserCacheManager->RedisUtils",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/service/UserCacheManager.java:40"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserController->UserService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/controller/UserController.java:72"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserDetailsServiceImpl->UserCacheManager",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/service/UserDetailsServiceImpl.java:41",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/service/UserDetailsServiceImpl.java:45",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/service/UserDetailsServiceImpl.java:78"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserServiceImpl->SecurityUtils",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/UserServiceImpl.java:504"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserServiceImpl->UserDto",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/UserServiceImpl.java:122",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/UserServiceImpl.java:134",
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/UserServiceImpl.java:136"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserServiceImpl->UserRepository",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/UserServiceImpl.java:100"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserServiceImpl->UserService",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/impl/UserServiceImpl.java:90"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "WebSocketServer->SocketMsg",
+   "verdict": "supported",
+   "evidence": [
+    "eladmin/eladmin-common/src/main/java/vip/eladmin/common/websocket/WebSocketServer.java:106",
+    "eladmin/eladmin-common/src/main/java/vip/eladmin/common/websocket/WebSocketServer.java:203",
+    "eladmin/eladmin-common/src/main/java/vip/eladmin/common/websocket/WebSocketServer.java:221"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  }
+ ],
+ "log": [
+  [
+   "kiểm lần 1",
+   0.2198502,
+   45
+  ]
+ ]
+}

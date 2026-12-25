@@ -1,0 +1,790 @@
+{
+ "key": "novel",
+ "round": 4,
+ "edges": [
+  {
+   "edge": "AdminAuthStrategy->AuthStrategy",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/auth/AdminAuthStrategy.java:15"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthInterceptor->TokenParseInterceptor",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/interceptor/AuthInterceptor.java:31",
+    "src/main/java/io/github/xxyopen/novel/core/config/WebConfig.java:47",
+    "src/main/java/io/github/xxyopen/novel/core/config/WebConfig.java:63"
+   ],
+   "reason": "The two interceptors never reference each other. WebConfig registers both as separate interceptors.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AuthStrategy->UserInfoCacheManager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/auth/AuthStrategy.java:37"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthorAiController->ApiRouterConsts",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/controller/author/AuthorAiController.java:25"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthorAuthStrategy->AuthStrategy",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/auth/AuthorAuthStrategy.java:23"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthorAuthStrategy->AuthorInfoCacheManager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/auth/AuthorAuthStrategy.java:29"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthorAuthStrategy->JwtUtils",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/auth/AuthorAuthStrategy.java:25"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthorAuthStrategy->UserHolder",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/auth/AuthorAuthStrategy.java:64"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthorAuthStrategy->UserInfoCacheManager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/auth/AuthorAuthStrategy.java:27"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthorController->AuthorService",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/controller/author/AuthorController.java:40"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthorController->BookService",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/controller/author/AuthorController.java:42"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthorController->UserHolder",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/controller/author/AuthorController.java:50",
+    "src/main/java/io/github/xxyopen/novel/controller/author/AuthorController.java:60"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthorInfoMapper->AuthorInfo",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/dao/mapper/AuthorInfoMapper.java:14"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AuthorService->AuthorInfoCacheManager",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/AuthorService.java:12",
+    "src/main/java/io/github/xxyopen/novel/service/impl/AuthorServiceImpl.java:28",
+    "src/main/java/io/github/xxyopen/novel/service/impl/AuthorServiceImpl.java:35"
+   ],
+   "reason": "AuthorService is an interface. AuthorServiceImpl holds the cache manager and calls it.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "AuthorService->AuthorInfoMapper",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/AuthorService.java:12",
+    "src/main/java/io/github/xxyopen/novel/service/impl/AuthorServiceImpl.java:30",
+    "src/main/java/io/github/xxyopen/novel/service/impl/AuthorServiceImpl.java:51"
+   ],
+   "reason": "AuthorServiceImpl implements AuthorService and injects and uses AuthorInfoMapper.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "BookChapterAboutRespDto->BookChapterRespDto",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/dto/resp/BookChapterAboutRespDto.java:17"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BookChapterMapper->BookChapter",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/dao/mapper/BookChapterMapper.java:16"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BookChapterRespDto->BookChapterAboutRespDto",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/dto/resp/BookChapterAboutRespDto.java:17"
+   ],
+   "reason": "BookChapterAboutRespDto has a BookChapterRespDto field. BookChapterRespDto does not reference BookChapterAboutRespDto.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "BookChapterRespDto->BookContentAboutRespDto",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/dto/resp/BookContentAboutRespDto.java:27"
+   ],
+   "reason": "BookContentAboutRespDto has a BookChapterRespDto field. The reverse is not true.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "BookContentAboutRespDto->BookChapterRespDto",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/dto/resp/BookContentAboutRespDto.java:27"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BookContentAboutRespDto->BookInfoRespDto",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/dto/resp/BookContentAboutRespDto.java:21"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BookController->BookService",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/controller/front/BookController.java:37"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BookInfoMapper->BookInfo",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/dao/mapper/BookInfoMapper.java:23",
+    "src/main/java/io/github/xxyopen/novel/dao/mapper/BookInfoMapper.java:31",
+    "src/main/java/io/github/xxyopen/novel/dao/mapper/BookInfoMapper.java:39"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BookInfoRespDto->BookContentAboutRespDto",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/dto/resp/BookContentAboutRespDto.java:21"
+   ],
+   "reason": "BookContentAboutRespDto has a BookInfoRespDto field. BookInfoRespDto does not reference BookContentAboutRespDto.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "BookService->BookChapterCacheManager",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:56",
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:64"
+   ],
+   "reason": "BookServiceImpl implements BookService and holds BookChapterCacheManager.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "BookService->BookContentCacheManager",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:56",
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:66"
+   ],
+   "reason": "BookServiceImpl implements BookService and holds BookContentCacheManager.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "BookService->BookInfoCacheManager",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:56",
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:62",
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:103"
+   ],
+   "reason": "BookServiceImpl implements BookService, holds BookInfoCacheManager and calls getBookInfo.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "BookService->BookInfoMapper",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:56",
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:70"
+   ],
+   "reason": "BookServiceImpl implements BookService and holds BookInfoMapper.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "BookService->UserService",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:58",
+    "src/main/java/io/github/xxyopen/novel/manager/dao/UserDaoManager.java:21"
+   ],
+   "reason": "BookServiceImpl has no UserService field. It uses UserDaoManager, which uses UserInfoMapper. Nothing under src/main/java references UserService except UserController and UserServiceImpl.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "BookServiceImpl->AmqpMsgManager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:80"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BookServiceImpl->AuthorInfoCacheManager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:68"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BookServiceImpl->BookChapterCacheManager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:64"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BookServiceImpl->BookChapterMapper",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:72"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BookServiceImpl->BookContentCacheManager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:66"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BookServiceImpl->BookContentMapper",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:74"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BookServiceImpl->BookInfoCacheManager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:62"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BookServiceImpl->BookInfoMapper",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/BookServiceImpl.java:70"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BookToEsTask->BookInfoMapper",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/task/BookToEsTask.java:36"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DbSearchServiceImpl->BookInfoMapper",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/DbSearchServiceImpl.java:30"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DbSearchServiceImpl->BookSearchReqDto",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/DbSearchServiceImpl.java:33"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DbSearchServiceImpl->SearchService",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/DbSearchServiceImpl.java:28"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EsSearchServiceImpl->BookSearchReqDto",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/EsSearchServiceImpl.java:48",
+    "src/main/java/io/github/xxyopen/novel/service/impl/EsSearchServiceImpl.java:112"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EsSearchServiceImpl->SearchService",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/EsSearchServiceImpl.java:42"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "FileInterceptor->AuthInterceptor",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/interceptor/FileInterceptor.java:21",
+    "src/main/java/io/github/xxyopen/novel/core/config/WebConfig.java:42"
+   ],
+   "reason": "FileInterceptor does not reference AuthInterceptor. Only WebConfig registers both.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "FlowLimitInterceptor->FileInterceptor",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/interceptor/FlowLimitInterceptor.java:37",
+    "src/main/java/io/github/xxyopen/novel/core/config/WebConfig.java:37"
+   ],
+   "reason": "FlowLimitInterceptor does not reference FileInterceptor. Only WebConfig registers both.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "FrontAuthStrategy->AuthStrategy",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/auth/FrontAuthStrategy.java:17"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "FrontAuthStrategy->JwtUtils",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/auth/FrontAuthStrategy.java:19"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "FrontAuthStrategy->UserController",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/auth/FrontAuthStrategy.java:17"
+   ],
+   "reason": "FrontAuthStrategy and UserController have no code reference in either direction.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "FrontAuthStrategy->UserHolder",
+   "type": "via_intermediate",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/auth/FrontAuthStrategy.java:26",
+    "src/main/java/io/github/xxyopen/novel/core/auth/AuthStrategy.java:54"
+   ],
+   "reason": "FrontAuthStrategy calls the default method authSSO. That method, defined in AuthStrategy and not in FrontAuthStrategy, calls UserHolder.setUserId.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "FrontAuthStrategy->UserInfoCacheManager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/auth/FrontAuthStrategy.java:21"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "NewsInfoRespDto->RestResp",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/dto/resp/NewsInfoRespDto.java:18"
+   ],
+   "reason": "NewsInfoRespDto is a plain DTO and does not reference RestResp.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "NewsService->NewsInfoRespDto",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/NewsService.java:21",
+    "src/main/java/io/github/xxyopen/novel/service/NewsService.java:29"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PageRespDto->BookInfoRespDto",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/common/resp/PageRespDto.java"
+   ],
+   "reason": "PageRespDto has no reference to BookInfoRespDto. The grep for BookInfoRespDto in core/common/resp found no match.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ResourceController->FileInterceptor",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/config/WebConfig.java:42"
+   ],
+   "reason": "ResourceController does not reference FileInterceptor. WebConfig registers the interceptor for the upload path.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "RestResp->BookInfoRespDto",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/core/common/resp/RestResp.java"
+   ],
+   "reason": "RestResp is generic and does not reference BookInfoRespDto. The grep for BookInfoRespDto in core/common/resp found no match.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "UserController->BookService",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/controller/front/UserController.java:42"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserController->UserHolder",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/controller/front/UserController.java:68",
+    "src/main/java/io/github/xxyopen/novel/controller/front/UserController.java:77",
+    "src/main/java/io/github/xxyopen/novel/controller/front/UserController.java:87"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserController->UserService",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/controller/front/UserController.java:40"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserInfoMapper->UserInfo",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/dao/mapper/UserInfoMapper.java:14"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserService->AuthorInfoCacheManager",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:45"
+   ],
+   "reason": "UserServiceImpl has no AuthorInfoCacheManager field. The cache manager is used by AuthorServiceImpl, BookServiceImpl and AuthorAuthStrategy.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "UserService->JwtUtils",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:43",
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:53"
+   ],
+   "reason": "UserServiceImpl implements UserService and holds JwtUtils.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "UserService->UserInfoCacheManager",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:45"
+   ],
+   "reason": "UserServiceImpl does not use UserInfoCacheManager. The auth strategies use it instead.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "UserService->UserInfoMapper",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:43",
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:45",
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:78"
+   ],
+   "reason": "UserServiceImpl implements UserService and uses UserInfoMapper.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "UserService->UserServiceImpl",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:43"
+   ],
+   "reason": "UserServiceImpl implements UserService. The interface does not reference the implementation.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "UserService->VerifyCodeManager",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:43",
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:47",
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:69"
+   ],
+   "reason": "UserServiceImpl implements UserService and calls verifyCodeManager.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "UserServiceImpl->JwtUtils",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:53"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserServiceImpl->UserBookshelfMapper",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:51"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserServiceImpl->UserFeedbackMapper",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:49"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserServiceImpl->UserInfoMapper",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:45"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UserServiceImpl->VerifyCodeManager",
+   "verdict": "supported",
+   "evidence": [
+    "src/main/java/io/github/xxyopen/novel/service/impl/UserServiceImpl.java:47"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  }
+ ],
+ "log": [
+  [
+   "kiểm lần 1",
+   0.219968,
+   44
+  ]
+ ]
+}

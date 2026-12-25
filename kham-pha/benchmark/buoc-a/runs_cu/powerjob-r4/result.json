@@ -1,0 +1,842 @@
+{
+ "key": "powerjob",
+ "round": 4,
+ "edges": [
+  {
+   "edge": "AbstractBuildInSpringProcessorFactory->ProcessorFactory",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/processor/impl/AbstractBuildInSpringProcessorFactory.java:12"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AkkaCSInitializer->AkkaProxyActor",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-remote/powerjob-remote-impl-akka/src/main/java/tech/powerjob/remote/akka/AkkaCSInitializer.java:99"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AkkaCSInitializer->AkkaTransporter",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-remote/powerjob-remote-impl-akka/src/main/java/tech/powerjob/remote/akka/AkkaCSInitializer.java:87"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AkkaCSInitializer->CSInitializer",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-remote/powerjob-remote-impl-akka/src/main/java/tech/powerjob/remote/akka/AkkaCSInitializer.java:32"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AkkaTransporter->Transporter",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-remote/powerjob-remote-impl-akka/src/main/java/tech/powerjob/remote/akka/AkkaTransporter.java:24"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AppAuthClusterRequestService->ClusterRequestServiceOkHttp3Impl",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-client/src/main/java/tech/powerjob/client/service/impl/ClusterRequestServiceOkHttp3Impl.java:29"
+   ],
+   "reason": "The dependency runs the other way. OkHttp3Impl extends AppAuthClusterRequestService, and AppAuth has no reference to OkHttp3Impl.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "BasicProcessor->ProcessorBean",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/processor/sdk/BasicProcessor.java:12"
+   ],
+   "reason": "The BasicProcessor interface does not reference ProcessorBean.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "BuildInSpringMethodProcessorFactory->AbstractBuildInSpringProcessorFactory",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/processor/impl/BuildInSpringMethodProcessorFactory.java:23"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BuiltInSpringProcessorFactory->AbstractBuildInSpringProcessorFactory",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/processor/impl/BuiltInSpringProcessorFactory.java:22"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "CSInitializer->Transporter",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-remote/powerjob-remote-framework/src/main/java/tech/powerjob/remote/framework/cs/CSInitializer.java:34"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ClusterRequestService->AppAuthClusterRequestService",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-client/src/main/java/tech/powerjob/client/service/impl/AppAuthClusterRequestService.java:30"
+   ],
+   "reason": "The dependency runs the other way. AppAuthClusterRequestService extends ClusterRequestService.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "CommonTaskTracker->HeavyTaskTracker",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/task/heavy/CommonTaskTracker.java:47"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DbTaskPersistenceService->TaskPersistenceService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/persistence/DbTaskPersistenceService.java:32",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/persistence/DbTaskPersistenceService.java:70",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/persistence/DbTaskPersistenceService.java:72"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DingTalkLoginService->ThirdPartyLoginService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-auth/src/main/java/tech/powerjob/server/auth/login/impl/DingTalkLoginService.java:33"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DispatchService->TransportService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-core/src/main/java/tech/powerjob/server/core/DispatchService.java:52"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "FrequentTaskTracker->HeavyTaskTracker",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/task/heavy/FrequentTaskTracker.java:43"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "HeavyTaskTracker->ProcessorTracker",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/task/heavy/HeavyTaskTracker.java:317",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/task/heavy/HeavyTaskTracker.java:479"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "HeavyTaskTracker->TaskPersistenceService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/task/heavy/HeavyTaskTracker.java:64",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/task/heavy/HeavyTaskTracker.java:102"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "HeavyTaskTracker->TaskTracker",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/task/heavy/HeavyTaskTracker.java:55",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/task/heavy/HeavyTaskTracker.java:99",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/task/heavy/HeavyTaskTracker.java:147"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "InstanceService->DispatchService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-core/src/main/java/tech/powerjob/server/core/instance/InstanceService.java:62"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "InstanceService->WorkflowInstanceManager",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-core/src/main/java/tech/powerjob/server/core/instance/InstanceService.java:24-38"
+   ],
+   "reason": "InstanceService's imports and fields do not include WorkflowInstanceManager. Only InstanceManager and others use it.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "LightTaskTracker->ProcessorTracker",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/task/light/LightTaskTracker.java:97"
+   ],
+   "reason": "LightTaskTracker loads the processor itself through the ProcessorLoader. It does not use ProcessorTracker.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "LightTaskTracker->TaskTracker",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/task/light/LightTaskTracker.java:41",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/task/light/LightTaskTracker.java:118",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/task/light/LightTaskTracker.java:144"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "LoginTypeInfo->AuthConstants",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-auth/src/main/java/tech/powerjob/server/auth/login/LoginTypeInfo.java:3-6"
+   ],
+   "reason": "LoginTypeInfo is a plain data class and does not import AuthConstants.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "MethodBasicProcessor->ProcessorBean",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/processor/impl/MethodBasicProcessor.java:12"
+   ],
+   "reason": "MethodBasicProcessor only implements BasicProcessor and has no ProcessorBean reference.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ModifyAppInfoRequest->ComponentUserRoleInfo",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-starter/src/main/java/tech/powerjob/server/web/request/ModifyAppInfoRequest.java:43"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ModifyNamespaceRequest->ComponentUserRoleInfo",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-starter/src/main/java/tech/powerjob/server/web/request/ModifyNamespaceRequest.java:45"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PowerJobClient->RequestService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-client/src/main/java/tech/powerjob/client/PowerJobClient.java:46"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PowerJobLoginServiceImpl->DefaultSecretProvider",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-auth/src/main/java/tech/powerjob/server/auth/service/login/impl/PowerJobLoginServiceImpl.java:47",
+    "powerjob-server/powerjob-server-auth/src/main/java/tech/powerjob/server/auth/jwt/impl/JwtServiceImpl.java:32"
+   ],
+   "reason": "The login service depends on JwtService. JwtServiceImpl is the class that uses the SecretProvider interface.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "PowerJobLoginServiceImpl->HttpServletUtils",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-auth/src/main/java/tech/powerjob/server/auth/service/login/impl/PowerJobLoginServiceImpl.java:218",
+    "powerjob-server/powerjob-server-auth/src/main/java/tech/powerjob/server/auth/service/login/impl/PowerJobLoginServiceImpl.java:220"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PowerJobPermissionServiceImpl->PowerJobPermissionService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-auth/src/main/java/tech/powerjob/server/auth/service/permission/PowerJobPermissionServiceImpl.java:25",
+    "powerjob-server/powerjob-server-auth/src/main/java/tech/powerjob/server/auth/service/permission/PowerJobPermissionServiceImpl.java:98",
+    "powerjob-server/powerjob-server-auth/src/main/java/tech/powerjob/server/auth/service/permission/PowerJobPermissionServiceImpl.java:104"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PowerJobPermissionServiceImpl->UserRoleDO",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-auth/src/main/java/tech/powerjob/server/auth/service/permission/PowerJobPermissionServiceImpl.java:34",
+    "powerjob-server/powerjob-server-auth/src/main/java/tech/powerjob/server/auth/service/permission/PowerJobPermissionServiceImpl.java:41",
+    "powerjob-server/powerjob-server-auth/src/main/java/tech/powerjob/server/auth/service/permission/PowerJobPermissionServiceImpl.java:87"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PowerJobProcessorLoader->BuiltInDefaultProcessorFactory",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/PowerJobWorker.java:174-177",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/processor/PowerJobProcessorLoader.java:46"
+   ],
+   "reason": "The built-in factory is always added to the list passed to PowerJobProcessorLoader, which iterates it. The loader has no direct class reference to it.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PowerJobProcessorLoader->JarContainerProcessorFactory",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/PowerJobWorker.java:175,177",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/processor/PowerJobProcessorLoader.java:46"
+   ],
+   "reason": "The jar container factory is always added to the factory list given to the loader, which iterates it. The loader has no direct class reference to it.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PowerJobRemoteEngine->EngineConfig",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-remote/powerjob-remote-framework/src/main/java/tech/powerjob/remote/framework/engine/impl/PowerJobRemoteEngine.java:30",
+    "powerjob-remote/powerjob-remote-framework/src/main/java/tech/powerjob/remote/framework/engine/impl/PowerJobRemoteEngine.java:74"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PowerJobRemoteEngine->Transporter",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-remote/powerjob-remote-framework/src/main/java/tech/powerjob/remote/framework/engine/impl/PowerJobRemoteEngine.java:53"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PowerJobSpringWorker->BuildInSpringMethodProcessorFactory",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/PowerJobSpringWorker.java:47"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PowerJobSpringWorker->BuiltInSpringProcessorFactory",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/PowerJobSpringWorker.java:45"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PowerJobSpringWorker->PowerJobWorker",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/PowerJobSpringWorker.java:30",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/PowerJobSpringWorker.java:39"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PowerJobWorkerConfig->PowerJobWorker",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/PowerJobWorker.java:57"
+   ],
+   "reason": "The dependency runs the other way. PowerJobWorker takes a PowerJobWorkerConfig, and the config does not reference the worker.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "PowerScheduleService->InstanceService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-core/src/main/java/tech/powerjob/server/core/scheduler/PowerScheduleService.java:53"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ProcessorDefinition->ProcessorFactory",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/extension/processor/ProcessorDefinition.java:3-22"
+   ],
+   "reason": "ProcessorDefinition is a data class with no reference to ProcessorFactory.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ProcessorFactory->ProcessorBean",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/extension/processor/ProcessorFactory.java:30"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ProcessorLoader->ProcessorFactory",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/processor/ProcessorLoader.java:12-14"
+   ],
+   "reason": "The ProcessorLoader interface only references ProcessorBean and ProcessorDefinition. The factories are used by the PowerJobProcessorLoader implementation.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ProcessorTracker->ProcessorLoader",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/processor/ProcessorTracker.java:114"
+   ],
+   "reason": "ProcessorTracker calls workerRuntime.getProcessorLoader().load(...).",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "RequestService->ClusterRequestService",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-client/src/main/java/tech/powerjob/client/service/RequestService.java:11-14",
+    "powerjob-client/src/main/java/tech/powerjob/client/service/impl/ClusterRequestService.java:28"
+   ],
+   "reason": "The dependency runs the other way. ClusterRequestService implements RequestService, and the interface has no reference to it.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ServerController->ServerElectionService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-starter/src/main/java/tech/powerjob/server/web/controller/ServerController.java:41"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "SwapTaskPersistenceService->DbTaskPersistenceService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/persistence/SwapTaskPersistenceService.java:49,71-75,88",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/PowerJobWorker.java:135"
+   ],
+   "reason": "Swap delegates every call to an injected dbTaskPersistenceService. I did not open the line where Swap is constructed, so I inferred that the DB-backed instance is the Db implementation.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "SwapTaskPersistenceService->TaskPersistenceService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/persistence/SwapTaskPersistenceService.java:31",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/persistence/SwapTaskPersistenceService.java:49",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/persistence/SwapTaskPersistenceService.java:71"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "TaskTracker->ProcessorTracker",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/core/tracker/task/TaskTracker.java:3-27"
+   ],
+   "reason": "The abstract TaskTracker has no ProcessorTracker reference. A grep for ProcessorTracker in the file found no matches.",
+   "by": "agent lần 1",
+   "ev_ok": false,
+   "kind": "gián tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "TaskTrackerSelectorService->HealthFirstTaskTrackerSelector",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-remote/src/main/java/tech/powerjob/server/remote/worker/selector/TaskTrackerSelectorService.java:25-26",
+    "powerjob-server/powerjob-server-remote/src/main/java/tech/powerjob/server/remote/worker/selector/impl/HealthFirstTaskTrackerSelector.java:19-20"
+   ],
+   "reason": "The service receives every TaskTrackerSelector bean through Spring, and HealthFirst is an unconditional @Component. The dependency is via the interface.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "TaskTrackerSelectorService->RandomTaskTrackerSelector",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-remote/src/main/java/tech/powerjob/server/remote/worker/selector/TaskTrackerSelectorService.java:25-26",
+    "powerjob-server/powerjob-server-remote/src/main/java/tech/powerjob/server/remote/worker/selector/impl/RandomTaskTrackerSelector.java:19-20"
+   ],
+   "reason": "The service receives every TaskTrackerSelector bean through Spring, and Random is an unconditional @Component. The dependency is via the interface.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ThirdPartyLoginService->LoginTypeInfo",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-auth/src/main/java/tech/powerjob/server/auth/login/ThirdPartyLoginService.java:17"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ThirdPartyLoginService->ThirdPartyUser",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-auth/src/main/java/tech/powerjob/server/auth/login/ThirdPartyLoginService.java:31"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "TransportService->ProtocolInfo",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-remote/src/main/java/tech/powerjob/server/remote/transporter/TransportService.java:24",
+    "powerjob-server/powerjob-server-remote/src/main/java/tech/powerjob/server/remote/transporter/TransportService.java:30"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "Transporter->URL",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-remote/powerjob-remote-framework/src/main/java/tech/powerjob/remote/framework/transporter/Transporter.java:29",
+    "powerjob-remote/powerjob-remote-framework/src/main/java/tech/powerjob/remote/framework/transporter/Transporter.java:39"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "URL->Address",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-remote/powerjob-remote-framework/src/main/java/tech/powerjob/remote/framework/base/URL.java:26"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "WebAuthServiceImpl->ComponentUserRoleInfo",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-starter/src/main/java/tech/powerjob/server/auth/service/impl/WebAuthServiceImpl.java:44",
+    "powerjob-server/powerjob-server-starter/src/main/java/tech/powerjob/server/auth/service/impl/WebAuthServiceImpl.java:45",
+    "powerjob-server/powerjob-server-starter/src/main/java/tech/powerjob/server/auth/service/impl/WebAuthServiceImpl.java:55"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "WebAuthServiceImpl->PowerJobPermissionService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-starter/src/main/java/tech/powerjob/server/auth/service/impl/WebAuthServiceImpl.java:31"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "WebAuthServiceImpl->WebAuthService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-starter/src/main/java/tech/powerjob/server/auth/service/impl/WebAuthServiceImpl.java:28",
+    "powerjob-server/powerjob-server-starter/src/main/java/tech/powerjob/server/auth/service/impl/WebAuthServiceImpl.java:111",
+    "powerjob-server/powerjob-server-starter/src/main/java/tech/powerjob/server/auth/service/impl/WebAuthServiceImpl.java:118"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "WorkerActor->HeavyTaskTracker",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/actors/WorkerActor.java:24-52",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/actors/TaskTrackerActor.java:54"
+   ],
+   "reason": "WorkerActor only delegates to TaskTrackerActor. TaskTrackerActor is the class that uses HeavyTaskTracker.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "WorkerActor->LightTaskTracker",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/actors/WorkerActor.java:24-52",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/actors/TaskTrackerActor.java:127"
+   ],
+   "reason": "WorkerActor only delegates to TaskTrackerActor. TaskTrackerActor is the class that uses LightTaskTracker.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "WorkerClusterQueryService->TaskTrackerSelectorService",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-remote/src/main/java/tech/powerjob/server/remote/worker/WorkerClusterQueryService.java:7-27",
+    "powerjob-server/powerjob-server-core/src/main/java/tech/powerjob/server/core/DispatchService.java:62"
+   ],
+   "reason": "WorkerClusterQueryService has no selector reference. DispatchService is the class that uses TaskTrackerSelectorService.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "WorkerRuntime->ProcessorLoader",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/common/WorkerRuntime.java:42"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "WorkerRuntime->RemoteEngine",
+   "verdict": "not_supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/common/WorkerRuntime.java:38",
+    "powerjob-worker/src/main/java/tech/powerjob/worker/PowerJobWorker.java:53,59"
+   ],
+   "reason": "WorkerRuntime holds only a Transporter. PowerJobWorker is the class that owns the RemoteEngine.",
+   "by": "agent lần 1",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "WorkerRuntime->ServerDiscoveryService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/common/WorkerRuntime.java:48"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "WorkerRuntime->TaskPersistenceService",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-worker/src/main/java/tech/powerjob/worker/common/WorkerRuntime.java:50"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "WorkflowInstanceManager->WorkflowDAGUtils",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-core/src/main/java/tech/powerjob/server/core/workflow/WorkflowInstanceManager.java:101",
+    "powerjob-server/powerjob-server-core/src/main/java/tech/powerjob/server/core/workflow/WorkflowInstanceManager.java:248",
+    "powerjob-server/powerjob-server-core/src/main/java/tech/powerjob/server/core/workflow/WorkflowInstanceManager.java:253"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "WorkflowInstanceService->WorkflowInstanceManager",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-core/src/main/java/tech/powerjob/server/core/workflow/WorkflowInstanceService.java:46"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "WorkflowService->WorkflowInstanceManager",
+   "verdict": "supported",
+   "evidence": [
+    "powerjob-server/powerjob-server-core/src/main/java/tech/powerjob/server/core/workflow/WorkflowService.java:47"
+   ],
+   "by": "quét trước",
+   "ev_ok": true,
+   "kind": "trực tiếp",
+   "outcome": "giữ trực tiếp"
+  }
+ ],
+ "log": [
+  [
+   "kiểm lần 1",
+   0.26326609999999995,
+   60
+  ]
+ ]
+}
