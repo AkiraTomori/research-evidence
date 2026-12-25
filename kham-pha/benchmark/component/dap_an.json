@@ -1,0 +1,635 @@
+{
+ "apollo": [
+  {
+   "canh": "apollo-common->apollo-biz",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "apollo-biz->apollo-configservice",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "apollo-biz->apollo-adminservice",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "apollo-common->apollo-portal",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "apollo-configservice->apollo-assembly",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "apollo-adminservice->apollo-assembly",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "apollo-portal->apollo-assembly",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "apollo-portal->apollo-common",
+   "nhom": "S",
+   "so_quan_he_class": 200,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-portal->apollo-audit-spring-boot-starter",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-adminservice->apollo-biz",
+   "nhom": "S",
+   "so_quan_he_class": 37,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-adminservice->apollo-audit-spring-boot-starter",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-configservice->apollo-biz",
+   "nhom": "S",
+   "so_quan_he_class": 49,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-biz->apollo-common",
+   "nhom": "S",
+   "so_quan_he_class": 29,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-biz->apollo-audit-api",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-common->apollo-audit-api",
+   "nhom": "S",
+   "so_quan_he_class": 1,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-audit-spring-boot-starter->apollo-audit-impl",
+   "nhom": "S",
+   "so_quan_he_class": 24,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-audit-spring-boot-starter->apollo-audit-annotation",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-audit-impl->apollo-audit-api",
+   "nhom": "S",
+   "so_quan_he_class": 11,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-audit-impl->apollo-audit-annotation",
+   "nhom": "S",
+   "so_quan_he_class": 4,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-assembly->apollo-portal",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-assembly->apollo-adminservice",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-assembly->apollo-configservice",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-adminservice->apollo-audit-impl",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-portal->apollo-audit-impl",
+   "nhom": "S",
+   "so_quan_he_class": 4,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-portal->apollo-adminservice",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-adminservice->apollo-configservice",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-configservice->apollo-adminservice",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-portal->apollo-configservice",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-common->apollo-audit",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-biz->apollo-audit",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-adminservice->apollo-audit",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "apollo-portal->apollo-audit",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  }
+ ],
+ "sba": [
+  {
+   "canh": "spring-boot-admin-starter-server->spring-boot-admin-server",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "spring-boot-admin-starter-client->spring-boot-admin-client",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "spring-boot-admin-samples->spring-boot-admin-sample-servlet",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "spring-boot-admin-samples->spring-boot-admin-sample-reactive",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "spring-boot-admin-samples->spring-boot-admin-sample-war",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "spring-boot-admin-samples->spring-boot-admin-sample-hazelcast",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "spring-boot-admin-samples->spring-boot-admin-sample-custom-ui",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "spring-boot-admin-samples->spring-boot-admin-sample-eureka",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "spring-boot-admin-samples->spring-boot-admin-sample-consul",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "spring-boot-admin-samples->spring-boot-admin-sample-zookeeper",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "spring-boot-admin-server-ui->spring-boot-admin-server",
+   "nhom": "S",
+   "so_quan_he_class": 2,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "spring-boot-admin-starter-server->spring-boot-admin-server-ui",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "spring-boot-admin-samples->spring-boot-admin-sample-servlet-graalvm",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  }
+ ],
+ "mall": [
+  {
+   "canh": "mall-admin->mall-security",
+   "nhom": "S",
+   "so_quan_he_class": 4,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "mall-admin->mall-mbg",
+   "nhom": "S",
+   "so_quan_he_class": 182,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "mall-portal->mall-security",
+   "nhom": "S",
+   "so_quan_he_class": 1,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "mall-portal->mall-mbg",
+   "nhom": "S",
+   "so_quan_he_class": 136,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "mall-search->mall-mbg",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "mall-search->mall-common",
+   "nhom": "S",
+   "so_quan_he_class": 2,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "mall-security->mall-common",
+   "nhom": "S",
+   "so_quan_he_class": 3,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "mall-mbg->mall-common",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "mall-demo->mall-mbg",
+   "nhom": "S",
+   "so_quan_he_class": 8,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "mall-admin->mall-common",
+   "nhom": "S",
+   "so_quan_he_class": 56,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "mall-portal->mall-common",
+   "nhom": "S",
+   "so_quan_he_class": 29,
+   "pom": false,
+   "pom_nguoc": false
+  }
+ ],
+ "eladmin": [
+  {
+   "canh": "eladmin-system->eladmin-common",
+   "nhom": "S",
+   "so_quan_he_class": 168,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "eladmin-tools->eladmin-common",
+   "nhom": "S",
+   "so_quan_he_class": 30,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "eladmin-system->eladmin-tools",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "eladmin->eladmin-common",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "eladmin->eladmin-system",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "eladmin->eladmin-tools",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "eladmin-system->eladmin-modules",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  }
+ ],
+ "powerjob": [
+  {
+   "canh": "powerjob-server-starter->powerjob-server-core",
+   "nhom": "S",
+   "so_quan_he_class": 20,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "powerjob-server-starter->powerjob-server-auth",
+   "nhom": "S",
+   "so_quan_he_class": 52,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "powerjob-server-starter->powerjob-server-persistence",
+   "nhom": "S",
+   "so_quan_he_class": 48,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "powerjob-server-starter->powerjob-server-remote",
+   "nhom": "S",
+   "so_quan_he_class": 9,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "powerjob-server-starter->powerjob-server-monitor",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "powerjob-server-core->powerjob-server-persistence",
+   "nhom": "S",
+   "so_quan_he_class": 93,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "powerjob-server-core->powerjob-server-remote",
+   "nhom": "S",
+   "so_quan_he_class": 21,
+   "pom": true,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "powerjob-server-common->powerjob-server-extension",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "powerjob-server-common->powerjob-server-monitor",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-extension->powerjob-server-persistence",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-monitor->powerjob-server-persistence",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-persistence->powerjob-server-remote",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-remote->powerjob-server-core",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-persistence->powerjob-server-core",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-extension->powerjob-server-core",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-persistence->powerjob-server-migrate",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-extension->powerjob-server-migrate",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-core->powerjob-server-starter",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-remote->powerjob-server-starter",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-persistence->powerjob-server-starter",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-common->powerjob-server-starter",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-monitor->powerjob-server-starter",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-auth->powerjob-server-starter",
+   "nhom": "R",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server-migrate->powerjob-server-starter",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": true
+  },
+  {
+   "canh": "powerjob-server->powerjob-worker-agent",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  },
+  {
+   "canh": "powerjob-worker-agent->powerjob-server",
+   "nhom": "N",
+   "so_quan_he_class": 0,
+   "pom": false,
+   "pom_nguoc": false
+  }
+ ]
+}
