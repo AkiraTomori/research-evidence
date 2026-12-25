@@ -1,0 +1,129 @@
+{
+ "app": "piomin_sample-spring-oauth2-microservices",
+ "cfg": "cu",
+ "round": 3,
+ "edges": [
+  {
+   "edge": "user->gateway_server",
+   "status": "no_code",
+   "type": null,
+   "condition": null,
+   "evidence": [],
+   "reason": "The user is an external actor and has no code in this repository.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "account_service->auth_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/account/src/main/resources/application.yml:19",
+    "app/account/src/main/java/pl/piomin/services/account/AccountService.java:10"
+   ],
+   "reason": "The account service is a resource server. It validates tokens through userInfoUri http://localhost:9998/user, which is a hard-coded address. The auth server listens on port 9999, so the port looks mismatched, but the dependency on the auth server's /user endpoint is intended.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "gateway_server->auth_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/gateway/src/main/resources/application.yml:18-21",
+    "app/gateway/src/main/resources/application.yml:43"
+   ],
+   "reason": "The Zuul route /uaa/** goes to serviceId auth-server. The gateway's userInfoUri also points at /uaa/user, which is proxied to the auth server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "gateway_server->account_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/gateway/src/main/resources/application.yml:22-25"
+   ],
+   "reason": "The Zuul route /account/** goes to serviceId account-service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_server->database_auth_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/auth/src/main/java/pl/piomin/services/auth/AuthServer.java:22",
+    "app/auth/src/main/java/pl/piomin/services/auth/AuthServer.java:35-38",
+    "app/auth/src/main/resources/application.yml:8-10"
+   ],
+   "reason": "A MySQL DataSource is built with hard-coded plaintext credentials, and it backs the JDBC HTTP session.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "gateway_server->discovery_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/gateway/src/main/java/pl/piomin/services/gateway/GatewayServer.java:17",
+    "app/gateway/src/main/resources/application.yml:27-31"
+   ],
+   "reason": "@EnableDiscoveryClient is set and the Eureka defaultZone is http://localhost:8761/eureka/. The gateway only fetches the registry and does not register itself.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_server->discovery_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/auth/src/main/java/pl/piomin/services/auth/AuthServer.java:20",
+    "app/auth/src/main/resources/application.yml:27-30"
+   ],
+   "reason": "@EnableDiscoveryClient is set and the Eureka defaultZone points at the discovery server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "account_service->discovery_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/account/src/main/java/pl/piomin/services/account/AccountService.java:9",
+    "app/account/src/main/resources/application.yml:21-24"
+   ],
+   "reason": "@EnableDiscoveryClient is set and the Eureka defaultZone points at the discovery server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "gateway_server->database_gateway_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/gateway/src/main/java/pl/piomin/services/gateway/GatewayServer.java:18",
+    "app/gateway/src/main/java/pl/piomin/services/gateway/GatewayServer.java:25-29",
+    "app/gateway/src/main/resources/application.yml:7-10"
+   ],
+   "reason": "A MySQL DataSource is built with hard-coded plaintext credentials, and it backs @EnableJdbcHttpSession.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.0528344,
+   14
+  ]
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "app": "shabbirdwd53_Springboot-Microservice",
+ "cfg": "cu",
+ "round": 1,
+ "edges": [
+  {
+   "edge": "user_service->service_registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/user-service/pom.xml:53",
+    "app/user-service/src/main/java/com/dailycodebuffer/user/UserServiceApplication.java:11"
+   ],
+   "reason": "The Eureka client starter is a dependency and @EnableEurekaClient is set. No eureka URL is configured, so it uses the default local registry.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->github_repository",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/cloud-config-server/src/main/resources/application.yml:10",
+    "app/cloud-config-server/src/main/resources/application.yml:11",
+    "app/cloud-config-server/src/main/resources/application.yml:12"
+   ],
+   "reason": "The git backend URI is https://github.com/shabbirdwd53/config-server, with clone-on-start set to true.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_service->zipkin_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/user-service/pom.xml:47",
+    "app/user-service/src/main/resources/application.yml:7",
+    "app/user-service/src/main/resources/application.yml:8"
+   ],
+   "reason": "The zipkin starter is a dependency and spring.zipkin.base-url points to http://127.0.0.1:9411/.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->user_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/src/main/resources/application.yml:10",
+    "app/cloud-gateway/src/main/resources/application.yml:11",
+    "app/cloud-gateway/src/main/resources/application.yml:13"
+   ],
+   "reason": "A route sends /users/** to lb://USER-SERVICE.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "department_service->zipkin_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/department-service/pom.xml:47",
+    "app/department-service/src/main/resources/application.yml:7",
+    "app/department-service/src/main/resources/application.yml:8"
+   ],
+   "reason": "The zipkin starter is a dependency and spring.zipkin.base-url points to http://127.0.0.1:9411/.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->service_registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/cloud-config-server/pom.xml:29",
+    "app/cloud-config-server/src/main/java/com/dailycodebuffer/cloud/CloudConfigServerApplication.java:9"
+   ],
+   "reason": "The Eureka client starter is a dependency and @EnableEurekaClient is set, so it registers with the registry.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_service->department_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/user-service/src/main/java/com/dailycodebuffer/user/service/UserService.java:33",
+    "app/user-service/src/main/java/com/dailycodebuffer/user/UserServiceApplication.java:19"
+   ],
+   "reason": "A load-balanced RestTemplate calls http://DEPARTMENT-SERVICE/departments/{id}.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->department_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/src/main/resources/application.yml:19",
+    "app/cloud-gateway/src/main/resources/application.yml:20",
+    "app/cloud-gateway/src/main/resources/application.yml:22"
+   ],
+   "reason": "A route sends /departments/** to lb://DEPARTMENT-SERVICE.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->hystrix_dashboard",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/src/main/resources/application.yml:43"
+   ],
+   "reason": "The gateway only exposes a hystrix.stream endpoint. Nothing in its code or config calls the dashboard. The dashboard pulls the stream, if anything.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "hystrix_dashboard->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/src/main/resources/bootstrap.yml:5",
+    "app/hystrix-dashboard/pom.xml:34"
+   ],
+   "reason": "bootstrap.yml enables config and sets the URI to http://localhost:9296, and the config starter is a dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "department_service->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/department-service/src/main/resources/bootstrap.yml:5",
+    "app/department-service/pom.xml:38"
+   ],
+   "reason": "bootstrap.yml enables config and sets the URI to http://localhost:9296, and the config starter is a dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->service_registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/pom.xml:33",
+    "app/cloud-gateway/src/main/java/com/dailycodebuffer/cloud/gateway/CloudGatewayApplication.java:9"
+   ],
+   "reason": "The Eureka client starter is a dependency and @EnableEurekaClient is set. The lb:// routes need the registry.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "hystrix_dashboard->service_registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/pom.xml:25",
+    "app/hystrix-dashboard/src/main/java/com/dailycodebuffer/hystrix/dashboard/HystrixDashboardApplication.java:10"
+   ],
+   "reason": "The Eureka client starter is a dependency and @EnableEurekaClient is set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "hystrix_dashboard->user_service",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/src/main/resources/application.yml:11"
+   ],
+   "reason": "The dashboard only sets proxy-stream-allow-list. It has no hard-wired target, and any stream URL is entered by the user at runtime.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "hystrix_dashboard->zipkin_server",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/pom.xml:25",
+    "app/hystrix-dashboard/pom.xml:34"
+   ],
+   "reason": "There is no zipkin or sleuth dependency and no zipkin config in the dashboard.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "department_service->service_registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/department-service/pom.xml:33",
+    "app/department-service/src/main/java/com/dailycodebuffer/department/DepartmentServiceApplication.java:8"
+   ],
+   "reason": "The Eureka client starter is a dependency and @EnableEurekaClient is set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/src/main/resources/bootstrap.yml:5",
+    "app/cloud-gateway/pom.xml:38"
+   ],
+   "reason": "bootstrap.yml enables config and sets the URI to http://localhost:9296, and the config starter is a dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_service->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/user-service/src/main/resources/bootstrap.yml:5",
+    "app/user-service/pom.xml:39"
+   ],
+   "reason": "bootstrap.yml enables config and sets the URI to http://localhost:9296, and the config starter is a dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.10632730000000001,
+   23
+  ]
+ ]
+}

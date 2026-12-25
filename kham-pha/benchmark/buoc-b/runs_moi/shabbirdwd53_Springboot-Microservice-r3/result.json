@@ -1,0 +1,236 @@
+{
+ "app": "shabbirdwd53_Springboot-Microservice",
+ "cfg": "moi",
+ "round": 3,
+ "edges": [
+  {
+   "edge": "user_service->service_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/user-service/src/main/java/com/dailycodebuffer/user/UserServiceApplication.java:11",
+    "app/service-registry/src/main/java/com/dailycodebuffer/service/registry/ServiceRegistryApplication.java:8"
+   ],
+   "reason": "@EnableEurekaClient registers user-service with the Eureka server. The registry address is not set in the files I read, so it uses the default.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->github_repository",
+   "status": "supported",
+   "type": "external",
+   "condition": null,
+   "evidence": [
+    "app/cloud-config-server/src/main/resources/application.yml:11",
+    "app/cloud-config-server/src/main/java/com/dailycodebuffer/cloud/CloudConfigServerApplication.java:10"
+   ],
+   "reason": "The config server's git uri is https://github.com/shabbirdwd53/config-server, and it clones it on start.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_service->zipkin_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/user-service/src/main/resources/application.yml:7-8",
+    "app/user-service/pom.xml:43-47"
+   ],
+   "reason": "The sleuth and zipkin starters are dependencies, and spring.zipkin.base-url points to http://127.0.0.1:9411/.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->user_service",
+   "status": "supported",
+   "type": "gateway_route",
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/src/main/resources/application.yml:10-13"
+   ],
+   "reason": "The route USER-SERVICE uses uri lb://USER-SERVICE with Path=/users/**.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "department_service->zipkin_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/department-service/src/main/resources/application.yml:7-8",
+    "app/department-service/pom.xml:43-47"
+   ],
+   "reason": "The sleuth and zipkin starters are dependencies, and spring.zipkin.base-url points to http://127.0.0.1:9411/.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->service_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/cloud-config-server/src/main/java/com/dailycodebuffer/cloud/CloudConfigServerApplication.java:9"
+   ],
+   "reason": "@EnableEurekaClient registers the config server with Eureka. The registry address is not set in the files I read, so it uses the default.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_service->department_service",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/user-service/src/main/java/com/dailycodebuffer/user/service/UserService.java:33",
+    "app/user-service/src/main/java/com/dailycodebuffer/user/UserServiceApplication.java:20"
+   ],
+   "reason": "RestTemplate calls http://DEPARTMENT-SERVICE/departments/{id}, resolved through the registry.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->department_service",
+   "status": "supported",
+   "type": "gateway_route",
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/src/main/resources/application.yml:19-22"
+   ],
+   "reason": "The route DEPARTMENT-SERVICE uses uri lb://DEPARTMENT-SERVICE with Path=/departments/**.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->hystrix_dashboard",
+   "status": "not_supported",
+   "type": "reverse",
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/src/main/resources/application.yml:39-43",
+    "app/hystrix-dashboard/src/main/resources/application.yml:9-11"
+   ],
+   "reason": "The gateway only exposes the hystrix.stream endpoint. The dashboard is the one that consumes the stream, so the dependency runs from the dashboard to the gateway.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "hystrix_dashboard->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/src/main/resources/bootstrap.yml:2-5"
+   ],
+   "reason": "spring.cloud.config is enabled with uri http://localhost:9296, which is the config server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "department_service->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/department-service/src/main/resources/bootstrap.yml:2-5"
+   ],
+   "reason": "spring.cloud.config is enabled with uri http://localhost:9296, which is the config server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->service_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/src/main/java/com/dailycodebuffer/cloud/gateway/CloudGatewayApplication.java:9"
+   ],
+   "reason": "@EnableEurekaClient registers the gateway with Eureka, and its lb:// routes need the registry. The registry address is not set in the files I read, so it uses the default.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "hystrix_dashboard->service_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/src/main/java/com/dailycodebuffer/hystrix/dashboard/HystrixDashboardApplication.java:10"
+   ],
+   "reason": "@EnableEurekaClient registers the dashboard with Eureka. The registry address is not set in the files I read, so it uses the default.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "hystrix_dashboard->user_service",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/src/main/resources/application.yml:9-11"
+   ],
+   "reason": "The dashboard names no service in its code or configuration. proxy-stream-allow-list only permits proxying streams that a user enters.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "hystrix_dashboard->zipkin_server",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/src/main/resources/application.yml:1-12"
+   ],
+   "reason": "The dashboard has no zipkin or sleuth configuration.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "department_service->service_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/department-service/src/main/java/com/dailycodebuffer/department/DepartmentServiceApplication.java:8"
+   ],
+   "reason": "@EnableEurekaClient registers department-service with Eureka. The registry address is not set in the files I read, so it uses the default.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/src/main/resources/bootstrap.yml:2-5"
+   ],
+   "reason": "spring.cloud.config is enabled with uri http://localhost:9296, which is the config server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_service->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/user-service/src/main/resources/bootstrap.yml:2-5"
+   ],
+   "reason": "spring.cloud.config is enabled with uri http://localhost:9296, which is the config server.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.08133470000000001,
+   23
+  ]
+ ]
+}

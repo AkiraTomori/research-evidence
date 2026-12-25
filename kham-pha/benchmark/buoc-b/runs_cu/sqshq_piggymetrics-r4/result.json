@@ -1,0 +1,481 @@
+{
+ "app": "sqshq_piggymetrics",
+ "cfg": "cu",
+ "round": 4,
+ "edges": [
+  {
+   "edge": "notification_service->account_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/notification-service/src/main/java/com/piggymetrics/notification/client/AccountServiceClient.java:9",
+    "app/notification-service/src/main/java/com/piggymetrics/notification/NotificationServiceApplication.java:21"
+   ],
+   "reason": "Feign client named account-service, with Feign clients enabled.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "statistics_service->registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/statistics-service/src/main/java/com/piggymetrics/statistics/StatisticsApplication.java:22",
+    "app/config/src/main/resources/shared/application.yml:18"
+   ],
+   "reason": "@EnableDiscoveryClient plus a Eureka serviceUrl pointing at the registry.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "statistics_service->config",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/statistics-service/src/main/resources/bootstrap.yml:6",
+    "app/statistics-service/pom.xml:25"
+   ],
+   "reason": "bootstrap.yml sets the config server URI to http://config:8888.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "notification_service->auth_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config/src/main/resources/shared/notification-service.yml:6",
+    "app/config/src/main/resources/shared/application.yml:23"
+   ],
+   "reason": "It fetches client-credentials tokens from the auth-service token URI. The shared config also points the user-info URI at auth-service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "gateway->turbine_stream_service",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config/src/main/resources/shared/gateway.yml:19",
+    "app/gateway/src/main/java/com/piggymetrics/gateway/GatewayApplication.java:8"
+   ],
+   "reason": "The gateway has no route or client for turbine-stream-service.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "account_service->rabbitmq",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/account-service/pom.xml:57",
+    "app/config/src/main/resources/shared/application.yml:26"
+   ],
+   "reason": "It uses spring-cloud-starter-bus-amqp and hystrix-stream. The shared config sets the RabbitMQ host to rabbitmq.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "registry->config",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/registry/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "bootstrap.yml sets the config server URI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "statistics_service->rabbitmq",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/statistics-service/pom.xml:57",
+    "app/config/src/main/resources/shared/application.yml:26"
+   ],
+   "reason": "It uses spring-cloud-starter-bus-amqp and hystrix-stream, with the RabbitMQ host set in the shared config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "notification_service->rabbitmq",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/notification-service/pom.xml:57",
+    "app/config/src/main/resources/shared/application.yml:26"
+   ],
+   "reason": "It uses spring-cloud-starter-bus-amqp and hystrix-stream, with the RabbitMQ host set in the shared config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "gateway->statistics_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config/src/main/resources/shared/gateway.yml:32-34"
+   ],
+   "reason": "Zuul route /statistics/** goes to serviceId statistics-service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "statistics_service->external_website",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/statistics-service/src/main/java/com/piggymetrics/statistics/client/ExchangeRatesClient.java:10",
+    "app/config/src/main/resources/shared/statistics-service.yml:25"
+   ],
+   "reason": "A Feign client calls rates.url, which is https://api.exchangeratesapi.io.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "gateway->account_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config/src/main/resources/shared/gateway.yml:26-28"
+   ],
+   "reason": "Zuul route /accounts/** goes to serviceId account-service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user->gateway",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/docker-compose.yml:47",
+    "app/config/src/main/resources/shared/gateway.yml:44-45"
+   ],
+   "reason": "The gateway is the only app exposed on port 80, mapped to 4000, and it serves the static UI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "turbine_stream_service->config",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/turbine-stream-service/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "bootstrap.yml sets the config server URI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "account_service->config",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/account-service/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "bootstrap.yml sets the config server URI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "account_service->account_mongodb",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config/src/main/resources/shared/account-service.yml:13",
+    "app/account-service/pom.xml:49"
+   ],
+   "reason": "The Mongo host is account-mongodb.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "turbine_stream_service->statistics_mongodb",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/turbine-stream-service/pom.xml:30",
+    "app/turbine-stream-service/src/main/java/com/piggymetrics/turbine/TurbineStreamServiceApplication.java:9"
+   ],
+   "reason": "The turbine service has no Mongo dependency or config.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "account_service->auth_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/account-service/src/main/java/com/piggymetrics/account/client/AuthServiceClient.java:9",
+    "app/config/src/main/resources/shared/account-service.yml:6"
+   ],
+   "reason": "It has a Feign client for auth-service and fetches tokens from its token URI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_service->config",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/auth-service/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "bootstrap.yml sets the config server URI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "notification_service->notification_mongodb",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config/src/main/resources/shared/notification-service.yml:31",
+    "app/notification-service/pom.xml:49"
+   ],
+   "reason": "The Mongo host is notification-mongodb.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "statistics_service->auth_mongodb",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config/src/main/resources/shared/statistics-service.yml:13"
+   ],
+   "reason": "Statistics uses statistics-mongodb. Only auth-service uses auth-mongodb.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "gateway->registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/gateway/src/main/java/com/piggymetrics/gateway/GatewayApplication.java:9",
+    "app/config/src/main/resources/shared/application.yml:18"
+   ],
+   "reason": "Discovery client with a Eureka URL, used to resolve the serviceId routes.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "turbine_stream_service->rabbitmq",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/turbine-stream-service/pom.xml:34",
+    "app/config/src/main/resources/shared/application.yml:26"
+   ],
+   "reason": "It uses spring-cloud-starter-stream-rabbit, with the RabbitMQ host set in the shared config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "statistics_service->auth_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config/src/main/resources/shared/statistics-service.yml:6",
+    "app/config/src/main/resources/shared/application.yml:23"
+   ],
+   "reason": "It uses the auth-service token URI and the user-info URI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "gateway->config",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/gateway/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "bootstrap.yml sets the config server URI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "statistics_service->statistics_mongodb",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config/src/main/resources/shared/statistics-service.yml:13",
+    "app/statistics-service/pom.xml:49"
+   ],
+   "reason": "The Mongo host is statistics-mongodb.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "turbine_stream_service->monitoring",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/monitoring/src/main/java/com/piggymetrics/monitoring/MonitoringApplication.java:8",
+    "app/turbine-stream-service/src/main/java/com/piggymetrics/turbine/TurbineStreamServiceApplication.java:9"
+   ],
+   "reason": "The turbine service does not call monitoring. The Hystrix dashboard is a UI that is pointed at the turbine stream.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "auth_service->auth_mongodb",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config/src/main/resources/shared/auth-service.yml:4",
+    "app/auth-service/pom.xml:21"
+   ],
+   "reason": "The Mongo host is auth-mongodb.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "monitoring->config",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/monitoring/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "bootstrap.yml sets the config server URI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "notification_service->config",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/notification-service/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "bootstrap.yml sets the config server URI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "account_service->statistics_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/account-service/src/main/java/com/piggymetrics/account/client/StatisticsServiceClient.java:10"
+   ],
+   "reason": "Feign client named statistics-service, with a fallback.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "notification_service->mail_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/notification-service/pom.xml:65",
+    "app/config/src/main/resources/shared/notification-service.yml:36-40"
+   ],
+   "reason": "It uses spring-boot-starter-mail with SMTP host smtp.gmail.com and credentials set in plaintext in the config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "gateway->notification_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config/src/main/resources/shared/gateway.yml:38-40"
+   ],
+   "reason": "Zuul route /notifications/** goes to serviceId notification-service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_service->registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/auth-service/src/main/java/com/piggymetrics/auth/AuthApplication.java:11",
+    "app/config/src/main/resources/shared/application.yml:18"
+   ],
+   "reason": "It has a discovery client and a Eureka URL.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "gateway->auth_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config/src/main/resources/shared/gateway.yml:20-22"
+   ],
+   "reason": "Zuul route /uaa/** goes to the fixed URL http://auth-service:5000.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "account_service->registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/account-service/src/main/java/com/piggymetrics/account/AccountApplication.java:12",
+    "app/config/src/main/resources/shared/application.yml:18"
+   ],
+   "reason": "It has a discovery client and a Eureka URL.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_service->turbine_stream_service",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/auth-service/pom.xml:21-45"
+   ],
+   "reason": "Auth-service has no hystrix-stream, bus or turbine dependency and no reference to turbine.",
+   "by": "agent lần 1",
+   "keep": false
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.1702828,
+   38
+  ]
+ ]
+}

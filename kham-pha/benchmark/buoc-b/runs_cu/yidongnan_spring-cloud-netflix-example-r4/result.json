@@ -1,0 +1,421 @@
+{
+ "app": "yidongnan_spring-cloud-netflix-example",
+ "cfg": "cu",
+ "round": 4,
+ "edges": [
+  {
+   "edge": "user->zuul",
+   "status": "no_code",
+   "type": null,
+   "condition": null,
+   "evidence": [],
+   "reason": "The user is an external actor and has no code in the repo. Zuul listens on port 8060 (app/zuul/src/main/resources/bootstrap.yml:2).",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "service_a->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-a/src/main/resources/bootstrap.yml:9",
+    "app/service-a/src/main/resources/bootstrap.yml:11",
+    "app/service-a/build.gradle:11"
+   ],
+   "reason": "Uses spring-cloud-starter-config with config discovery enabled and service-id config-server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "zuul->rabbitmq",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/zuul/build.gradle:1"
+   ],
+   "reason": "Zuul has no bus-amqp or amqp dependency and no rabbitmq settings. Its zipkin sender is web.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "service_a->service_b",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-a/src/main/java/net/devh/feign/ServiceBClient.java:12",
+    "app/service-a/src/main/java/net/devh/A1ServiceApplication.java:31"
+   ],
+   "reason": "A Feign client named service-b is enabled with @EnableFeignClients.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "zuul->zipkin",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/zuul/build.gradle:6",
+    "app/zuul/src/main/resources/bootstrap.yml:10",
+    "app/zuul/src/main/resources/bootstrap.yml:11"
+   ],
+   "reason": "Zuul uses starter-zipkin with a web sender and a sampler probability of 1. The default URL is localhost:9411, and the docker profile sets http://zipkin:9411/ at bootstrap.yml:60.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "admin_dashboard->eureka_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/admin-dashboard/build.gradle:7",
+    "app/admin-dashboard/src/main/resources/bootstrap.yml:15"
+   ],
+   "reason": "It is a Eureka client registering with and fetching from the Eureka server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "admin_dashboard->service_a",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/admin-dashboard/build.gradle:2",
+    "app/admin-dashboard/src/main/java/net/devh/AdminDashboardApplication.java:18"
+   ],
+   "reason": "It has @EnableDiscoveryClient and @EnableAdminServer, but only the admin server starter and no server-cloud module. No admin client URL is configured in service-a. I found nothing that makes it call service-a.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "service_b->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-b/src/main/resources/bootstrap.yml:12",
+    "app/service-b/src/main/resources/bootstrap.yml:14",
+    "app/service-b/build.gradle:11"
+   ],
+   "reason": "Uses config discovery with service-id config-server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "hystrix_dashboard->service_b",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/src/main/resources/bootstrap.yml:18",
+    "app/hystrix-dashboard/src/main/java/net/devh/HystrixDashboardApplication.java:19"
+   ],
+   "reason": "Turbine is enabled and aggregates service-a and service-b via appConfig.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "admin_dashboard->service_b",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/admin-dashboard/build.gradle:2"
+   ],
+   "reason": "There is no discovery-based admin server module and no admin client URL in service-b, so no code shows this call.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "service_b->eureka_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-b/build.gradle:2",
+    "app/service-b/src/main/resources/bootstrap.yml:34"
+   ],
+   "reason": "Eureka client registering with the Eureka server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "admin_dashboard->rabbitmq",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/admin-dashboard/build.gradle:1"
+   ],
+   "reason": "There is no amqp dependency or rabbitmq configuration.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "config_server->rabbitmq",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config-server/build.gradle:4",
+    "app/config-server/src/main/resources/bootstrap.yml:9"
+   ],
+   "reason": "Uses starter-bus-amqp with spring.rabbitmq.host set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "hystrix_dashboard->service_a",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/src/main/resources/bootstrap.yml:18"
+   ],
+   "reason": "Turbine appConfig includes service-a.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "hystrix_dashboard->admin_dashboard",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/build.gradle:5"
+   ],
+   "reason": "It only includes the admin client dependency, with no admin URL configured, and the admin dashboard is not called.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "zuul->eureka_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/zuul/build.gradle:2",
+    "app/zuul/src/main/resources/bootstrap.yml:20"
+   ],
+   "reason": "Eureka client, used for service discovery in routing.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "service_b->zuul",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-b/build.gradle:1"
+   ],
+   "reason": "Service-b has no code or configuration referencing zuul.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "admin_dashboard->config_server",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/admin-dashboard/build.gradle:1",
+    "app/admin-dashboard/src/main/resources/bootstrap.yml:4"
+   ],
+   "reason": "It has no spring-cloud-config client dependency and no config settings.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "service_a->rabbitmq",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-a/build.gradle:12",
+    "app/service-a/src/main/resources/bootstrap.yml:18"
+   ],
+   "reason": "Uses starter-bus-amqp with rabbitmq host set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "service_b->zipkin",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-b/build.gradle:4",
+    "app/service-b/src/main/resources/bootstrap.yml:23"
+   ],
+   "reason": "Uses starter-zipkin with a web sender. The default URL is localhost:9411, and the docker profile sets http://zipkin:9411/ at bootstrap.yml:55.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "hystrix_dashboard->eureka_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/build.gradle:2",
+    "app/hystrix-dashboard/src/main/resources/bootstrap.yml:14"
+   ],
+   "reason": "Eureka client, also used by Turbine for instance discovery.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "rabbitmq->zipkin",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-a/src/main/resources/bootstrap.yml:24",
+    "app/service-a/src/main/resources/bootstrap.yml:25"
+   ],
+   "reason": "Zipkin senders are of type web (HTTP), so traces do not go through RabbitMQ. RabbitMQ has no code in the repo.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "zuul->service_a",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/zuul/src/main/resources/bootstrap.yml:38",
+    "app/zuul/src/main/resources/bootstrap.yml:40"
+   ],
+   "reason": "Route /** goes to serviceId service-a.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "hystrix_dashboard->zuul",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/src/main/resources/bootstrap.yml:18"
+   ],
+   "reason": "Turbine appConfig lists only service-a and service-b, so zuul is not referenced.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "service_a->zipkin",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-a/build.gradle:13",
+    "app/service-a/src/main/resources/bootstrap.yml:23"
+   ],
+   "reason": "Uses starter-zipkin with a web sender. The default URL is localhost:9411, and the docker profile sets http://zipkin:9411/ at bootstrap.yml:68.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "service_b->rabbitmq",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-b/build.gradle:12",
+    "app/service-b/src/main/resources/bootstrap.yml:21"
+   ],
+   "reason": "Uses starter-bus-amqp with rabbitmq host set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "zuul->service_b",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/zuul/src/main/resources/bootstrap.yml:37",
+    "app/zuul/src/main/resources/bootstrap.yml:39"
+   ],
+   "reason": "The only explicit route is /** to service-a. I found no route to service-b.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "config_server->eureka_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config-server/build.gradle:5",
+    "app/config-server/src/main/resources/bootstrap.yml:24"
+   ],
+   "reason": "Eureka client registering with the Eureka server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "service_a->eureka_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-a/build.gradle:2",
+    "app/service-a/src/main/resources/bootstrap.yml:43"
+   ],
+   "reason": "Eureka client registering with the Eureka server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "admin_dashboard->zuul",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/admin-dashboard/build.gradle:1"
+   ],
+   "reason": "There is no code or configuration in the admin dashboard that references zuul.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "zuul->config_server",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/zuul/build.gradle:1",
+    "app/zuul/src/main/resources/bootstrap.yml:4"
+   ],
+   "reason": "Zuul has no spring-cloud-config client dependency and no config settings.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "config_server->hystrix_dashboard",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config-server/build.gradle:1"
+   ],
+   "reason": "The config server has no reference to the hystrix dashboard.",
+   "by": "agent lần 1",
+   "keep": false
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.21179319999999996,
+   43
+  ]
+ ]
+}

@@ -1,0 +1,271 @@
+{
+ "app": "jferrater_Tap-And-Eat-MicroServices",
+ "cfg": "moi",
+ "round": 1,
+ "edges": [
+  {
+   "edge": "account_service->config_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/AccountService/pom.xml:27",
+    "app/AccountService/src/main/resources/bootstrap.yml:5",
+    "app/ConfigService/src/main/java/com/github/joffry/ferrater/configservice/ConfigServiceApplication.java:14"
+   ],
+   "reason": "Spring Cloud Config client with spring.cloud.config.uri set to http://localhost:8888. That port is the Discovery service's port, not the Config service's (8167), so the address looks wrong.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "price_service->store_service",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/PriceService/src/main/java/com/github/joffryferrater/priceservice/PriceServiceApplication.java:14"
+   ],
+   "reason": "PriceService has no Feign client, RestTemplate or other call to store-service.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "foodtray_service->item_service",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/repository/ItemServiceRepository.java:15",
+    "app/FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/FoodTrayServiceApplication.java:21"
+   ],
+   "reason": "@FeignClient(\"ITEM-SERVICE\") is enabled by @EnableFeignClients and resolved through Eureka.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "item_service->config_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/ItemService/pom.xml:27",
+    "app/ItemService/src/main/resources/bootstrap.yml:5"
+   ],
+   "reason": "Config client with spring.cloud.config.uri set to http://localhost:8888, which is the Discovery service's port, not the Config service's (8167).",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "customer_service->discovery_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/CustomerService/src/main/java/com/github/joffryferrater/customerservice/CustomerServiceApplication.java:13",
+    "app/CustomerService/src/main/resources/application.yml:6"
+   ],
+   "reason": "@EnableDiscoveryClient plus the Eureka defaultZone http://localhost:8888/eureka/.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "account_service->discovery_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/AccountService/src/main/java/com/github/joffryferrater/accountservice/AccountServiceApplication.java:20",
+    "app/AccountService/src/main/resources/application.yml:5"
+   ],
+   "reason": "Eureka client with defaultZone http://localhost:8888/eureka/.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "store_service->discovery_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/StoreService/src/main/java/com/github/joffryferrater/storeservice/StoreServiceApplication.java:13",
+    "app/StoreService/src/main/resources/application.yml:5"
+   ],
+   "reason": "Eureka client with defaultZone http://localhost:8888/eureka/.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "foodtray_service->config_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/FoodTrayService/pom.xml:27",
+    "app/FoodTrayService/src/main/resources/bootstrap.yml:5"
+   ],
+   "reason": "Config client with spring.cloud.config.uri set to http://localhost:8888, which is the Discovery service's port, not the Config service's (8167).",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "price_service->discovery_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/PriceService/src/main/java/com/github/joffryferrater/priceservice/PriceServiceApplication.java:14",
+    "app/PriceService/src/main/resources/application.yml:5"
+   ],
+   "reason": "Eureka client with defaultZone http://localhost:8888/eureka/.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "customer_service->store_service",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/CustomerService/src/main/java/com/github/joffryferrater/customerservice/CustomerServiceApplication.java:13"
+   ],
+   "reason": "CustomerService has no Feign client or other call to store-service.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "customer_service->account_service",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/CustomerService/src/main/java/com/github/joffryferrater/customerservice/CustomerServiceApplication.java:13"
+   ],
+   "reason": "CustomerService has no Feign client or other call to account-service.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "config_service->github_repository",
+   "status": "supported",
+   "type": "external",
+   "condition": null,
+   "evidence": [
+    "app/ConfigService/src/main/resources/application.yml:12",
+    "app/ConfigService/src/main/java/com/github/joffry/ferrater/configservice/ConfigServiceApplication.java:14"
+   ],
+   "reason": "The config server's git uri is https://github.com/jferrater/ConfigData.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "foodtray_service->price_service",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/repository/PriceServiceRepository.java:15",
+    "app/FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/FoodTrayServiceApplication.java:21"
+   ],
+   "reason": "@FeignClient(\"PRICE-SERVICE\") is enabled by @EnableFeignClients and resolved through Eureka.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_service->discovery_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/ConfigService/src/main/java/com/github/joffry/ferrater/configservice/ConfigServiceApplication.java:15",
+    "app/ConfigService/src/main/resources/application.yml:5"
+   ],
+   "reason": "@EnableDiscoveryClient plus the Eureka defaultZone http://localhost:8888/eureka/.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "customer_service->config_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/CustomerService/pom.xml:28",
+    "app/CustomerService/src/main/resources/bootstrap.yml:8"
+   ],
+   "reason": "Config client with spring.cloud.config.uri set to http://localhost:8888, which is the Discovery service's port, not the Config service's (8167).",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "store_service->config_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/StoreService/pom.xml:27",
+    "app/StoreService/src/main/resources/bootstrap.yml:7"
+   ],
+   "reason": "Config client with spring.cloud.config.uri set to http://localhost:8888, which is the Discovery service's port, not the Config service's (8167).",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "account_service->item_service",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/AccountService/src/main/java/com/github/joffryferrater/accountservice/AccountServiceApplication.java:20"
+   ],
+   "reason": "AccountService has no client or call to item-service.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "price_service->config_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/PriceService/pom.xml:27",
+    "app/PriceService/src/main/resources/bootstrap.yml:4"
+   ],
+   "reason": "Config client with spring.cloud.config.uri set to http://localhost:8888, which is the Discovery service's port, not the Config service's (8167).",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "foodtray_service->discovery_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/FoodTrayServiceApplication.java:16",
+    "app/FoodTrayService/src/main/resources/application.yml:5"
+   ],
+   "reason": "Eureka client with defaultZone http://localhost:8888/eureka/.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "item_service->discovery_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/ItemService/src/main/java/com/github/joffryferrater/itemservice/ItemServiceApplication.java:22",
+    "app/ItemService/src/main/resources/application.yml:5"
+   ],
+   "reason": "Eureka client with defaultZone http://localhost:8888/eureka/.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.10993039999999998,
+   23
+  ]
+ ]
+}

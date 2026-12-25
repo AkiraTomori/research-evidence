@@ -1,0 +1,664 @@
+{
+ "app": "callistaenterprise_blog-microservices",
+ "cfg": "moi",
+ "round": 4,
+ "edges": [
+  {
+   "edge": "composite_service->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Only when run with docker-compose-with-elk.yml (syslog log driver)",
+   "evidence": [
+    "app/docker-compose-with-elk.yml:156",
+    "app/docker-compose-with-elk.yml:163",
+    "app/docker-compose-with-elk.yml:166",
+    "app/elk-config/logstash.config:8"
+   ],
+   "reason": "The service has no logging client of its own. The Docker syslog driver sends its container logs to the Logstash syslog input on port 25826.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "recommendation_service->discovery_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/microservices/core/recommendation-service/src/main/java/se/callista/microservices/core/recommendation/RecommendationServiceApplication.java:14",
+    "app/microservices/core/recommendation-service/build.gradle:45",
+    "blog-microservices-config/application.yml:100",
+    "blog-microservices-config/application.yml:127"
+   ],
+   "reason": "It is a Eureka client with @EnableDiscoveryClient. The Eureka settings in the shared config give the discovery address in the docker profile, and the default is localhost:8761.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "monitor_dashboard->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Only when run with docker-compose-with-elk.yml (syslog log driver)",
+   "evidence": [
+    "app/docker-compose-with-elk.yml:171",
+    "app/docker-compose-with-elk.yml:180",
+    "app/docker-compose-with-elk.yml:183"
+   ],
+   "reason": "The Docker syslog log driver sends the container's logs to Logstash. The dashboard code has no Logstash client.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "recommendation_service->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/microservices/core/recommendation-service/build.gradle:47",
+    "app/microservices/core/recommendation-service/src/main/resources/bootstrap.yml:18",
+    "app/microservices/core/recommendation-service/src/main/resources/bootstrap.yml:30"
+   ],
+   "reason": "It has the Spring Cloud Config client dependency. bootstrap.yml sets the config server uri to https://localhost:8888, or config:8888 in the docker profile.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "monitor_dashboard->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/monitor-dashboard/build.gradle:39",
+    "app/microservices/support/monitor-dashboard/src/main/resources/bootstrap.yml:18",
+    "app/microservices/support/monitor-dashboard/src/main/resources/bootstrap.yml:30"
+   ],
+   "reason": "It has the config client starter. bootstrap.yml gives the config server uri, and the config repo has monitor-dashboard.yml.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->discovery_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/config-server/src/main/java/se/callista/microservises/support/ConfigServerApplication.java:16",
+    "app/microservices/support/config-server/build.gradle:40",
+    "app/microservices/support/config-server/src/main/resources/application.yml:14"
+   ],
+   "reason": "The config server registers with Eureka. It has @EnableDiscoveryClient and sets eureka.client.serviceUrl.defaultZone to localhost:8761, or discovery:8761 in docker.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "composite_service->recommendation_service",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/service/ProductCompositeIntegration.java:85",
+    "app/microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/ProductCompositeServiceApplication.java:34"
+   ],
+   "reason": "It calls http://recommendation-service/recommendation through a @LoadBalanced RestTemplate.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "composite_service->review_service",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/service/ProductCompositeIntegration.java:125",
+    "app/microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/ProductCompositeServiceApplication.java:34"
+   ],
+   "reason": "It calls http://review-service/review through a @LoadBalanced RestTemplate.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "zipkin_server->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Only when run with docker-compose-with-elk.yml (syslog log driver)",
+   "evidence": [
+    "app/docker-compose-with-elk.yml:205",
+    "app/docker-compose-with-elk.yml:214",
+    "app/docker-compose-with-elk.yml:217"
+   ],
+   "reason": "The Docker syslog log driver sends the container's logs to Logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->zipkin_server",
+   "status": "conditional",
+   "type": "messaging",
+   "condition": "Zipkin server must be running and RabbitMQ reachable",
+   "evidence": [
+    "app/microservices/support/config-server/build.gradle:41",
+    "app/microservices/support/config-server/build.gradle:42",
+    "app/microservices/support/config-server/src/main/resources/application.yml:16",
+    "app/microservices/support/zipkin-server/src/main/java/se/callista/microservises/workshop/zipkin/ZipkinServerApplication.java:7",
+    "app/microservices/support/zipkin-server/src/main/resources/application.yml:3"
+   ],
+   "reason": "The config server sends Sleuth spans through spring-cloud-sleuth-stream to RabbitMQ. The Zipkin stream server consumes them from the same broker.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_server->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/auth-server/build.gradle:38",
+    "app/microservices/support/auth-server/src/main/resources/bootstrap.yml:18",
+    "app/microservices/support/auth-server/src/main/resources/bootstrap.yml:30",
+    "blog-microservices-config/auth-server.yml:1"
+   ],
+   "reason": "It has the config client starter. bootstrap.yml gives the config server uri, and the config repo has auth-server.yml.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "review_service->discovery_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/microservices/core/review-service/src/main/java/se/callista/microservices/core/review/ReviewServiceApplication.java:19",
+    "app/microservices/core/review-service/build.gradle:46",
+    "blog-microservices-config/application.yml:100",
+    "blog-microservices-config/application.yml:127"
+   ],
+   "reason": "It is a Eureka client with @EnableDiscoveryClient. The Eureka settings in the shared config give the discovery address.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "product_service->discovery_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/microservices/core/product-service/src/main/java/se/callista/microservices/core/product/ProductServiceApplication.java:15",
+    "app/microservices/core/product-service/build.gradle:47",
+    "blog-microservices-config/application.yml:100",
+    "blog-microservices-config/application.yml:127"
+   ],
+   "reason": "It is a Eureka client with @EnableDiscoveryClient. The Eureka settings in the shared config give the discovery address.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "composite_service->rabbitmq",
+   "status": "supported",
+   "type": "messaging",
+   "condition": null,
+   "evidence": [
+    "app/microservices/composite/product-composite-service/build.gradle:49",
+    "app/microservices/composite/product-composite-service/build.gradle:51",
+    "blog-microservices-config/application.yml:40",
+    "blog-microservices-config/application.yml:120",
+    "app/microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/ProductCompositeServiceApplication.java:43"
+   ],
+   "reason": "It uses Spring Cloud Bus AMQP and Sleuth stream. spring.rabbitmq.host is localhost, or rabbitmq in docker.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_server->discovery_server",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/auth-server/build.gradle:36",
+    "app/microservices/support/auth-server/src/main/java/se/callista/microservises/support/oauth/AuthserverApplication.java:15"
+   ],
+   "reason": "The auth server has no Eureka dependency and no @EnableDiscoveryClient. Clients reach it by a fixed URL (userInfoUri), not through discovery.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "auth_server->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Only when run with docker-compose-with-elk.yml (syslog log driver)",
+   "evidence": [
+    "app/docker-compose-with-elk.yml:89",
+    "app/docker-compose-with-elk.yml:98",
+    "app/docker-compose-with-elk.yml:101"
+   ],
+   "reason": "The Docker syslog log driver sends the container's logs to Logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "composite_service->discovery_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/ProductCompositeServiceApplication.java:20",
+    "app/microservices/composite/product-composite-service/build.gradle:47",
+    "blog-microservices-config/application.yml:100",
+    "blog-microservices-config/application.yml:127"
+   ],
+   "reason": "It is a Eureka client with @EnableDiscoveryClient. The Eureka settings in the shared config give the discovery address.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "turbine_server->discovery_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/turbine/src/main/java/se/callista/microservises/support/turbine/TurbineApplication.java:19",
+    "app/microservices/support/turbine/src/main/resources/application.yml:37",
+    "app/microservices/support/turbine/src/main/resources/application.yml:65"
+   ],
+   "reason": "Turbine has @EnableDiscoveryClient and Eureka serviceUrl settings (localhost, or discovery:8761 in docker). Its build.gradle lists no explicit eureka starter, so the Eureka client may only arrive transitively.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "turbine_server->rabbitmq",
+   "status": "supported",
+   "type": "messaging",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/turbine/build.gradle:38",
+    "app/microservices/support/turbine/src/main/java/se/callista/microservises/support/turbine/TurbineApplication.java:18",
+    "app/microservices/support/turbine/src/main/resources/application.yml:33",
+    "app/microservices/support/turbine/src/main/resources/application.yml:58"
+   ],
+   "reason": "It uses the turbine-amqp starter and @EnableTurbineStream. It consumes Hystrix metrics from RabbitMQ, with the host set in application.yml.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "composite_service->product_service",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/service/ProductCompositeIntegration.java:50",
+    "app/microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/ProductCompositeServiceApplication.java:34"
+   ],
+   "reason": "It calls http://product-service/product/{id} through a @LoadBalanced RestTemplate.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "edge_server->discovery_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/edge-server/build.gradle:45",
+    "blog-microservices-config/edge-server.yml:41",
+    "blog-microservices-config/edge-server.yml:105"
+   ],
+   "reason": "It is a Eureka client. The eureka settings are in the config repo's edge-server.yml, and Zuul resolves services through the registry.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "zipkin_server->rabbitmq",
+   "status": "supported",
+   "type": "messaging",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/zipkin-server/build.gradle:34",
+    "app/microservices/support/zipkin-server/src/main/java/se/callista/microservises/workshop/zipkin/ZipkinServerApplication.java:7",
+    "app/microservices/support/zipkin-server/src/main/resources/application.yml:3",
+    "app/microservices/support/zipkin-server/src/main/resources/application.yml:17"
+   ],
+   "reason": "The Zipkin stream server consumes spans through the Rabbit stream binder. The RabbitMQ host is localhost, or rabbitmq in docker.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "composite_service->auth_server",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/microservices/composite/product-composite-service/src/main/java/se/callista/microservices/composite/product/ProductCompositeServiceApplication.java:21",
+    "blog-microservices-config/composite-service.yml:15",
+    "blog-microservices-config/composite-service.yml:29"
+   ],
+   "reason": "It is an OAuth2 resource server. It validates tokens by calling the auth server at userInfoUri https://localhost:9999/uaa/user, or auth:9999 in docker.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "edge_server->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/edge-server/build.gradle:42",
+    "app/microservices/support/edge-server/src/main/resources/bootstrap.yml:18",
+    "app/microservices/support/edge-server/src/main/resources/bootstrap.yml:30"
+   ],
+   "reason": "It has the config client starter. bootstrap.yml gives the config server uri.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user->edge_server",
+   "status": "supported",
+   "type": "external",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/edge-server/src/main/java/se/callista/microservises/support/edge/ZuulApplication.java:18",
+    "blog-microservices-config/edge-server.yml:60",
+    "app/docker-compose-with-elk.yml:191"
+   ],
+   "reason": "End users call the edge server. It exposes /api/product/** through Zuul, and port 443 is published in docker.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "turbine_server->config_server",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/turbine/build.gradle:38",
+    "app/microservices/support/turbine/src/main/resources/bootstrap.yml:15"
+   ],
+   "reason": "Turbine has a bootstrap.yml with a config uri, but build.gradle has no spring-cloud-starter-config. The setting is never used.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "edge_server->auth_server",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/edge-server/src/main/java/se/callista/microservises/support/edge/ZuulApplication.java:19",
+    "blog-microservices-config/edge-server.yml:15",
+    "blog-microservices-config/edge-server.yml:98"
+   ],
+   "reason": "It is an OAuth2 resource server. It validates tokens by calling the auth server at userInfoUri https://localhost:9999/uaa/user, or auth:9999 in docker.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "recommendation_service->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Only when run with docker-compose-with-elk.yml (syslog log driver)",
+   "evidence": [
+    "app/docker-compose-with-elk.yml:126",
+    "app/docker-compose-with-elk.yml:133",
+    "app/docker-compose-with-elk.yml:136"
+   ],
+   "reason": "The Docker syslog log driver sends the container's logs to Logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "monitor_dashboard->discovery_server",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/monitor-dashboard/build.gradle:41",
+    "app/microservices/support/monitor-dashboard/src/main/java/se/callista/microservises/support/monitordashboard/HystrixDashboardApplication.java:16"
+   ],
+   "reason": "The dashboard has no Eureka starter and no @EnableDiscoveryClient. Only the config repo's monitor-dashboard.yml carries Eureka settings, and nothing in the code uses them.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "edge_server->composite_service",
+   "status": "supported",
+   "type": "gateway_route",
+   "condition": null,
+   "evidence": [
+    "blog-microservices-config/edge-server.yml:60",
+    "blog-microservices-config/edge-server.yml:61",
+    "blog-microservices-config/edge-server.yml:64",
+    "app/microservices/support/edge-server/src/main/java/se/callista/microservises/support/edge/ZuulApplication.java:18"
+   ],
+   "reason": "Zuul route composite-service: /product/** with prefix /api is declared explicitly, and the target is resolved through Eureka.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "product_service->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/microservices/core/product-service/build.gradle:49",
+    "app/microservices/core/product-service/src/main/resources/bootstrap.yml:18",
+    "app/microservices/core/product-service/src/main/resources/bootstrap.yml:30"
+   ],
+   "reason": "It has the config client starter. bootstrap.yml gives the config server uri.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Only when run with docker-compose-with-elk.yml (syslog log driver)",
+   "evidence": [
+    "app/docker-compose-with-elk.yml:67",
+    "app/docker-compose-with-elk.yml:81",
+    "app/docker-compose-with-elk.yml:84"
+   ],
+   "reason": "The Docker syslog log driver sends the container's logs to Logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "product_service->auth_server",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/microservices/core/product-service/build.gradle:40",
+    "app/microservices/core/product-service/src/main/java/se/callista/microservices/core/product/ProductServiceApplication.java:15"
+   ],
+   "reason": "product-service has no OAuth2 dependency and no resource-server annotation, and the config repo has no product-service.yml with a userInfoUri.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "config_server->github_repository",
+   "status": "conditional",
+   "type": "external",
+   "condition": "Only if spring.cloud.config.server.git.uri is changed to a remote Git URL. The defaults are a local file: path, or /config-repo in docker.",
+   "evidence": [
+    "app/microservices/support/config-server/src/main/resources/application.yml:12",
+    "app/microservices/support/config-server/src/main/resources/application.yml:43",
+    "app/docker-compose-with-elk.yml:73"
+   ],
+   "reason": "The config server reads a Git repository, but the configured uri is a local checkout of blog-microservices-config. No GitHub URL appears.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "product_service->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Only when run with docker-compose-with-elk.yml (syslog log driver)",
+   "evidence": [
+    "app/docker-compose-with-elk.yml:111",
+    "app/docker-compose-with-elk.yml:118",
+    "app/docker-compose-with-elk.yml:121"
+   ],
+   "reason": "The Docker syslog log driver sends the container's logs to Logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "edge_server->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Only when run with docker-compose-with-elk.yml (syslog log driver)",
+   "evidence": [
+    "app/docker-compose-with-elk.yml:188",
+    "app/docker-compose-with-elk.yml:197",
+    "app/docker-compose-with-elk.yml:200"
+   ],
+   "reason": "The Docker syslog log driver sends the container's logs to Logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->rabbitmq",
+   "status": "supported",
+   "type": "messaging",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/config-server/build.gradle:37",
+    "app/microservices/support/config-server/build.gradle:39",
+    "app/microservices/support/config-server/src/main/resources/application.yml:16",
+    "app/microservices/support/config-server/src/main/resources/application.yml:40"
+   ],
+   "reason": "It uses Spring Cloud Bus AMQP and config-monitor. spring.rabbitmq.host is localhost, or rabbitmq in docker.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "discovery_server->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Only when run with docker-compose-with-elk.yml (syslog log driver)",
+   "evidence": [
+    "app/docker-compose-with-elk.yml:51",
+    "app/docker-compose-with-elk.yml:58",
+    "app/docker-compose-with-elk.yml:61"
+   ],
+   "reason": "The Docker syslog log driver sends the container's logs to Logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "monitor_dashboard->edge_server",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/monitor-dashboard/src/main/java/se/callista/microservises/support/monitordashboard/HystrixDashboardApplication.java:16"
+   ],
+   "reason": "The dashboard only has @EnableHystrixDashboard, and no code or config of it names or calls the edge server.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "kibana->elasticsearch",
+   "status": "conditional",
+   "type": "datastore",
+   "condition": "Only when run with docker-compose-with-elk.yml",
+   "evidence": [
+    "app/docker-compose-with-elk.yml:18",
+    "app/docker-compose-with-elk.yml:24"
+   ],
+   "reason": "Kibana comes from a stock image with no explicit Elasticsearch URL. The compose file only declares depends_on elasticsearch, so the link relies on Kibana's default.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "review_service->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Only when run with docker-compose-with-elk.yml (syslog log driver)",
+   "evidence": [
+    "app/docker-compose-with-elk.yml:141",
+    "app/docker-compose-with-elk.yml:148",
+    "app/docker-compose-with-elk.yml:151"
+   ],
+   "reason": "The Docker syslog log driver sends the container's logs to Logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "turbine_server->monitor_dashboard",
+   "status": "not_supported",
+   "type": "reverse",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/turbine/src/main/java/se/callista/microservises/support/turbine/TurbineApplication.java:18",
+    "app/microservices/support/monitor-dashboard/src/main/java/se/callista/microservises/support/monitordashboard/HystrixDashboardApplication.java:16"
+   ],
+   "reason": "The Hystrix dashboard reads Turbine's stream, and Turbine does not call the dashboard. The dashboard's target URL is entered at runtime and is not in the config.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "review_service->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/microservices/core/review-service/build.gradle:47",
+    "app/microservices/core/review-service/src/main/resources/bootstrap.yml:18",
+    "app/microservices/core/review-service/src/main/resources/bootstrap.yml:30",
+    "blog-microservices-config/review-service.yml:1"
+   ],
+   "reason": "It has the config client starter. bootstrap.yml gives the config server uri, and the config repo has review-service.yml.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "logstash->elasticsearch",
+   "status": "supported",
+   "type": "datastore",
+   "condition": null,
+   "evidence": [
+    "app/elk-config/logstash.config:50",
+    "app/elk-config/logstash.config:51",
+    "app/elk-config/logstash.config:52"
+   ],
+   "reason": "The Logstash output plugin writes to elasticsearch, with hosts set to \"elasticsearch\".",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user->auth_server",
+   "status": "supported",
+   "type": "external",
+   "condition": null,
+   "evidence": [
+    "app/microservices/support/auth-server/src/main/java/se/callista/microservises/support/oauth/AuthserverApplication.java:16",
+    "app/microservices/support/auth-server/src/main/java/se/callista/microservises/support/oauth/AuthserverApplication.java:17",
+    "app/microservices/support/auth-server/src/main/resources/templates/login.ftl",
+    "blog-microservices-config/auth-server.yml:2",
+    "app/docker-compose-with-elk.yml:92"
+   ],
+   "reason": "Users and clients log in and get OAuth tokens directly from the auth server. It has login and authorize pages and port 9999 is published.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "composite_service->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/microservices/composite/product-composite-service/build.gradle:48",
+    "app/microservices/composite/product-composite-service/src/main/resources/bootstrap.yml:18",
+    "blog-microservices-config/composite-service.yml:1"
+   ],
+   "reason": "It has the config client starter. bootstrap.yml gives the config server uri, and the config repo has composite-service.yml.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.3550272,
+   83
+  ]
+ ]
+}

@@ -130,7 +130,7 @@ Gán nhãn nháp bằng Claude đọc code không tính vào đây (chạy trong
 2. Gom nhãn có sẵn về `benchmark.jsonl`, bỏ trùng; gán `loai` tự động cho phần làm được.
 3. Gán nháp `loai` cho phần còn lại (54 quan hệ script không thấy ở 3 repo mới, quan hệ tầng service).
 4. Viết PREREG: cấu hình, chỉ số, luật đạt; đóng băng SHA-256.
-5. Chạy trên dev trước để sửa lỗi pipeline; rồi chạy test một lần. ✅ Bước A (mức class, 3 repo mới, cũ so với TN17) đã chạy 2026-12-25: đạt ([buoc-a](buoc-a/README.md)); REPORT TN18.
+5. Chạy trên dev trước để sửa lỗi pipeline; rồi chạy test một lần. ✅ Bước A (mức class, 3 repo mới, cũ so với TN17) đã chạy 2026-12-25: đạt ([buoc-a](buoc-a/README.md)); REPORT TN18. ❌ Bước B (mức service) đã chạy 2026-12-25: không đạt ([buoc-b](buoc-b/README.md)); REPORT TN19.
 6. Khi có người: một thành viên kiểm mẫu nhãn (ưu tiên nhãn nháp Claude), tính Cohen's kappa.
 
 ## 8. Rủi ro và giới hạn

@@ -1,0 +1,251 @@
+{
+ "app": "shabbirdwd53_Springboot-Microservice",
+ "cfg": "moi",
+ "round": 5,
+ "edges": [
+  {
+   "edge": "user_service->service_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/user-service/pom.xml:53",
+    "app/user-service/src/main/java/com/dailycodebuffer/user/UserServiceApplication.java:11"
+   ],
+   "reason": "user-service has the Eureka client dependency and @EnableEurekaClient. No file sets the Eureka URL, so it uses the default localhost:8761.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->github_repository",
+   "status": "supported",
+   "type": "external",
+   "condition": null,
+   "evidence": [
+    "app/cloud-config-server/src/main/resources/application.yml:11"
+   ],
+   "reason": "The config server's git uri is https://github.com/shabbirdwd53/config-server, and it clones on start.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_service->zipkin_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/user-service/src/main/resources/application.yml:8",
+    "app/user-service/pom.xml:43",
+    "app/user-service/pom.xml:47"
+   ],
+   "reason": "The sleuth and zipkin starters are present, and spring.zipkin.base-url is http://127.0.0.1:9411/.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->user_service",
+   "status": "supported",
+   "type": "gateway_route",
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/src/main/resources/application.yml:10",
+    "app/cloud-gateway/src/main/resources/application.yml:11",
+    "app/cloud-gateway/src/main/resources/application.yml:13"
+   ],
+   "reason": "The route USER-SERVICE has uri lb://USER-SERVICE and Path=/users/**.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "department_service->zipkin_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/department-service/src/main/resources/application.yml:8",
+    "app/department-service/pom.xml:43",
+    "app/department-service/pom.xml:47"
+   ],
+   "reason": "The sleuth and zipkin starters are present, and spring.zipkin.base-url is http://127.0.0.1:9411/.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->service_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/cloud-config-server/pom.xml:29",
+    "app/cloud-config-server/src/main/java/com/dailycodebuffer/cloud/CloudConfigServerApplication.java:9"
+   ],
+   "reason": "The config server has the Eureka client dependency and @EnableEurekaClient. No file sets the Eureka URL, so it uses the default.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_service->department_service",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/user-service/src/main/java/com/dailycodebuffer/user/service/UserService.java:33",
+    "app/user-service/src/main/java/com/dailycodebuffer/user/UserServiceApplication.java:20"
+   ],
+   "reason": "UserService calls restTemplate.getForObject(\"http://DEPARTMENT-SERVICE/departments/...\"), which uses the service id. I did not check whether the RestTemplate bean is @LoadBalanced.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->department_service",
+   "status": "supported",
+   "type": "gateway_route",
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/src/main/resources/application.yml:19",
+    "app/cloud-gateway/src/main/resources/application.yml:20",
+    "app/cloud-gateway/src/main/resources/application.yml:22"
+   ],
+   "reason": "The route DEPARTMENT-SERVICE has uri lb://DEPARTMENT-SERVICE and Path=/departments/**.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->hystrix_dashboard",
+   "status": "not_supported",
+   "type": "reverse",
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/src/main/resources/application.yml:43",
+    "app/hystrix-dashboard/src/main/resources/application.yml:11"
+   ],
+   "reason": "The gateway only exposes the hystrix.stream endpoint. The dashboard is what consumes that stream, so the dependency runs from the dashboard to the gateway.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "hystrix_dashboard->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/src/main/resources/bootstrap.yml:5",
+    "app/hystrix-dashboard/pom.xml:34"
+   ],
+   "reason": "The dashboard has the spring-cloud-starter-config dependency, and bootstrap.yml sets the config uri to http://localhost:9296.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "department_service->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/department-service/src/main/resources/bootstrap.yml:5",
+    "app/department-service/pom.xml:38"
+   ],
+   "reason": "The service has the config client dependency, and bootstrap.yml sets the config uri to http://localhost:9296.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->service_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/pom.xml:33",
+    "app/cloud-gateway/src/main/java/com/dailycodebuffer/cloud/gateway/CloudGatewayApplication.java:9"
+   ],
+   "reason": "The gateway has the Eureka client dependency and @EnableEurekaClient. It resolves the lb:// routes through the registry.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "hystrix_dashboard->service_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/pom.xml:25",
+    "app/hystrix-dashboard/src/main/java/com/dailycodebuffer/hystrix/dashboard/HystrixDashboardApplication.java:10"
+   ],
+   "reason": "The dashboard has the Eureka client dependency and @EnableEurekaClient.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "hystrix_dashboard->user_service",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/src/main/resources/application.yml:11"
+   ],
+   "reason": "The dashboard only sets a proxy-stream allow-list. Nothing names user-service, and user-service has no hystrix stream.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "hystrix_dashboard->zipkin_server",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/hystrix-dashboard/pom.xml:25",
+    "app/hystrix-dashboard/pom.xml:29",
+    "app/hystrix-dashboard/pom.xml:34"
+   ],
+   "reason": "The dashboard has no sleuth or zipkin dependency and no zipkin configuration.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "department_service->service_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/department-service/pom.xml:33",
+    "app/department-service/src/main/java/com/dailycodebuffer/department/DepartmentServiceApplication.java:8"
+   ],
+   "reason": "The service has the Eureka client dependency and @EnableEurekaClient.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/cloud-gateway/src/main/resources/bootstrap.yml:5",
+    "app/cloud-gateway/pom.xml:38"
+   ],
+   "reason": "The gateway has the config client dependency, and bootstrap.yml sets the config uri to http://localhost:9296.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_service->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/user-service/src/main/resources/bootstrap.yml:5",
+    "app/user-service/pom.xml:39"
+   ],
+   "reason": "The service has the config client dependency, and bootstrap.yml sets the config uri to http://localhost:9296.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.08398019999999999,
+   22
+  ]
+ ]
+}

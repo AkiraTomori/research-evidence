@@ -1,0 +1,247 @@
+{
+ "app": "mdeket_spring-cloud-movie-recommendation",
+ "cfg": "moi",
+ "round": 5,
+ "edges": [
+  {
+   "edge": "config_service->github_repository",
+   "status": "supported",
+   "type": "external",
+   "condition": null,
+   "evidence": [
+    "app/config-service/src/main/resources/application.properties:3",
+    "app/config-service/src/main/java/com/example/ConfigServiceApplication.java:7"
+   ],
+   "reason": "The config server's git uri points to the GitHub config repo.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "recommendation_client->recommendation_service",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/recommendation-client/src/main/java/com/example/service/RecommendationService.java:16",
+    "app/recommendation-client/src/main/java/com/example/service/RecommendationClientService.java:54"
+   ],
+   "reason": "A Feign client and a load-balanced RestTemplate both call http://recommendation-service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "movie_service->user_service",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/movie-service/src/main/java/com/example/MovieController.java"
+   ],
+   "reason": "Movie-service has no client, URL or config that names user-service.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "recommendation_client->user_service",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/recommendation-client/src/main/java/com/example/service/UserService.java:19",
+    "app/recommendation-client/src/main/java/com/example/service/RecommendationClientService.java:42"
+   ],
+   "reason": "A Feign client and a RestTemplate call http://user-service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "recommendation_service->eureka_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/recommendation-service/src/main/java/com/example/RecommendationServiceApplication.java:7",
+    "app/recommendation-service/pom.xml:48"
+   ],
+   "reason": "@EnableDiscoveryClient and the eureka starter register it with Eureka, which runs on the default localhost:8761.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "recommendation_client->config_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/recommendation-client/src/main/resources/bootstrap.properties:2",
+    "app/recommendation-client/pom.xml:38"
+   ],
+   "reason": "bootstrap.properties sets spring.cloud.config.uri=http://localhost:8888, and the config starter is a dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_service->config_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/user-service/src/main/resources/bootstrap.properties:2",
+    "app/user-service/pom.xml:30"
+   ],
+   "reason": "bootstrap.properties points to the config server at localhost:8888.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "movie_service->eureka_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/movie-service/src/main/java/com/example/MovieServiceApplication.java:7",
+    "app/movie-service/pom.xml:73"
+   ],
+   "reason": "@EnableEurekaClient and the eureka starter register it with Eureka.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_service->eureka_service",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/config-service/pom.xml:30",
+    "app/config-service/src/main/java/com/example/ConfigServiceApplication.java:7"
+   ],
+   "reason": "Config-service has no Eureka client dependency, annotation or configuration.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "user_service->recommendation_service",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/user-service/src/main/java/com/example/UserController.java"
+   ],
+   "reason": "User-service has no client or config that names recommendation-service.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "user_service->database_user_service",
+   "status": "supported",
+   "type": "datastore",
+   "condition": null,
+   "evidence": [
+    "spring-cloud-example-config-repo/user-service-default.yml:7",
+    "app/user-service/pom.xml:50"
+   ],
+   "reason": "The config repo sets a MySQL datasource url jdbc:mysql://localhost:3306/UserSOA, and the MySQL connector is a dependency.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "movie_service->config_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/movie-service/src/main/resources/bootstrap.properties:2",
+    "app/movie-service/pom.xml:34"
+   ],
+   "reason": "bootstrap.properties points to the config server at localhost:8888.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "recommendation_service->config_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/recommendation-service/src/main/resources/bootstrap.properties:2",
+    "app/recommendation-service/pom.xml:36"
+   ],
+   "reason": "bootstrap.properties points to the config server at localhost:8888.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "recommendation_client->eureka_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/recommendation-client/src/main/java/com/example/RecommendationClientApplication.java:14",
+    "app/recommendation-client/pom.xml:60"
+   ],
+   "reason": "@EnableDiscoveryClient and the eureka starter register it with Eureka.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "recommendation_client->movie_service",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/recommendation-client/src/main/java/com/example/service/MovieService.java:17",
+    "app/recommendation-client/src/main/java/com/example/service/RecommendationClientService.java:87"
+   ],
+   "reason": "A Feign client and a RestTemplate call movie-service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "movie_service->database_movie_service",
+   "status": "supported",
+   "type": "datastore",
+   "condition": null,
+   "evidence": [
+    "app/movie-service/src/main/java/com/example/MongoConfig.java:17",
+    "app/movie-service/src/main/java/com/example/MongoConfig.java:27"
+   ],
+   "reason": "MongoConfig enables Mongo repositories and creates a MongoClient with the default localhost host.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "recommendation_service->database_recommendation_service",
+   "status": "supported",
+   "type": "datastore",
+   "condition": null,
+   "evidence": [
+    "app/recommendation-service/src/main/java/com/example/MyConfiguration.java:23",
+    "app/recommendation-service/src/main/java/com/example/MyConfiguration.java:33",
+    "spring-cloud-example-config-repo/recommendation-service-default.yml:3"
+   ],
+   "reason": "Neo4j repositories are enabled, and the configuration sets the Neo4j URI to http://neo4j:root@localhost:7474.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_service->eureka_service",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/user-service/src/main/java/com/example/UserServiceApplication.java:7",
+    "app/user-service/pom.xml:42"
+   ],
+   "reason": "@EnableDiscoveryClient and the eureka starter register it with Eureka.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.0927764,
+   22
+  ]
+ ]
+}

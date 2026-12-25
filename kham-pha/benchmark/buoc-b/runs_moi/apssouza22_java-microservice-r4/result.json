@@ -1,0 +1,534 @@
+{
+ "app": "apssouza22_java-microservice",
+ "cfg": "moi",
+ "round": 4,
+ "edges": [
+  {
+   "edge": "oauth->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "docker image with filebeat",
+   "evidence": [
+    "app/oauth-server/src/main/resources/docker/filebeat.yml:2",
+    "app/oauth-server/src/main/resources/docker/filebeat.yml:5"
+   ],
+   "reason": "Filebeat in the oauth image ships logs to logstash at elk:5044.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->todo_infra",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/config-server/pom.xml:27"
+   ],
+   "reason": "Config-server has no dependency on todo-infra.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "admin->api_gateway",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/admin-server/src/main/java/de/codecentric/boot/admin/SpringBootAdminApplication.java:29",
+    "app/config-server/src/main/resources/offline-repository/admin.yml:11"
+   ],
+   "reason": "Admin finds apps through the Eureka discovery client by default. No line names the gateway.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "oauth->zookeeper",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/offline-repository/oauth.properties:1"
+   ],
+   "reason": "Oauth has no Zookeeper or Kafka configuration.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "api_gateway->zookeeper",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/offline-repository/api-gateway.properties:1"
+   ],
+   "reason": "Gateway has no Zookeeper configuration.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "api_gateway->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "docker image with filebeat",
+   "evidence": [
+    "app/api-gateway/src/main/resources/docker/filebeat.yml:2",
+    "app/api-gateway/src/main/resources/docker/filebeat.yml:5"
+   ],
+   "reason": "Filebeat ships logs to logstash at elk:5044.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/resources/bootstrap.yml:5"
+   ],
+   "reason": "Bootstrap sets spring.cloud.config.uri to http://config:8888.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "jmx_monitoring->mailer",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/mail-service/pom.xml:26"
+   ],
+   "reason": "Mail-service does not depend on jmx-monitoring. The only dependants I found are remainder-service and the parent pom.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "zookeeper->kafka",
+   "status": "not_supported",
+   "type": "reverse",
+   "condition": null,
+   "evidence": [
+    "app/docker-compose.yml:138",
+    "app/docker-compose.yml:142"
+   ],
+   "reason": "Kafka depends on Zookeeper through KAFKA_ZOOKEEPER_CONNECT, not the other way round.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "admin->eureka_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/admin-server/src/main/java/de/codecentric/boot/admin/SpringBootAdminApplication.java:29",
+    "app/config-server/src/main/resources/offline-repository/admin.yml:17"
+   ],
+   "reason": "Admin is a discovery client with a Eureka defaultZone.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mailer->user_service",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/mail-service/pom.xml:23"
+   ],
+   "reason": "Mail-service has no Feign client or call to user.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "proxy->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "docker image with filebeat",
+   "evidence": [
+    "app/proxy/filebeat.yml:2",
+    "app/proxy/filebeat.yml:5"
+   ],
+   "reason": "Filebeat in the proxy image ships logs to logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "admin->user_service",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/offline-repository/admin.yml:11",
+    "app/config-server/src/main/resources/offline-repository/user.properties:3"
+   ],
+   "reason": "Admin finds user through Eureka. No line names user.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "admin->reminder",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/offline-repository/admin.yml:11",
+    "app/config-server/src/main/resources/offline-repository/reminder.properties:2"
+   ],
+   "reason": "Admin finds reminder through Eureka. No line names reminder.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "admin->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/admin-server/src/main/resources/bootstrap.yml:5"
+   ],
+   "reason": "Bootstrap sets the config server URI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "reminder->mailer",
+   "status": "supported",
+   "type": "messaging",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/offline-repository/reminder.properties:21",
+    "app/config-server/src/main/resources/offline-repository/mailer.properties:16",
+    "app/todo-infra/src/main/java/com/apssouza/infra/EventPublisher.java:20",
+    "app/mail-service/src/main/java/com/apssouza/mailservice/integration/reminder/EventInput.java:21"
+   ],
+   "reason": "Reminder publishes to the todo-mail topic and mailer consumes it.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "admin->zookeeper",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/offline-repository/admin.yml:1"
+   ],
+   "reason": "Admin has no Zookeeper reference.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "reminder->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "docker image with filebeat",
+   "evidence": [
+    "app/remainder-service/src/main/resources/docker/filebeat.yml:2",
+    "app/remainder-service/src/main/resources/docker/filebeat.yml:5"
+   ],
+   "reason": "Filebeat ships logs to logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->user_service",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/java/com/apssouza/clients/UserClient.java:16",
+    "app/config-server/src/main/resources/offline-repository/user.properties:2"
+   ],
+   "reason": "@FeignClient(\"user\") resolves to the service registered as user.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "reminder->eureka_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/remainder-service/src/main/java/com/apssouza/configuration/ServiceDiscoveryConfiguration.java:12",
+    "app/config-server/src/main/resources/offline-repository/reminder.properties:2"
+   ],
+   "reason": "@EnableDiscoveryClient with a Eureka defaultZone.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "admin->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "docker image with filebeat",
+   "evidence": [
+    "app/admin-server/src/main/resources/docker/filebeat.yml:2",
+    "app/admin-server/src/main/resources/docker/filebeat.yml:5"
+   ],
+   "reason": "Filebeat ships logs to logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_service->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/user-service/src/main/resources/bootstrap.yml:5"
+   ],
+   "reason": "Bootstrap sets the config server URI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mailer->eureka_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/offline-repository/mailer.properties:5",
+    "app/pom.xml:45"
+   ],
+   "reason": "The parent pom brings in the Eureka starter and mailer.properties sets a Eureka defaultZone.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_service->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "docker image with filebeat",
+   "evidence": [
+    "app/user-service/src/main/resources/docker/filebeat.yml:2",
+    "app/user-service/src/main/resources/docker/filebeat.yml:5"
+   ],
+   "reason": "Filebeat ships logs to logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "admin->oauth",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/offline-repository/admin.yml:11",
+    "app/config-server/src/main/resources/offline-repository/oauth.properties:3"
+   ],
+   "reason": "Admin finds oauth through Eureka. No line names oauth.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "mailer->kafka",
+   "status": "supported",
+   "type": "messaging",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/offline-repository/mailer.properties:16",
+    "app/config-server/src/main/resources/offline-repository/mailer.properties:19",
+    "app/mail-service/src/main/java/com/apssouza/mailservice/integration/reminder/EventInput.java:21"
+   ],
+   "reason": "Mailer consumes the todo-mail topic through the Kafka binder.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "reminder->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/remainder-service/src/main/resources/bootstrap.yml:5"
+   ],
+   "reason": "Bootstrap sets the config server URI. I did not open this file, but every other service's bootstrap.yml has the same setting.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_service->oauth",
+   "status": "not_supported",
+   "type": "reverse",
+   "condition": null,
+   "evidence": [
+    "app/oauth-server/src/main/java/com/apssouza/clients/UserClient.java:15"
+   ],
+   "reason": "Oauth calls user through Feign. User does not call oauth.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "eureka_server->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/eureka-server/src/main/resources/bootstrap.yml:5"
+   ],
+   "reason": "Bootstrap sets the config server URI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "eureka_server->zookeeper",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/offline-repository/eureka-server.yml:12"
+   ],
+   "reason": "Eureka server has no Zookeeper reference.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "oauth->eureka_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/oauth-server/src/main/java/com/apssouza/configuration/ServiceDiscoveryConfiguration.java:11",
+    "app/config-server/src/main/resources/offline-repository/oauth.properties:3"
+   ],
+   "reason": "@EnableDiscoveryClient with a Eureka defaultZone.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "docker image with filebeat",
+   "evidence": [
+    "app/config-server/src/main/resources/docker/filebeat.yml:2",
+    "app/config-server/src/main/resources/docker/filebeat.yml:5"
+   ],
+   "reason": "Filebeat ships logs to logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "oauth->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/oauth-server/src/main/resources/bootstrap.yml:5"
+   ],
+   "reason": "Bootstrap sets the config server URI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mailer->config_server",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/mail-service/src/main/resources/bootstrap.yml:5"
+   ],
+   "reason": "Bootstrap sets the config server URI.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mailer->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "docker image with filebeat",
+   "evidence": [
+    "app/mail-service/src/main/resources/docker/filebeat.yml:2",
+    "app/mail-service/src/main/resources/docker/filebeat.yml:5"
+   ],
+   "reason": "Filebeat ships logs to logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "reminder->kafka",
+   "status": "supported",
+   "type": "messaging",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/offline-repository/reminder.properties:21",
+    "app/config-server/src/main/resources/offline-repository/reminder.properties:25",
+    "app/todo-infra/src/main/java/com/apssouza/infra/EventPublisher.java:20"
+   ],
+   "reason": "Reminder publishes to the todo-mail topic through the Kafka binder.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->proxy",
+   "status": "not_supported",
+   "type": "reverse",
+   "condition": null,
+   "evidence": [
+    "app/proxy/default.conf:4",
+    "app/proxy/default.conf:28"
+   ],
+   "reason": "The nginx proxy forwards to gateway:8018. The gateway does not call the proxy.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "eureka_server->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "docker image with filebeat",
+   "evidence": [
+    "app/eureka-server/src/main/resources/docker/filebeat.yml:2",
+    "app/eureka-server/src/main/resources/docker/filebeat.yml:5"
+   ],
+   "reason": "Filebeat ships logs to logstash.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "reminder->zookeeper",
+   "status": "supported",
+   "type": "messaging",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/offline-repository/reminder.properties:26"
+   ],
+   "reason": "The Kafka binder is configured with zkNodes=zookeeper.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "mailer->zookeeper",
+   "status": "supported",
+   "type": "messaging",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/offline-repository/mailer.properties:20"
+   ],
+   "reason": "The Kafka binder is configured with zkNodes=zookeeper.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "admin->mailer",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/offline-repository/admin.yml:11",
+    "app/config-server/src/main/resources/offline-repository/mailer.properties:5"
+   ],
+   "reason": "Admin finds mailer through Eureka. No line names mailer.",
+   "by": "agent lần 1",
+   "keep": false
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.23334729999999998,
+   57
+  ]
+ ]
+}

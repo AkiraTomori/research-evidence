@@ -1,0 +1,312 @@
+{
+ "app": "spring-petclinic_spring-petclinic-microservices",
+ "cfg": "cu",
+ "round": 2,
+ "edges": [
+  {
+   "edge": "discovery_server->vets_service",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-discovery-server/src/main/resources/application.yml:1"
+   ],
+   "reason": "The Eureka server only holds a registry. The vets service registers with it (vets pom.xml:67), so the dependency points the other way.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "discovery_server->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-discovery-server/src/main/resources/application.yml:5",
+    "app/spring-petclinic-discovery-server/src/main/resources/application.yml:20"
+   ],
+   "reason": "It imports config from the config server. The import is optional by default and mandatory under the docker profile.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "prometheus_server->vets_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/docker/prometheus/prometheus.yml:29",
+    "app/docker/prometheus/prometheus.yml:32"
+   ],
+   "reason": "A scrape job targets vets-service:8083 at /actuator/prometheus.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "prometheus_server->customers_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/docker/prometheus/prometheus.yml:19",
+    "app/docker/prometheus/prometheus.yml:22"
+   ],
+   "reason": "A scrape job targets customers-service:8081.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "visits_service->vets_service",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-visits-service/src/main/resources/application.yml:1"
+   ],
+   "reason": "The visits service has no client or route for vets-service. Only genai-service references vets-service (VectorStoreController.java:68).",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "admin_server->prometheus_server",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-admin-server/src/main/resources/application.yml:1"
+   ],
+   "reason": "The admin server config has no Prometheus reference.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "api_gateway->grafana_server",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-api-gateway/src/main/resources/application.yml:22"
+   ],
+   "reason": "The gateway routes cover only vets, visits, customers and genai. Nothing points to Grafana.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "discovery_server->visits_service",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-discovery-server/src/main/resources/application.yml:1"
+   ],
+   "reason": "The discovery server does not call the visits service. The visits service registers with it, so the dependency is the reverse.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "api_gateway->visits_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-api-gateway/src/main/resources/application.yml:29",
+    "app/spring-petclinic-api-gateway/src/main/resources/application.yml:30"
+   ],
+   "reason": "The route visits-service uses uri lb://visits-service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "admin_server->discovery_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-admin-server/pom.xml:35",
+    "app/spring-petclinic-admin-server/src/main/java/org/springframework/samples/petclinic/admin/SpringBootAdminApplication.java:21"
+   ],
+   "reason": "The admin server is a Eureka client with discovery enabled. The kubernetes profile disables it (application.yml:27-29).",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->customers_service",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-config-server/src/main/resources/application.yml:1"
+   ],
+   "reason": "The config server only serves configuration. It does not call the customers service.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "user->api_gateway",
+   "status": "no_code",
+   "type": null,
+   "condition": null,
+   "evidence": [],
+   "reason": "The user is an external actor with no code in the repository.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "config_server->github_repository",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-config-server/src/main/resources/application.yml:6",
+    "app/spring-petclinic-config-server/src/main/resources/application.yml:7"
+   ],
+   "reason": "The git backend uri is https://github.com/spring-petclinic/spring-petclinic-microservices-config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "admin_server->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-admin-server/src/main/resources/application.yml:9",
+    "app/spring-petclinic-admin-server/src/main/resources/application.yml:17"
+   ],
+   "reason": "It imports config from the config server (optional by default, mandatory under the docker profile).",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->discovery_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-api-gateway/pom.xml:76",
+    "app/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java:25"
+   ],
+   "reason": "The gateway is a Eureka client. It resolves the lb:// routes through discovery.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "grafana_server->discovery_server",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/docker/grafana/provisioning/datasources/all.yml:10"
+   ],
+   "reason": "The only Grafana datasource is Prometheus.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "prometheus_server->visits_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/docker/prometheus/prometheus.yml:24",
+    "app/docker/prometheus/prometheus.yml:27"
+   ],
+   "reason": "A scrape job targets visits-service:8082.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "discovery_server->customers_service",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-discovery-server/src/main/resources/application.yml:1"
+   ],
+   "reason": "The discovery server does not call the customers service. The dependency is the reverse.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "api_gateway->vets_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-api-gateway/src/main/resources/application.yml:23",
+    "app/spring-petclinic-api-gateway/src/main/resources/application.yml:24"
+   ],
+   "reason": "The route vets-service uses uri lb://vets-service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->visits_service",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-config-server/src/main/resources/application.yml:1"
+   ],
+   "reason": "The config server does not call the visits service. The dependency is the reverse.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "api_gateway->customers_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-api-gateway/src/main/resources/application.yml:35",
+    "app/spring-petclinic-api-gateway/src/main/resources/application.yml:36"
+   ],
+   "reason": "The route customers-service uses uri lb://customers-service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "grafana_server->prometheus_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/docker/grafana/provisioning/datasources/all.yml:10"
+   ],
+   "reason": "The datasource url is http://prometheus-server:9090.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-api-gateway/src/main/resources/application.yml:55",
+    "app/spring-petclinic-api-gateway/src/main/resources/application.yml:61"
+   ],
+   "reason": "It imports config from the config server (optional by default, mandatory under the docker profile).",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->prometheus_server",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/spring-petclinic-api-gateway/src/main/resources/application.yml:1"
+   ],
+   "reason": "The gateway does not call Prometheus. Prometheus scrapes the gateway, so the dependency is the reverse.",
+   "by": "agent lần 1",
+   "keep": false
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.1087085,
+   26
+  ]
+ ]
+}

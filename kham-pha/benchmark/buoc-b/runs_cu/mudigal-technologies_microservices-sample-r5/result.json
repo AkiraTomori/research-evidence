@@ -1,0 +1,426 @@
+{
+ "app": "mudigal-technologies_microservices-sample",
+ "cfg": "cu",
+ "round": 5,
+ "edges": [
+  {
+   "edge": "api_gateway->scope",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/resources/application.yml:1",
+    "app/build/docker/docker-compose.yml:7"
+   ],
+   "reason": "The gateway has no code or config that calls Weave Scope. Scope only observes containers through the Docker socket.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "api_gateway->service_one",
+   "status": "conditional",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/resources/application.yml:24",
+    "app/api-gateway/src/main/resources/application.yml:38"
+   ],
+   "reason": "The Zuul route to serviceId Service-One is global. Resolving it needs Consul discovery, which is configured only in the docker profile.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "kibana->scope",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:214"
+   ],
+   "reason": "Kibana's only configured dependency is Elasticsearch.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "service_two->web_application",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-two/src/main/resources/application.yml:1"
+   ],
+   "reason": "No code or config in service-two references the web application.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "service_two->logstash",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-two/src/main/resources/logback-spring.xml:22"
+   ],
+   "reason": "The Logback TCP appender is hardcoded to logstash:5001.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user->api_gateway",
+   "status": "no_code",
+   "type": null,
+   "condition": null,
+   "evidence": [],
+   "reason": "The user is an external actor, so there is no code to check.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "scope->rabbit",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:191"
+   ],
+   "reason": "Scope is only a passive Docker probe, with no code dependency on RabbitMQ.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "api_gateway->consul",
+   "status": "conditional",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/resources/application.yml:36",
+    "app/api-gateway/src/main/resources/application.yml:39"
+   ],
+   "reason": "The Consul host and port are configured only in the docker profile.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user->web_application",
+   "status": "no_code",
+   "type": null,
+   "condition": null,
+   "evidence": [],
+   "reason": "The user is an external actor, so there is no code to check.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "consul3->consul",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:181"
+   ],
+   "reason": "consul3 runs with -retry-join=consul.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "scope->consul2",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:191"
+   ],
+   "reason": "No configured dependency of Scope on consul2.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "service_two->service_one",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-two/src/main/resources/application.yml:1"
+   ],
+   "reason": "service-two has no HTTP client or message code that targets service-one.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "logstash->elasticsearch",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:273"
+   ],
+   "reason": "The Logstash pipeline output sends to elasticsearch:9200.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->service_two",
+   "status": "conditional",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/resources/application.yml:27",
+    "app/api-gateway/src/main/resources/application.yml:38"
+   ],
+   "reason": "The Zuul route to Service-Two is global, but Consul discovery that resolves it is configured only in the docker profile.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "web_application->scope",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/web-application/src/app/service/gateway/gateway.service.ts:13"
+   ],
+   "reason": "The web app calls only the gateway on port 8080.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "scope->elasticsearch",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:191"
+   ],
+   "reason": "No configured dependency of Scope on Elasticsearch.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "kibana->elasticsearch",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:224"
+   ],
+   "reason": "ELASTICSEARCH_URL points to http://elasticsearch:9200.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "scope->service_one",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:191"
+   ],
+   "reason": "Scope only observes containers, with no code dependency.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "web_application->api_gateway",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/web-application/src/app/service/gateway/gateway.service.ts:13"
+   ],
+   "reason": "The HttpClient calls http://<host>:8080/<service>.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "service_one->logstash",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-one/src/main/resources/logback-spring.xml:22"
+   ],
+   "reason": "The Logback TCP appender is hardcoded to logstash:5001.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "scope->logstash",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:191"
+   ],
+   "reason": "No configured dependency of Scope on Logstash.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "web_application->service_two",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/web-application/src/app/service/gateway/gateway.service.ts:13"
+   ],
+   "reason": "The web app reaches service-two only through the gateway, not directly.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "scope->service_two",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:191"
+   ],
+   "reason": "Scope only observes containers, with no code dependency.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "scope->service_two_db",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:191"
+   ],
+   "reason": "Scope only observes containers, with no code dependency.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "service_one->service_one_db",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-one/src/main/resources/application.yml:36",
+    "app/service-one/src/main/resources/application.yml:59"
+   ],
+   "reason": "service-one uses MongoDB through the default URI (localhost) and the docker URI (service-one-db), via a reactive Mongo repository.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "web_application->service_one",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/web-application/src/app/service/gateway/gateway.service.ts:13"
+   ],
+   "reason": "The web app reaches service-one only through the gateway, not directly.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "scope->consul3",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:191"
+   ],
+   "reason": "No configured dependency of Scope on consul3.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "scope->consul",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:191"
+   ],
+   "reason": "No configured dependency of Scope on consul.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "scope->service_one_db",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:191"
+   ],
+   "reason": "Scope only observes containers, with no code dependency.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "consul2->consul",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:168"
+   ],
+   "reason": "consul2 runs with -retry-join=consul.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "service_one->consul",
+   "status": "conditional",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-one/src/main/resources/application.yml:35",
+    "app/service-one/src/main/resources/application.yml:50"
+   ],
+   "reason": "Consul is disabled in the default profile and configured only in the docker profile.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "service_two->service_two_db",
+   "status": "conditional",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-two/src/main/resources/application.yml:43",
+    "app/service-two/src/main/resources/application.yml:72"
+   ],
+   "reason": "The default profile uses in-memory H2. The MySQL service-two-db is used only in the docker profile.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "consul3->consul2",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:181"
+   ],
+   "reason": "consul3 runs with -retry-join=consul2.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "service_two->consul",
+   "status": "conditional",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/service-two/src/main/resources/application.yml:37",
+    "app/service-two/src/main/resources/application.yml:61"
+   ],
+   "reason": "Consul is disabled in the default profile and configured only in the docker profile.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.12535039999999997,
+   31
+  ]
+ ]
+}

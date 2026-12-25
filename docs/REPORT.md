@@ -12,11 +12,11 @@ Tài liệu liên quan: [PROPOSAL.md](PROPOSAL.md) (bài toán, giải pháp, k�
 
 Đọc báo cáo này thế nào:
 
-- TN00–TN12 là thí nghiệm tìm lỗi và đo cơ chế, chạy bằng script riêng cho từng câu hỏi. TN13, TN14 đo trên MVP `archcheck.py` (TN14 dùng sơ đồ DeepWiki); TN15 chấm lại output của TN14 bằng nhãn tay; TN16 là pilot phần đặc tả; TN17 đổi bước kiểm của MVP sang "agent phân loại bằng chứng, luật quyết định" và chạy lại trên dữ liệu của TN14–TN15; TN18 kiểm TN17 trên 3 repo mới với nhãn gán mù (tập test). Ví dụ con số "83.58% → 97.20%" ở TN07 là của script thí nghiệm (quét trước dùng `build_gt`) trên sơ đồ cài lỗi 250 quan hệ; MVP chưa chạy trên các sơ đồ này.
+- TN00–TN12 là thí nghiệm tìm lỗi và đo cơ chế, chạy bằng script riêng cho từng câu hỏi. TN13, TN14 đo trên MVP `archcheck.py` (TN14 dùng sơ đồ DeepWiki); TN15 chấm lại output của TN14 bằng nhãn tay; TN16 là pilot phần đặc tả; TN17 đổi bước kiểm của MVP sang "agent phân loại bằng chứng, luật quyết định" và chạy lại trên dữ liệu của TN14–TN15; TN18 kiểm TN17 trên 3 repo mới với nhãn gán mù (tập test); TN19 đưa cùng cách làm lên mức service (không đạt). Ví dụ con số "83.58% → 97.20%" ở TN07 là của script thí nghiệm (quét trước dùng `build_gt`) trên sơ đồ cài lỗi 250 quan hệ; MVP chưa chạy trên các sơ đồ này.
 - "Lần chạy sót âm thầm" (F1) nghĩa là một lần agent kiểm sơ đồ mà sót từ 3 quan hệ có thật trở lên, trong khi output vẫn trông bình thường và không báo lỗi. Ngưỡng 3 do nhóm tự đặt. Hai dạng: bỏ dở, và trả lời mà không đọc code (TN04).
 - F1 được tìm ra trong bài toán do nhóm dựng (kiểm sơ đồ cài lỗi 250 mũi tên), chưa nối với nhu cầu người dùng đã ghi nhận. F5 (quan hệ bịa khi vẽ cho tài liệu) sát với phàn nàn của người dùng GitDiagram, DeepWiki hơn. Bảng đối chiếu nhu cầu và số liệu ở PROPOSAL Mục 1.5.
 - Toàn bộ thí nghiệm làm trong hai ngày (2026-12-23 và 2026-12-24), mỗi cấu hình 1–10 lần, chỉ một model. Nhiều kết quả là một repo, vài quan hệ (ví dụ F3 có 6 cạnh ngầm định, F4 ngoài Java có 1 quan hệ).
-- Kết quả không đạt được giữ nguyên trong báo cáo: F1 không đạt luật "cứu hết", hai cơ chế F3 không đạt trên tập test, F4 gợi ý điều kiện không cải thiện, lựa chọn `implicit` không đạt luật.
+- Kết quả không đạt được giữ nguyên trong báo cáo: TN19 (mức service) không đạt, F1 không đạt luật "cứu hết", hai cơ chế F3 không đạt trên tập test, F4 gợi ý điều kiện không cải thiện, lựa chọn `implicit` không đạt luật.
 
 ## Mục lục
 
@@ -42,6 +42,7 @@ Tài liệu liên quan: [PROPOSAL.md](PROPOSAL.md) (bài toán, giải pháp, k�
    - TN16. Pilot đặc tả ↔ code trên ArDoCo
    - TN17. Agent phân loại bằng chứng, luật quyết định
    - TN18. TN17 trên 3 repo mới (tập test mức class)
+   - TN19. Chuỗi kiểm chứng ở mức service
 4. Chi phí
 5. Giới hạn chung
 6. Dữ liệu thô
@@ -104,6 +105,7 @@ Ký hiệu trong báo cáo: ✅ kết quả ủng hộ kết luận; ❌ không 
 | 16 | Tài liệu kiến trúc có câu sai so với code không, kiểm và rút câu tự động được không? | Chưa đạt: 1 câu sai, agent khớp 93.3%, LLM rút câu 58.3%; code có 24/32 quan hệ tài liệu không nhắc | Luật chốt trước, 5 + 3 lần | $1.07 |
 | 17 | Agent dao động ở K/M/I2 vì tìm sai hay vì phán sai? Tách "tìm, phân loại" khỏi "quyết định" có ổn định không? | Agent trích đúng dòng bằng chứng 91/120 lượt nhưng vẫn bỏ 40 lượt (phán sai). Agent phân loại + luật quyết định: giữ đúng 69% → 97%, giữ sai 0/310, K+M+I2 đổi kết luận 19/24 → 0/24: đạt | Luật chốt trước, 5 lần; nhãn nháp, dữ liệu dev | $5.56 |
 | 18 | TN17 có giữ trên dữ liệu chưa dùng và hơn cách cũ không? | 3 repo mới, 54 quan hệ gán mù: giữ đúng 73% → 97%, giữ sai 3/130 → 0/130, đổi kết luận 14/28 → 1/28, bỏ nhầm 0/705: đạt | Tập test, luật chốt trước, 5 lần; nhãn nháp gán mù | $7.06 |
+| 19 | Cách TN17 có dùng được ở mức service không? | Không đạt. Test: giữ đúng 79.0% → 77.0%, giữ sai 10/130 → 18/130, đổi kết luận 23/189 → 2/189. Lỗi chủ yếu do quy ước quan hệ: GT microSecEnD là luồng dữ liệu (chiều ngược với phụ thuộc), broker là node riêng | Dev + test, luật chốt trước, 5 lần; đáp án do tác giả dataset gán | $21.13 |
 
 ## 3. Chi tiết từng thí nghiệm
 
@@ -851,6 +853,41 @@ Kết luận theo luật: **đạt**.
 - Dữ liệu và script: `kham-pha/benchmark/` (thiết kế, nhãn) và `kham-pha/benchmark/buoc-a/` (chạy, chấm).
 - Chi phí: $7.06 (cũ $3.18, mới $3.88).
 
+### TN19. Chuỗi kiểm chứng ở mức service (2026-12-25)
+
+Câu hỏi: cách "agent phân loại loại kết nối, luật cố định quyết định" (TN17, TN18 ở mức class) có dùng được ở mức service không, và có hơn cách cũ (agent tự phán, prompt V0) không?
+
+Dữ liệu:
+- Đáp án do người gán: quan hệ có thật là cạnh GT của microSecEnD (tác giả dataset gán tay); quan hệ giả là cặp service không có quan hệ ở cả hai chiều (dựng ở TN02, TN09).
+- Dev: 5 app của TN02; thư mục làm việc có app và repo config riêng. 147 quan hệ (132 thật, 15 giả).
+- Test: 8 app của TN09; thư mục làm việc là bản code gốc nguyên vẹn. 215 quan hệ (189 thật, 26 giả).
+- Loại trừ chốt trước: 18 quan hệ có node `user` bị gán thư mục (lỗi ánh xạ đã biết).
+
+Cách làm: cũ dùng prompt V0; mới dùng prompt trả loại kết nối mức service (`service_call`, `gateway_route`, `infrastructure`, `datastore`, `messaging`, `external`, `implicit`, `reverse`, `none`, `no_code`). Luật giữ 6 loại đầu; `implicit` là ngầm định, không tính là đã kiểm chứng. Cả hai: một lần gọi + một lần hỏi lại quan hệ chưa trả lời, sonnet, 13 app × 5 lượt mỗi cấu hình. PREREG, luật, dữ liệu, script chấm chốt trước bằng SHA-256; kiểm lại sau khi chạy: khớp.
+
+| | Dev cũ | Dev mới | Test cũ | Test mới |
+|---|---|---|---|---|
+| Giữ đúng | 602/660 (91.2%) | 627/660 (95.0%) | 747/945 (79.0%) | 728/945 (77.0%) |
+| Giữ sai | 1/75 | 10/75 | 10/130 | 18/130 |
+| Quan hệ thật đổi kết luận giữa 5 lượt | 14/132 | 4/132 | 23/189 | 2/189 |
+
+| Luật (cấu hình mới) | Dev | Test |
+|---|---|---|
+| Giữ sai ≤ 5% | 13.3% ❌ | 13.8% ❌ |
+| Giữ đúng ≥ 85% | 95.0% ✅ | 77.0% ❌ |
+| Đổi kết luận ≤ 15% | 3% ✅ | 1% ✅ |
+| Hơn cũ | ✅ | ✅ |
+
+Kết luận theo luật: **không đạt** ở cả dev và test.
+- ✅ Độ ổn định giữ được ở mức service: số quan hệ đổi kết luận giảm 14 → 4 (dev) và 23 → 2 (test).
+- ❌ Giữ sai tăng, chủ yếu do quan hệ qua message broker: prompt cho phép "A tới B qua broker", agent giữ ổn định các cặp như `reminder→mailer` (cùng Kafka topic `todo-mail`), `config_server→zipkin_server`, `turbine→card_statement_composite` (qua RabbitMQ). GT vẽ broker là node riêng nên các cặp này được dựng làm quan hệ giả; phần lớn không phải bịa mà lệch quy ước của dataset. `admin_server→discovery_server` bị cả hai cấu hình giữ 5/5; TN09 đã nghi GT thiếu cạnh này.
+- ❌ Giữ đúng trên test giảm vì hai nhóm (phân tích sau khi thấy kết quả, chỉ để đọc): `implicit` 82 lượt (admin server, Weave Scope thấy service qua Eureka hoặc Docker socket, không file nào nêu tên; nếu tính vào thì giữ đúng 85.7%), và `reverse` 52 lượt (ví dụ `config_server→customers_service`, `zookeeper→kafka`). microSecEnD là dataset sơ đồ luồng dữ liệu (dựng cho Code2DFD): chiều cạnh là chiều dữ liệu chảy, ngược với quy ước "A phụ thuộc B" của prompt.
+- 📝 Ở mức service, phần lớn lỗi nằm ở quy ước của quan hệ (chiều phụ thuộc hay chiều dữ liệu; broker có là node riêng; "thấy qua discovery" có tính không), không nằm ở khâu tìm bằng chứng. Cách mới làm lộ lệch quy ước này vì nó gán loại và chiều nhất quán.
+- Không sửa prompt hay luật trên tập test này. Muốn đo lại: chốt quy ước (dependency hay data flow, broker), thử trên dev, chạy trên 4 app microSecEnD có GT chưa dùng (ewolff/microservice, ewolff/microservice-kafka, georgwittberger, koushikkothagal).
+- Giới hạn: quan hệ giả ít (15 và 26); một model; phân tích nguyên nhân dựa trên lý do agent ghi, chưa kiểm tay từng quan hệ; dev và test đã dùng ở thí nghiệm trước (điều kiện khác).
+- Dữ liệu và script: `kham-pha/benchmark/buoc-b/`.
+- Chi phí: $21.13.
+
 ## 4. Chi phí
 
 Theo giá API, chạy bằng subscription Claude.
@@ -875,7 +912,8 @@ Theo giá API, chạy bằng subscription Claude.
 | TN16 Pilot đặc tả ArDoCo | $1.07 |
 | TN17 Agent phân loại bằng chứng | $5.56 |
 | TN18 TN17 trên 3 repo mới | $7.06 |
-| Tổng | khoảng $118.2 |
+| TN19 Mức service | $21.13 |
+| Tổng | khoảng $139.3 |
 
 Chi phí đơn vị cho sản phẩm: một lượt MVP trên một package tốn $0.03–0.16 và chạy dưới 1 phút; kiểm một sơ đồ lớn 250 quan hệ bằng agent tốn khoảng $0.68–1.13 (tập dev) đến $0.8–1.3 (tập test) ở lần bình thường.
 

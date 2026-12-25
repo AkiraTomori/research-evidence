@@ -1,0 +1,463 @@
+{
+ "app": "mudigal-technologies_microservices-sample",
+ "cfg": "moi",
+ "round": 2,
+ "edges": [
+  {
+   "edge": "api_gateway->scope",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/resources/application.yml:1"
+   ],
+   "reason": "The gateway has no reference to Weave Scope.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "api_gateway->service_one",
+   "status": "supported",
+   "type": "gateway_route",
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/resources/application.yml:24",
+    "app/api-gateway/src/main/resources/application.yml:25",
+    "app/api-gateway/src/main/resources/application.yml:26"
+   ],
+   "reason": "The Zuul route 'one' maps /service-one/** to serviceId Service-One.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "kibana->scope",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:214"
+   ],
+   "reason": "Kibana is only configured to use Elasticsearch, not Scope.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "service_two->web_application",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/service-two/src/main/resources/application.yml:1"
+   ],
+   "reason": "Service-two has no reference to the web application.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "service_two->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Needs the docker profile, which sets logstash.servers. The logback destination logstash:5001 is hardcoded and resolves only on the docker network.",
+   "evidence": [
+    "app/service-two/src/main/resources/logback-spring.xml:21",
+    "app/service-two/src/main/resources/logback-spring.xml:22",
+    "app/service-two/src/main/resources/application.yml:88",
+    "app/service-two/src/main/resources/application.yml:89"
+   ],
+   "reason": "The Logback LogstashTcpSocketAppender sends logs to logstash:5001.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user->api_gateway",
+   "status": "supported",
+   "type": "external",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:11",
+    "app/build/docker/docker-compose.yml:12",
+    "app/web-application/src/app/service/gateway/gateway.service.ts:13"
+   ],
+   "reason": "The user's browser calls the gateway on port 8080 through the web app's JS, and the gateway publishes that port.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "scope->rabbit",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:191",
+    "app/build/docker/docker-compose.yml:204",
+    "app/build/docker/docker-compose.yml:205",
+    "app/build/docker/docker-compose.yml:206"
+   ],
+   "reason": "Scope's Docker probe (--probe.docker, docker.sock mount) sees every container by default. Nothing names rabbit.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "api_gateway->consul",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Needs the docker profile, which sets spring.cloud.consul.host.",
+   "evidence": [
+    "app/api-gateway/src/main/resources/application.yml:36",
+    "app/api-gateway/src/main/resources/application.yml:39",
+    "app/api-gateway/src/main/resources/application.yml:40",
+    "app/api-gateway/src/main/resources/application.yml:41"
+   ],
+   "reason": "The gateway registers with and discovers services through Consul at consul:8500.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user->web_application",
+   "status": "supported",
+   "type": "external",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:108",
+    "app/build/docker/docker-compose.yml:117",
+    "app/build/docker/docker-compose.yml:118"
+   ],
+   "reason": "The user's browser loads the web application, which is served on port 80.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "consul3->consul",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:181"
+   ],
+   "reason": "consul3 joins the cluster with -retry-join=consul.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "scope->consul2",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:204",
+    "app/build/docker/docker-compose.yml:205"
+   ],
+   "reason": "Scope's Docker probe sees all containers by default. Nothing names consul2.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "service_two->service_one",
+   "status": "conditional",
+   "type": "messaging",
+   "condition": "Needs the docker profile, because RabbitAutoConfiguration is excluded in the default profile.",
+   "evidence": [
+    "app/service-two/src/main/java/com/mudigal/two/component/queue/ServiceTwoRabbitMQBean.java:26",
+    "app/service-one/src/main/java/com/mudigal/one/component/queue/ServiceOneRabbitMQBean.java:29",
+    "app/service-two/src/main/java/com/mudigal/two/service/impl/ServiceTwoRabbitMessageProducer.java:37",
+    "app/service-two/src/main/resources/application.yml:81"
+   ],
+   "reason": "Both services use the same topic exchange, services-exchange, so service-two's messages reach service-one through RabbitMQ. There is no direct call.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "logstash->elasticsearch",
+   "status": "supported",
+   "type": "datastore",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:273"
+   ],
+   "reason": "The Logstash pipeline output is elasticsearch with hosts elasticsearch:9200.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->service_two",
+   "status": "supported",
+   "type": "gateway_route",
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/resources/application.yml:27",
+    "app/api-gateway/src/main/resources/application.yml:28",
+    "app/api-gateway/src/main/resources/application.yml:29"
+   ],
+   "reason": "The Zuul route 'two' maps /service-two/** to serviceId Service-Two.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "web_application->scope",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/web-application/src/app/service/gateway/gateway.service.ts:13"
+   ],
+   "reason": "The web app only calls the gateway.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "scope->elasticsearch",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:204",
+    "app/build/docker/docker-compose.yml:205"
+   ],
+   "reason": "Scope's Docker probe sees all containers by default. Nothing names elasticsearch.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "kibana->elasticsearch",
+   "status": "supported",
+   "type": "datastore",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:224"
+   ],
+   "reason": "Kibana sets ELASTICSEARCH_URL=http://elasticsearch:9200.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "scope->service_one",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:204",
+    "app/build/docker/docker-compose.yml:205"
+   ],
+   "reason": "Scope's Docker probe sees all containers by default. Nothing names service-one.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "web_application->api_gateway",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/web-application/src/app/service/gateway/gateway.service.ts:13"
+   ],
+   "reason": "HttpClient GET to http://<host>:8080/<service>, which is the gateway's port.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "service_one->logstash",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Needs the docker profile, which sets logstash.servers. The logback destination logstash:5001 resolves only on the docker network.",
+   "evidence": [
+    "app/service-one/src/main/resources/logback-spring.xml:21",
+    "app/service-one/src/main/resources/logback-spring.xml:22",
+    "app/service-one/src/main/resources/application.yml:67"
+   ],
+   "reason": "The Logback LogstashTcpSocketAppender sends logs to logstash:5001.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "scope->logstash",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:204",
+    "app/build/docker/docker-compose.yml:205"
+   ],
+   "reason": "Scope's Docker probe sees all containers by default. Nothing names logstash.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "web_application->service_two",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/web-application/src/app/service/gateway/gateway.service.ts:13"
+   ],
+   "reason": "The web app calls only the gateway, which proxies to service-two. There is no direct call.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "scope->service_two",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:204",
+    "app/build/docker/docker-compose.yml:205"
+   ],
+   "reason": "Scope's Docker probe sees all containers by default. Nothing names service-two.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "scope->service_two_db",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:204",
+    "app/build/docker/docker-compose.yml:205"
+   ],
+   "reason": "Scope's Docker probe sees all containers by default. Nothing names service-two-db.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "service_one->service_one_db",
+   "status": "conditional",
+   "type": "datastore",
+   "condition": "Needs the docker profile. The default profile uses localhost MongoDB and excludes MongoAutoConfiguration.",
+   "evidence": [
+    "app/service-one/src/main/resources/application.yml:59",
+    "app/service-one/src/main/java/com/mudigal/one/config/ReactiveMongoConfiguration.java"
+   ],
+   "reason": "The MongoDB URI is mongodb://service-one-db/service-one.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "web_application->service_one",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/web-application/src/app/service/gateway/gateway.service.ts:13"
+   ],
+   "reason": "The web app calls only the gateway, which proxies to service-one. There is no direct call.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "scope->consul3",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:204",
+    "app/build/docker/docker-compose.yml:205"
+   ],
+   "reason": "Scope's Docker probe sees all containers by default. Nothing names consul3.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "scope->consul",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:204",
+    "app/build/docker/docker-compose.yml:205"
+   ],
+   "reason": "Scope's Docker probe sees all containers by default. Nothing names consul.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "scope->service_one_db",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:204",
+    "app/build/docker/docker-compose.yml:205"
+   ],
+   "reason": "Scope's Docker probe sees all containers by default. Nothing names service-one-db.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "consul2->consul",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:168"
+   ],
+   "reason": "consul2 joins the cluster with -retry-join=consul.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "service_one->consul",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Needs the docker profile. The default profile sets cloud.consul.enabled=false.",
+   "evidence": [
+    "app/service-one/src/main/resources/application.yml:35",
+    "app/service-one/src/main/resources/application.yml:50",
+    "app/service-one/src/main/resources/application.yml:51",
+    "app/service-one/src/main/resources/application.yml:52"
+   ],
+   "reason": "Service-one registers with Consul at consul:8500.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "service_two->service_two_db",
+   "status": "conditional",
+   "type": "datastore",
+   "condition": "Needs the docker profile. The default profile uses in-memory H2.",
+   "evidence": [
+    "app/service-two/src/main/resources/application.yml:70",
+    "app/service-two/src/main/resources/application.yml:71",
+    "app/service-two/src/main/resources/application.yml:72",
+    "app/service-two/src/main/java/com/mudigal/two/repository/NameValueRepository.java"
+   ],
+   "reason": "The datasource URL is jdbc:mysql://service-two-db/service-two.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "consul3->consul2",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/build/docker/docker-compose.yml:181"
+   ],
+   "reason": "consul3 joins the cluster with -retry-join=consul2.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "service_two->consul",
+   "status": "conditional",
+   "type": "infrastructure",
+   "condition": "Needs the docker profile. The default profile sets cloud.consul.enabled=false.",
+   "evidence": [
+    "app/service-two/src/main/resources/application.yml:37",
+    "app/service-two/src/main/resources/application.yml:61",
+    "app/service-two/src/main/resources/application.yml:62",
+    "app/service-two/src/main/resources/application.yml:63"
+   ],
+   "reason": "Service-two registers with Consul at consul:8500.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.1449866,
+   35
+  ]
+ ]
+}

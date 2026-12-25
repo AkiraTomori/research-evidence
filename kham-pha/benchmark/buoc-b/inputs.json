@@ -1,0 +1,1382 @@
+{
+ "anilallewar_microservices-basics-spring-boot": {
+  "split": "dev",
+  "workspace": {
+   "app": "/Users/thaiminhhuy/docs/Research/kham-pha/benchmark/buoc-b/../../../artifacts/apps/anilallewar_microservices-basics-spring-boot",
+   "microservices-basics-cloud-config": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/anilallewar_microservices-basics-cloud-config"
+  },
+  "components": {
+   "api_gateway": {
+    "dir": "app/api-gateway"
+   },
+   "auth_server": {
+    "dir": "app/auth-server"
+   },
+   "comments_webservice": {
+    "dir": "app/comments-webservice"
+   },
+   "configserver": {
+    "dir": "app/config-server"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "mysqldb": {
+    "kind": "database, plaintext_credentials"
+   },
+   "task_webservice": {
+    "dir": "app/task-webservice"
+   },
+   "user_webservice": {
+    "dir": "app/user-webservice"
+   },
+   "web_portal": {
+    "dir": "app/web-portal"
+   },
+   "webservice_registry": {
+    "dir": "app/webservice-registry"
+   },
+   "zipkin_tracing": {
+    "dir": "app/zipkin-server"
+   }
+  },
+  "edges": [
+   "zipkin_tracing->configserver",
+   "auth_server->mysqldb",
+   "api_gateway->user_webservice",
+   "webservice_registry->configserver",
+   "api_gateway->webservice_registry",
+   "task_webservice->webservice_registry",
+   "configserver->github_repository",
+   "web_portal->configserver",
+   "api_gateway->zipkin_tracing",
+   "web_portal->auth_server",
+   "comments_webservice->zipkin_tracing",
+   "api_gateway->configserver",
+   "web_portal->task_webservice",
+   "user_webservice->webservice_registry",
+   "user_webservice->auth_server",
+   "web_portal->webservice_registry",
+   "task_webservice->configserver",
+   "task_webservice->zipkin_tracing",
+   "user_webservice->configserver",
+   "task_webservice->auth_server",
+   "auth_server->webservice_registry",
+   "task_webservice->comments_webservice",
+   "api_gateway->auth_server",
+   "user_webservice->zipkin_tracing",
+   "webservice_registry->zipkin_tracing",
+   "comments_webservice->webservice_registry",
+   "comments_webservice->configserver",
+   "auth_server->configserver",
+   "api_gateway->task_webservice"
+  ],
+  "truth": {
+   "zipkin_tracing->configserver": true,
+   "auth_server->mysqldb": true,
+   "api_gateway->user_webservice": true,
+   "webservice_registry->configserver": true,
+   "api_gateway->webservice_registry": true,
+   "task_webservice->webservice_registry": true,
+   "configserver->github_repository": true,
+   "web_portal->configserver": true,
+   "api_gateway->zipkin_tracing": true,
+   "web_portal->auth_server": false,
+   "comments_webservice->zipkin_tracing": true,
+   "api_gateway->configserver": true,
+   "web_portal->task_webservice": true,
+   "user_webservice->webservice_registry": true,
+   "user_webservice->auth_server": true,
+   "web_portal->webservice_registry": true,
+   "task_webservice->configserver": true,
+   "task_webservice->zipkin_tracing": true,
+   "user_webservice->configserver": true,
+   "task_webservice->auth_server": true,
+   "auth_server->webservice_registry": true,
+   "task_webservice->comments_webservice": true,
+   "api_gateway->auth_server": true,
+   "user_webservice->zipkin_tracing": true,
+   "webservice_registry->zipkin_tracing": false,
+   "comments_webservice->webservice_registry": true,
+   "comments_webservice->configserver": true,
+   "auth_server->configserver": true,
+   "api_gateway->task_webservice": true
+  },
+  "excluded": [
+   "comments_webservice->user",
+   "user->api_gateway",
+   "zipkin_tracing->user",
+   "user->auth_server"
+  ]
+ },
+ "rohitghatol_spring-boot-microservices": {
+  "split": "dev",
+  "workspace": {
+   "app": "/Users/thaiminhhuy/docs/Research/kham-pha/benchmark/buoc-b/../../../artifacts/apps/rohitghatol_spring-boot-microservices",
+   "sample-config": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/anilallewar_sample-config"
+  },
+  "components": {
+   "api_gateway": {
+    "dir": "app/api-gateway"
+   },
+   "auth_server": {
+    "dir": "app/auth-server"
+   },
+   "comments_webservice": {
+    "dir": "app/comments-webservice"
+   },
+   "configserver": {
+    "dir": "app/config-server"
+   },
+   "database_auth_server": {
+    "kind": "external_database, plaintext_credentials"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "task_webservice": {
+    "dir": "app/task-webservice"
+   },
+   "user_webservice": {
+    "dir": "app/user-webservice"
+   },
+   "web_portal": {
+    "dir": "app/web-portal"
+   },
+   "webservice_registry": {
+    "dir": "app/webservice-registry"
+   }
+  },
+  "edges": [
+   "comments_webservice->auth_server",
+   "task_webservice->configserver",
+   "api_gateway->configserver",
+   "user_webservice->configserver",
+   "user_webservice->webservice_registry",
+   "auth_server->webservice_registry",
+   "task_webservice->auth_server",
+   "web_portal->comments_webservice",
+   "web_portal->configserver",
+   "api_gateway->web_portal",
+   "api_gateway->auth_server",
+   "comments_webservice->webservice_registry",
+   "comments_webservice->configserver",
+   "api_gateway->database_auth_server",
+   "web_portal->webservice_registry",
+   "configserver->github_repository",
+   "task_webservice->user_webservice",
+   "api_gateway->comments_webservice",
+   "auth_server->configserver",
+   "webservice_registry->configserver",
+   "auth_server->database_auth_server",
+   "task_webservice->webservice_registry",
+   "api_gateway->webservice_registry",
+   "api_gateway->task_webservice",
+   "task_webservice->comments_webservice",
+   "user_webservice->auth_server",
+   "api_gateway->user_webservice"
+  ],
+  "truth": {
+   "comments_webservice->auth_server": true,
+   "task_webservice->configserver": true,
+   "api_gateway->configserver": true,
+   "user_webservice->configserver": true,
+   "user_webservice->webservice_registry": true,
+   "auth_server->webservice_registry": true,
+   "task_webservice->auth_server": true,
+   "web_portal->comments_webservice": false,
+   "web_portal->configserver": true,
+   "api_gateway->web_portal": true,
+   "api_gateway->auth_server": true,
+   "comments_webservice->webservice_registry": true,
+   "comments_webservice->configserver": true,
+   "api_gateway->database_auth_server": true,
+   "web_portal->webservice_registry": true,
+   "configserver->github_repository": true,
+   "task_webservice->user_webservice": false,
+   "api_gateway->comments_webservice": false,
+   "auth_server->configserver": true,
+   "webservice_registry->configserver": true,
+   "auth_server->database_auth_server": true,
+   "task_webservice->webservice_registry": true,
+   "api_gateway->webservice_registry": true,
+   "api_gateway->task_webservice": true,
+   "task_webservice->comments_webservice": true,
+   "user_webservice->auth_server": true,
+   "api_gateway->user_webservice": true
+  },
+  "excluded": [
+   "user->auth_server",
+   "user->comments_webservice",
+   "user->api_gateway"
+  ]
+ },
+ "callistaenterprise_blog-microservices": {
+  "split": "dev",
+  "workspace": {
+   "app": "/Users/thaiminhhuy/docs/Research/kham-pha/benchmark/buoc-b/../../../artifacts/apps/callistaenterprise_blog-microservices",
+   "blog-microservices-config": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/callistaenterprise_blog-microservices-config"
+  },
+  "components": {
+   "auth_server": {
+    "dir": "app/microservices/support/auth-server"
+   },
+   "composite_service": {
+    "dir": "app/microservices/composite/product-composite-service"
+   },
+   "config_server": {
+    "dir": "app/microservices/support/config-server"
+   },
+   "discovery_server": {
+    "dir": "app/microservices/support/discovery-server"
+   },
+   "edge_server": {
+    "dir": "app/microservices/support/edge-server"
+   },
+   "elasticsearch": {
+    "kind": "infrastructural, search_engine"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "kibana": {
+    "kind": "infrastructural, monitoring_dashboard"
+   },
+   "logstash": {
+    "kind": "infrastructural, logging_server"
+   },
+   "monitor_dashboard": {
+    "dir": "app/microservices/support/monitor-dashboard"
+   },
+   "product_service": {
+    "dir": "app/microservices/core/product-service"
+   },
+   "rabbitmq": {
+    "kind": "infrastructural, message_broker"
+   },
+   "recommendation_service": {
+    "dir": "app/microservices/core/recommendation-service"
+   },
+   "review_service": {
+    "dir": "app/microservices/core/review-service"
+   },
+   "turbine_server": {
+    "dir": "app/microservices/support/turbine"
+   },
+   "user": {
+    "kind": "user_stereotype"
+   },
+   "zipkin_server": {
+    "dir": "app/microservices/support/zipkin-server"
+   }
+  },
+  "edges": [
+   "composite_service->logstash",
+   "recommendation_service->discovery_server",
+   "monitor_dashboard->logstash",
+   "recommendation_service->config_server",
+   "monitor_dashboard->config_server",
+   "config_server->discovery_server",
+   "composite_service->recommendation_service",
+   "composite_service->review_service",
+   "zipkin_server->logstash",
+   "config_server->zipkin_server",
+   "auth_server->config_server",
+   "review_service->discovery_server",
+   "product_service->discovery_server",
+   "composite_service->rabbitmq",
+   "auth_server->discovery_server",
+   "auth_server->logstash",
+   "composite_service->discovery_server",
+   "turbine_server->discovery_server",
+   "turbine_server->rabbitmq",
+   "composite_service->product_service",
+   "edge_server->discovery_server",
+   "zipkin_server->rabbitmq",
+   "composite_service->auth_server",
+   "edge_server->config_server",
+   "user->edge_server",
+   "turbine_server->config_server",
+   "edge_server->auth_server",
+   "recommendation_service->logstash",
+   "monitor_dashboard->discovery_server",
+   "edge_server->composite_service",
+   "product_service->config_server",
+   "config_server->logstash",
+   "product_service->auth_server",
+   "config_server->github_repository",
+   "product_service->logstash",
+   "edge_server->logstash",
+   "config_server->rabbitmq",
+   "discovery_server->logstash",
+   "monitor_dashboard->edge_server",
+   "kibana->elasticsearch",
+   "review_service->logstash",
+   "turbine_server->monitor_dashboard",
+   "review_service->config_server",
+   "logstash->elasticsearch",
+   "user->auth_server",
+   "composite_service->config_server"
+  ],
+  "truth": {
+   "composite_service->logstash": true,
+   "recommendation_service->discovery_server": true,
+   "monitor_dashboard->logstash": true,
+   "recommendation_service->config_server": true,
+   "monitor_dashboard->config_server": true,
+   "config_server->discovery_server": true,
+   "composite_service->recommendation_service": true,
+   "composite_service->review_service": true,
+   "zipkin_server->logstash": true,
+   "config_server->zipkin_server": false,
+   "auth_server->config_server": true,
+   "review_service->discovery_server": true,
+   "product_service->discovery_server": true,
+   "composite_service->rabbitmq": true,
+   "auth_server->discovery_server": false,
+   "auth_server->logstash": true,
+   "composite_service->discovery_server": true,
+   "turbine_server->discovery_server": true,
+   "turbine_server->rabbitmq": true,
+   "composite_service->product_service": true,
+   "edge_server->discovery_server": true,
+   "zipkin_server->rabbitmq": true,
+   "composite_service->auth_server": true,
+   "edge_server->config_server": true,
+   "user->edge_server": true,
+   "turbine_server->config_server": true,
+   "edge_server->auth_server": true,
+   "recommendation_service->logstash": true,
+   "monitor_dashboard->discovery_server": true,
+   "edge_server->composite_service": true,
+   "product_service->config_server": true,
+   "config_server->logstash": true,
+   "product_service->auth_server": false,
+   "config_server->github_repository": true,
+   "product_service->logstash": true,
+   "edge_server->logstash": true,
+   "config_server->rabbitmq": true,
+   "discovery_server->logstash": true,
+   "monitor_dashboard->edge_server": false,
+   "kibana->elasticsearch": true,
+   "review_service->logstash": true,
+   "turbine_server->monitor_dashboard": true,
+   "review_service->config_server": true,
+   "logstash->elasticsearch": true,
+   "user->auth_server": true,
+   "composite_service->config_server": true
+  },
+  "excluded": []
+ },
+ "fernandoabcampos_spring-netflix-oss-microservices": {
+  "split": "dev",
+  "workspace": {
+   "app": "/Users/thaiminhhuy/docs/Research/kham-pha/benchmark/buoc-b/../../../artifacts/apps/fernandoabcampos_spring-netflix-oss-microservices",
+   "microservices-config": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/fernandoabcampos_microservices-config"
+  },
+  "components": {
+   "card_service": {
+    "dir": "app/card-service"
+   },
+   "card_statement_composite": {
+    "dir": "app/card-statement-composite"
+   },
+   "config_server": {
+    "dir": "app/config-server"
+   },
+   "discovery_service": {
+    "dir": "app/discovery-service"
+   },
+   "edge_server": {
+    "dir": "app/edge-server"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "monitor_dashboard": {
+    "dir": "app/monitor-dashboard"
+   },
+   "rabbitmq": {
+    "dir": "app/rabbit-mq-server"
+   },
+   "statement_service": {
+    "dir": "app/statement-service"
+   },
+   "turbine": {
+    "dir": "app/turbine"
+   },
+   "user": {
+    "kind": "user_stereotype"
+   }
+  },
+  "edges": [
+   "card_statement_composite->card_service",
+   "turbine->monitor_dashboard",
+   "monitor_dashboard->config_server",
+   "card_statement_composite->config_server",
+   "statement_service->card_service",
+   "edge_server->discovery_service",
+   "statement_service->config_server",
+   "card_service->config_server",
+   "edge_server->card_service",
+   "discovery_service->rabbitmq",
+   "turbine->config_server",
+   "turbine->discovery_service",
+   "statement_service->monitor_dashboard",
+   "edge_server->card_statement_composite",
+   "edge_server->config_server",
+   "turbine->card_statement_composite",
+   "edge_server->statement_service",
+   "config_server->github_repository",
+   "monitor_dashboard->discovery_service",
+   "card_service->discovery_service",
+   "card_statement_composite->discovery_service",
+   "card_statement_composite->statement_service",
+   "user->edge_server",
+   "turbine->rabbitmq",
+   "statement_service->discovery_service",
+   "card_statement_composite->rabbitmq",
+   "discovery_service->config_server"
+  ],
+  "truth": {
+   "card_statement_composite->card_service": true,
+   "turbine->monitor_dashboard": true,
+   "monitor_dashboard->config_server": true,
+   "card_statement_composite->config_server": true,
+   "statement_service->card_service": false,
+   "edge_server->discovery_service": true,
+   "statement_service->config_server": true,
+   "card_service->config_server": true,
+   "edge_server->card_service": true,
+   "discovery_service->rabbitmq": false,
+   "turbine->config_server": true,
+   "turbine->discovery_service": true,
+   "statement_service->monitor_dashboard": false,
+   "edge_server->card_statement_composite": true,
+   "edge_server->config_server": true,
+   "turbine->card_statement_composite": false,
+   "edge_server->statement_service": true,
+   "config_server->github_repository": true,
+   "monitor_dashboard->discovery_service": true,
+   "card_service->discovery_service": true,
+   "card_statement_composite->discovery_service": true,
+   "card_statement_composite->statement_service": true,
+   "user->edge_server": true,
+   "turbine->rabbitmq": true,
+   "statement_service->discovery_service": true,
+   "card_statement_composite->rabbitmq": true,
+   "discovery_service->config_server": true
+  },
+  "excluded": []
+ },
+ "mdeket_spring-cloud-movie-recommendation": {
+  "split": "dev",
+  "workspace": {
+   "app": "/Users/thaiminhhuy/docs/Research/kham-pha/benchmark/buoc-b/../../../artifacts/apps/mdeket_spring-cloud-movie-recommendation",
+   "spring-cloud-example-config-repo": "/Users/thaiminhhuy/docs/Research/artifacts/config_repos/mdeket_spring-cloud-example-config-repo"
+  },
+  "components": {
+   "config_service": {
+    "dir": "app/config-service"
+   },
+   "database_movie_service": {
+    "kind": "external_database"
+   },
+   "database_recommendation_service": {
+    "kind": "external_database, plaintext_credentials"
+   },
+   "database_user_service": {
+    "kind": "external_database, plaintext_credentials"
+   },
+   "eureka_service": {
+    "dir": "app/eureka-service"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "movie_service": {
+    "dir": "app/movie-service"
+   },
+   "recommendation_client": {
+    "dir": "app/recommendation-client"
+   },
+   "recommendation_service": {
+    "dir": "app/recommendation-service"
+   },
+   "user_service": {
+    "dir": "app/user-service"
+   }
+  },
+  "edges": [
+   "config_service->github_repository",
+   "recommendation_client->recommendation_service",
+   "movie_service->user_service",
+   "recommendation_client->user_service",
+   "recommendation_service->eureka_service",
+   "recommendation_client->config_service",
+   "user_service->config_service",
+   "movie_service->eureka_service",
+   "config_service->eureka_service",
+   "user_service->recommendation_service",
+   "user_service->database_user_service",
+   "movie_service->config_service",
+   "recommendation_service->config_service",
+   "recommendation_client->eureka_service",
+   "recommendation_client->movie_service",
+   "movie_service->database_movie_service",
+   "recommendation_service->database_recommendation_service",
+   "user_service->eureka_service"
+  ],
+  "truth": {
+   "config_service->github_repository": true,
+   "recommendation_client->recommendation_service": true,
+   "movie_service->user_service": false,
+   "recommendation_client->user_service": true,
+   "recommendation_service->eureka_service": true,
+   "recommendation_client->config_service": true,
+   "user_service->config_service": true,
+   "movie_service->eureka_service": true,
+   "config_service->eureka_service": true,
+   "user_service->recommendation_service": false,
+   "user_service->database_user_service": true,
+   "movie_service->config_service": true,
+   "recommendation_service->config_service": true,
+   "recommendation_client->eureka_service": true,
+   "recommendation_client->movie_service": true,
+   "movie_service->database_movie_service": true,
+   "recommendation_service->database_recommendation_service": true,
+   "user_service->eureka_service": true
+  },
+  "excluded": [
+   "user->recommendation_client",
+   "user->eureka_service",
+   "user->config_service"
+  ]
+ },
+ "apssouza22_java-microservice": {
+  "split": "test",
+  "workspace": {
+   "app": "/Users/thaiminhhuy/docs/Research/kham-pha/benchmark/buoc-b/../../../artifacts/apps/apssouza22_java-microservice"
+  },
+  "components": {
+   "admin": {
+    "dir": "app/admin-server"
+   },
+   "api_gateway": {
+    "dir": "app/api-gateway"
+   },
+   "config_server": {
+    "dir": "app/config-server"
+   },
+   "eureka_server": {
+    "dir": "app/eureka-server"
+   },
+   "jmx_monitoring": {
+    "dir": "app/jmx-monitoring"
+   },
+   "kafka": {
+    "kind": "message_broker, infrastructural"
+   },
+   "logstash": {
+    "kind": "logging_server"
+   },
+   "mailer": {
+    "dir": "app/config-server"
+   },
+   "oauth": {
+    "dir": "app/config-server"
+   },
+   "proxy": {
+    "dir": "app/proxy"
+   },
+   "reminder": {
+    "dir": "app/remainder-service"
+   },
+   "todo_infra": {
+    "dir": "app/todo-infra"
+   },
+   "user_service": {
+    "dir": "app/user-service"
+   },
+   "zookeeper": {
+    "kind": "configuration_server, infrastructural"
+   }
+  },
+  "edges": [
+   "oauth->logstash",
+   "config_server->todo_infra",
+   "admin->api_gateway",
+   "oauth->zookeeper",
+   "api_gateway->zookeeper",
+   "api_gateway->logstash",
+   "api_gateway->config_server",
+   "jmx_monitoring->mailer",
+   "zookeeper->kafka",
+   "admin->eureka_server",
+   "mailer->user_service",
+   "proxy->logstash",
+   "admin->user_service",
+   "admin->reminder",
+   "admin->config_server",
+   "reminder->mailer",
+   "admin->zookeeper",
+   "reminder->logstash",
+   "api_gateway->user_service",
+   "reminder->eureka_server",
+   "admin->logstash",
+   "user_service->config_server",
+   "mailer->eureka_server",
+   "user_service->logstash",
+   "admin->oauth",
+   "mailer->kafka",
+   "reminder->config_server",
+   "user_service->oauth",
+   "eureka_server->config_server",
+   "eureka_server->zookeeper",
+   "oauth->eureka_server",
+   "config_server->logstash",
+   "oauth->config_server",
+   "mailer->config_server",
+   "mailer->logstash",
+   "reminder->kafka",
+   "api_gateway->proxy",
+   "eureka_server->logstash",
+   "reminder->zookeeper",
+   "mailer->zookeeper",
+   "admin->mailer"
+  ],
+  "truth": {
+   "oauth->logstash": true,
+   "config_server->todo_infra": false,
+   "admin->api_gateway": true,
+   "oauth->zookeeper": true,
+   "api_gateway->zookeeper": true,
+   "api_gateway->logstash": true,
+   "api_gateway->config_server": true,
+   "jmx_monitoring->mailer": false,
+   "zookeeper->kafka": true,
+   "admin->eureka_server": true,
+   "mailer->user_service": false,
+   "proxy->logstash": true,
+   "admin->user_service": true,
+   "admin->reminder": true,
+   "admin->config_server": true,
+   "reminder->mailer": false,
+   "admin->zookeeper": true,
+   "reminder->logstash": true,
+   "api_gateway->user_service": true,
+   "reminder->eureka_server": true,
+   "admin->logstash": true,
+   "user_service->config_server": true,
+   "mailer->eureka_server": true,
+   "user_service->logstash": true,
+   "admin->oauth": true,
+   "mailer->kafka": true,
+   "reminder->config_server": true,
+   "user_service->oauth": true,
+   "eureka_server->config_server": true,
+   "eureka_server->zookeeper": true,
+   "oauth->eureka_server": true,
+   "config_server->logstash": true,
+   "oauth->config_server": true,
+   "mailer->config_server": true,
+   "mailer->logstash": true,
+   "reminder->kafka": true,
+   "api_gateway->proxy": true,
+   "eureka_server->logstash": true,
+   "reminder->zookeeper": true,
+   "mailer->zookeeper": true,
+   "admin->mailer": true
+  },
+  "excluded": [
+   "user->admin",
+   "user->proxy",
+   "user->config_server",
+   "user->logstash",
+   "user->oauth",
+   "user->api_gateway",
+   "user->eureka_server",
+   "user->zookeeper"
+  ]
+ },
+ "jferrater_Tap-And-Eat-MicroServices": {
+  "split": "test",
+  "workspace": {
+   "app": "/Users/thaiminhhuy/docs/Research/kham-pha/benchmark/buoc-b/../../../artifacts/apps/jferrater_Tap-And-Eat-MicroServices"
+  },
+  "components": {
+   "account_service": {
+    "dir": "app/AccountService"
+   },
+   "config_service": {
+    "dir": "app/ConfigService"
+   },
+   "customer_service": {
+    "dir": "app/CustomerService"
+   },
+   "discovery_service": {
+    "dir": "app/DiscoveryService"
+   },
+   "foodtray_service": {
+    "dir": "app/FoodTrayService"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "item_service": {
+    "dir": "app/ItemService"
+   },
+   "price_service": {
+    "dir": "app/PriceService"
+   },
+   "store_service": {
+    "dir": "app/StoreService"
+   }
+  },
+  "edges": [
+   "account_service->config_service",
+   "price_service->store_service",
+   "foodtray_service->item_service",
+   "item_service->config_service",
+   "customer_service->discovery_service",
+   "account_service->discovery_service",
+   "store_service->discovery_service",
+   "foodtray_service->config_service",
+   "price_service->discovery_service",
+   "customer_service->store_service",
+   "customer_service->account_service",
+   "config_service->github_repository",
+   "foodtray_service->price_service",
+   "config_service->discovery_service",
+   "customer_service->config_service",
+   "store_service->config_service",
+   "account_service->item_service",
+   "price_service->config_service",
+   "foodtray_service->discovery_service",
+   "item_service->discovery_service"
+  ],
+  "truth": {
+   "account_service->config_service": true,
+   "price_service->store_service": false,
+   "foodtray_service->item_service": true,
+   "item_service->config_service": true,
+   "customer_service->discovery_service": true,
+   "account_service->discovery_service": true,
+   "store_service->discovery_service": true,
+   "foodtray_service->config_service": true,
+   "price_service->discovery_service": true,
+   "customer_service->store_service": false,
+   "customer_service->account_service": false,
+   "config_service->github_repository": true,
+   "foodtray_service->price_service": true,
+   "config_service->discovery_service": true,
+   "customer_service->config_service": true,
+   "store_service->config_service": true,
+   "account_service->item_service": false,
+   "price_service->config_service": true,
+   "foodtray_service->discovery_service": true,
+   "item_service->discovery_service": true
+  },
+  "excluded": []
+ },
+ "mudigal-technologies_microservices-sample": {
+  "split": "test",
+  "workspace": {
+   "app": "/Users/thaiminhhuy/docs/Research/kham-pha/benchmark/buoc-b/../../../artifacts/apps/mudigal-technologies_microservices-sample"
+  },
+  "components": {
+   "api_gateway": {
+    "dir": "app/api-gateway"
+   },
+   "consul": {
+    "kind": "service_discovery, infrastructural"
+   },
+   "consul2": {
+    "kind": "service_discovery, infrastructural"
+   },
+   "consul3": {
+    "kind": "service_discovery, infrastructural"
+   },
+   "elasticsearch": {
+    "kind": "search_engine, infrastructural"
+   },
+   "kibana": {
+    "kind": "monitoring_dashboard, infrastructural"
+   },
+   "logstash": {
+    "kind": "logging_server, infrastructural"
+   },
+   "rabbit": {
+    "kind": "message_broker, plaintext_credentials"
+   },
+   "scope": {
+    "kind": "monitoring_dashboard, infrastructural"
+   },
+   "service_one": {
+    "dir": "app/service-one"
+   },
+   "service_one_db": {
+    "kind": "database, plaintext_credentials"
+   },
+   "service_two": {
+    "dir": "app/service-two"
+   },
+   "service_two_db": {
+    "kind": "database, plaintext_credentials"
+   },
+   "user": {
+    "kind": "user_stereotype"
+   },
+   "web_application": {
+    "dir": "app/web-application/docker"
+   }
+  },
+  "edges": [
+   "api_gateway->scope",
+   "api_gateway->service_one",
+   "kibana->scope",
+   "service_two->web_application",
+   "service_two->logstash",
+   "user->api_gateway",
+   "scope->rabbit",
+   "api_gateway->consul",
+   "user->web_application",
+   "consul3->consul",
+   "scope->consul2",
+   "service_two->service_one",
+   "logstash->elasticsearch",
+   "api_gateway->service_two",
+   "web_application->scope",
+   "scope->elasticsearch",
+   "kibana->elasticsearch",
+   "scope->service_one",
+   "web_application->api_gateway",
+   "service_one->logstash",
+   "scope->logstash",
+   "web_application->service_two",
+   "scope->service_two",
+   "scope->service_two_db",
+   "service_one->service_one_db",
+   "web_application->service_one",
+   "scope->consul3",
+   "scope->consul",
+   "scope->service_one_db",
+   "consul2->consul",
+   "service_one->consul",
+   "service_two->service_two_db",
+   "consul3->consul2",
+   "service_two->consul"
+  ],
+  "truth": {
+   "api_gateway->scope": true,
+   "api_gateway->service_one": true,
+   "kibana->scope": true,
+   "service_two->web_application": false,
+   "service_two->logstash": true,
+   "user->api_gateway": true,
+   "scope->rabbit": true,
+   "api_gateway->consul": true,
+   "user->web_application": true,
+   "consul3->consul": true,
+   "scope->consul2": true,
+   "service_two->service_one": false,
+   "logstash->elasticsearch": true,
+   "api_gateway->service_two": true,
+   "web_application->scope": true,
+   "scope->elasticsearch": true,
+   "kibana->elasticsearch": true,
+   "scope->service_one": true,
+   "web_application->api_gateway": true,
+   "service_one->logstash": true,
+   "scope->logstash": true,
+   "web_application->service_two": false,
+   "scope->service_two": true,
+   "scope->service_two_db": true,
+   "service_one->service_one_db": true,
+   "web_application->service_one": false,
+   "scope->consul3": true,
+   "scope->consul": true,
+   "scope->service_one_db": true,
+   "consul2->consul": true,
+   "service_one->consul": true,
+   "service_two->service_two_db": true,
+   "consul3->consul2": true,
+   "service_two->consul": true
+  },
+  "excluded": []
+ },
+ "piomin_sample-spring-oauth2-microservices": {
+  "split": "test",
+  "workspace": {
+   "app": "/Users/thaiminhhuy/docs/Research/kham-pha/benchmark/buoc-b/../../../artifacts/apps/piomin_sample-spring-oauth2-microservices"
+  },
+  "components": {
+   "account_service": {
+    "dir": "app/account"
+   },
+   "auth_server": {
+    "dir": "app/auth"
+   },
+   "customer_service": {
+    "kind": "internal, pre_authorized_endpoints"
+   },
+   "database_auth_server": {
+    "kind": "external_database, plaintext_credentials"
+   },
+   "database_gateway_server": {
+    "kind": "external_database, plaintext_credentials"
+   },
+   "discovery_server": {
+    "dir": "app/discovery"
+   },
+   "gateway_server": {
+    "dir": "app/gateway"
+   },
+   "user": {
+    "kind": "user_stereotype"
+   }
+  },
+  "edges": [
+   "user->gateway_server",
+   "account_service->auth_server",
+   "gateway_server->auth_server",
+   "gateway_server->account_service",
+   "auth_server->database_auth_server",
+   "gateway_server->discovery_server",
+   "auth_server->discovery_server",
+   "account_service->discovery_server",
+   "gateway_server->database_gateway_server"
+  ],
+  "truth": {
+   "user->gateway_server": true,
+   "account_service->auth_server": true,
+   "gateway_server->auth_server": true,
+   "gateway_server->account_service": true,
+   "auth_server->database_auth_server": true,
+   "gateway_server->discovery_server": true,
+   "auth_server->discovery_server": true,
+   "account_service->discovery_server": true,
+   "gateway_server->database_gateway_server": true
+  },
+  "excluded": []
+ },
+ "shabbirdwd53_Springboot-Microservice": {
+  "split": "test",
+  "workspace": {
+   "app": "/Users/thaiminhhuy/docs/Research/kham-pha/benchmark/buoc-b/../../../artifacts/apps/shabbirdwd53_Springboot-Microservice"
+  },
+  "components": {
+   "api_gateway": {
+    "dir": "app/cloud-gateway"
+   },
+   "config_server": {
+    "dir": "app/cloud-config-server"
+   },
+   "department_service": {
+    "dir": "app/department-service"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "hystrix_dashboard": {
+    "dir": "app/hystrix-dashboard"
+   },
+   "service_registry": {
+    "dir": "app/service-registry"
+   },
+   "user_service": {
+    "dir": "app/user-service"
+   },
+   "zipkin_server": {
+    "kind": "infrastructural, tracing_server"
+   }
+  },
+  "edges": [
+   "user_service->service_registry",
+   "config_server->github_repository",
+   "user_service->zipkin_server",
+   "api_gateway->user_service",
+   "department_service->zipkin_server",
+   "config_server->service_registry",
+   "user_service->department_service",
+   "api_gateway->department_service",
+   "api_gateway->hystrix_dashboard",
+   "hystrix_dashboard->config_server",
+   "department_service->config_server",
+   "api_gateway->service_registry",
+   "hystrix_dashboard->service_registry",
+   "hystrix_dashboard->user_service",
+   "hystrix_dashboard->zipkin_server",
+   "department_service->service_registry",
+   "api_gateway->config_server",
+   "user_service->config_server"
+  ],
+  "truth": {
+   "user_service->service_registry": true,
+   "config_server->github_repository": true,
+   "user_service->zipkin_server": true,
+   "api_gateway->user_service": true,
+   "department_service->zipkin_server": true,
+   "config_server->service_registry": true,
+   "user_service->department_service": true,
+   "api_gateway->department_service": true,
+   "api_gateway->hystrix_dashboard": false,
+   "hystrix_dashboard->config_server": true,
+   "department_service->config_server": true,
+   "api_gateway->service_registry": true,
+   "hystrix_dashboard->service_registry": true,
+   "hystrix_dashboard->user_service": false,
+   "hystrix_dashboard->zipkin_server": true,
+   "department_service->service_registry": true,
+   "api_gateway->config_server": true,
+   "user_service->config_server": true
+  },
+  "excluded": [
+   "user->service_registry",
+   "hystrix_dashboard->user",
+   "user->api_gateway"
+  ]
+ },
+ "spring-petclinic_spring-petclinic-microservices": {
+  "split": "test",
+  "workspace": {
+   "app": "/Users/thaiminhhuy/docs/Research/kham-pha/benchmark/buoc-b/../../../artifacts/apps/spring-petclinic_spring-petclinic-microservices"
+  },
+  "components": {
+   "admin_server": {
+    "dir": "app/spring-petclinic-admin-server"
+   },
+   "api_gateway": {
+    "dir": "app/spring-petclinic-api-gateway"
+   },
+   "config_server": {
+    "kind": "configuration_server, infrastructural"
+   },
+   "customers_service": {
+    "dir": "app/spring-petclinic-customers-service"
+   },
+   "discovery_server": {
+    "dir": "app/spring-petclinic-discovery-server"
+   },
+   "github_repository": {
+    "kind": "github_repository"
+   },
+   "grafana_server": {
+    "dir": "app/docker/grafana"
+   },
+   "prometheus_server": {
+    "dir": "app/docker/prometheus"
+   },
+   "tracing_server": {
+    "kind": "tracing_server, infrastructural"
+   },
+   "user": {
+    "kind": "user_stereotype"
+   },
+   "vets_service": {
+    "dir": "app/spring-petclinic-vets-service"
+   },
+   "visits_service": {
+    "dir": "app/spring-petclinic-visits-service"
+   }
+  },
+  "edges": [
+   "discovery_server->vets_service",
+   "discovery_server->config_server",
+   "prometheus_server->vets_service",
+   "prometheus_server->customers_service",
+   "visits_service->vets_service",
+   "admin_server->prometheus_server",
+   "api_gateway->grafana_server",
+   "discovery_server->visits_service",
+   "api_gateway->visits_service",
+   "admin_server->discovery_server",
+   "config_server->customers_service",
+   "user->api_gateway",
+   "config_server->github_repository",
+   "admin_server->config_server",
+   "api_gateway->discovery_server",
+   "grafana_server->discovery_server",
+   "prometheus_server->visits_service",
+   "discovery_server->customers_service",
+   "api_gateway->vets_service",
+   "config_server->visits_service",
+   "api_gateway->customers_service",
+   "grafana_server->prometheus_server",
+   "api_gateway->config_server",
+   "api_gateway->prometheus_server"
+  ],
+  "truth": {
+   "discovery_server->vets_service": true,
+   "discovery_server->config_server": true,
+   "prometheus_server->vets_service": true,
+   "prometheus_server->customers_service": true,
+   "visits_service->vets_service": false,
+   "admin_server->prometheus_server": true,
+   "api_gateway->grafana_server": false,
+   "discovery_server->visits_service": true,
+   "api_gateway->visits_service": true,
+   "admin_server->discovery_server": false,
+   "config_server->customers_service": true,
+   "user->api_gateway": true,
+   "config_server->github_repository": true,
+   "admin_server->config_server": true,
+   "api_gateway->discovery_server": true,
+   "grafana_server->discovery_server": false,
+   "prometheus_server->visits_service": true,
+   "discovery_server->customers_service": true,
+   "api_gateway->vets_service": true,
+   "config_server->visits_service": true,
+   "api_gateway->customers_service": true,
+   "grafana_server->prometheus_server": true,
+   "api_gateway->config_server": true,
+   "api_gateway->prometheus_server": true
+  },
+  "excluded": []
+ },
+ "sqshq_piggymetrics": {
+  "split": "test",
+  "workspace": {
+   "app": "/Users/thaiminhhuy/docs/Research/kham-pha/benchmark/buoc-b/../../../artifacts/apps/sqshq_piggymetrics"
+  },
+  "components": {
+   "account_mongodb": {
+    "dir": "app/mongodb"
+   },
+   "account_service": {
+    "dir": "app/account-service"
+   },
+   "auth_mongodb": {
+    "dir": "app/mongodb"
+   },
+   "auth_service": {
+    "dir": "app/auth-service"
+   },
+   "config": {
+    "dir": "app/config"
+   },
+   "external_website": {
+    "kind": "external_website"
+   },
+   "gateway": {
+    "dir": "app/gateway"
+   },
+   "mail_server": {
+    "kind": "mail_server, plaintext_credentials"
+   },
+   "monitoring": {
+    "dir": "app/monitoring"
+   },
+   "notification_mongodb": {
+    "dir": "app/mongodb"
+   },
+   "notification_service": {
+    "dir": "app/notification-service"
+   },
+   "rabbitmq": {
+    "kind": "message_broker, infrastructural"
+   },
+   "registry": {
+    "dir": "app/registry"
+   },
+   "statistics_mongodb": {
+    "dir": "app/mongodb"
+   },
+   "statistics_service": {
+    "dir": "app/statistics-service"
+   },
+   "turbine_stream_service": {
+    "dir": "app/turbine-stream-service"
+   },
+   "user": {
+    "kind": "user_stereotype"
+   }
+  },
+  "edges": [
+   "notification_service->account_service",
+   "statistics_service->registry",
+   "statistics_service->config",
+   "notification_service->auth_service",
+   "gateway->turbine_stream_service",
+   "account_service->rabbitmq",
+   "registry->config",
+   "statistics_service->rabbitmq",
+   "notification_service->rabbitmq",
+   "gateway->statistics_service",
+   "statistics_service->external_website",
+   "gateway->account_service",
+   "user->gateway",
+   "turbine_stream_service->config",
+   "account_service->config",
+   "account_service->account_mongodb",
+   "turbine_stream_service->statistics_mongodb",
+   "account_service->auth_service",
+   "auth_service->config",
+   "notification_service->notification_mongodb",
+   "statistics_service->auth_mongodb",
+   "gateway->registry",
+   "turbine_stream_service->rabbitmq",
+   "statistics_service->auth_service",
+   "gateway->config",
+   "statistics_service->statistics_mongodb",
+   "turbine_stream_service->monitoring",
+   "auth_service->auth_mongodb",
+   "monitoring->config",
+   "notification_service->config",
+   "account_service->statistics_service",
+   "notification_service->mail_server",
+   "gateway->notification_service",
+   "auth_service->registry",
+   "gateway->auth_service",
+   "account_service->registry",
+   "auth_service->turbine_stream_service"
+  ],
+  "truth": {
+   "notification_service->account_service": true,
+   "statistics_service->registry": true,
+   "statistics_service->config": true,
+   "notification_service->auth_service": true,
+   "gateway->turbine_stream_service": false,
+   "account_service->rabbitmq": true,
+   "registry->config": true,
+   "statistics_service->rabbitmq": true,
+   "notification_service->rabbitmq": true,
+   "gateway->statistics_service": true,
+   "statistics_service->external_website": true,
+   "gateway->account_service": true,
+   "user->gateway": true,
+   "turbine_stream_service->config": true,
+   "account_service->config": true,
+   "account_service->account_mongodb": true,
+   "turbine_stream_service->statistics_mongodb": false,
+   "account_service->auth_service": true,
+   "auth_service->config": true,
+   "notification_service->notification_mongodb": true,
+   "statistics_service->auth_mongodb": false,
+   "gateway->registry": true,
+   "turbine_stream_service->rabbitmq": true,
+   "statistics_service->auth_service": true,
+   "gateway->config": true,
+   "statistics_service->statistics_mongodb": true,
+   "turbine_stream_service->monitoring": true,
+   "auth_service->auth_mongodb": true,
+   "monitoring->config": true,
+   "notification_service->config": true,
+   "account_service->statistics_service": true,
+   "notification_service->mail_server": true,
+   "gateway->notification_service": true,
+   "auth_service->registry": true,
+   "gateway->auth_service": true,
+   "account_service->registry": true,
+   "auth_service->turbine_stream_service": false
+  },
+  "excluded": []
+ },
+ "yidongnan_spring-cloud-netflix-example": {
+  "split": "test",
+  "workspace": {
+   "app": "/Users/thaiminhhuy/docs/Research/kham-pha/benchmark/buoc-b/../../../artifacts/apps/yidongnan_spring-cloud-netflix-example"
+  },
+  "components": {
+   "admin_dashboard": {
+    "dir": "app/admin-dashboard"
+   },
+   "config_server": {
+    "dir": "app/config-server"
+   },
+   "eureka_server": {
+    "dir": "app/eureka-server"
+   },
+   "hystrix_dashboard": {
+    "dir": "app/hystrix-dashboard"
+   },
+   "rabbitmq": {
+    "kind": "message_broker, infrastructural"
+   },
+   "service_a": {
+    "dir": "app/service-a"
+   },
+   "service_b": {
+    "dir": "app/service-b"
+   },
+   "user": {
+    "kind": "user_stereotype"
+   },
+   "zipkin": {
+    "kind": "tracing_server, infrastructural"
+   },
+   "zuul": {
+    "dir": "app/zuul"
+   }
+  },
+  "edges": [
+   "user->zuul",
+   "service_a->config_server",
+   "zuul->rabbitmq",
+   "service_a->service_b",
+   "zuul->zipkin",
+   "admin_dashboard->eureka_server",
+   "admin_dashboard->service_a",
+   "service_b->config_server",
+   "hystrix_dashboard->service_b",
+   "admin_dashboard->service_b",
+   "service_b->eureka_server",
+   "admin_dashboard->rabbitmq",
+   "config_server->rabbitmq",
+   "hystrix_dashboard->service_a",
+   "hystrix_dashboard->admin_dashboard",
+   "zuul->eureka_server",
+   "service_b->zuul",
+   "admin_dashboard->config_server",
+   "service_a->rabbitmq",
+   "service_b->zipkin",
+   "hystrix_dashboard->eureka_server",
+   "rabbitmq->zipkin",
+   "zuul->service_a",
+   "hystrix_dashboard->zuul",
+   "service_a->zipkin",
+   "service_b->rabbitmq",
+   "zuul->service_b",
+   "config_server->eureka_server",
+   "service_a->eureka_server",
+   "admin_dashboard->zuul",
+   "zuul->config_server",
+   "config_server->hystrix_dashboard"
+  ],
+  "truth": {
+   "user->zuul": true,
+   "service_a->config_server": true,
+   "zuul->rabbitmq": true,
+   "service_a->service_b": true,
+   "zuul->zipkin": true,
+   "admin_dashboard->eureka_server": true,
+   "admin_dashboard->service_a": true,
+   "service_b->config_server": true,
+   "hystrix_dashboard->service_b": true,
+   "admin_dashboard->service_b": true,
+   "service_b->eureka_server": true,
+   "admin_dashboard->rabbitmq": true,
+   "config_server->rabbitmq": true,
+   "hystrix_dashboard->service_a": true,
+   "hystrix_dashboard->admin_dashboard": true,
+   "zuul->eureka_server": true,
+   "service_b->zuul": false,
+   "admin_dashboard->config_server": true,
+   "service_a->rabbitmq": true,
+   "service_b->zipkin": true,
+   "hystrix_dashboard->eureka_server": true,
+   "rabbitmq->zipkin": true,
+   "zuul->service_a": true,
+   "hystrix_dashboard->zuul": false,
+   "service_a->zipkin": true,
+   "service_b->rabbitmq": true,
+   "zuul->service_b": false,
+   "config_server->eureka_server": true,
+   "service_a->eureka_server": true,
+   "admin_dashboard->zuul": true,
+   "zuul->config_server": true,
+   "config_server->hystrix_dashboard": false
+  },
+  "excluded": []
+ }
+}

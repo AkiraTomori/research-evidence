@@ -1,0 +1,419 @@
+{
+ "app": "anilallewar_microservices-basics-spring-boot",
+ "cfg": "moi",
+ "round": 2,
+ "edges": [
+  {
+   "edge": "zipkin_tracing->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/zipkin-server/src/main/resources/bootstrap.yml:3",
+    "app/zipkin-server/src/main/resources/bootstrap.yml:9",
+    "microservices-basics-cloud-config/zipkin-tracing.yml:2"
+   ],
+   "reason": "The zipkin server's bootstrap.yml sets spring.cloud.config.uri to the config server and the app name zipkin-tracing. The config repo has a zipkin-tracing.yml for it.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_server->mysqldb",
+   "status": "supported",
+   "type": "datastore",
+   "condition": null,
+   "evidence": [
+    "microservices-basics-cloud-config/auth-server.yml:24",
+    "microservices-basics-cloud-config/auth-server.yml:42",
+    "app/auth-server/src/main/java/com/anilallewar/microservices/auth/config/OAuthServerConfiguration.java:79"
+   ],
+   "reason": "The auth-server datasource is jdbc:mysql (localhost by default, mysqldb under the docker profile). The JDBC client store and user details use it.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->user_webservice",
+   "status": "supported",
+   "type": "gateway_route",
+   "condition": null,
+   "evidence": [
+    "microservices-basics-cloud-config/api-gateway.yml:72",
+    "microservices-basics-cloud-config/api-gateway.yml:73",
+    "microservices-basics-cloud-config/api-gateway.yml:75",
+    "app/api-gateway/src/main/java/com/anilallewar/microservices/gateway/GatewayApplication.java:48"
+   ],
+   "reason": "A Zuul route maps /user-service/** to serviceId user-webservice. @EnableZuulProxy is on the gateway.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "webservice_registry->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/webservice-registry/src/main/resources/bootstrap.yml:3",
+    "app/webservice-registry/src/main/resources/bootstrap.yml:6",
+    "microservices-basics-cloud-config/webservice-registry.yml:1"
+   ],
+   "reason": "The registry's bootstrap.yml points spring.cloud.config.uri at the config server. The config repo has a webservice-registry.yml for it.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->webservice_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/java/com/anilallewar/microservices/gateway/GatewayApplication.java:47",
+    "app/api-gateway/build.gradle:78",
+    "microservices-basics-cloud-config/api-gateway.yml:122"
+   ],
+   "reason": "The gateway is an Eureka client (@EnableEurekaClient). Its config sets eureka.client.serviceUrl.defaultZone to localhost:8761.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->webservice_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/task-webservice/src/main/java/com/anilallewar/microservices/task/TaskApplication.java:39",
+    "app/task-webservice/build.gradle:69",
+    "microservices-basics-cloud-config/task-webservice.yml:8"
+   ],
+   "reason": "The task service is an Eureka client, and its config gives the Eureka defaultZone URL.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "configserver->github_repository",
+   "status": "supported",
+   "type": "external",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/application.yml:6",
+    "app/config-server/src/main/java/com/anilallewar/microservices/config/ConfigApplication.java:21"
+   ],
+   "reason": "The config server's git uri is the GitHub repo microservices-basics-cloud-config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "web_portal->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/web-portal/src/main/resources/bootstrap.yml:3",
+    "app/web-portal/src/main/resources/bootstrap.yml:6",
+    "microservices-basics-cloud-config/web-portal.yml:1"
+   ],
+   "reason": "The web portal's bootstrap.yml sets spring.cloud.config.uri to the config server. The config repo has a web-portal.yml for it.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->zipkin_tracing",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/build.gradle:81",
+    "microservices-basics-cloud-config/api-gateway.yml:11",
+    "microservices-basics-cloud-config/api-gateway.yml:24",
+    "microservices-basics-cloud-config/api-gateway.yml:129"
+   ],
+   "reason": "The gateway depends on spring-cloud-starter-zipkin. Its config sets spring.zipkin.baseUrl to the Zipkin server on port 9411.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "web_portal->auth_server",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/web-portal/src/main/resources/static/js/app/services/dataservice.js:13",
+    "app/web-portal/src/main/resources/static/js/app/services/dataservice.js:15",
+    "app/web-portal/src/main/java/com/anilallewar/microservices/portal/PortalApplication.java:29"
+   ],
+   "reason": "The portal's JS only names the /user-service/ and /task-service/ APIs. It has no auth-server URL or client, and its config has no oauth settings.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "comments_webservice->zipkin_tracing",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/comments-webservice/build.gradle:79",
+    "microservices-basics-cloud-config/comments-webservice.yml:10",
+    "microservices-basics-cloud-config/comments-webservice.yml:35"
+   ],
+   "reason": "The comments service depends on spring-cloud-starter-zipkin. Its config sets spring.zipkin.baseUrl, localhost:9411 by default and zipkinserver under docker.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/resources/bootstrap.yml:3",
+    "app/api-gateway/src/main/resources/bootstrap.yml:6",
+    "microservices-basics-cloud-config/api-gateway.yml:1"
+   ],
+   "reason": "The gateway's bootstrap.yml sets spring.cloud.config.uri to the config server. The config repo has an api-gateway.yml for it.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "web_portal->task_webservice",
+   "status": "conditional",
+   "type": "service_call",
+   "condition": "The call is relative and the browser sends it to the portal's own origin. It only reaches task-webservice when the request is served through the api-gateway's /task-service route.",
+   "evidence": [
+    "app/web-portal/src/main/resources/static/js/app/services/dataservice.js:15",
+    "microservices-basics-cloud-config/api-gateway.yml:77",
+    "microservices-basics-cloud-config/api-gateway.yml:78"
+   ],
+   "reason": "The portal's front-end JS calls the /task-service/ API. The actual forwarding is done by the gateway route, not by the portal.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_webservice->webservice_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java:31",
+    "app/user-webservice/build.gradle:66",
+    "microservices-basics-cloud-config/user-webservice.yml:8"
+   ],
+   "reason": "The user service is an Eureka client, and its config gives the Eureka defaultZone URL.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_webservice->auth_server",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "microservices-basics-cloud-config/user-webservice.yml:24",
+    "microservices-basics-cloud-config/user-webservice.yml:26",
+    "app/user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java:32"
+   ],
+   "reason": "The user service validates JWTs locally with a public key (security.oauth2.resource.jwt.keyValue). No auth-server URL or call is configured.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "web_portal->webservice_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/web-portal/src/main/java/com/anilallewar/microservices/portal/PortalApplication.java:30",
+    "app/web-portal/build.gradle:73",
+    "microservices-basics-cloud-config/web-portal.yml:9"
+   ],
+   "reason": "The portal is an Eureka client, and its config gives the Eureka defaultZone URL.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/task-webservice/src/main/resources/bootstrap.yml:5",
+    "app/task-webservice/src/main/resources/bootstrap.yml:11",
+    "microservices-basics-cloud-config/task-webservice.yml:1"
+   ],
+   "reason": "The task service's bootstrap.yml sets spring.cloud.config.uri to the config server. The config repo has a task-webservice.yml for it.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->zipkin_tracing",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/task-webservice/build.gradle:77",
+    "microservices-basics-cloud-config/task-webservice.yml:11",
+    "microservices-basics-cloud-config/task-webservice.yml:12"
+   ],
+   "reason": "The task service depends on spring-cloud-starter-zipkin. Its config sets spring.zipkin.baseUrl.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_webservice->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/user-webservice/src/main/resources/bootstrap.yml:4",
+    "app/user-webservice/src/main/resources/bootstrap.yml:9",
+    "microservices-basics-cloud-config/user-webservice.yml:1"
+   ],
+   "reason": "The user service's bootstrap.yml sets spring.cloud.config.uri to the config server. The config repo has a user-webservice.yml for it.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->auth_server",
+   "status": "conditional",
+   "type": "service_call",
+   "condition": "The token endpoint is only used if the OAuth2RestTemplate has no relayed token in its context.",
+   "evidence": [
+    "app/task-webservice/src/main/java/com/anilallewar/microservices/task/config/OAuthClientConfiguration.java:33",
+    "app/task-webservice/src/main/java/com/anilallewar/microservices/task/config/OAuthClientConfiguration.java:40"
+   ],
+   "reason": "The task service's OAuth2RestTemplate is configured with accessTokenUri /userauth/oauth/token, the auth server's token endpoint. The URI is relative, so it does not name a host.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_server->webservice_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/auth-server/src/main/java/com/anilallewar/microservices/auth/AuthServerApplication.java:21",
+    "app/auth-server/build.gradle:67",
+    "microservices-basics-cloud-config/auth-server.yml:10"
+   ],
+   "reason": "The auth server is an Eureka client, and its config gives the Eureka defaultZone URL.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->comments_webservice",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/task-webservice/src/main/java/com/anilallewar/microservices/task/apis/CommentsService.java:93",
+    "app/task-webservice/src/main/java/com/anilallewar/microservices/task/config/OAuthClientConfiguration.java:29"
+   ],
+   "reason": "CommentsService uses the OAuth2RestTemplate to GET http://comments-webservice/comments/{taskId}, using the Eureka service id.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->auth_server",
+   "status": "supported",
+   "type": "gateway_route",
+   "condition": null,
+   "evidence": [
+    "microservices-basics-cloud-config/api-gateway.yml:82",
+    "microservices-basics-cloud-config/api-gateway.yml:83",
+    "microservices-basics-cloud-config/api-gateway.yml:85"
+   ],
+   "reason": "The Zuul route 'user' maps /userauth/** to serviceId auth-server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_webservice->zipkin_tracing",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/user-webservice/build.gradle:69",
+    "microservices-basics-cloud-config/user-webservice.yml:11",
+    "microservices-basics-cloud-config/user-webservice.yml:12"
+   ],
+   "reason": "The user service depends on spring-cloud-starter-zipkin. Its config sets spring.zipkin.baseUrl.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "webservice_registry->zipkin_tracing",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/webservice-registry/build.gradle:56",
+    "microservices-basics-cloud-config/webservice-registry.yml:1"
+   ],
+   "reason": "The registry has no zipkin or sleuth dependency, and its config has no zipkin settings.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "comments_webservice->webservice_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/comments-webservice/src/main/java/com/anilallewar/microservices/comments/CommentsApplication.java:29",
+    "app/comments-webservice/build.gradle:73",
+    "microservices-basics-cloud-config/comments-webservice.yml:7"
+   ],
+   "reason": "The comments service is an Eureka client, and its config gives the Eureka defaultZone URL.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "comments_webservice->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/comments-webservice/src/main/resources/bootstrap.yml:5",
+    "app/comments-webservice/src/main/resources/bootstrap.yml:11",
+    "microservices-basics-cloud-config/comments-webservice.yml:1"
+   ],
+   "reason": "The comments service's bootstrap.yml sets spring.cloud.config.uri to the config server. The config repo has a comments-webservice.yml for it.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_server->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/auth-server/src/main/resources/bootstrap.yml:3",
+    "app/auth-server/src/main/resources/bootstrap.yml:6",
+    "microservices-basics-cloud-config/auth-server.yml:1"
+   ],
+   "reason": "The auth server's bootstrap.yml sets spring.cloud.config.uri to the config server. The config repo has an auth-server.yml for it.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->task_webservice",
+   "status": "supported",
+   "type": "gateway_route",
+   "condition": null,
+   "evidence": [
+    "microservices-basics-cloud-config/api-gateway.yml:77",
+    "microservices-basics-cloud-config/api-gateway.yml:78",
+    "microservices-basics-cloud-config/api-gateway.yml:80",
+    "app/api-gateway/src/main/java/com/anilallewar/microservices/gateway/GatewayApplication.java:48"
+   ],
+   "reason": "A Zuul route maps /task-service/** to serviceId task-webservice. @EnableZuulProxy is on the gateway.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.23987609999999998,
+   59
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+You are checking an existing software architecture diagram of a microservice system against the source code and configuration in the current working directory (it may contain the application and, in a sibling folder, its configuration repository). Use your tools to read the code and configuration before answering.
+
+Convention: an edge A->B means A calls or depends on B at runtime (for data stores: A reads/writes B).
+
+For EACH edge A->B below, do NOT decide whether the edge is right or wrong. Instead, find how (if at all) A connects to B, and report the connection TYPE. Pick the first type in this list that applies:
+- "service_call": code or configuration of A names B and calls it: HTTP client (Feign client, RestTemplate/WebClient with B's URL or service id), RPC/gRPC stub, websocket.
+- "gateway_route": A is an API gateway/proxy and a route to B is declared in A's code or configuration (route entry, path mapping, service id).
+- "infrastructure": A is a client of infrastructure component B (service registry such as Eureka/Consul, config server, tracing/Zipkin, admin/monitoring server, log collector), shown by a dependency plus configuration or annotation that points to B.
+- "datastore": A connects to database, cache, search engine or storage B (datasource URL, driver/repository configuration, client bean).
+- "messaging": A publishes to or consumes from broker B, or reaches B through a broker, shown by a named topic/queue/exchange or binding.
+- "external": one side is outside the code (end user, browser, external website or API, git repository) and code/configuration shows the interaction (for example a config server's git uri, a UI calling A).
+- "implicit": the connection exists only through framework default behaviour and NO line of code or configuration names B (for example a gateway that proxies every registered service by default).
+- "reverse": B depends on A, but A does not depend on B.
+- "none": you find no connection between A and B.
+- "no_code": neither A nor B has code or configuration in this workspace, so the edge cannot be checked here.
+
+Also report "condition": null if the connection exists in the default configuration; otherwise a short text saying what must be enabled (non-default profile, property, optional module).
+
+Give evidence as file:line locations that you actually opened, covering each step of the connection (for example the client interface naming B and the configuration giving B's address). Give one short reason.
+
+Answer with ONLY this JSON, no other text:
+{"edges":[{"edge":"A->B","type":"service_call|gateway_route|infrastructure|datastore|messaging|external|implicit|reverse|none|no_code","condition":null,"evidence":["path:line"],"reason":"..."}]}
+
+Diagram (components with their directory or kind, then edges):

@@ -1,0 +1,355 @@
+{
+ "app": "fernandoabcampos_spring-netflix-oss-microservices",
+ "cfg": "cu",
+ "round": 2,
+ "edges": [
+  {
+   "edge": "card_statement_composite->card_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/card-statement-composite/src/main/java/com/spring/netflix/oss/microservices/service/CardClient.java:5"
+   ],
+   "reason": "@FeignClient(name=\"card-service\") is enabled by @EnableFeignClients.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "turbine->monitor_dashboard",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/turbine/src/main/java/com/spring/netflix/oss/microservices/TurbineApplication.java:9",
+    "app/monitor-dashboard/pom.xml:35"
+   ],
+   "reason": "Turbine has no call to the dashboard. The dashboard is the consumer of Turbine's stream, so any dependency runs the other way.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "monitor_dashboard->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/monitor-dashboard/pom.xml:39",
+    "app/monitor-dashboard/src/main/resources/bootstrap.yml:5"
+   ],
+   "reason": "It has the config starter and spring.cloud.config.uri is set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "card_statement_composite->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/card-statement-composite/pom.xml:31",
+    "app/card-statement-composite/src/main/resources/bootstrap.yml:5"
+   ],
+   "reason": "It has the config starter and spring.cloud.config.uri is set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "statement_service->card_service",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/statement-service/src/main/java/com/spring/netflix/oss/microservices/api/StatementServiceController.java"
+   ],
+   "reason": "The service has no Feign client, RestTemplate or reference to card-service.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "edge_server->discovery_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/edge-server/src/main/java/com/spring/netflix/oss/microservices/EdgeServerApplication.java:9",
+    "app/edge-server/pom.xml:35"
+   ],
+   "reason": "@EnableDiscoveryClient plus the Eureka client starter.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "statement_service->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/statement-service/pom.xml:31",
+    "app/statement-service/src/main/resources/bootstrap.yml:5"
+   ],
+   "reason": "It has the config starter and spring.cloud.config.uri is set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "card_service->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/card-service/pom.xml:31",
+    "app/card-service/src/main/resources/bootstrap.yml:5"
+   ],
+   "reason": "It has the config starter and spring.cloud.config.uri is set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "edge_server->card_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/edge-server/src/main/java/com/spring/netflix/oss/microservices/EdgeServerApplication.java:10",
+    "app/edge-server/pom.xml:39"
+   ],
+   "reason": "@EnableZuulProxy with Eureka discovery routes to registered services by default. No explicit route is defined in this repo, because routes would come from the external config repo.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "discovery_service->rabbitmq",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/discovery-service/pom.xml:31",
+    "app/discovery-service/pom.xml:35"
+   ],
+   "reason": "The pom has no AMQP or bus dependency, and docker-compose.yml does not link rabbitmq for discovery-service.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "turbine->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/turbine/pom.xml:53",
+    "app/turbine/src/main/resources/bootstrap.yml:5"
+   ],
+   "reason": "It has the config starter and spring.cloud.config.uri is set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "turbine->discovery_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/turbine/src/main/java/com/spring/netflix/oss/microservices/TurbineApplication.java:10",
+    "app/turbine/pom.xml:49"
+   ],
+   "reason": "@EnableEurekaClient plus the Eureka starter.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "statement_service->monitor_dashboard",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/statement-service/pom.xml:31",
+    "app/statement-service/pom.xml:35"
+   ],
+   "reason": "statement-service has no Hystrix or bus dependency and no reference to the dashboard.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "edge_server->card_statement_composite",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/edge-server/src/main/java/com/spring/netflix/oss/microservices/EdgeServerApplication.java:10"
+   ],
+   "reason": "Zuul with discovery routes to all registered services, including the composite, by default.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "edge_server->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/edge-server/pom.xml:31",
+    "app/edge-server/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "It has the config starter and spring.cloud.config.uri is set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "turbine->card_statement_composite",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/turbine/src/main/java/com/spring/netflix/oss/microservices/TurbineApplication.java:9",
+    "app/card-statement-composite/pom.xml:55"
+   ],
+   "reason": "Turbine uses @EnableTurbineAmqp, so it receives Hystrix streams through RabbitMQ and makes no direct call to the composite.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "edge_server->statement_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/edge-server/src/main/java/com/spring/netflix/oss/microservices/EdgeServerApplication.java:10"
+   ],
+   "reason": "Zuul with discovery routes to all registered services by default.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_server->github_repository",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/application.yml:11"
+   ],
+   "reason": "The git backend uri is https://github.com/fernandoabcampos/microservices-config.git.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "monitor_dashboard->discovery_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/monitor-dashboard/src/main/java/com/spring/netflix/oss/microservices/MonitorDashboardApplication.java:12",
+    "app/monitor-dashboard/pom.xml:43"
+   ],
+   "reason": "@EnableDiscoveryClient plus the Eureka starter.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "card_service->discovery_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/card-service/src/main/java/com/spring/netflix/oss/microservices/CardServiceApplication.java:8",
+    "app/card-service/pom.xml:35"
+   ],
+   "reason": "@EnableDiscoveryClient plus the Eureka starter.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "card_statement_composite->discovery_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/card-statement-composite/src/main/java/com/spring/netflix/oss/microservices/CardStatementCompositeApplication.java:10"
+   ],
+   "reason": "@EnableEurekaClient.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "card_statement_composite->statement_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/card-statement-composite/src/main/java/com/spring/netflix/oss/microservices/service/StatementClient.java:5"
+   ],
+   "reason": "@FeignClient(name=\"statement-service\").",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user->edge_server",
+   "status": "no_code",
+   "type": null,
+   "condition": null,
+   "evidence": [],
+   "reason": "The user is an external actor with no code in the repo. The edge server is the Zuul entry point and exposes port 8765 in docker-compose.yml.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "turbine->rabbitmq",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/turbine/pom.xml:43",
+    "app/turbine/src/main/java/com/spring/netflix/oss/microservices/TurbineApplication.java:9"
+   ],
+   "reason": "The turbine-amqp starter and @EnableTurbineAmqp consume the Hystrix stream from RabbitMQ. docker-compose.yml also links rabbitmq.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "statement_service->discovery_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/statement-service/src/main/java/com/spring/netflix/oss/microservices/StatementServiceApplication.java:8",
+    "app/statement-service/pom.xml:35"
+   ],
+   "reason": "@EnableDiscoveryClient plus the Eureka starter.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "card_statement_composite->rabbitmq",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/card-statement-composite/pom.xml:51",
+    "app/card-statement-composite/pom.xml:55"
+   ],
+   "reason": "spring-cloud-starter-bus-amqp and spring-cloud-netflix-hystrix-amqp publish Hystrix metrics to RabbitMQ.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "discovery_service->config_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/discovery-service/pom.xml:31",
+    "app/discovery-service/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "It has the config starter and spring.cloud.config.uri is set.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.1126415,
+   29
+  ]
+ ]
+}

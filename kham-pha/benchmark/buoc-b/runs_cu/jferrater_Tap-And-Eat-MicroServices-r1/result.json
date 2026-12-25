@@ -1,0 +1,269 @@
+{
+ "app": "jferrater_Tap-And-Eat-MicroServices",
+ "cfg": "cu",
+ "round": 1,
+ "edges": [
+  {
+   "edge": "account_service->config_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/AccountService/src/main/resources/bootstrap.yml:5",
+    "app/AccountService/pom.xml:27"
+   ],
+   "reason": "bootstrap.yml sets spring.cloud.config.uri and the pom includes spring-cloud-starter-config. The URI is port 8888, which is the discovery service's port, not the config service's 8167.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "price_service->store_service",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/PriceService/src/main/java/com/github/joffryferrater/priceservice/PriceServiceApplication.java:14"
+   ],
+   "reason": "PriceService has no Feign client, RestTemplate or other call to StoreService. It only has models and a repository.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "foodtray_service->item_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/repository/ItemServiceRepository.java:15",
+    "app/FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/FoodTrayServiceApplication.java:21"
+   ],
+   "reason": "@FeignClient(\"ITEM-SERVICE\") is enabled by @EnableFeignClients.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "item_service->config_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/ItemService/src/main/resources/bootstrap.yml:5",
+    "app/ItemService/pom.xml:27"
+   ],
+   "reason": "bootstrap.yml sets the config URI and the pom includes the config starter.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "customer_service->discovery_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/CustomerService/src/main/java/com/github/joffryferrater/customerservice/CustomerServiceApplication.java:13",
+    "app/CustomerService/src/main/resources/application.yml:6"
+   ],
+   "reason": "@EnableDiscoveryClient plus eureka defaultZone pointing at the discovery service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "account_service->discovery_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/AccountService/src/main/java/com/github/joffryferrater/accountservice/AccountServiceApplication.java:20",
+    "app/AccountService/src/main/resources/application.yml:5"
+   ],
+   "reason": "@EnableDiscoveryClient plus eureka defaultZone.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "store_service->discovery_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/StoreService/src/main/java/com/github/joffryferrater/storeservice/StoreServiceApplication.java:13",
+    "app/StoreService/src/main/resources/application.yml:5"
+   ],
+   "reason": "@EnableDiscoveryClient plus eureka defaultZone.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "foodtray_service->config_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/FoodTrayService/src/main/resources/bootstrap.yml:5",
+    "app/FoodTrayService/pom.xml:27"
+   ],
+   "reason": "bootstrap.yml sets the config URI and the pom includes the config starter.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "price_service->discovery_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/PriceService/src/main/java/com/github/joffryferrater/priceservice/PriceServiceApplication.java:14",
+    "app/PriceService/src/main/resources/application.yml:5"
+   ],
+   "reason": "@EnableDiscoveryClient plus eureka defaultZone.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "customer_service->store_service",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/CustomerService/src/main/java/com/github/joffryferrater/customerservice/CustomerServiceApplication.java:13"
+   ],
+   "reason": "CustomerService has no client code that calls StoreService. It only has models and a repository.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "customer_service->account_service",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/CustomerService/src/main/java/com/github/joffryferrater/customerservice/CustomerServiceApplication.java:13"
+   ],
+   "reason": "CustomerService has no client code that calls AccountService.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "config_service->github_repository",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/ConfigService/src/main/resources/application.yml:12"
+   ],
+   "reason": "The config server's git backend URI is https://github.com/jferrater/ConfigData.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "foodtray_service->price_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/repository/PriceServiceRepository.java:15",
+    "app/FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/FoodTrayServiceApplication.java:21"
+   ],
+   "reason": "@FeignClient(\"PRICE-SERVICE\") is enabled by @EnableFeignClients.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "config_service->discovery_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/ConfigService/src/main/java/com/github/joffry/ferrater/configservice/ConfigServiceApplication.java:15",
+    "app/ConfigService/src/main/resources/application.yml:5"
+   ],
+   "reason": "@EnableDiscoveryClient plus eureka defaultZone.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "customer_service->config_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/CustomerService/src/main/resources/bootstrap.yml:8",
+    "app/CustomerService/pom.xml:28"
+   ],
+   "reason": "bootstrap.yml sets the config URI and the pom includes the config starter.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "store_service->config_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/StoreService/src/main/resources/bootstrap.yml:7",
+    "app/StoreService/pom.xml:27"
+   ],
+   "reason": "bootstrap.yml sets the config URI and the pom includes the config starter.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "account_service->item_service",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/AccountService/src/main/java/com/github/joffryferrater/accountservice/AccountServiceApplication.java:20"
+   ],
+   "reason": "AccountService has no client code that calls ItemService.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "price_service->config_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/PriceService/src/main/resources/bootstrap.yml:4",
+    "app/PriceService/pom.xml:27"
+   ],
+   "reason": "bootstrap.yml sets the config URI and the pom includes the config starter.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "foodtray_service->discovery_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/FoodTrayService/src/main/java/com/github/joffryferrater/foodtrayservice/FoodTrayServiceApplication.java:16",
+    "app/FoodTrayService/src/main/resources/application.yml:5"
+   ],
+   "reason": "@EnableDiscoveryClient plus eureka defaultZone. The Feign clients also resolve their targets through Eureka.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "item_service->discovery_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/ItemService/src/main/java/com/github/joffryferrater/itemservice/ItemServiceApplication.java:22",
+    "app/ItemService/src/main/resources/application.yml:5"
+   ],
+   "reason": "@EnableDiscoveryClient plus eureka defaultZone.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.09263489999999999,
+   20
+  ]
+ ]
+}

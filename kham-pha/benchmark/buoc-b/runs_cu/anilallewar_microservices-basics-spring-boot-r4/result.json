@@ -1,0 +1,379 @@
+{
+ "app": "anilallewar_microservices-basics-spring-boot",
+ "cfg": "cu",
+ "round": 4,
+ "edges": [
+  {
+   "edge": "zipkin_tracing->configserver",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/zipkin-server/build.gradle:58",
+    "app/zipkin-server/src/main/resources/bootstrap.yml:9"
+   ],
+   "reason": "The zipkin server includes spring-cloud-starter-config. Its bootstrap.yml sets the config uri to http://localhost:8888.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_server->mysqldb",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/auth-server/build.gradle:70",
+    "app/auth-server/build.gradle:71",
+    "app/auth-server/src/main/java/com/anilallewar/microservices/auth/config/OAuthServerConfiguration.java:79"
+   ],
+   "reason": "The auth server uses JPA and the MySQL connector. It injects a DataSource for the JDBC client store and JDBC user authentication. The JDBC URL itself is in external config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->user_webservice",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/java/com/anilallewar/microservices/gateway/GatewayApplication.java:47",
+    "app/api-gateway/src/main/java/com/anilallewar/microservices/gateway/GatewayApplication.java:48"
+   ],
+   "reason": "@EnableZuulProxy with @EnableEurekaClient routes to registered services such as user-webservice. The explicit routes are in external config, not in this repo.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "webservice_registry->configserver",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/webservice-registry/build.gradle:54",
+    "app/webservice-registry/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "The registry uses starter-config and points its config uri at the config server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->webservice_registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/java/com/anilallewar/microservices/gateway/GatewayApplication.java:47",
+    "app/api-gateway/build.gradle:78"
+   ],
+   "reason": "The gateway is a Eureka client.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->webservice_registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/task-webservice/src/main/java/com/anilallewar/microservices/task/TaskApplication.java:39",
+    "app/task-webservice/build.gradle:69"
+   ],
+   "reason": "The task service is annotated @EnableEurekaClient.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "configserver->github_repository",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/application.yml:6"
+   ],
+   "reason": "The config server's git uri is https://github.com/anilallewar/microservices-basics-cloud-config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "web_portal->configserver",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/web-portal/build.gradle:64",
+    "app/web-portal/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "The portal uses starter-config and sets the config uri to localhost:8888.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->zipkin_tracing",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/build.gradle:81"
+   ],
+   "reason": "The gateway includes spring-cloud-starter-zipkin, so it reports spans to the zipkin server. The zipkin URL is resolved through discovery or external config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "web_portal->auth_server",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/web-portal/src/main/java/com/anilallewar/microservices/portal/PortalApplication.java:30",
+    "app/web-portal/src/main/resources/static/js/app/services/dataservice.js:17"
+   ],
+   "reason": "The portal has no OAuth2 client or SSO annotation. Its JS only calls relative paths such as /api/loggedinuser/me, which go through the gateway, so there is no direct call to the auth server.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "comments_webservice->zipkin_tracing",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/comments-webservice/build.gradle:79"
+   ],
+   "reason": "The comments service includes starter-zipkin.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->configserver",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/build.gradle:66",
+    "app/api-gateway/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "The gateway uses starter-config with the config uri set to localhost:8888.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "web_portal->task_webservice",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/web-portal/src/main/resources/static/js/app/services/dataservice.js:15"
+   ],
+   "reason": "The portal's JS calls the relative path /task-service/, which is served by the same origin or the gateway. No direct call to the task service appears in the portal's Java code or config.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "user_webservice->webservice_registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java:31"
+   ],
+   "reason": "The user service is annotated @EnableEurekaClient.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_webservice->auth_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/user-webservice/src/main/java/com/anilallewar/microservices/user/UserApplication.java:32",
+    "app/user-webservice/src/main/java/com/anilallewar/microservices/user/config/security/ResourceServerConfiguration.java:27"
+   ],
+   "reason": "The user service is an OAuth2 resource server and client that validates tokens issued by the auth server. The auth server URL or key is in external config, so this is a weak inference.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "web_portal->webservice_registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/web-portal/src/main/java/com/anilallewar/microservices/portal/PortalApplication.java:30"
+   ],
+   "reason": "The portal is annotated @EnableEurekaClient.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->configserver",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/task-webservice/build.gradle:57",
+    "app/task-webservice/src/main/resources/bootstrap.yml:11"
+   ],
+   "reason": "The task service uses starter-config with the config uri set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->zipkin_tracing",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/task-webservice/build.gradle:77"
+   ],
+   "reason": "The task service includes starter-zipkin.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_webservice->configserver",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/user-webservice/build.gradle:56",
+    "app/user-webservice/src/main/resources/bootstrap.yml:9"
+   ],
+   "reason": "The user service uses starter-config with the config uri set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->auth_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/task-webservice/src/main/java/com/anilallewar/microservices/task/config/OAuthClientConfiguration.java:40",
+    "app/task-webservice/src/main/java/com/anilallewar/microservices/task/TaskApplication.java:41"
+   ],
+   "reason": "The task service is a resource server. Its OAuth2RestTemplate uses the access token URI /userauth/oauth/token on the load-balanced auth server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_server->webservice_registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/auth-server/src/main/java/com/anilallewar/microservices/auth/AuthServerApplication.java:21"
+   ],
+   "reason": "The auth server is annotated @EnableEurekaClient.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->comments_webservice",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/task-webservice/src/main/java/com/anilallewar/microservices/task/apis/CommentsService.java:93"
+   ],
+   "reason": "The task service calls http://comments-webservice/comments/{taskId} through a load-balanced RestTemplate, wrapped in Hystrix.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->auth_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/java/com/anilallewar/microservices/gateway/security/WebSecurityConfiguration.java:21",
+    "app/api-gateway/src/main/java/com/anilallewar/microservices/gateway/config/swagger/SwaggerDocumentationConfiguration.java:19"
+   ],
+   "reason": "The gateway uses @EnableOAuth2Sso against the auth server. It also routes the swagger docs path /userauth/v2/api-docs to the auth server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_webservice->zipkin_tracing",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/user-webservice/build.gradle:69"
+   ],
+   "reason": "The user service includes starter-zipkin.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "webservice_registry->zipkin_tracing",
+   "status": "not_supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/webservice-registry/build.gradle:54"
+   ],
+   "reason": "The registry's dependencies are starter-config, actuator and eureka-server. It has no zipkin dependency.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "comments_webservice->webservice_registry",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/comments-webservice/src/main/java/com/anilallewar/microservices/comments/CommentsApplication.java:29"
+   ],
+   "reason": "The comments service is annotated @EnableEurekaClient.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "comments_webservice->configserver",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/comments-webservice/build.gradle:63",
+    "app/comments-webservice/src/main/resources/bootstrap.yml:11"
+   ],
+   "reason": "The comments service uses starter-config with the config uri set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_server->configserver",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/auth-server/build.gradle:56",
+    "app/auth-server/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "The auth server uses starter-config with the config uri set.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->task_webservice",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/java/com/anilallewar/microservices/gateway/GatewayApplication.java:48"
+   ],
+   "reason": "Zuul proxy with Eureka routes to task-webservice. The explicit routes are in external config.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.17031590000000002,
+   43
+  ]
+ ]
+}

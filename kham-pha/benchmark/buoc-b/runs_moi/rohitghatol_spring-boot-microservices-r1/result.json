@@ -1,0 +1,354 @@
+{
+ "app": "rohitghatol_spring-boot-microservices",
+ "cfg": "moi",
+ "round": 1,
+ "edges": [
+  {
+   "edge": "comments_webservice->auth_server",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "sample-config/comments-webservice.yml:10",
+    "sample-config/comments-webservice.yml:19",
+    "app/comments-webservice/src/main/java/com/rohitghatol/microservices/comments/config/CommentsConfiguration.java:20"
+   ],
+   "reason": "The comments resource server validates tokens by calling the auth server's /me endpoint, set in spring.oauth2.resource.userInfoUri.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/task-webservice/src/main/resources/bootstrap.yml:11"
+   ],
+   "reason": "bootstrap.yml sets spring.cloud.config.uri to the config server at localhost:8888.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "bootstrap.yml sets spring.cloud.config.uri to the config server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_webservice->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/user-webservice/src/main/resources/bootstrap.yml:11"
+   ],
+   "reason": "bootstrap.yml sets spring.cloud.config.uri to the config server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_webservice->webservice_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/user-webservice/src/main/java/com/rohitghatol/microservices/user/Application.java:39",
+    "sample-config/user-webservice.yml:4-7"
+   ],
+   "reason": "@EnableEurekaClient plus eureka.client.serviceUrl.defaultZone pointing to the registry on port 8761.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_server->webservice_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/auth-server/src/main/java/com/rohitghatol/microservice/auth/Application.java:26",
+    "sample-config/auth-server.yml:7-10"
+   ],
+   "reason": "@EnableEurekaClient plus a Eureka defaultZone in the config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->auth_server",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/task-webservice/src/main/java/com/rohitghatol/microservices/task/config/OAuthClientConfiguration.java:24-52",
+    "sample-config/task-webservice.yml:19",
+    "sample-config/task-webservice.yml:22-23"
+   ],
+   "reason": "The OAuth2RestTemplate uses the auth server's token and authorize URIs, and userInfoUri points to its /me endpoint.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "web_portal->comments_webservice",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/web-portal/public/js/app/services/dataservice.js:13-17"
+   ],
+   "reason": "The portal's JS calls only /api/user, /api/task and /api/loggedinuser through the gateway. Nothing in the portal names comments.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "web_portal->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/web-portal/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "bootstrap.yml sets spring.cloud.config.uri to the config server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->web_portal",
+   "status": "supported",
+   "type": "gateway_route",
+   "condition": null,
+   "evidence": [
+    "sample-config/api-gateway.yml:22",
+    "app/api-gateway/src/main/java/com/rohitghatol/microservice/gateway/Application.java:51"
+   ],
+   "reason": "The Zuul route 'web-portal: /**' is declared in the config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->auth_server",
+   "status": "supported",
+   "type": "gateway_route",
+   "condition": null,
+   "evidence": [
+    "sample-config/api-gateway.yml:23-26",
+    "sample-config/api-gateway.yml:6-9"
+   ],
+   "reason": "The Zuul route 'user' maps /api/loggedinuser/** to the auth server's URL. The gateway also uses the auth server for its OAuth2 SSO.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "comments_webservice->webservice_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/comments-webservice/src/main/java/com/rohitghatol/microservices/comments/Application.java:40",
+    "sample-config/comments-webservice.yml:4-7"
+   ],
+   "reason": "@EnableEurekaClient plus a Eureka defaultZone in the config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "comments_webservice->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/comments-webservice/src/main/resources/bootstrap.yml:11"
+   ],
+   "reason": "bootstrap.yml sets spring.cloud.config.uri to the config server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->database_auth_server",
+   "status": "supported",
+   "type": "datastore",
+   "condition": null,
+   "evidence": [
+    "sample-config/api-gateway.yml:63-67"
+   ],
+   "reason": "The gateway config defines a datasource, jdbc:mysql://localhost:3306/auth with root and a plaintext password, for the shared token store. I did not check that the gateway's build.gradle includes the JDBC dependencies.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "web_portal->webservice_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/web-portal/src/main/java/com/rohitghatol/microservices/portal/Application.java:33",
+    "sample-config/web-portal.yml:4-7"
+   ],
+   "reason": "@EnableEurekaClient plus a Eureka defaultZone in the config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "configserver->github_repository",
+   "status": "supported",
+   "type": "external",
+   "condition": null,
+   "evidence": [
+    "app/config-server/src/main/resources/application.yml:6"
+   ],
+   "reason": "spring.cloud.config.server.git.uri is https://github.com/anilallewar/sample-config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->user_webservice",
+   "status": "not_supported",
+   "type": "none",
+   "condition": null,
+   "evidence": [
+    "app/task-webservice/src/main/java/com/rohitghatol/microservices/task/apis/CommentsService.java:71"
+   ],
+   "reason": "The task service's only outbound service call is to comments-webservice. Nothing in it references the user service.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "api_gateway->comments_webservice",
+   "status": "implicit",
+   "type": "implicit",
+   "condition": null,
+   "evidence": [
+    "sample-config/api-gateway.yml:19-26",
+    "app/api-gateway/src/main/java/com/rohitghatol/microservice/gateway/Application.java:51"
+   ],
+   "reason": "No route names comments-webservice. @EnableZuulProxy with Eureka would only proxy it by default service-id routing.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "auth_server->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/auth-server/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "bootstrap.yml sets spring.cloud.config.uri to the config server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "webservice_registry->configserver",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/webservice-registry/src/main/resources/bootstrap.yml:6"
+   ],
+   "reason": "bootstrap.yml sets spring.cloud.config.uri to the config server.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_server->database_auth_server",
+   "status": "supported",
+   "type": "datastore",
+   "condition": null,
+   "evidence": [
+    "sample-config/auth-server.yml:19-23",
+    "sample-config/auth-server.yml:25-29"
+   ],
+   "reason": "The datasource is jdbc:mysql://localhost:3306/auth with a MySQL dialect and JPA, used for the OAuth token store.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->webservice_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/task-webservice/src/main/java/com/rohitghatol/microservices/task/Application.java:46",
+    "sample-config/task-webservice.yml:4-7"
+   ],
+   "reason": "@EnableEurekaClient plus a Eureka defaultZone in the config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->webservice_registry",
+   "status": "supported",
+   "type": "infrastructure",
+   "condition": null,
+   "evidence": [
+    "app/api-gateway/src/main/java/com/rohitghatol/microservice/gateway/Application.java:52",
+    "sample-config/api-gateway.yml:28-31"
+   ],
+   "reason": "@EnableEurekaClient plus a Eureka defaultZone in the config.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->task_webservice",
+   "status": "supported",
+   "type": "gateway_route",
+   "condition": null,
+   "evidence": [
+    "sample-config/api-gateway.yml:21"
+   ],
+   "reason": "The Zuul route 'task-webservice: /api/task/**' is declared.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "task_webservice->comments_webservice",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "app/task-webservice/src/main/java/com/rohitghatol/microservices/task/apis/CommentsService.java:71"
+   ],
+   "reason": "A RestTemplate calls http://comments-webservice/comments/{taskId}, using the service id. I did not open the file to confirm the template is @LoadBalanced.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "user_webservice->auth_server",
+   "status": "supported",
+   "type": "service_call",
+   "condition": null,
+   "evidence": [
+    "sample-config/user-webservice.yml:10",
+    "sample-config/user-webservice.yml:19",
+    "app/user-webservice/src/main/java/com/rohitghatol/microservices/user/config/UserConfiguration.java:20"
+   ],
+   "reason": "The user resource server validates tokens by calling the auth server's /me endpoint, set in userInfoUri.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "api_gateway->user_webservice",
+   "status": "supported",
+   "type": "gateway_route",
+   "condition": null,
+   "evidence": [
+    "sample-config/api-gateway.yml:20"
+   ],
+   "reason": "The Zuul route 'user-webservice: /api/user/**' is declared.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.152065,
+   35
+  ]
+ ]
+}

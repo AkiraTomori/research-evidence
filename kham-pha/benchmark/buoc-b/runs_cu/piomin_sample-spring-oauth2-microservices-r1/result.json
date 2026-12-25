@@ -1,0 +1,133 @@
+{
+ "app": "piomin_sample-spring-oauth2-microservices",
+ "cfg": "cu",
+ "round": 1,
+ "edges": [
+  {
+   "edge": "user->gateway_server",
+   "status": "no_code",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/gateway/src/main/resources/application.yml:2"
+   ],
+   "reason": "The user is an external actor with no code in the repo. The gateway does expose the entry port 8765, but there is no user code to check.",
+   "by": "agent lần 1",
+   "keep": false
+  },
+  {
+   "edge": "account_service->auth_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/account/src/main/resources/application.yml:19",
+    "app/account/src/main/java/pl/piomin/services/account/AccountService.java:10"
+   ],
+   "reason": "@EnableResourceServer with security.oauth2.resource.userInfoUri makes account-service validate tokens by calling the auth server's /user endpoint. The URI uses port 9998, while auth-server defaults to 9999, so it needs correcting to work as written.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "gateway_server->auth_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/gateway/src/main/resources/application.yml:18",
+    "app/gateway/src/main/resources/application.yml:21",
+    "app/gateway/src/main/resources/application.yml:43"
+   ],
+   "reason": "The Zuul route /uaa/** has serviceId auth-server, so the gateway proxies to it. The gateway also uses the OAuth2 SSO/userInfo settings.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "gateway_server->account_service",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/gateway/src/main/resources/application.yml:22",
+    "app/gateway/src/main/resources/application.yml:25"
+   ],
+   "reason": "The Zuul route /account/** has serviceId account-service.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_server->database_auth_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/auth/src/main/java/pl/piomin/services/auth/AuthServer.java:22",
+    "app/auth/src/main/java/pl/piomin/services/auth/AuthServer.java:37",
+    "app/auth/src/main/resources/application.yml:8"
+   ],
+   "reason": "A DataSource bean points at MySQL with plaintext credentials (default/default), and @EnableJdbcHttpSession stores sessions in it. The JdbcTokenStore in OAuth2Config.java is commented out.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "gateway_server->discovery_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/gateway/src/main/java/pl/piomin/services/gateway/GatewayServer.java:17",
+    "app/gateway/src/main/resources/application.yml:31"
+   ],
+   "reason": "@EnableDiscoveryClient with the Eureka defaultZone http://localhost:8761/eureka/. The gateway only fetches the registry, because registerWithEureka is false.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "auth_server->discovery_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/auth/src/main/java/pl/piomin/services/auth/AuthServer.java:20",
+    "app/auth/src/main/resources/application.yml:30"
+   ],
+   "reason": "@EnableDiscoveryClient with a Eureka defaultZone pointing at localhost:8761.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "account_service->discovery_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/account/src/main/java/pl/piomin/services/account/AccountService.java:9",
+    "app/account/src/main/resources/application.yml:24"
+   ],
+   "reason": "@EnableDiscoveryClient with a Eureka defaultZone pointing at localhost:8761.",
+   "by": "agent lần 1",
+   "keep": true
+  },
+  {
+   "edge": "gateway_server->database_gateway_server",
+   "status": "supported",
+   "type": null,
+   "condition": null,
+   "evidence": [
+    "app/gateway/src/main/java/pl/piomin/services/gateway/GatewayServer.java:18",
+    "app/gateway/src/main/java/pl/piomin/services/gateway/GatewayServer.java:27",
+    "app/gateway/src/main/resources/application.yml:8"
+   ],
+   "reason": "A DataSource bean points at MySQL with plaintext credentials (default/default), and @EnableJdbcHttpSession stores sessions in it.",
+   "by": "agent lần 1",
+   "keep": true
+  }
+ ],
+ "log": [
+  [
+   "lần 1",
+   0.0722756,
+   20
+  ]
+ ]
+}
