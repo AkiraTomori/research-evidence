@@ -463,7 +463,7 @@ Kết luận theo luật: ✅ đạt. Trong 20 lượt, MVP đề xuất 631 qua
 
 Đạt theo luật, nhưng luật đo chưa đúng thứ cần đo:
 - 📝 Ngưỡng 3% chỉ là điều kiện để có cái mà đo; bỏ nhầm 0/540 phần lớn được bảo đảm bởi bước quét trước.
-- 📝 Phân tích sau (chỉ để đọc): 61/101 mũi tên "không căn cứ" là quan hệ có thật khi chạy, chủ yếu qua interface (controller gọi interface, mũi tên vẽ tới bản `Impl`). Vì vậy 85% "gỡ được" có lẫn việc bỏ mũi tên đúng theo nghĩa runtime.
+- 📝 Phân tích sau (chỉ để đọc): nhiều mũi tên "không căn cứ" là quan hệ có thật khi chạy (ước lượng theo đồ thị Spoon 61/101; nhãn tay ở Mục 5.11 hiệu chỉnh còn 30 đúng khi chạy, thêm 9 tùy cấu hình), chủ yếu qua interface (controller gọi interface, mũi tên vẽ tới bản `Impl`). Vì vậy 85% "gỡ được" có lẫn việc bỏ mũi tên đúng theo nghĩa runtime.
 - ✅ Có mũi tên sai thật: kiểm tay 12 mũi tên không có đường nối nào, khoảng 4 sai rõ, phần lớn là nhầm sang class tên gần giống (`StatusUpdater` dùng `InstanceRepository`, sơ đồ vẽ `InstanceRegistry`). Mẫu nhỏ, chưa suy ra tỉ lệ.
 - 📝 Công cụ lúc giữ lúc bỏ mũi tên qua interface (giữ 96/170 lượt). Nhóm chưa chốt quy ước cho loại mũi tên này.
 
