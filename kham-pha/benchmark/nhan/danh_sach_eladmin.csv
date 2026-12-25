@@ -1,0 +1,17 @@
+canh,file_A,file_B
+AliPayService->AliPayRepository,eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/AliPayService.java,eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/repository/AliPayRepository.java
+EmailService->EmailRepository,eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/EmailService.java,eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/repository/EmailRepository.java
+GeneratorService->ColumnInfoRepository,eladmin/eladmin-modules/eladmin-gen/src/main/java/vip/eladmin/gen/service/GeneratorService.java,eladmin/eladmin-modules/eladmin-gen/src/main/java/vip/eladmin/gen/repository/ColumnInfoRepository.java
+GeneratorService->GenUtil,eladmin/eladmin-modules/eladmin-gen/src/main/java/vip/eladmin/gen/service/GeneratorService.java,eladmin/eladmin-modules/eladmin-gen/src/main/java/vip/eladmin/gen/utils/GenUtil.java
+JwtUserDto->SysLogService,eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/resp/JwtUserDto.java,eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/SysLogService.java
+LocalStorageController->LocalStorageServiceImpl,eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/controller/LocalStorageController.java,eladmin/eladmin-modules/eladmin-tools/src/main/java/vip/eladmin/tools/service/impl/LocalStorageServiceImpl.java
+LogAspect->SysLogService,eladmin/eladmin-common/src/main/java/vip/eladmin/common/aspect/LogAspect.java,eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/SysLogService.java
+MenuDto->Menu,eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/resp/MenuDto.java,eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/entity/Menu.java
+MenuDto->MenuVo,eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/resp/MenuDto.java,eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/resp/MenuVo.java
+MenuVo->MenuDto,eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/resp/MenuVo.java,eladmin/eladmin-system/src/main/java/vip/eladmin/system/model/resp/MenuDto.java
+RoleService->RoleMapper,eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/RoleService.java,eladmin/eladmin-system/src/main/java/vip/eladmin/system/convert/RoleMapper.java
+RoleService->RoleRepository,eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/RoleService.java,eladmin/eladmin-system/src/main/java/vip/eladmin/system/repository/RoleRepository.java
+RoleService->RoleSmallMapper,eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/RoleService.java,eladmin/eladmin-system/src/main/java/vip/eladmin/system/convert/RoleSmallMapper.java
+RoleService->UserCacheManager,eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/RoleService.java,eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/service/UserCacheManager.java
+StringUtils->SysLogService,eladmin/eladmin-common/src/main/java/vip/eladmin/common/utils/StringUtils.java,eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/SysLogService.java
+TokenProvider->SysLogService,eladmin/eladmin-system/src/main/java/vip/eladmin/system/auth/token/TokenProvider.java,eladmin/eladmin-system/src/main/java/vip/eladmin/system/service/SysLogService.java
