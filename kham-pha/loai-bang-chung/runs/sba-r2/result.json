@@ -1,0 +1,1126 @@
+{
+ "key": "sba",
+ "round": 2,
+ "edges": [
+  {
+   "edge": "AbstractEventHandler->EndpointDetectionTrigger",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java:30"
+   ],
+   "reason": "EndpointDetectionTrigger extends AbstractEventHandler. The abstract class does not reference the subclass.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AbstractEventHandler->InfoUpdateTrigger",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:38"
+   ],
+   "reason": "InfoUpdateTrigger extends AbstractEventHandler.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AbstractEventHandler->NotificationTrigger",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotificationTrigger.java:33"
+   ],
+   "reason": "NotificationTrigger extends AbstractEventHandler.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AbstractEventHandler->StatusUpdateTrigger",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:37"
+   ],
+   "reason": "StatusUpdateTrigger extends AbstractEventHandler.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AbstractEventNotifier->RemindingNotifier",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java:49"
+   ],
+   "reason": "RemindingNotifier extends AbstractEventNotifier.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AdminServerCloudFoundryAutoConfiguration->CloudFoundryApplicationFactory",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerCloudFoundryAutoConfiguration.java:36"
+   ],
+   "reason": "The server config only defines InstanceIdGenerator and CloudFoundryHttpHeaderProvider. The CF application factory lives in the client module and is created in SpringBootAdminClientCloudFoundryAutoConfiguration.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AdminServerCloudFoundryAutoConfiguration->CloudFoundryHttpHeaderProvider",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerCloudFoundryAutoConfiguration.java:46",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerCloudFoundryAutoConfiguration.java:47"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AdminServerCloudFoundryAutoConfiguration->CloudFoundryInstanceIdGenerator",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerCloudFoundryAutoConfiguration.java:41"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AdminServerCloudFoundryAutoConfiguration->CloudFoundryMetadataContributor",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerCloudFoundryAutoConfiguration.java:38",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientCloudFoundryAutoConfiguration.java:53"
+   ],
+   "reason": "The contributor is created only by the client CF auto-configuration. The server config never references it.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AdminServerDiscoveryAutoConfiguration->InstanceDiscoveryListener",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/config/AdminServerDiscoveryAutoConfiguration.java:55",
+    "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/config/AdminServerDiscoveryAutoConfiguration.java:57"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AdminServerProperties->InstanceWebClient",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/InstanceWebClient.java:31",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerInstanceWebClientConfiguration.java:69"
+   ],
+   "reason": "The properties class has no link to InstanceWebClient. A configuration class reads the properties and builds the client, so neither class uses the other.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AdminServerUiAutoConfiguration->AdminServerUiProperties",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/config/AdminServerUiAutoConfiguration.java:66",
+    "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/config/AdminServerUiAutoConfiguration.java:83",
+    "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/config/AdminServerUiAutoConfiguration.java:89"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AdminServerUiAutoConfiguration->UiController",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/config/AdminServerUiAutoConfiguration.java:98",
+    "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/config/AdminServerUiAutoConfiguration.java:126"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AdminServerUiAutoConfiguration->UiExtensionsScanner",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/config/AdminServerUiAutoConfiguration.java:131"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ApplicationFactory->ApplicationRegistrator",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java:33"
+   ],
+   "reason": "The ApplicationRegistrator implementation holds an ApplicationFactory, not the other way round.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ApplicationFactory->CloudFoundryApplicationFactory",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/CloudFoundryApplicationFactory.java:29",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ApplicationFactory.java:25"
+   ],
+   "reason": "CloudFoundryApplicationFactory extends DefaultApplicationFactory, which is an ApplicationFactory. The interface does not use the subclass.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ApplicationFactory->ReactiveApplicationFactory",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ReactiveApplicationFactory.java:32",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ApplicationFactory.java:25"
+   ],
+   "reason": "ReactiveApplicationFactory extends DefaultApplicationFactory, which is an ApplicationFactory.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ApplicationFactory->ServletApplicationFactory",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ServletApplicationFactory.java:32",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ApplicationFactory.java:25"
+   ],
+   "reason": "ServletApplicationFactory extends DefaultApplicationFactory, which is an ApplicationFactory.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ApplicationRegistrator->DefaultApplicationRegistrator",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java:25"
+   ],
+   "reason": "DefaultApplicationRegistrator implements the ApplicationRegistrator interface.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ApplicationRegistrator->RegistrationClient",
+   "type": "via_implementation",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/ApplicationRegistrator.java:22",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java:39"
+   ],
+   "reason": "ApplicationRegistrator is an interface. Its implementation DefaultApplicationRegistrator holds a RegistrationClient.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "ApplicationRegistrator->RestClientRegistrationClient",
+   "type": "via_implementation",
+   "condition": "Created by the RestClientRegistrationClientConfig bean, which is conditional. Other RegistrationClient beans are possible.",
+   "verdict": "conditional",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java:39",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:75",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:189"
+   ],
+   "reason": "The ApplicationRegistrator implementation takes a RegistrationClient. The config injects RestClientRegistrationClient as that client.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "ClientProperties->ApplicationRegistrator",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:75"
+   ],
+   "reason": "Only the auto-configuration reads ClientProperties and builds the registrator. The registrator interface does not reference ClientProperties.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ClientProperties->DefaultApplicationRegistrator",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:77",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java:41"
+   ],
+   "reason": "The config passes values taken from ClientProperties, such as the admin URL, into the constructor. DefaultApplicationRegistrator never names ClientProperties.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ClientProperties->RegistrationApplicationListener",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:83",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/RegistrationApplicationListener.java:56"
+   ],
+   "reason": "Only the config method uses ClientProperties to configure the listener. The listener's constructor takes just an ApplicationRegistrator.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ClientRuntimeHints->SpringNativeClientAutoConfiguration",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringNativeClientAutoConfiguration.java:31"
+   ],
+   "reason": "SpringNativeClientAutoConfiguration imports ClientRuntimeHints via @ImportRuntimeHints.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "CloudFoundryApplicationFactory->ApplicationRegistrator",
+   "type": "reverse",
+   "condition": "Only when the CloudFoundry auto-configuration is active, so the factory is the ApplicationFactory in use.",
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java:33",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientCloudFoundryAutoConfiguration.java:61"
+   ],
+   "reason": "The registrator holds an ApplicationFactory, and the CF factory can be that bean. The factory does not use the registrator.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "CloudFoundryApplicationFactory->CloudFoundryApplicationProperties",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/CloudFoundryApplicationFactory.java:31",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/CloudFoundryApplicationFactory.java:37"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "CloudFoundryApplicationFactory->DefaultApplicationFactory",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/CloudFoundryApplicationFactory.java:29"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "CompositeNotifier->DiscordNotifier",
+   "type": "via_abstraction",
+   "condition": "Only when the Discord notifier is enabled (conditional config). It is one of several Notifier beans.",
+   "verdict": "conditional",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java:36",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java:135",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java:340"
+   ],
+   "reason": "CompositeNotifier holds Iterable<Notifier>. The config injects List<Notifier>, which includes the DiscordNotifier bean.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "CompositeNotifier->MailNotifier",
+   "type": "via_abstraction",
+   "condition": "Only when the mail notifier is enabled (JavaMailSender and property). It is one of several Notifier beans.",
+   "verdict": "conditional",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java:36",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java:135",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java:187"
+   ],
+   "reason": "The delegates are Notifier-typed and the MailNotifier bean is injected into the list.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "CompositeNotifier->MicrosoftTeamsNotifier",
+   "type": "via_abstraction",
+   "condition": "Only when the Teams notifier is enabled (conditional config). It is one of several Notifier beans.",
+   "verdict": "conditional",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java:36",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java:135",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java:308"
+   ],
+   "reason": "The delegates are Notifier-typed and the MicrosoftTeamsNotifier bean is injected into the list.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "CompositeNotifier->SlackNotifier",
+   "type": "via_abstraction",
+   "condition": "Only when the Slack notifier is enabled (conditional config). It is one of several Notifier beans.",
+   "verdict": "conditional",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java:36",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java:135",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java:229"
+   ],
+   "reason": "The delegates are Notifier-typed and the SlackNotifier bean is injected into the list.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "CompositeNotifier->TelegramNotifier",
+   "type": "via_abstraction",
+   "condition": "Only when the Telegram notifier is enabled (conditional config). It is one of several Notifier beans.",
+   "verdict": "conditional",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/CompositeNotifier.java:36",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java:135",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java:324"
+   ],
+   "reason": "The delegates are Notifier-typed and the TelegramNotifier bean is injected into the list.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "DefaultApplicationFactory->ApplicationFactory",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationFactory.java:43",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/AbstractApplicationFactory.java:38"
+   ],
+   "by": "quét kế thừa",
+   "type": "inherit",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "DefaultApplicationRegistrator->ApplicationFactory",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java:33",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java:41"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DefaultApplicationRegistrator->RegistrationClient",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java:39",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java:41"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DefaultServiceInstanceConverter->ServiceInstanceConverter",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/discovery/DefaultServiceInstanceConverter.java:45"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EndpointDetectionTrigger->AbstractEventHandler",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java:30"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EndpointDetectionTrigger->EndpointDetector",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java:34",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java:36"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "EndpointDetector->InstanceEndpointsDetectedEvent",
+   "type": "via_intermediate",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetector.java:55",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/Instance.java:168"
+   ],
+   "reason": "EndpointDetector calls instance.withEndpoints(). Instance, not EndpointDetector, creates the InstanceEndpointsDetectedEvent.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "EndpointDetector->InstanceRegistry",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetector.java:36",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetector.java:40"
+   ],
+   "reason": "EndpointDetector uses InstanceRepository and EndpointDetectionStrategy. InstanceRegistry does not appear.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "EndpointDetector->InstanceWebClient",
+   "type": "via_intermediate",
+   "condition": "Depends on the EndpointDetectionStrategy chosen, such as ProbeEndpointsStrategy or QueryIndexEndpointStrategy.",
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetector.java:38",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/endpoints/ProbeEndpointsStrategy.java:48"
+   ],
+   "reason": "EndpointDetector holds an EndpointDetectionStrategy. The strategy classes (not the detector) hold the InstanceWebClient.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "EurekaServiceInstanceConverter->DefaultServiceInstanceConverter",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/discovery/EurekaServiceInstanceConverter.java:33"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "InfoUpdateTrigger->AbstractEventHandler",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:38"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "InfoUpdateTrigger->InfoUpdater",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:42",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:50",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:55"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "InfoUpdateTrigger->IntervalCheck",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:44",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:59"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "InfoUpdater->InstanceRegistry",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdater.java:51",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdater.java:55"
+   ],
+   "reason": "InfoUpdater uses InstanceRepository and InstanceWebClient. It has no InstanceRegistry.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InfoUpdater->InstanceWebClient",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdater.java:51",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdater.java:55"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "InstanceDiscoveryListener->ServiceInstanceConverter",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/discovery/InstanceDiscoveryListener.java:67",
+    "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/discovery/InstanceDiscoveryListener.java:198"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "InstanceEndpointsDetectedEvent->InfoUpdateTrigger",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:70"
+   ],
+   "reason": "InfoUpdateTrigger filters on the event type with instanceof. The event does not use the trigger.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceEvent->HazelcastNotificationTrigger",
+   "type": "reverse",
+   "condition": "Only with Hazelcast enabled.",
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/HazelcastNotificationTrigger.java:35"
+   ],
+   "reason": "HazelcastNotificationTrigger consumes a Publisher<InstanceEvent>. The event class does not use it.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceEvent->RemindingNotifier",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java:143"
+   ],
+   "reason": "RemindingNotifier processes InstanceEvent objects. The event class does not use the notifier.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceRegisteredEvent->EndpointDetectionTrigger",
+   "type": "other_level",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java:44",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:70"
+   ],
+   "reason": "EndpointDetectionTrigger ignores InstanceRegisteredEvent. It reacts only to status-changed and registration-updated events, so the link is an indirect business flow.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceRegisteredEvent->StatusUpdateTrigger",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:70"
+   ],
+   "reason": "StatusUpdateTrigger filters on InstanceRegisteredEvent.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceRegistrationUpdatedEvent->EndpointDetectionTrigger",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java:45"
+   ],
+   "reason": "The trigger filters on InstanceRegistrationUpdatedEvent.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceRegistrationUpdatedEvent->InfoUpdateTrigger",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:71"
+   ],
+   "reason": "The trigger filters on InstanceRegistrationUpdatedEvent.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceRegistrationUpdatedEvent->StatusUpdateTrigger",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:71"
+   ],
+   "reason": "The trigger filters on InstanceRegistrationUpdatedEvent.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceRegistry->ApplicationRegistry",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/ApplicationRegistry.java:50",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/ApplicationRegistry.java:54"
+   ],
+   "reason": "ApplicationRegistry holds and is constructed with an InstanceRegistry.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceRegistry->EndpointDetector",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java:36",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerAutoConfiguration.java:200"
+   ],
+   "reason": "Both use InstanceRepository but not each other. EndpointDetector is built from the repository and a strategy.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceRegistry->InfoUpdater",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InstanceRegistry.java:36",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerAutoConfiguration.java:214"
+   ],
+   "reason": "InfoUpdater is built from the repository and the web client. No reference to InstanceRegistry in either direction.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceRegistry->InstanceWebProxy",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/InstanceWebProxy.java:72"
+   ],
+   "reason": "InstanceWebProxy takes an InstanceWebClient and an SsrfUrlValidator. It has no InstanceRegistry.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceRegistry->StatusUpdater",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java:61",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java:71"
+   ],
+   "reason": "StatusUpdater uses InstanceRepository and InstanceWebClient, not InstanceRegistry.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceStatusChangedEvent->EndpointDetectionTrigger",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/EndpointDetectionTrigger.java:44"
+   ],
+   "reason": "The trigger filters on InstanceStatusChangedEvent.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceStatusChangedEvent->InfoUpdateTrigger",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/InfoUpdateTrigger.java:71"
+   ],
+   "reason": "The trigger filters on InstanceStatusChangedEvent.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceWebClient->InstanceExchangeFilterFunctions",
+   "type": "via_registration",
+   "condition": "Filters are wired only where the config's ConditionalOnBean/ConditionalOnMissingBean conditions are met.",
+   "verdict": "conditional",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/client/InstanceWebClient.java:110",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerInstanceWebClientConfiguration.java:125",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerInstanceWebClientConfiguration.java:156"
+   ],
+   "reason": "InstanceWebClient.Builder applies registered InstanceExchangeFilterFunction objects. The config registers filters produced by the static InstanceExchangeFilterFunctions factory through a customizer.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "InstanceWebClient->InstanceWebProxy",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/InstanceWebProxy.java:66"
+   ],
+   "reason": "InstanceWebProxy holds an InstanceWebClient field.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceWebProxy->InstanceWebClient",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/InstanceWebProxy.java:66",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/web/InstanceWebProxy.java:72"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "KubernetesServiceInstanceConverter->DefaultServiceInstanceConverter",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server-cloud/src/main/java/de/codecentric/boot/admin/server/cloud/discovery/KubernetesServiceInstanceConverter.java:24"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "NotificationTrigger->AbstractEventHandler",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotificationTrigger.java:33"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "NotificationTrigger->AbstractEventNotifier",
+   "type": "via_abstraction",
+   "condition": "The Notifier in use can be any implementation (Composite, Reminding, or a single notifier), chosen at runtime.",
+   "verdict": "conditional",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotificationTrigger.java:37",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/AbstractEventNotifier.java:32"
+   ],
+   "reason": "NotificationTrigger holds a Notifier, and AbstractEventNotifier implements Notifier. Its subclasses are the concrete notifiers that can be injected.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "NotificationTrigger->CompositeNotifier",
+   "type": "via_abstraction",
+   "condition": "The CompositeNotifier bean is created only if at least one Notifier bean exists (conditional config).",
+   "verdict": "conditional",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/NotificationTrigger.java:37",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java:115",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/config/AdminServerNotifierAutoConfiguration.java:135"
+   ],
+   "reason": "NotificationTrigger takes a Notifier. The config's CompositeNotifier bean is the Notifier injected into it.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "RegistrationApplicationListener->ApplicationRegistrator",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/RegistrationApplicationListener.java:44",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/RegistrationApplicationListener.java:56",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/RegistrationApplicationListener.java:60"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "RegistrationApplicationListener->DefaultApplicationRegistrator",
+   "type": "via_abstraction",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server-placeholder-not-used",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/RegistrationApplicationListener.java:44",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:75",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:85"
+   ],
+   "reason": "The listener holds an ApplicationRegistrator. The config's registrator bean is a DefaultApplicationRegistrator and is passed into the listener.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "RegistrationClient->ApplicationRegistrator",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/DefaultApplicationRegistrator.java:39"
+   ],
+   "reason": "The registrator implementation uses RegistrationClient. The client interface does not use the registrator.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "RegistrationClient->RestClientRegistrationClient",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/registration/RestClientRegistrationClient.java:27"
+   ],
+   "reason": "RestClientRegistrationClient implements the RegistrationClient interface.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "RemindingNotifier->SlackNotifier",
+   "type": "via_abstraction",
+   "condition": "Only if the user's config wraps a SlackNotifier as the delegate. The default build creates no RemindingNotifier. The sample NotifierConfig is one example.",
+   "verdict": "conditional",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java:57",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/notify/RemindingNotifier.java:69",
+    "spring-boot-admin-samples/spring-boot-admin-sample-servlet/src/main/java/de/codecentric/boot/admin/sample/NotifierConfig.java:56"
+   ],
+   "reason": "RemindingNotifier holds a Notifier delegate. SlackNotifier is a Notifier that can be passed in as that delegate.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "ServerRuntimeHints->SpringNativeClientAutoConfiguration",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/config/ServerRuntimeHints.java:68",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringNativeClientAutoConfiguration.java:31"
+   ],
+   "reason": "ServerRuntimeHints is imported by SpringNativeServerAutoConfiguration. SpringNativeClientAutoConfiguration imports ClientRuntimeHints. The two are unrelated.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "SpringBootAdminClientAutoConfiguration->ApplicationFactory",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:76",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:108",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:132"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "SpringBootAdminClientAutoConfiguration->ApplicationRegistrator",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:75",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:84"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "SpringBootAdminClientAutoConfiguration->DefaultApplicationRegistrator",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:77"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "SpringBootAdminClientAutoConfiguration->MetadataContributor",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:110",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:134",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:154"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "SpringBootAdminClientAutoConfiguration->RegistrationApplicationListener",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:83",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientAutoConfiguration.java:85"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "SpringBootAdminClientCloudFoundryAutoConfiguration->CloudFoundryApplicationFactory",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientCloudFoundryAutoConfiguration.java:61",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientCloudFoundryAutoConfiguration.java:65"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "SpringBootAdminClientCloudFoundryAutoConfiguration->CloudFoundryMetadataContributor",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientCloudFoundryAutoConfiguration.java:53",
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringBootAdminClientCloudFoundryAutoConfiguration.java:55"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "SpringNativeClientAutoConfiguration->ClientRuntimeHints",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-client/src/main/java/de/codecentric/boot/admin/client/config/SpringNativeClientAutoConfiguration.java:31"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "SpringNativeServerAutoConfiguration->ServerRuntimeHints",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/config/SpringNativeServerAutoConfiguration.java:33"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "StatusUpdateTrigger->AbstractEventHandler",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:37"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "StatusUpdateTrigger->IntervalCheck",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:43",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:58"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "StatusUpdateTrigger->StatusUpdater",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:41",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:49",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdateTrigger.java:54"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "StatusUpdater->InstanceRegistry",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java:71"
+   ],
+   "reason": "StatusUpdater's constructor takes InstanceRepository and InstanceWebClient. InstanceRegistry does not appear.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "StatusUpdater->InstanceStatusChangedEvent",
+   "type": "via_intermediate",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java:100",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/domain/entities/Instance.java:158"
+   ],
+   "reason": "StatusUpdater calls instance.withStatusInfo(). Instance creates the InstanceStatusChangedEvent.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "StatusUpdater->InstanceWebClient",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java:61",
+    "spring-boot-admin-server/src/main/java/de/codecentric/boot/admin/server/services/StatusUpdater.java:71"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "UiExtensionsScanner->UiExtensions",
+   "verdict": "supported",
+   "evidence": [
+    "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/extensions/UiExtensionsScanner.java:43",
+    "spring-boot-admin-server-ui/src/main/java/de/codecentric/boot/admin/server/ui/extensions/UiExtensionsScanner.java:55"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  }
+ ],
+ "log": [
+  [
+   "kiểm lần 1",
+   0.46549050000000003,
+   110
+  ]
+ ]
+}

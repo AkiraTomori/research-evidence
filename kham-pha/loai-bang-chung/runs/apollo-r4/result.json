@@ -1,0 +1,1004 @@
+{
+ "key": "apollo",
+ "round": 4,
+ "edges": [
+  {
+   "edge": "AbstractApolloHttpException->BadRequestException",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/exception/BadRequestException.java:22"
+   ],
+   "reason": "BadRequestException extends AbstractApolloHttpException. The abstract class does not use the subclass.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AbstractApolloHttpException->NotFoundException",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/exception/NotFoundException.java:21"
+   ],
+   "reason": "NotFoundException extends AbstractApolloHttpException. The abstract class does not use the subclass.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AbstractApolloHttpException->ServiceException",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/exception/ServiceException.java:21"
+   ],
+   "reason": "ServiceException extends AbstractApolloHttpException. The abstract class does not use the subclass.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AbstractConfigService->ConfigService",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/AbstractConfigService.java:31"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AdminService->ReleaseMessage",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/AdminService.java:19",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/DatabaseMessageSender.java:72"
+   ],
+   "reason": "AdminService imports only the Cluster entity. ReleaseMessage is created in DatabaseMessageSender, which AdminService does not reference.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AdminServiceAPI->AdminServiceApplication",
+   "type": "other_level",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/AdminServiceAPI.java:51",
+    "apollo-adminservice/src/main/java/com/ctrip/framework/apollo/adminservice/AdminServiceApplication.java:37"
+   ],
+   "reason": "The portal calls the admin service over HTTP as separate processes. There is no code dependency on the application class.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AdminServiceAPI->ApolloAuditHttpInterceptor",
+   "type": "via_intermediate",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/API.java:27",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RestTemplateFactory.java:94"
+   ],
+   "reason": "AdminServiceAPI uses RetryableRestTemplate, which gets its RestTemplate from RestTemplateFactory. The factory adds the audit interceptor. AdminServiceAPI never holds the interceptor.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AdminServiceAPI->RetryableRestTemplate",
+   "type": "direct",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/AdminServiceAPI.java:48",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/AdminServiceAPI.java:51",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/API.java:27"
+   ],
+   "reason": "The nested API classes call restTemplate.get/post/put/delete. The RetryableRestTemplate field is inherited from the API base class.",
+   "by": "agent lần 1",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "AdminServiceAddressLocator->PortalMetaDomainService",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:57",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:62"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ApolloAuditController->ApolloAuditLogApi",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/controller/ApolloAuditController.java:42",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/controller/ApolloAuditController.java:45"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ApolloAuditHttpInterceptor->AdminServiceAPI",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/RestTemplateFactory.java:94",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/api/API.java:27"
+   ],
+   "reason": "The interceptor does not use AdminServiceAPI. AdminServiceAPI uses the interceptor, indirectly through the rest template.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ApolloAuditLogApi->ApolloAuditLogDTO",
+   "type": "via_intermediate",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/api/ApolloAuditLogApi.java:25",
+    "apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/api/ApolloAuditLogQueryApi.java:40"
+   ],
+   "reason": "ApolloAuditLogApi declares no methods and only extends ApolloAuditLogQueryApi. That super-interface is the one that uses ApolloAuditLogDTO in its return types.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ApolloAuditSpanAspect->ApolloAuditLogApi",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/aop/ApolloAuditSpanAspect.java:40",
+    "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/aop/ApolloAuditSpanAspect.java:42"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "App->AppNamespace",
+   "type": "other_level",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/entity/App.java:21",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/entity/AppNamespace.java:22"
+   ],
+   "reason": "The two entities are linked only by the appId value. Neither references the other's class.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "App->Cluster",
+   "type": "other_level",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/entity/App.java:21",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Cluster.java:19"
+   ],
+   "reason": "Linked by appId data only. There is no class reference.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "App->Release",
+   "type": "other_level",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/entity/App.java:21",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Release.java:19"
+   ],
+   "reason": "Linked by appId data only. There is no class reference.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "AppNamespace->Namespace",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/entity/AppNamespace.java:44"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "BadRequestException->GlobalDefaultExceptionHandler",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/controller/GlobalDefaultExceptionHandler.java:119",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/controller/GlobalDefaultExceptionHandler.java:127"
+   ],
+   "reason": "The handler creates and handles BadRequestException. The exception does not use the handler.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "BizConfig->ConfigServiceAutoConfiguration",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:49",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:55"
+   ],
+   "reason": "ConfigServiceAutoConfiguration injects BizConfig. BizConfig does not use it.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "BizConfig->ConfigServiceWithCache",
+   "type": "reverse",
+   "condition": "ConfigServiceWithCache is only created when config-service cache is enabled",
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:74",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:74"
+   ],
+   "reason": "ConfigServiceWithCache holds BizConfig. BizConfig does not use it.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "BizConfig->DefaultConfigService",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultConfigService.java:40"
+   ],
+   "reason": "DefaultConfigService takes only ReleaseService and GrayReleaseRulesHolder. It does not use BizConfig, and BizConfig does not use it.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "BizConfig->NotificationControllerV2",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:85",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:90"
+   ],
+   "reason": "NotificationControllerV2 injects BizConfig. BizConfig does not use it.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "BizConfig->ReleaseMessageScanner",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:49",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:58"
+   ],
+   "reason": "ReleaseMessageScanner holds BizConfig. BizConfig does not use it.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "BizDBPropertySource->BizConfig",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/config/BizConfig.java:81"
+   ],
+   "reason": "The BizConfig constructor takes BizDBPropertySource. The property source does not use BizConfig.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "Cluster->Namespace",
+   "type": "other_level",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Cluster.java:19",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Namespace.java:19"
+   ],
+   "reason": "Linked by appId and clusterName values. The entities do not reference each other's classes.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ConfigController->AppNamespaceServiceWithCache",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:70",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:82"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigController->ConfigService",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:67",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:80"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigController->WatchKeysUtil",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:23",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigController.java:27"
+   ],
+   "reason": "ConfigController imports other configservice classes but no WatchKeysUtil. It has no reference to it.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ConfigFileController->ConfigController",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:83",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:88"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigFileController->ReleaseMessageListener",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:66"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigFileController->WatchKeysUtil",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:85",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:89"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->ConfigServiceWithCache",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:75"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigServiceAutoConfiguration->DefaultConfigService",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:78"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigServiceWithCache->AbstractConfigService",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:61"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigServiceWithCache->ReleaseMessageService",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:73",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigServiceWithCache.java:86"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigTextResolver->ItemChangeSets",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/txtresolver/ConfigTextResolver.java:29"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigsExportController->ConfigsExportService",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsExportController.java:64",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsExportController.java:68"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigsExportService->ConfigFileUtils",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:196",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:218",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:296"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigsExportService->UnifiedPermissionValidator",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:69",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsExportService.java:73"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigsImportController->ConfigFileUtils",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:79",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:80",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:81"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigsImportController->ConfigsImportService",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:56",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConfigsImportController.java:59"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigsImportService->ConfigFileUtils",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:130",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:135",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:144"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConfigsImportService->RoleInitializationService",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:75",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/ConfigsImportService.java:80"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "Consumer->ConsumerRole",
+   "type": "other_level",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/Consumer.java:33",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/ConsumerRole.java:36"
+   ],
+   "reason": "Linked by the consumerId column. There is no class reference.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "Consumer->ConsumerToken",
+   "type": "other_level",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/Consumer.java:33",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/entity/ConsumerToken.java:39"
+   ],
+   "reason": "Linked by the consumerId column. There is no class reference.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ConsumerController->ConsumerService",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java:54",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/ConsumerController.java:57"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConsumerPermissionValidator->ConsumerRolePermissionService",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/auth/ConsumerPermissionValidator.java:36",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/auth/ConsumerPermissionValidator.java:39"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ConsumerPermissionValidator->ConsumerToken",
+   "type": "via_intermediate",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/auth/ConsumerPermissionValidator.java:37",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/util/ConsumerAuthUtil.java:43"
+   ],
+   "reason": "The validator holds ConsumerAuthUtil, and that util returns ConsumerToken from getConsumerToken. The validator does not name ConsumerToken.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ConsumerPermissionValidator->RolePermissionService",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/auth/ConsumerPermissionValidator.java:36"
+   ],
+   "reason": "The validator uses ConsumerRolePermissionService, which is a different class from the portal RolePermissionService. It has no link to RolePermissionService.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ConsumerService->Consumer",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:104",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:108",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/service/ConsumerService.java:110"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DatabasePortalMetaServerProvider->DefaultPortalMetaServerProvider",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/PortalMetaDomainService.java:69",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/PortalMetaDomainService.java:72"
+   ],
+   "reason": "They are sibling PortalMetaServerProvider implementations. Both are created by PortalMetaDomainService, and neither uses the other.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "DatabasePortalMetaServerProvider->PortalConfig",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DatabasePortalMetaServerProvider.java:35",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DatabasePortalMetaServerProvider.java:39"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DatabasePortalMetaServerProvider->PortalMetaServerProvider",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DatabasePortalMetaServerProvider.java:28"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DefaultConfigService->AbstractConfigService",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/DefaultConfigService.java:35"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "DefaultPortalMetaServerProvider->PortalMetaServerProvider",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/DefaultPortalMetaServerProvider.java:40"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "FavoriteService->RolePermissionService",
+   "type": "none",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java:37",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/service/FavoriteService.java:38"
+   ],
+   "reason": "FavoriteService has only FavoriteRepository and UserService fields. It has no reference to RolePermissionService.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceConfig->Instance",
+   "type": "other_level",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/InstanceConfig.java",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Instance.java"
+   ],
+   "reason": "Linked by the instanceId column. The entities have no class reference to each other.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "InstanceConfig->Release",
+   "type": "other_level",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/InstanceConfig.java",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Release.java:19"
+   ],
+   "reason": "Linked by the release key value. There is no class reference.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ItemChangeSets->ItemDTO",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemChangeSets.java:27",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemChangeSets.java:28",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/dto/ItemChangeSets.java:29"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ItemSetService->AuditService",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemSetService.java:39",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemSetService.java:45"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ItemSetService->BizConfig",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemSetService.java:43",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/service/ItemSetService.java:47"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "Namespace->GrayReleaseRule",
+   "type": "other_level",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Namespace.java:19",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/GrayReleaseRule.java:19"
+   ],
+   "reason": "Linked by appId, cluster and namespace name values. There is no class reference.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "Namespace->Item",
+   "type": "other_level",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Namespace.java:19",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Item.java:19"
+   ],
+   "reason": "Linked by the namespaceId column. There is no class reference.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "NotFoundException->GlobalDefaultExceptionHandler",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/controller/GlobalDefaultExceptionHandler.java:106",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/exception/NotFoundException.java:21"
+   ],
+   "reason": "The handler handles AbstractApolloHttpException, which NotFoundException extends. The exception does not use the handler.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "NotificationController->ReleaseMessageListener",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:55"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "NotificationController->WatchKeysUtil",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:63",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:68"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "NotificationControllerV2->WatchKeysUtil",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:80",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:87"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "PortalMetaDomainService->AdminServiceAddressLocator",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:57",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/AdminServiceAddressLocator.java:62"
+   ],
+   "reason": "AdminServiceAddressLocator injects PortalMetaDomainService. The service does not use the locator.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "PortalMetaDomainService->PortalMetaServerProvider",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/PortalMetaDomainService.java:61",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/PortalMetaDomainService.java:110",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/environment/PortalMetaDomainService.java:116"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "Release->ReleaseMessage",
+   "type": "other_level",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/entity/Release.java:19",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/DatabaseMessageSender.java:72"
+   ],
+   "reason": "The entities have no class reference. ReleaseMessage is written by DatabaseMessageSender with a message string built from appId, cluster and namespace.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "ReleaseMessageScanner->ConfigFileController",
+   "type": "via_registration",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:93",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:124",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:66"
+   ],
+   "reason": "ConfigFileController implements ReleaseMessageListener and is added to the scanner with addMessageListener.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "ReleaseMessageScanner->ConfigService",
+   "type": "via_registration",
+   "condition": "The listener registered is whichever ConfigService bean is configured (ConfigServiceWithCache or DefaultConfigService)",
+   "verdict": "conditional",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:93",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:123",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/config/ConfigService.java:28"
+   ],
+   "reason": "The ConfigService interface extends ReleaseMessageListener, and the bean is registered with the scanner.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "ReleaseMessageScanner->ConfigServiceWithCache",
+   "type": "via_registration",
+   "condition": "Only when bizConfig.isConfigServiceCacheEnabled() is true. Otherwise DefaultConfigService is the registered listener.",
+   "verdict": "conditional",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:72",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:75",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:123"
+   ],
+   "reason": "The ConfigService bean may be a ConfigServiceWithCache, and that bean is added as a listener to the scanner.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "ReleaseMessageScanner->GrayReleaseRulesHolder",
+   "type": "via_registration",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:93",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:121"
+   ],
+   "reason": "The grayReleaseRulesHolder bean is registered as a listener with addMessageListener.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "ReleaseMessageScanner->NotificationController",
+   "type": "via_registration",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:93",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:127",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationController.java:55"
+   ],
+   "reason": "NotificationController implements ReleaseMessageListener and is registered with the scanner.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "ReleaseMessageScanner->NotificationControllerV2",
+   "type": "via_registration",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:93",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:126",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java:70"
+   ],
+   "reason": "NotificationControllerV2 implements ReleaseMessageListener and is registered with the scanner.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "ReleaseMessageScanner->ReleaseMessage",
+   "verdict": "supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:116",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:134",
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:155"
+   ],
+   "by": "quét trước",
+   "type": "direct",
+   "outcome": "giữ trực tiếp"
+  },
+  {
+   "edge": "ReleaseMessageScanner->ReleaseMessageServiceWithCache",
+   "type": "via_registration",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/message/ReleaseMessageScanner.java:93",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java:119",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/service/ReleaseMessageServiceWithCache.java:51"
+   ],
+   "reason": "ReleaseMessageServiceWithCache implements ReleaseMessageListener and is registered with the scanner.",
+   "by": "agent lần 1",
+   "outcome": "giữ gián tiếp"
+  },
+  {
+   "edge": "ServiceException->GlobalDefaultExceptionHandler",
+   "type": "reverse",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/controller/GlobalDefaultExceptionHandler.java:106",
+    "apollo-common/src/main/java/com/ctrip/framework/apollo/common/exception/ServiceException.java:21"
+   ],
+   "reason": "The handler handles AbstractApolloHttpException, which ServiceException extends. The exception does not use the handler.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "UnifiedPermissionValidator->RolePermissionService",
+   "type": "via_intermediate",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java:28",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:41",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:53"
+   ],
+   "reason": "UnifiedPermissionValidator holds UserPermissionValidator and UserTokenPermissionValidator. Those two hold RolePermissionService.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "UnifiedPermissionValidator->UserInfoHolder",
+   "type": "via_intermediate",
+   "condition": null,
+   "verdict": "not_supported",
+   "evidence": [
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UnifiedPermissionValidator.java:28",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserPermissionValidator.java:40",
+    "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/component/UserTokenPermissionValidator.java:54"
+   ],
+   "reason": "UserInfoHolder is held by the user validators that UnifiedPermissionValidator delegates to, not by UnifiedPermissionValidator itself.",
+   "by": "agent lần 1",
+   "outcome": "bỏ"
+  },
+  {
+   "edge": "WatchKeysUtil->ReleaseMessageKeyGenerator",
+   "type": "direct",
+   "condition": null,
+   "verdict": "supported",
+   "evidence": [
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/WatchKeysUtil.java:19",
+    "apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/util/WatchKeysUtil.java:111"
+   ],
+   "reason": "WatchKeysUtil statically imports ReleaseMessageKeyGenerator.generate and calls it.",
+   "by": "agent lần 1",
+   "outcome": "giữ trực tiếp"
+  }
+ ],
+ "log": [
+  [
+   "kiểm lần 1",
+   0.4461345,
+   99
+  ]
+ ]
+}

@@ -12,7 +12,7 @@ Tài liệu liên quan: [PROPOSAL.md](PROPOSAL.md) (bài toán, giải pháp, k�
 
 Đọc báo cáo này thế nào:
 
-- TN00–TN12 là thí nghiệm tìm lỗi và đo cơ chế, chạy bằng script riêng cho từng câu hỏi. TN13, TN14 đo trên MVP `archcheck.py` (TN14 dùng sơ đồ DeepWiki); TN15 chấm lại output của TN14 bằng nhãn tay; TN16 là pilot phần đặc tả. Ví dụ con số "83.58% → 97.20%" ở TN07 là của script thí nghiệm (quét trước dùng `build_gt`) trên sơ đồ cài lỗi 250 quan hệ; MVP chưa chạy trên các sơ đồ này.
+- TN00–TN12 là thí nghiệm tìm lỗi và đo cơ chế, chạy bằng script riêng cho từng câu hỏi. TN13, TN14 đo trên MVP `archcheck.py` (TN14 dùng sơ đồ DeepWiki); TN15 chấm lại output của TN14 bằng nhãn tay; TN16 là pilot phần đặc tả; TN17 đổi bước kiểm của MVP sang "agent phân loại bằng chứng, luật quyết định" và chạy lại trên dữ liệu của TN14–TN15. Ví dụ con số "83.58% → 97.20%" ở TN07 là của script thí nghiệm (quét trước dùng `build_gt`) trên sơ đồ cài lỗi 250 quan hệ; MVP chưa chạy trên các sơ đồ này.
 - "Lần chạy sót âm thầm" (F1) nghĩa là một lần agent kiểm sơ đồ mà sót từ 3 quan hệ có thật trở lên, trong khi output vẫn trông bình thường và không báo lỗi. Ngưỡng 3 do nhóm tự đặt. Hai dạng: bỏ dở, và trả lời mà không đọc code (TN04).
 - F1 được tìm ra trong bài toán do nhóm dựng (kiểm sơ đồ cài lỗi 250 mũi tên), chưa nối với nhu cầu người dùng đã ghi nhận. F5 (quan hệ bịa khi vẽ cho tài liệu) sát với phàn nàn của người dùng GitDiagram, DeepWiki hơn. Bảng đối chiếu nhu cầu và số liệu ở PROPOSAL Mục 1.5.
 - Toàn bộ thí nghiệm làm trong hai ngày (2026-12-23 và 2026-12-24), mỗi cấu hình 1–10 lần, chỉ một model. Nhiều kết quả là một repo, vài quan hệ (ví dụ F3 có 6 cạnh ngầm định, F4 ngoài Java có 1 quan hệ).
@@ -40,6 +40,7 @@ Tài liệu liên quan: [PROPOSAL.md](PROPOSAL.md) (bài toán, giải pháp, k�
    - TN14. Chạy MVP trên sơ đồ DeepWiki
    - TN15. Gán nhãn tay 101 mũi tên DeepWiki
    - TN16. Pilot đặc tả ↔ code trên ArDoCo
+   - TN17. Agent phân loại bằng chứng, luật quyết định
 4. Chi phí
 5. Giới hạn chung
 6. Dữ liệu thô
@@ -100,6 +101,7 @@ Ký hiệu trong báo cáo: ✅ kết quả ủng hộ kết luận; ❌ không 
 | 14 | Trên sơ đồ DeepWiki (công cụ thật), MVP có gỡ mũi tên không căn cứ? | Đạt theo luật (bỏ nhầm 0/540, gỡ 85%) nhưng luật đo chưa đúng: 61/101 mũi tên "không căn cứ" là quan hệ có thật khi chạy; có mũi tên sai thật (nhầm class tên gần giống) | Luật chốt trước, 5 lần; phân tích sau chỉ để đọc | $4.90 |
 | 15 | Trong 101 mũi tên DeepWiki "không căn cứ", bao nhiêu đúng khi chạy, công cụ xử lý ra sao? | 30 đúng khi chạy, 62 không đúng ở mức class (11 sai hẳn). Công cụ giữ sai 0/310 lượt, giữ đúng 69%; độ đúng 89.8% so với script tìm tên 67.4%, script dò interface 83.7% | Nhãn tay (bản nháp), chưa có người kiểm thứ hai | $0 |
 | 16 | Tài liệu kiến trúc có câu sai so với code không, kiểm và rút câu tự động được không? | Chưa đạt: 1 câu sai, agent khớp 93.3%, LLM rút câu 58.3%; code có 24/32 quan hệ tài liệu không nhắc | Luật chốt trước, 5 + 3 lần | $1.07 |
+| 17 | Agent dao động ở K/M/I2 vì tìm sai hay vì phán sai? Tách "tìm, phân loại" khỏi "quyết định" có ổn định không? | Agent trích đúng dòng bằng chứng 91/120 lượt nhưng vẫn bỏ 40 lượt (phán sai). Agent phân loại + luật quyết định: giữ đúng 69% → 97%, giữ sai 0/310, K+M+I2 đổi kết luận 19/24 → 0/24: đạt | Luật chốt trước, 5 lần; nhãn nháp, dữ liệu dev | $5.56 |
 
 ## 3. Chi tiết từng thí nghiệm
 
@@ -771,6 +773,46 @@ Kết luận theo luật: **chưa đạt**.
 - Giới hạn: 2 dự án nhỏ, 9 câu khẳng định (5 mở rộng), 1 câu mâu thuẫn; luật rút câu viết sau khi đọc SAD một lần; người rút tay là Claude.
 - Chi phí: $1.07.
 
+### TN17. Agent phân loại bằng chứng, luật quyết định (2026-12-25)
+
+Câu hỏi: ở TN15, công cụ đổi kết luận giữa các lượt ở mũi tên qua listener (K), qua bản cài đặt của A (M) và qua một trong nhiều bản cài đặt (I2). Agent dao động vì không tìm được bằng chứng, hay vì tìm được mà phán xét không nhất quán? Nếu là vế sau, tách việc "tìm và phân loại bằng chứng" (agent) khỏi việc "quyết định giữ/bỏ" (luật cố định) có làm kết luận ổn định không?
+
+Bước 1, phân tích lại output của TN14 ($0): so dòng bằng chứng agent trích với dòng bằng chứng trong nhãn TN15 (lệch tối đa ±3 dòng).
+
+| Nhãn | Thấy & giữ | Thấy nhưng bỏ | Không thấy & bỏ |
+|---|---|---|---|
+| I | 61 | 4 | 0 |
+| K | 24 | 5 | 6 |
+| M | 12 | 25 | 3 |
+| I2 | 15 | 10 | 18 |
+
+Ở K, M, I2, agent đã trích đúng dòng bằng chứng ở 91/120 lượt nhưng vẫn bỏ 40 lượt trong số đó. Ví dụ `UmsAdminService -> JwtTokenUtil`: cả 5 lượt trích `UmsAdminServiceImpl.java:48`, 2 lượt giữ ("bản cài đặt inject JwtTokenUtil"), 3 lượt bỏ ("interface không dùng, chỉ bản cài đặt dùng"). 6 lượt K "không thấy" đều rơi vào cùng một lượt (apollo lượt 1), là sót cả lượt như F1. Vậy lỗi chính là phán xét: quan hệ chưa có ngữ nghĩa rõ.
+
+Bước 2, thí nghiệm: giữ nguyên pipeline của TN14 (quét trước, quét kế thừa, agent kiểm + chạy lại một lần, sonnet, 3 repo × 5 lượt), chỉ đổi bước agent. Agent không trả giữ/bỏ mà trả **loại kết nối**: `direct`, `via_abstraction` (A dùng interface T, B là bản cài đặt), `via_registration` (B được đăng ký vào A), `via_implementation` (bản cài đặt của A dùng B), `via_intermediate`, `reverse`, `other_level`, `none`, kèm điều kiện nếu không có ở cấu hình mặc định. Luật cố định: giữ 4 loại đầu, có điều kiện thì ghi `conditional`; còn lại bỏ. Prompt, luật và ngưỡng chốt trước bằng SHA-256.
+
+| | TN14: agent tự phán | TN17: agent phân loại, luật quyết định |
+|---|---|---|
+| Giữ đúng (D, I, K, M) | 103/150 lượt (69%) | 145/150 (97%) |
+| Giữ sai (G, L, N, W) | 0/310 | 0/310 |
+| Độ đúng | 89.8% | 98.9% |
+| K + M + I2 đổi kết luận giữa 5 lượt | 19/24 | 0/24 |
+
+| Luật | Kết quả | Ngưỡng |
+|---|---|---|
+| K + M + I2 đổi kết luận | 0/24 | ≤ 9/24 ✅ |
+| Giữ sai | 0/310 | ≤ 3/310 ✅ |
+| Giữ đúng | 97% | ≥ 69% ✅ |
+
+Loại agent trả về so với nhãn (gộp 5 lượt): I → `via_abstraction` 65/65; K → `via_registration` 35/35; M → `via_implementation` 40/40; I2 → `via_abstraction` 30, `via_registration` 15, cả 45/45 lượt ghi có điều kiện; G → `via_intermediate` 39/40; L → `other_level` 77, `none` 43; N → `reverse` 89/95; W → `none` 54/55.
+
+Kết luận theo luật: **đạt**.
+- ✅ Agent dao động ở vùng script không thấy chủ yếu vì phán xét, không phải vì không tìm được bằng chứng.
+- ✅ Bằng chứng có **loại** (trực tiếp, qua bản cài đặt, qua đăng ký, có điều kiện) và kết luận tính từ loại theo luật cố định làm kết luận ổn định giữa các lượt, không tăng giữ sai, không cần thêm agent hay model.
+- 📝 Agent ghi nhầm "có điều kiện" ở 13/140 lượt I, K, M chạy mặc định. 2 mũi tên D còn dao động (agent gọi là `via_intermediate` ở một số lượt).
+- Giới hạn: **có thể vòng tròn**, vì danh sách loại bám theo hướng dẫn nhãn TN15 và nhãn do Claude (cùng họ model với agent) gán; cần người kiểm nhãn. Dữ liệu dev (đúng 101 mũi tên đã dùng để tìm ra vấn đề); cần chạy trên repo mới. Kết quả cho thấy ổn định và khớp quy ước runtime, không chứng minh quy ước đó đúng với người đọc sơ đồ.
+- Dữ liệu và script: `kham-pha/loai-bang-chung/`.
+- Chi phí: $5.56.
+
 ## 4. Chi phí
 
 Theo giá API, chạy bằng subscription Claude.
@@ -793,7 +835,8 @@ Theo giá API, chạy bằng subscription Claude.
 | TN14 Sơ đồ DeepWiki | $4.90 |
 | TN15 Nhãn tay DeepWiki | $0 |
 | TN16 Pilot đặc tả ArDoCo | $1.07 |
-| Tổng | khoảng $105.5 |
+| TN17 Agent phân loại bằng chứng | $5.56 |
+| Tổng | khoảng $111.1 |
 
 Chi phí đơn vị cho sản phẩm: một lượt MVP trên một package tốn $0.03–0.16 và chạy dưới 1 phút; kiểm một sơ đồ lớn 250 quan hệ bằng agent tốn khoảng $0.68–1.13 (tập dev) đến $0.8–1.3 (tập test) ở lần bình thường.
 

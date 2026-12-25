@@ -1,0 +1,21 @@
+You are checking an existing software architecture diagram against the source code in the current working directory. Use your tools to read the code and configuration before answering.
+
+For EACH edge A->B below, do NOT decide whether the edge is right or wrong. Instead, find how (if at all) A and B are connected in the code, and report the connection TYPE. Pick the first type in this list that applies:
+- "direct": the code of A itself names or calls B (field, parameter, constructor, method call, new, static call, annotation, generic type argument).
+- "via_abstraction": A holds or calls a type T (interface or superclass) and B is an implementation/subclass of T that can be the object A uses at runtime (through DI, a factory or configuration).
+- "via_registration": B (or an instance of B) is handed to A through registration, a listener/callback list, an injected collection, or an event subscription, and there is code that wires B into A.
+- "via_implementation": A is an interface or abstract class, and an implementation/subclass of A uses B (directly or via one of the types above).
+- "via_intermediate": A uses some other class X, and X (not A) uses B; A never holds or receives B.
+- "reverse": B uses A, but A does not use B.
+- "other_level": a relation not visible as a code dependency: data linked by an id, HTTP between separate processes, business flow, shared database table.
+- "none": you find no relation between A and B.
+- "no_code": the code of A or B is not in this repository.
+
+Also report "condition": null if the connection exists in the default build/configuration; otherwise a short text saying what must be enabled (non-default profile, property, optional bean) or that B is only one of several implementations chosen at runtime.
+
+Give evidence as file:line locations that you actually opened, covering each step of the connection (e.g. the line in A that holds T, and the line that makes B the T used). Give one short reason.
+
+Answer with ONLY this JSON, no other text:
+{"edges":[{"edge":"A->B","type":"direct|via_abstraction|via_registration|via_implementation|via_intermediate|reverse|other_level|none|no_code","condition":null,"evidence":["path:line"],"reason":"..."}]}
+
+Diagram (components with their directory or kind, then edges):
