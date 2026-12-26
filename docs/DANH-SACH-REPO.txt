@@ -1,0 +1,119 @@
+DANH SÁCH REPO VÀ ARTIFACT LIÊN QUAN THỰC NGHIỆM (lập 2026-12-26)
+=====================================================================
+Nguồn: git remote + commit trong artifacts/, đối chiếu REPORT.md, 07-nhat-ky-quyet-dinh.md,
+luu-tru/architecture-recovery/wp02, wp03, pilot. Thư mục artifacts/ không commit (.gitignore).
+
+Trạng thái:
+  [CHẠY]  đã chạy công cụ đó, hoặc đã chạy pipeline/agent của nhóm trên code đó
+  [COI]   đã tải và đọc/kiểm tra nội dung, không chạy
+  [LOẠI]  đã clone để cân nhắc rồi loại / chưa dùng được
+
+---------------------------------------------------------------------
+1. CÔNG CỤ VÀ ARTIFACT CỦA PAPER (baseline, kế thừa)
+---------------------------------------------------------------------
+[CHẠY] tuhh-softsec/code2DFD           c65b4a0  Code2DFD: chạy trên 17 app microSecEnD (venv và Docker ghim, kết quả giống nhau). Baseline mức service, TN00.
+                                                 Bản sao: run_c2d/tool, run_c2d_docker/tool; bản cũ c2d_v2023 (fdd526b), run_v2023.
+[CHẠY] sa4s-serc/CodeToDiagram (ArchView) 0320d9b6  archview/, archview_zip/ (Zenodo 18772573, 820 MB). Tái hiện thống kê RQ1; chạy pipeline sinh bằng subscription trên MediaStore, TeaStore.
+[CHẠY] CIAO (Zenodo)                    ciao_zip/  Chạy bằng subscription trên MediaStore, TeaStore; trả tài liệu rỗng ở 2/2 repo lớn (TN00).
+[CHẠY] alingabriel743/uml-study-data (Code2UML) fac9fa8  Chạy lại bước sinh multi-agent; kiểm lại 697 cạnh "not_found" của họ.
+                                                 Repo nguồn của Code2UML: code2uml_src/Mindustry (837aa17e0), debezium (1d381a8915), shopping-cart (30fcead).
+[CHẠY] SasCezar/code-theseus            d6ed1be  Arcan trong Docker + sinh C4 qua subscription (MediaStore, TeaStore).
+[CHẠY] che-shr-cat/tocs                  e617928  Chạy baseline Config-Aware (3 seed), tái lập gần đúng.
+[CHẠY] anonymous2f4a9d/SARIF_FSE23       4d28be2  Chạy binary demo trong Docker; ra 17 cụm so với 15 công bố; không dùng làm baseline.
+[CHẠY] R2ABench (figshare)              r2abench/  Tái lập thống kê; sinh view qua proxy. Repo nguồn: g_r2a_src/ (jseats, ae-prediction-cards, http-proxy, QAPM, lwm2m-blockchain, gpslogger).
+[COI]  panrusheng/arch-eval-benchmark (ArchAgent) 288ed94  GT chỉ là ảnh/PDF, không chấm tự động được.
+[COI]  panrusheng/ArchAgent-supplement  9166f15  Chỉ có 4 prompt, không có code.
+[CHẠY] Spoon (tools/spoon)                         Dựng nhãn phụ thuộc class cho mọi repo Java bên dưới. tools/ còn có PlantUML.
+
+---------------------------------------------------------------------
+2. DATASET VÀ ĐÁP ÁN
+---------------------------------------------------------------------
+[CHẠY] tuhh-softsec/microSecEnD          63653e0  17 app microservice, đáp án luồng dữ liệu do tác giả gán. Đã làm sạch (WP03); dùng ở TN02, TN05, TN06, TN09, TN19.
+                                                 microsecend_history/: các bản cũ của dataset.
+[CHẠY] ardoco/benchmark                   e60ddb2  SAD + model + code; dùng cho pilot đặc tả (TN16). Code: ardoco_code/ (MediaStore3, TeaStore, bigbluebutton, jabref, teammates); ardoco_ws/ (mediastore, teastore: thư mục làm việc).
+
+---------------------------------------------------------------------
+3. APP MICROSERVICE (mức service) - artifacts/apps/
+---------------------------------------------------------------------
+Dev TN02/TN19 (kèm repo config riêng):
+[CHẠY] anilallewar/microservices-basics-spring-boot    ac0a249
+[CHẠY] rohitghatol/spring-boot-microservices            a3c9df9
+[CHẠY] callistaenterprise/blog-microservices            1681bdb
+[CHẠY] fernandoabcampos/spring-netflix-oss-microservices 8668c4d
+[CHẠY] mdeket/spring-cloud-movie-recommendation         5aa5ee9
+Test TN09/TN19:
+[CHẠY] apssouza22/java-microservice                     9172a90
+[CHẠY] jferrater/Tap-And-Eat-MicroServices              3ad20b8
+[CHẠY] mudigal-technologies/microservices-sample        1e9ec03
+[CHẠY] piomin/sample-spring-oauth2-microservices        05f390e
+[CHẠY] shabbirdwd53/Springboot-Microservice             e0faba5
+[CHẠY] spring-petclinic/spring-petclinic-microservices  d7f2bb1
+[CHẠY] sqshq/piggymetrics                               6bb2cf9
+[CHẠY] yidongnan/spring-cloud-netflix-example           3b86bf0
+Chỉ chạy Code2DFD (TN00), chưa dùng cho pipeline - còn để làm tập test mới cho F6:
+[CHẠY] ewolff/microservice                              a2aed7d  (bản sao: run_c2d/ewolff)
+[CHẠY] ewolff/microservice-kafka                        103de22
+[CHẠY] georgwittberger/apache-spring-boot-microservice-example 5b97bd9
+[CHẠY] koushikkothagal/spring-boot-microservices-workshop 8b01c6d
+
+Repo config riêng - artifacts/config_repos/ (TN02, TN05, TN06):
+[CHẠY] anilallewar/microservices-basics-cloud-config  bb574b2
+[CHẠY] anilallewar/sample-config                       543521b  (repo config của rohitghatol)
+[COI]  apssouza22/java-microservice (bản config)       9172a90
+[CHẠY] callistaenterprise/blog-microservices-config   aaa315d
+[CHẠY] fernandoabcampos/microservices-config          bb5da24
+[CHẠY] mdeket/spring-cloud-example-config-repo        bb2beee
+[COI]  shabbirdwd53/config-server                     d8d12a8
+[COI]  spring-petclinic/spring-petclinic-microservices-config 127272c
+
+---------------------------------------------------------------------
+4. REPO JAVA CHO MỨC CLASS VÀ COMPONENT
+---------------------------------------------------------------------
+artifacts/deepwiki_repos/ (sơ đồ cài lỗi TN04, TN07; DeepWiki TN14, TN15, TN17; thăm dò component TN20):
+[CHẠY] apolloconfig/apollo        3e4d152
+[CHẠY] codecentric/spring-boot-admin d59da03
+[CHẠY] macrozheng/mall            dcaa93b
+[CHẠY] apache/maven               6aa55cb3  (Spoon không dựng được trên bản mới; chấm DeepWiki bị loại)
+[CHẠY] JabRef/jabref              6ddcfc7   (như trên)
+
+artifacts/bench_candidates/:
+Mức class, tập test TN18:
+[CHẠY] elunez/eladmin             c267ece
+[CHẠY] PowerJob/PowerJob          d92ad66
+[CHẠY] 201206030/novel            7418b8f
+Mức component, tập test TN21:
+[CHẠY] alibaba/Sentinel           a3f40ba
+[CHẠY] jeecgboot/JeecgBoot        909c804
+[CHẠY] macrozheng/mall-swarm      04c442f
+[CHẠY] xuxueli/xxl-job            693d276
+Đã clone, loại hoặc chưa dùng:
+[LOẠI] halo-dev/halo              37b8904   Sơ đồ DeepWiki chỉ tách được 21 quan hệ class.
+[LOẠI] jhipster/jhipster-sample-app cd6f935 Ít interface, không có listener (loại cho TN18). Cùng commit này đã dùng để chấm 540 sơ đồ Dokovic (mục 6).
+[LOẠI] alibaba/nacos              6ba5e32   DeepWiki báo 429 (giới hạn tần suất), không lấy được sơ đồ.
+[LOẠI] apache/incubator-seata     4804660   Như trên.
+(Lần thử RuoYi-Vue: repo GitHub không tồn tại, không clone được.)
+
+---------------------------------------------------------------------
+5. DỮ LIỆU TẢI VỀ KHÁC (không phải repo)
+---------------------------------------------------------------------
+deepwiki_dl/     Wiki DeepWiki lấy qua MCP (mcp_*.txt thô, mcp_*.md đã tách): apollo, spring-boot-admin, mall, maven, JabRef, eladmin, PowerJob, novel, halo, Sentinel, JeecgBoot, mall-swarm, xxl-job.
+deepwiki_spoon/  Output Spoon của apollo, spring-boot-admin, mall, maven, JabRef. Output Spoon của các repo mới ở bench_candidates/sa-output/.
+
+---------------------------------------------------------------------
+6. LIÊN QUAN THỰC NGHIỆM NHƯNG KHÔNG NẰM TRONG artifacts/
+---------------------------------------------------------------------
+(Bản clone để trong scratchpad của phiên cũ, có thể đã bị xóa; muốn chạy lại thì clone lại đúng commit.)
+
+[CHẠY] bytedance/web-bench            7b31ca2  Hướng H1 (agent xây web app): chạy 3 task, rồi 20 task, rồi 3 project Express, rồi 5 project với Claude Code. Kết quả chạm trần, đóng hướng. Script, log: kham-pha/agent-web-app/pilot-3task/.
+[CHẠY] Gói dữ liệu luận văn Dokovic & Rakocevic (Zenodo 10.5281/zenodo.23298354, results4/)  540 sơ đồ C3; chấm lại bằng bộ kiểm của nhóm (precision 0.705, recall 0.205). luu-tru/architecture-recovery/pilot/ngoai-dokovic-c3/.
+       Code dùng khi chấm:
+[CHẠY] apache/maven tag maven-3.9.15  98b2cdbf  (khác bản deepwiki_repos/maven). Cũng là nguồn sơ đồ maven_union 263 quan hệ ở TN04.
+[CHẠY] jhipster/jhipster-sample-app   cd6f935f
+[CHẠY] codecentric/spring-boot-admin  56b0f41b  (bản 2026-12-23, khác bản deepwiki_repos d59da03)
+[COI]  ahmtsahin/arrowproof, NebulaTris/archproof, stmic168/arch-drift  Đọc README và luật; viết lại luật "kiểm qua import" thành v1_import.py (luu-tru/architecture-recovery/pilot/kiem-so-do/) để chạy ở TN08. Không chạy repo gốc.
+[COI]  GitDiagram (dịch vụ web)       Thử sinh sơ đồ cho các repo đã có nhãn; loại vì vẽ ở mức khái niệm, không có node là class.
+[CHẠY] DeepWiki (dịch vụ, MCP mcp.deepwiki.com)  Không phải repo: nguồn sơ đồ cho TN14–TN21 (mục 5, deepwiki_dl/).
+[COI]  ArDoCo/Replication-Package-ICSE24 (TransArC, khoảng 50 GB)  Kiểm tra ở WP01; tải và chạy bị hoãn theo người dùng.
+[COI]  jferrater/ConfigData           Repo config của Tap-And-Eat; agent nhắc tới trong output TN19, nhóm không clone.
+
+Không tính vào danh sách: các repo chỉ được trích trong khảo sát tài liệu (ví dụ benchmark Repository Understanding như SWE-QA, RepoProbe; LocAgent, RepoGraph; text2uml, UMLBot), vì chưa clone hay chạy.
