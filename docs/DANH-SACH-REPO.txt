@@ -7,6 +7,7 @@ Trạng thái:
   [CHẠY]  đã chạy công cụ đó, hoặc đã chạy pipeline/agent của nhóm trên code đó
   [COI]   đã tải và đọc/kiểm tra nội dung, không chạy
   [LOẠI]  đã clone để cân nhắc rồi loại / chưa dùng được
+  [NHẮC]  chỉ được nhắc trong khảo sát tài liệu, chưa clone, chưa chạy (mục 7)
 
 ---------------------------------------------------------------------
 1. CÔNG CỤ VÀ ARTIFACT CỦA PAPER (baseline, kế thừa)
@@ -116,4 +117,37 @@ deepwiki_spoon/  Output Spoon của apollo, spring-boot-admin, mall, maven, JabR
 [COI]  ArDoCo/Replication-Package-ICSE24 (TransArC, khoảng 50 GB)  Kiểm tra ở WP01; tải và chạy bị hoãn theo người dùng.
 [COI]  jferrater/ConfigData           Repo config của Tap-And-Eat; agent nhắc tới trong output TN19, nhóm không clone.
 
-Không tính vào danh sách: các repo chỉ được trích trong khảo sát tài liệu (ví dụ benchmark Repository Understanding như SWE-QA, RepoProbe; LocAgent, RepoGraph; text2uml, UMLBot), vì chưa clone hay chạy.
+---------------------------------------------------------------------
+7. CHỈ ĐƯỢC NHẮC TRONG KHẢO SÁT (chưa clone, chưa chạy) - để riêng
+---------------------------------------------------------------------
+Domain sơ đồ kiến trúc (luu-tru/architecture-recovery/wp01/):
+[NHẮC] IlKaiser/text2uml                                              01-ma-tran-tai-lieu.md
+[NHẮC] UABGH-Emerging-Technologies/UMLBot                             01-ma-tran-tai-lieu.md
+[NHẮC] ahmadhatahet/generate-software-architecture-description-using-llm  01-ma-tran-tai-lieu.md (code của Hatahet và cộng sự, arXiv 2511.05165)
+[NHẮC] tt-a1i/archify                                                 01-ma-tran-tai-lieu.md
+[NHẮC] PolydorosG/NOMAD                                               06-khao-sat-multi-agent-diagram.md
+[NHẮC] arquicanedo/architecture-as-equalizer                          06-khao-sat-multi-agent-diagram.md
+[NHẮC] anthropics/single-agent-loop-kit                               06-khao-sat-multi-agent-diagram.md
+[NHẮC] Swark, CodeBoarding (không phải repo GitHub trong ghi chép)    kham-pha/00-tong-hop, docs/PROPOSAL.md: chỉ đọc README, nhóm công cụ sinh Mermaid
+
+Hướng H1, agent xây web app (kham-pha/agent-web-app/00-tom-tat.md, 06-huong-nghien-cuu.md):
+[NHẮC] AIforIP/InteractWeb-Bench
+[NHẮC] mnluzimu/WebGen-Bench
+[NHẮC] mnluzimu/FullStack-Agent
+[NHẮC] microsoft/SetupBench
+
+Domain Repository Understanding đã khép (luu-tru/repository-understanding/02-ma-tran-paper.md, 03-danh-muc-repo-benchmark.md; ghi rõ "chưa clone hay chạy"):
+[NHẮC] peng-weihan/SWE-QA-Bench
+[NHẮC] peng-weihan/DeepRepoQA
+[NHẮC] TIGER-AI-Lab/SWE-QA-Pro
+[NHẮC] Tencent-Hunyuan/RepoProbe
+[NHẮC] gersteinlab/LocAgent
+[NHẮC] ozyyshr/RepoGraph
+[NHẮC] mohammad-nour-alawad/IssueLoc-bench
+[NHẮC] ink7-sudo/DependEval
+[NHẮC] eyuansu62/agent-retrieval-bench
+[NHẮC] mengshi02/codetrip
+[NHẮC] yuhuo03/RepoShapley
+[NHẮC] pepealonso95/TDAD
+[NHẮC] TransformerOptimus/supercoder-eval
+[NHẮC] Aider-AI/aider
